@@ -1,3 +1,4 @@
+import { ItineraryLinks } from '@/components/itinerary/links';
 import { pathFor, type Route } from '@siyaha/seo-core';
 import {
   LinkList,
@@ -23,12 +24,13 @@ export default async function IndexPage({ params }: { params: SectionParams }) {
   const items = listPackages(section).map((item) => ({
     key: item.id,
     title: item.text.title,
-    note: `${item.days} ${dictionary(section).days} · ${item.nights} ${dictionary(section).nights}`,
+    note: `${item.days} ${dictionary(section).days} · ${item.nights} ${dictionary(section).nights}. ${item.text.summary}`,
     path: pathFor(section, { type: 'package', slug: item.text.slug }),
   }));
   return (
     <ListingPage section={section} route={ROUTE} copy={copy(section)}>
       <LinkList items={items} />
+      <ItineraryLinks section={section} />
     </ListingPage>
   );
 }

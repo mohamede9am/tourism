@@ -3,11 +3,12 @@
 A tourism brand for Cairo: a knowledge site about Egypt's history and how to visit it, where every page leads to a tour we sell and a licensed partner operates.
 
 Status on 2026-12-22:
-- Public site: 143 static pages in English and Arabic. Tours with an hour-by-hour itinerary and a route map, packages
-  day by day, day-by-day itineraries for one, two and three days, 16 attractions, themed maps, ten sourced history
-  articles and three guides, topic pages, a trip planner, a share image per language, and about, contact, questions and
-  privacy pages. Tour copy, schedules and coordinates are drafts; there are no prices yet.
-- Dashboard (`/dashboard`): overview, visitor requests, calendar, tours, places, notebook, booking platforms and
+- Public site: 147 static pages in English and Arabic. Tours with an hour-by-hour itinerary and a route map, packages
+  day by day, day-by-day itineraries for one, two and three days, 16 attractions grouped by theme, themed maps, ten
+  sourced history articles and three guides grouped by topic with links between them, a trip planner, a share image
+  per language, and about, contact, questions and privacy pages. Sources are labelled in both languages. Tour copy,
+  schedules and coordinates are drafts; there are no prices yet.
+- Dashboard (`/dashboard`): overview, visitor requests, calendar, tours, places, content (read-only), notebook, booking platforms and
   assistant, in Arabic and English.
 - API: admin modules with tests for the notebook, booking-platform listings, bookings with a calendar, the tour
   and places catalogue, visitor requests and the assistant's knowledge layer. Tests run against in-memory storage; the MongoDB storage classes are

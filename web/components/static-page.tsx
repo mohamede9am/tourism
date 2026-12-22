@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { pathFor, type Route } from '@siyaha/seo-core';
@@ -52,8 +53,14 @@ export async function StaticPageView({ params, id }: { params: Params; id: Stati
         </p>
       ))}
       <Faq section={section} items={page.text.faq} />
-      <div className="mt-8">
+      <div className="mt-8 flex flex-wrap items-center gap-3">
         <WhatsAppButton section={section} subject={page.text.name} path={path} />
+        <Link
+          href={pathFor(section, { type: 'planYourTrip' })}
+          className="rounded-md border border-line bg-paper px-5 py-3 font-medium hover:border-ink"
+        >
+          {t.planTrip}
+        </Link>
       </div>
     </PageShell>
   );
