@@ -29,6 +29,15 @@ describe('search', () => {
     expect(search(entries, 'luxor')).toEqual([]);
   });
 
+  it('also matches the extra text, behind title matches', () => {
+    const withText = [...entries, { ...entry('Old Kingdom'), text: 'Where is the citadel?' }];
+    expect(search(withText, 'citadel').map((hit) => hit.title)).toEqual([
+      'The Citadel of Cairo',
+      'Three mosques',
+      'Old Kingdom',
+    ]);
+  });
+
   it('returns nothing for an empty query', () => {
     expect(search(entries, '   ')).toEqual([]);
   });

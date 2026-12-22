@@ -6,6 +6,8 @@ export interface SearchEntry {
   readonly title: string;
   readonly note: string;
   readonly path: string;
+  /** More words to match on that are not shown: an article's section headings and questions. */
+  readonly text?: string;
 }
 
 const MARKS = /[\u064B-\u065F\u0670\u0640]/g;
@@ -31,14 +33,14 @@ export const normalize = (text: string): string =>
     .trim()
     .replace(/(^| )ال(?=[^ ]{2})/g, '$1');
 
-/** Every word of the query must appear in the title or the note. A match in the title ranks first. */
+/** Every word of the query must appear in the title, the note or the extra text. A match in the title ranks first. */
 export const search = (entries: readonly SearchEntry[], query: string): SearchEntry[] => {
   const words = normalize(query).split(' ').filter(Boolean);
   if (words.length === 0) return [];
   return entries
     .map((entry) => {
       const title = normalize(entry.title);
-      const all = `${title} ${normalize(entry.note)}`;
+      const all = `${title} ${normalize(entry.note)} ${normalize(entry.text ?? '')}`;
       if (!words.every((word) => all.includes(word))) return null;
       return { entry, score: words.filter((word) => title.includes(word)).length };
     })

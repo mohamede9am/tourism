@@ -33,6 +33,9 @@ export const searchIndex = (section: SectionCode): SearchEntry[] => [
       kind: 'article',
       title: item.text.title,
       note: item.text.description,
+      text: [...item.text.sections.map((part) => part.heading), ...item.text.faq.map((entry) => entry.question)].join(
+        ' ',
+      ),
       path: pathFor(section, { type: kind === 'guide' ? 'guideArticle' : 'historyArticle', slug: item.text.slug }),
     })),
   ),
