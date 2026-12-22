@@ -86,6 +86,9 @@ const en = {
   planNoNumber: 'WhatsApp is not connected yet on this preview.',
   planHello: 'Hello, I would like a plan for a trip to Cairo.',
   toursOnMap: 'Tours that visit these places',
+  bookDate: 'Date',
+  bookPeople: 'People',
+  bookSend: 'Check this date on WhatsApp',
 };
 
 export type Dictionary = typeof en;
@@ -174,6 +177,9 @@ const ar: Dictionary = {
   planNoNumber: 'واتساب غير مربوط بعد في هذه النسخة التجريبية.',
   planHello: 'مرحبًا، أريد برنامجًا لرحلة إلى القاهرة.',
   toursOnMap: 'جولات تزور هذه الأماكن',
+  bookDate: 'التاريخ',
+  bookPeople: 'عدد الأفراد',
+  bookSend: 'اسأل عن هذا التاريخ عبر واتساب',
 };
 
 // German and Russian interface strings are written by a native speaker before those sections open.

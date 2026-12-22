@@ -2,9 +2,10 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { SECTIONS, absoluteUrl, pathFor, tourGraph } from '@siyaha/seo-core';
-import { BulletList, Faq, PriceLine, TourCard, WhatsAppButton } from '@/components/blocks';
+import { BulletList, Faq, PriceLine, TourCard } from '@/components/blocks';
 import { PageShell } from '@/components/page-shell';
 import { JsonLd } from '@/components/seo';
+import { BookingBox } from '@/components/tour/booking-box';
 import { Itinerary } from '@/components/tour/itinerary';
 import {
   decodeSlug,
@@ -17,7 +18,8 @@ import {
 import { dictionary } from '@/lib/i18n';
 import { requireSection } from '@/lib/params';
 import { pageMetadata } from '@/lib/seo';
-import { enabledSections, organizationId, siteUrl } from '@/lib/site';
+import { enabledSections, organizationId, siteUrl, whatsappNumber } from '@/lib/site';
+import { pageReference } from '@/lib/whatsapp';
 
 type Props = { params: Promise<{ section: string; slug: string }> };
 
@@ -117,9 +119,18 @@ export default async function TourPage({ params }: Props) {
 
         <aside className="h-fit rounded-lg border border-line p-6 lg:sticky lg:top-6">
           <PriceLine section={section} priceMinor={price} />
-          <div className="mt-4">
-            <WhatsAppButton section={section} subject={tour.text.title} path={path} />
-          </div>
+          <BookingBox
+            subject={tour.text.title}
+            whatsappNumber={whatsappNumber()}
+            reference={pageReference(path)}
+            copy={{
+              date: t.bookDate,
+              people: t.bookPeople,
+              send: t.bookSend,
+              hello: t.whatsappHello,
+              noNumber: t.planNoNumber,
+            }}
+          />
         </aside>
       </div>
 
