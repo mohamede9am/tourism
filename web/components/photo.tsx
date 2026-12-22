@@ -1,6 +1,5 @@
 import type { SectionCode } from '@siyaha/seo-core';
-import { PHOTO_WIDTHS, altOf, licenceUrl, photoPage, photoUrl, type Photo } from '@/lib/content/images';
-import { dictionary } from '@/lib/i18n';
+import { PHOTO_WIDTHS, altOf, photoUrl, type Photo } from '@/lib/content/images';
 
 const srcSet = (photo: Photo): string => PHOTO_WIDTHS.map((width) => `${photoUrl(photo, width)} ${width}w`).join(', ');
 
@@ -32,24 +31,7 @@ export function PhotoImage({ photo, section, sizes, eager = false, className }: 
   );
 }
 
-/** Who took the photo and under which licence, linked to both. The licences ask for exactly this. */
-export function PhotoCredit({ photo, section }: { photo: Photo; section: SectionCode }) {
-  const t = dictionary(section);
-  return (
-    <small className="block text-xs text-muted">
-      {t.photoBy}{' '}
-      <a href={photoPage(photo)} rel="noopener nofollow" className="underline underline-offset-2">
-        <bdi>{photo.author}</bdi>
-      </a>
-      {' · '}
-      <a href={licenceUrl(photo)} rel="noopener nofollow license" className="underline underline-offset-2">
-        <bdi dir="ltr">{photo.licence}</bdi>
-      </a>
-    </small>
-  );
-}
-
-/** One photo with its caption and credit: the picture at the top of a place or an article. */
+/** One photo with its caption: the picture at the top of a place or an article. */
 export function PhotoFigure({ photo, section, eager }: { photo: Photo; section: SectionCode; eager?: boolean }) {
   return (
     <figure className="mt-6">
@@ -60,10 +42,7 @@ export function PhotoFigure({ photo, section, eager }: { photo: Photo; section: 
         sizes="(min-width: 768px) 720px, 100vw"
         className="aspect-[3/2] w-full rounded-xl bg-line object-cover"
       />
-      <figcaption className="mt-2 text-sm text-muted">
-        {altOf(photo, section)}
-        <PhotoCredit photo={photo} section={section} />
-      </figcaption>
+      <figcaption className="mt-2 text-sm text-muted">{altOf(photo, section)}</figcaption>
     </figure>
   );
 }
@@ -112,7 +91,6 @@ export function PhotoStrip({
               ) : (
                 <span className="text-muted">{name ?? altOf(photo, section)}</span>
               )}
-              <PhotoCredit photo={photo} section={section} />
             </figcaption>
           </figure>
         </li>

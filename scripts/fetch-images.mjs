@@ -1,4 +1,4 @@
-// Copies the photos in web/lib/content/images.ts from Wikimedia Commons into web/public/images/places, at the three
+// Copies the photos in web/lib/content/images.ts from Unsplash and Wikimedia Commons into web/public/images/places, at the three
 // widths the pages use, and lists them in web/lib/content/generated/images.json so the site serves its own copies.
 // Run it once on a machine with open internet access, then commit the files. Usage: pnpm fetch:images
 import { Buffer } from 'node:buffer';
@@ -17,7 +17,16 @@ const PAUSE_MS = 3000; // Commons refuses bursts, so one file at a time with a p
 const AGENT = 'SiyahaImageFetch/1.0 (site build; contact via the site)';
 
 const registry = readFileSync(join(root, 'lib', 'content', 'images.ts'), 'utf8');
-const files = [...registry.matchAll(/photo\(\s*'((?:[^'\\]|\\.)+\.jpe?g)'/gi)].map((match) => match[1]);
+const photos = [...registry.matchAll(/(unsplash|commons)\(\s*'((?:[^'\\]|\\.)+)'/g)].map((match) => ({
+  source: match[1],
+  file: match[2],
+}));
+const files = photos.map((photo) => photo.file);
+
+const remoteUrl = ({ source, file }, width) =>
+  source === 'unsplash'
+    ? `https://images.unsplash.com/photo-${file}?w=${width}&q=75&auto=format&fit=crop&fm=jpg`
+    : `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file.replace(/ /g, '_'))}?width=${width}`;
 
 // The same naming rule as `hostedName` in images.ts.
 const hostedName = (file, width) =>
@@ -31,12 +40,13 @@ const hostedName = (file, width) =>
 mkdirSync(target, { recursive: true });
 
 const done = [];
-for (const file of files) {
+for (const photo of photos) {
+  const { file } = photo;
   let complete = true;
   for (const width of WIDTHS) {
     const path = join(target, hostedName(file, width));
     if (existsSync(path)) continue;
-    const url = `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file.replace(/ /g, '_'))}?width=${width}`;
+    const url = remoteUrl(photo, width);
     const response = await fetch(url, { headers: { 'User-Agent': AGENT } });
     if (!response.ok) {
       process.stderr.write(`Skipped ${file} at ${width}: the server answered ${response.status}\n`);

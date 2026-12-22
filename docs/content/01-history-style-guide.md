@@ -127,17 +127,18 @@
 
 ## Photos and new figure types (added 2026-12-23)
 
-**Photos** live in one registry, `web/lib/content/images.ts`, keyed by place. Each is from Wikimedia Commons under a
-free licence and carries its author and licence, which are printed under the picture wherever it appears. Rules:
+**Photos** live in one registry, `web/lib/content/images.ts`, keyed by place. The pages print no photographer and
+no source (owner's decision, 2026-12-23), so only photos whose licence allows that may be added: the Unsplash licence,
+Pexels, Pixabay, CC0 or public domain. A CC BY or CC BY-SA photo needs a credit line and therefore stays out. Rules:
 
 - Look at the photo before describing it. The `alt` text says what is in the picture and nothing else.
-- No photo whose licence or author is unknown, and no photo that is mainly of identifiable people.
+- Keep the source id in the registry for our own records, even though it is not shown.
 - A place with no checked photo simply has none; pages are built to look right without one.
-- Until `pnpm fetch:images` has copied the files into `web/public/images/places`, the pages load them from Commons.
-  Run it on a machine with open internet access and commit the result; Commons limits bursts of requests.
+- `pnpm fetch:images` copies the files into `web/public/images/places`; run it on a machine with open internet
+  access and commit the result, so the site does not depend on another host.
 
-Places still without a photo: the Hanging Church, Ben Ezra Synagogue, Al-Azhar Mosque, Khan el-Khalili and the
-National Museum of Egyptian Civilization.
+Places still without a photo: Dahshur, Memphis, the Egyptian Museum, the National Museum of Egyptian Civilization,
+the Hanging Church, the Coptic Museum and Ben Ezra Synagogue.
 
 **Figure types** added to the registry (`components/infographics/index.tsx`): `silhouettes` (pyramid outlines drawn to
 scale by height), `week` (seven days with their hours, the different days marked) and `table`. The same rule holds:
