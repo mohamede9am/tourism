@@ -179,3 +179,21 @@ export const JNS_BEN_EZRA: SourceLink = {
   label: 'JNS: Ben Ezra Synagogue in Cairo reopens after significant restoration (2023)',
   url: 'https://www.jns.org/jewish-life/ben-ezra-synagogue-in-cairo-reopens-after-significant-restoration',
 };
+
+export const EGYMON_MUIZZ: SourceLink = {
+  label:
+    'Ministry of Tourism and Antiquities: Al-Mu‘izz Street (the caliph it is named after, the two gates, what it passes)',
+  url: 'https://egymonuments.gov.eg/archaeological-sites/al-muizz-street/',
+};
+export const EGYPT_TODAY_MUIZZ: SourceLink = {
+  label: 'Egypt Today: Al-Muizz Street, a gem in Islamic Cairo (its length; the 1997 restoration)',
+  url: 'https://www.egypttoday.com/Article/4/117456/Al-Muizz-Street-a-gem-in-Islamic-Cairo',
+};
+export const WIKIPEDIA_KHAN: SourceLink = {
+  label: 'Wikipedia: Khan el-Khalili (Jaharkas al-Khalili, 1382–1389; al-Ghuri’s rebuilding in 1511)',
+  url: 'https://en.wikipedia.org/wiki/Khan_el-Khalili',
+};
+export const MIT_KHAN: SourceLink = {
+  label: 'MIT Libraries, Dome: Khan el-Khalili (dated 1382)',
+  url: 'https://dome.mit.edu/handle/1721.3/176472',
+};
