@@ -16,7 +16,8 @@
     "check:bundle": "node scripts/check-bundle.mjs",
     "sync:catalog": "node scripts/sync-catalog.mjs",
     "import:seed-tours": "pnpm --filter @siyaha/api exec tsx ../scripts/import-seed-tours.mts",
-    "audit:site": "node scripts/audit-site.mjs"
+    "audit:site": "node scripts/audit-site.mjs",
+    "import:seed-places": "pnpm --filter @siyaha/api exec tsx ../scripts/import-seed-places.mts"
   },
   "devDependencies": {
     "@eslint/js": "^9",

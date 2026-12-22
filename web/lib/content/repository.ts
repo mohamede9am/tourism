@@ -1,9 +1,10 @@
 import { pathFor, type Route, type SectionCode, type Translation } from '@siyaha/seo-core';
 import { enabledSections } from '../site';
+import generatedPlaces from './generated/attractions.json';
 import generatedTours from './generated/tours.json';
 import {
   articles,
-  attractions,
+  attractions as samplePlaces,
   categories,
   destinations,
   mapThemes,
@@ -34,6 +35,24 @@ import type {
  * The file is checked when it is written, so it is trusted here.
  */
 const tours: readonly Tour[] = generatedTours.length > 0 ? (generatedTours as unknown as readonly Tour[]) : sampleTours;
+
+/**
+ * Places come from the catalogue when it has published ones. The catalogue holds the name, summary, point and
+ * sources; the long text of a place page stays in the site's own content and is joined on by id.
+ */
+const withLongText = (place: Attraction): Attraction => {
+  const sample = samplePlaces.find((item) => item.id === place.id);
+  if (!sample) return place;
+  const t = Object.fromEntries(
+    Object.entries(place.t).map(([section, text]) => {
+      const own = sample.t[section as SectionCode];
+      return [section, own ? { ...text, body: own.body, facts: own.facts, faq: own.faq } : text];
+    }),
+  );
+  return { ...place, t, ...(sample.verified ? { verified: sample.verified } : {}) };
+};
+const attractions: readonly Attraction[] =
+  generatedPlaces.length > 0 ? (generatedPlaces as unknown as readonly Attraction[]).map(withLongText) : samplePlaces;
 
 type WithText<T extends { t: PerSection<unknown> }> = T & { text: NonNullable<T['t'][SectionCode]> };
 

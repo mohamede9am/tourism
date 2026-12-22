@@ -17,7 +17,7 @@ const TITLE_MAX = 60;
 const DESCRIPTION_MAX = 160;
 
 /** The brand is added to a title only while the whole still fits on a results page. */
-const titleFor = (title: string): Metadata['title'] =>
+export const titleFor = (title: string): Metadata['title'] =>
   Array.from(`${title} | ${BRAND.name}`).length > TITLE_MAX ? { absolute: title } : title;
 
 /** A long summary is cut at the last whole word that fits, never in the middle of one. */

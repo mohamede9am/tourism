@@ -1,22 +1,28 @@
-// Copies the published tours from the catalogue API into the web app, so the site is built from them and its pages
-// stay static. Run before `pnpm build` when CATALOG_API_URL is set; with no URL it leaves the sample content in use.
+// Copies the published tours and places from the catalogue API into the web app, so the site is built from them
+// and its pages stay static. Run before `pnpm build` when CATALOG_API_URL is set; with no URL the sample content
+// stays in use.
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import process from 'node:process';
 
-const target = join(process.cwd(), 'web', 'lib', 'content', 'generated', 'tours.json');
+const generated = join(process.cwd(), 'web', 'lib', 'content', 'generated');
 const base = (process.env.CATALOG_API_URL ?? '').replace(/\/+$/, '');
 
 if (!base) {
-  process.stdout.write('CATALOG_API_URL is not set: the site keeps its sample tours.\n');
+  process.stdout.write('CATALOG_API_URL is not set: the site keeps its sample content.\n');
   process.exit(0);
 }
 
 /* global fetch */
-const fetchPage = async (page) => {
-  const response = await fetch(`${base}/api/public/tours?page=${page}&limit=100`);
-  if (!response.ok) throw new Error(`The catalogue API answered ${response.status}`);
-  return response.json();
+const fetchAll = async (kind) => {
+  const items = [];
+  for (let page = 1; ; page += 1) {
+    const response = await fetch(`${base}/api/public/${kind}?page=${page}&limit=100`);
+    if (!response.ok) throw new Error(`The catalogue API answered ${response.status} for ${kind}`);
+    const result = await response.json();
+    items.push(...result.items);
+    if (items.length >= result.total || result.items.length === 0) return items;
+  }
 };
 
 /** The shape the web app's `Tour` type expects; the API's reference becomes the tour's id. */
@@ -32,14 +38,40 @@ const toWebTour = (tour) => ({
   t: tour.texts,
 });
 
-const tours = [];
-for (let page = 1; ; page += 1) {
-  const result = await fetchPage(page);
-  tours.push(...result.items.map(toWebTour));
-  if (tours.length >= result.total || result.items.length === 0) break;
-}
+/**
+ * The shape of the web app's `Attraction`. The catalogue holds a place's name, summary, point and sources; the long
+ * text of a place page (body, facts, questions) is filled in by the web app from its own content for the same id.
+ */
+const toWebPlace = (place) => ({
+  id: place.ref,
+  destinationId: 'cairo',
+  ...(place.latitude === undefined ? {} : { latitude: place.latitude, longitude: place.longitude }),
+  themeIds: place.themeIds,
+  sources: Object.fromEntries(Object.keys(place.texts).map((section) => [section, place.sources])),
+  updatedAt: place.updatedAt,
+  t: Object.fromEntries(
+    Object.entries(place.texts).map(([section, text]) => [section, { ...text, body: [], facts: [], faq: [] }]),
+  ),
+});
 
+const write = (name, items) => {
+  const target = join(generated, name);
+  writeFileSync(target, `${JSON.stringify(items, null, 2)}\n`);
+  process.stdout.write(`Wrote ${items.length} item(s) to ${target}\n`);
+};
+
+const tours = (await fetchAll('tours')).map(toWebTour);
 // An empty catalogue is almost always a mistake (wrong URL, nothing published yet): refuse to blank the site.
 if (tours.length === 0) throw new Error('The catalogue has no published tours; nothing was written.');
-writeFileSync(target, `${JSON.stringify(tours, null, 2)}\n`);
-process.stdout.write(`Wrote ${tours.length} published tour(s) to ${target}\n`);
+const places = (await fetchAll('attractions')).map(toWebPlace);
+
+// A tour that visits a place the site does not have would lose its map pin and its link without anyone noticing.
+if (places.length > 0) {
+  const known = new Set(places.map((place) => place.id));
+  const missing = [...new Set(tours.flatMap((tour) => tour.attractionIds))].filter((id) => !known.has(id));
+  if (missing.length > 0) throw new Error(`Published tours visit places that are not published: ${missing.join(', ')}`);
+}
+
+write('tours.json', tours);
+// With no published places the site keeps its own.
+write('attractions.json', places);

@@ -136,8 +136,7 @@ Known gaps, in the order to close them:
    tours from `GET /api/public/tours` into `web/lib/content/generated/tours.json`, and the next `pnpm build` makes the
    pages from them, so they stay static. With that file empty the site uses the sample content. A deploy hook that
    runs both after a tour is published is not built yet. `pnpm import:seed-tours` loads the sample tours into the
-   catalogue once (`--publish` to publish them). Attractions, packages and articles still come from the sample
-   content only.
+   catalogue once (`--publish` to publish them). Packages and articles still come from the sample content only.
 2. The tour form does not edit questions, categories or attractions yet; it keeps whatever a tour already has.
    Highlights and the included and excluded lists are edited one item per line.
 3. A price cannot be cleared once set, only changed.
@@ -148,7 +147,10 @@ Known gaps, in the order to close them:
 `/dashboard/places` edits the attractions: name, page title, slug and description per language, the point on the map,
 the themed maps it appears on, and its sources (`name | https link`, one per line). A row says when a place has no
 point or no source. The API is `api/src/modules/catalog/attractions.*`: both coordinates or neither, https sources
-only, unique reference and slug. Places are not synced to the public site yet; only tours are.
+only, unique reference and slug. Published places are synced to the site by the same `pnpm sync:catalog` as tours. The catalogue holds a place's name,
+summary, point, themes and sources; the long text of a place page (body, facts, questions) stays in the site's content
+and is joined on by id. The sync refuses to run when a published tour visits a place that is not published.
+`pnpm import:seed-places` loads the sample places once.
 
 Not built yet: packages and articles editors, SEO screens, payments, WhatsApp inbox link, accounts and
 roles.

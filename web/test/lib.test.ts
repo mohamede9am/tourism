@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { distanceKm, hasPoint, nearest } from '../lib/geo';
+import { clampDescription, titleFor } from '../lib/seo';
 import { fits } from '../lib/tour-filter';
 import { pageReference, whatsappLink } from '../lib/whatsapp';
 
@@ -65,5 +66,33 @@ describe('whatsapp', () => {
     expect(whatsappLink('201000000000', message)).toContain(
       'https://wa.me/201000000000?text=Hello%20Tour%20%26%20more',
     );
+  });
+});
+
+describe('page metadata', () => {
+  it('leaves a short description alone and tidies its spaces', () => {
+    expect(clampDescription('  A short   line. ')).toBe('A short line.');
+  });
+
+  it('cuts a long description at a whole word, within 160 characters, and marks the cut', () => {
+    const long = Array.from({ length: 60 }, (_, index) => `word${index}`).join(' ');
+    const cut = clampDescription(long);
+    expect(Array.from(cut).length).toBeLessThanOrEqual(160);
+    expect(cut.endsWith('…')).toBe(true);
+    expect(long.startsWith(cut.slice(0, -1))).toBe(true);
+    expect(long[cut.length - 1]).toBe(' ');
+  });
+
+  it('counts Arabic by characters and does not leave a trailing comma before the mark', () => {
+    const long = `${'كلمة، '.repeat(40)}نهاية`;
+    const cut = clampDescription(long);
+    expect(Array.from(cut).length).toBeLessThanOrEqual(160);
+    expect(cut).toMatch(/كلمة…$/);
+  });
+
+  it('adds the brand to a title only while the whole fits', () => {
+    expect(titleFor('Cairo tours')).toBe('Cairo tours');
+    const long = 'Egyptian Museum and Civilization Museum private tour in Cairo';
+    expect(titleFor(long)).toEqual({ absolute: long });
   });
 });

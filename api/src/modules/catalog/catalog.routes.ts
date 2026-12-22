@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { HttpError, handle, notFound, parse } from '../../infra/http';
 import { pageQuery } from '../../infra/pagination';
+import { toPublicAttraction, type AttractionsRepository } from './attractions.types';
 import {
   TOUR_SECTIONS,
   TOUR_STATUSES,
@@ -82,9 +83,9 @@ export const catalogRouter = (tours: ToursRepository): Router => {
 };
 
 /**
- * Read-only and open: the published tours, for the public site's build. Drafts never leave the admin routes.
+ * Read-only and open: the published tours and places, for the public site's build. Drafts never leave the admin routes.
  */
-export const publicCatalogRouter = (tours: ToursRepository): Router => {
+export const publicCatalogRouter = (tours: ToursRepository, places: AttractionsRepository): Router => {
   const router = Router();
   router.get(
     '/tours',
@@ -92,6 +93,14 @@ export const publicCatalogRouter = (tours: ToursRepository): Router => {
       const page = parse(pageQuery, req.query);
       const found = await tours.list({ status: 'published' }, page);
       res.set('Cache-Control', 'public, max-age=60').json({ ...found, items: found.items.map(toPublicTour) });
+    }),
+  );
+  router.get(
+    '/attractions',
+    handle(async (req, res) => {
+      const page = parse(pageQuery, req.query);
+      const found = await places.list({ status: 'published' }, page);
+      res.set('Cache-Control', 'public, max-age=60').json({ ...found, items: found.items.map(toPublicAttraction) });
     }),
   );
   return router;

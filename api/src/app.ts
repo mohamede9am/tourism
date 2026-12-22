@@ -82,7 +82,7 @@ export const buildApp = (deps: AppDeps): Express => {
   app.get('/api/health', (_req, res) => {
     res.json({ status: 'ok' });
   });
-  app.use('/api/public', publicCatalogRouter(deps.tours));
+  app.use('/api/public', publicCatalogRouter(deps.tours, deps.attractions));
   app.use('/api/public/leads', publicLeadsRouter(deps.leads, rateLimit(LEAD_LIMIT)));
   app.use('/api/admin', adminRoutes(deps));
   app.use((_req, _res, next) => next(new HttpError(404, 'not_found', 'No such route')));

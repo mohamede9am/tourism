@@ -351,6 +351,16 @@ describe('places', () => {
     await request(app).delete(`/api/admin/catalog/attractions/${id}`).set(auth).expect(204);
   });
 
+  it('shows the public site published places only, without storage details', async () => {
+    await post(place).expect(201);
+    await post({ ...place, ref: 'live-place', status: 'published', texts: { ar: place.texts.en } }).expect(201);
+    const open = await request(app).get('/api/public/attractions').expect(200);
+    expect(open.body.total).toBe(1);
+    expect(open.body.items[0]).toMatchObject({ ref: 'live-place', latitude: 30.0299 });
+    expect(open.body.items[0]).not.toHaveProperty('id');
+    expect(open.body.items[0]).not.toHaveProperty('status');
+  });
+
   it('refuses half a coordinate, a source that is not https, and a taken reference or slug', async () => {
     await post({ ...place, longitude: undefined }).expect(400);
     await post({ ...place, latitude: 120 }).expect(400);

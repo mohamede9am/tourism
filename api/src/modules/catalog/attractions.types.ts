@@ -93,5 +93,19 @@ export interface AttractionsRepository {
   remove(id: string): Promise<boolean>;
 }
 
+/** What the public site may read: published places, without storage details. */
+export type PublicAttraction = Omit<Attraction, 'id' | 'status' | 'createdAt'>;
+
+export const toPublicAttraction = (place: Attraction): PublicAttraction => ({
+  ref: place.ref,
+  ...(place.latitude === undefined || place.longitude === undefined
+    ? {}
+    : { latitude: place.latitude, longitude: place.longitude }),
+  themeIds: place.themeIds,
+  sources: place.sources,
+  texts: place.texts,
+  updatedAt: place.updatedAt,
+});
+
 export const attractionSlugKeys = (texts: AttractionInput['texts']): string[] =>
   Object.entries(texts).map(([section, text]) => `${section}:${text.slug}`);
