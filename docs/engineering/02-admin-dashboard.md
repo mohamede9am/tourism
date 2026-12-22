@@ -132,8 +132,12 @@ section are unique, itinerary times must run in order, and the price is whole US
 
 Known gaps, in the order to close them:
 
-1. The public site still reads `web/lib/content/seed/`. `lib/content/repository.ts` is the one file to switch to the
-   catalogue API, together with a one-off import of the seed tours.
+1. Publishing is a build step, not instant. `pnpm sync:catalog` (with `CATALOG_API_URL` set) copies the published
+   tours from `GET /api/public/tours` into `web/lib/content/generated/tours.json`, and the next `pnpm build` makes the
+   pages from them, so they stay static. With that file empty the site uses the sample content. A deploy hook that
+   runs both after a tour is published is not built yet. `pnpm import:seed-tours` loads the sample tours into the
+   catalogue once (`--publish` to publish them). Attractions, packages and articles still come from the sample
+   content only.
 2. The form does not edit highlights, included and excluded lists, questions, categories or attractions yet; it keeps
    whatever a tour already has.
 3. A price cannot be cleared once set, only changed.

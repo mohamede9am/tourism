@@ -63,6 +63,8 @@ const inOrder = (text: TourText): boolean => {
 const fields = {
   ref,
   status: z.enum(TOUR_STATUSES).default('draft'),
+  /** The destination the tour belongs to. Cairo is the only one for now. */
+  destinationId: ref.default('cairo'),
   durationHours: z.number().min(0.5).max(24).multipleOf(0.5),
   /** Two-letter language codes the guide is available in. */
   guideLanguages: z
@@ -123,6 +125,21 @@ export interface ToursRepository {
   update(id: string, patch: TourPatch): Promise<Tour | null>;
   remove(id: string): Promise<boolean>;
 }
+
+/** What the public site may read: published tours, without storage details. */
+export type PublicTour = Omit<Tour, 'id' | 'status' | 'createdAt'>;
+
+export const toPublicTour = (tour: Tour): PublicTour => ({
+  ref: tour.ref,
+  destinationId: tour.destinationId,
+  durationHours: tour.durationHours,
+  guideLanguages: tour.guideLanguages,
+  ...(tour.fromPriceMinor === undefined ? {} : { fromPriceMinor: tour.fromPriceMinor }),
+  categoryIds: tour.categoryIds,
+  attractionIds: tour.attractionIds,
+  texts: tour.texts,
+  updatedAt: tour.updatedAt,
+});
 
 /** Every slug a tour uses, as `section:slug`, for the uniqueness check. */
 export const slugKeys = (texts: TourInput['texts']): string[] =>

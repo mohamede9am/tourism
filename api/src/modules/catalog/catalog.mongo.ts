@@ -22,6 +22,7 @@ const schema = new Schema<TourDoc>(
   {
     ref: { type: String, required: true },
     status: { type: String, enum: TOUR_STATUSES, default: 'draft' },
+    destinationId: { type: String, default: 'cairo' },
     durationHours: { type: Number, required: true },
     guideLanguages: { type: [String], default: [] },
     fromPriceMinor: { type: Number },
@@ -46,6 +47,7 @@ const toTour = (doc: Lean): Tour => ({
   id: String(doc._id),
   ref: doc.ref,
   status: doc.status,
+  destinationId: doc.destinationId,
   durationHours: doc.durationHours,
   guideLanguages: doc.guideLanguages,
   ...(doc.fromPriceMinor === undefined || doc.fromPriceMinor === null ? {} : { fromPriceMinor: doc.fromPriceMinor }),

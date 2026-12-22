@@ -6,6 +6,7 @@ import {
   TOUR_SECTIONS,
   TOUR_STATUSES,
   TourConflict,
+  toPublicTour,
   tourInput,
   tourPatch,
   type ToursRepository,
@@ -77,5 +78,21 @@ export const catalogRouter = (tours: ToursRepository): Router => {
     }),
   );
 
+  return router;
+};
+
+/**
+ * Read-only and open: the published tours, for the public site's build. Drafts never leave the admin routes.
+ */
+export const publicCatalogRouter = (tours: ToursRepository): Router => {
+  const router = Router();
+  router.get(
+    '/tours',
+    handle(async (req, res) => {
+      const page = parse(pageQuery, req.query);
+      const found = await tours.list({ status: 'published' }, page);
+      res.set('Cache-Control', 'public, max-age=60').json({ ...found, items: found.items.map(toPublicTour) });
+    }),
+  );
   return router;
 };

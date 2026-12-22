@@ -10,8 +10,8 @@ Status on 2026-12-22:
 - API: admin modules with tests for the notebook, booking-platform listings, bookings with a calendar, the tour
   catalogue and the assistant's knowledge layer. Tests run against in-memory storage; the MongoDB storage classes are
   written and have not been run against a real database yet.
-- Not built: admin accounts (the API is guarded by one token for now), the public site reading the catalogue API,
-  payments, the Hena link.
+- Tours edited in the dashboard reach the site through `pnpm sync:catalog` followed by a build.
+- Not built: admin accounts (the API is guarded by one token for now), payments, the Hena link.
 
 ## Read first
 
@@ -49,8 +49,8 @@ The site answers `noindex` and a closed `robots.txt` until `SITE_INDEXABLE=true`
 
 ## Next
 
-1. Point `web/lib/content/repository.ts` at the catalogue API and import the seed tours; run the MongoDB classes
-   against a real database.
+1. Run the MongoDB classes against a real database, import the sample tours, and rebuild the site automatically
+   when a tour is published.
 2. Admin accounts and roles in place of the single token.
 3. Editors for attractions, packages and articles.
 4. Leads, payments in US dollars, and the Hena link.

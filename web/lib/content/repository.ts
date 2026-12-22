@@ -1,5 +1,6 @@
 import { pathFor, type Route, type SectionCode, type Translation } from '@siyaha/seo-core';
 import { enabledSections } from '../site';
+import generatedTours from './generated/tours.json';
 import {
   articles,
   attractions,
@@ -9,7 +10,7 @@ import {
   packages,
   staticPages,
   topics,
-  tours,
+  tours as sampleTours,
 } from './seed';
 import type {
   Article,
@@ -28,6 +29,12 @@ import type {
  * The only door to content. Today it reads the seed file; the API client replaces the bodies of these functions and
  * no page changes.
  */
+/**
+ * Tours come from the catalogue when `pnpm sync:catalog` has written them, and from the sample content otherwise.
+ * The file is checked when it is written, so it is trusted here.
+ */
+const tours: readonly Tour[] = generatedTours.length > 0 ? (generatedTours as unknown as readonly Tour[]) : sampleTours;
+
 type WithText<T extends { t: PerSection<unknown> }> = T & { text: NonNullable<T['t'][SectionCode]> };
 
 const inSection = <T extends { t: PerSection<unknown> }>(items: readonly T[], section: SectionCode): WithText<T>[] =>

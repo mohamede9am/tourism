@@ -307,4 +307,16 @@ describe('tour catalogue', () => {
       .expect(200);
     expect(renamed.body.ref).toBe('pyramids-gem');
   });
+
+  it('shows the public site published tours only, without a token and without storage details', async () => {
+    const draft = await post(tour).expect(201);
+    await post({ ...tour, ref: 'live-tour', status: 'published', texts: { ar: tour.texts.en } }).expect(201);
+    const open = await request(app).get('/api/public/tours').expect(200);
+    expect(open.body.total).toBe(1);
+    expect(open.body.items[0]).toMatchObject({ ref: 'live-tour', destinationId: 'cairo' });
+    expect(open.body.items[0]).not.toHaveProperty('id');
+    expect(open.body.items[0]).not.toHaveProperty('status');
+    await request(app).post('/api/public/tours').send(tour).expect(404);
+    expect(draft.body.status).toBe('draft');
+  });
 });

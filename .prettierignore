@@ -3,3 +3,4 @@ node_modules
 pnpm-lock.yaml
 docs
 *.md
+web/lib/content/generated/tours.json

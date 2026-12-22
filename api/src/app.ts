@@ -10,7 +10,7 @@ import {
   type AssistantModel,
 } from './modules/assistant';
 import { bookingsRouter, type BookingsRepository } from './modules/bookings';
-import { catalogRouter, type ToursRepository } from './modules/catalog';
+import { catalogRouter, publicCatalogRouter, type ToursRepository } from './modules/catalog';
 import { integrationsRouter, type ListingsRepository } from './modules/integrations';
 import { notesRouter, type NotesRepository } from './modules/notes';
 
@@ -67,6 +67,7 @@ export const buildApp = (deps: AppDeps): Express => {
   app.get('/api/health', (_req, res) => {
     res.json({ status: 'ok' });
   });
+  app.use('/api/public', publicCatalogRouter(deps.tours));
   app.use('/api/admin', adminRoutes(deps));
   app.use((_req, _res, next) => next(new HttpError(404, 'not_found', 'No such route')));
   app.use(errorMiddleware(deps.logger));

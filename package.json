@@ -13,7 +13,9 @@
     "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check:bundle": "node scripts/check-bundle.mjs"
+    "check:bundle": "node scripts/check-bundle.mjs",
+    "sync:catalog": "node scripts/sync-catalog.mjs",
+    "import:seed-tours": "pnpm --filter @siyaha/api exec tsx ../scripts/import-seed-tours.mts"
   },
   "devDependencies": {
     "@eslint/js": "^9",
