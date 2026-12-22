@@ -9,6 +9,7 @@ export const RESERVED_SEGMENTS = [
   'guide',
   'guides',
   'history',
+  'map',
   'reviews',
   'plan-your-trip',
   'about',
@@ -39,6 +40,8 @@ export type Route =
   | { type: 'historyIndex' }
   | { type: 'historyArticle'; slug: string }
   | { type: 'historyTopic'; topic: string }
+  | { type: 'mapIndex' }
+  | { type: 'mapTheme'; slug: string }
   | { type: 'guideProfile'; slug: string }
   | { type: 'reviews' }
   | { type: 'planYourTrip' }
@@ -84,6 +87,8 @@ const TAILS: { readonly [K in RouteType]: (route: Extract<Route, { type: K }>) =
   historyIndex: () => '/history',
   historyArticle: (route) => `/history/${slug(route.slug, 'article')}`,
   historyTopic: (route) => `/history/topics/${slug(route.topic, 'topic')}`,
+  mapIndex: () => '/map',
+  mapTheme: (route) => `/map/${slug(route.slug, 'map')}`,
   guideProfile: (route) => `/guides/${slug(route.slug, 'guide')}`,
   reviews: () => '/reviews',
   planYourTrip: () => '/plan-your-trip',

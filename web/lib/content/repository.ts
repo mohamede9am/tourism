@@ -1,7 +1,17 @@
 import { pathFor, type Route, type SectionCode, type Translation } from '@siyaha/seo-core';
 import { enabledSections } from '../site';
-import { articles, attractions, categories, destinations, packages, tours } from './seed';
-import type { Article, Attraction, Category, Destination, Package, PerSection, Tour } from './types';
+import { articles, attractions, categories, destinations, mapThemes, packages, staticPages, tours } from './seed';
+import type {
+  Article,
+  Attraction,
+  Category,
+  Destination,
+  MapTheme,
+  Package,
+  PerSection,
+  StaticPage,
+  Tour,
+} from './types';
 
 /**
  * The only door to content. Today it reads the seed file; the API client replaces the bodies of these functions and
@@ -66,7 +76,16 @@ export const tourById = (section: SectionCode, id: string) =>
 export const listPackages = (section: SectionCode) => inSection(packages, section);
 export const findPackage = (section: SectionCode, slug: string) => bySlug(packages, section, slug);
 
-export const listAttractions = (section: SectionCode) => inSection(attractions, section);
+export const listAttractions = (section: SectionCode, filter: { themeId?: string } = {}) =>
+  inSection(attractions, section).filter((item) => !filter.themeId || item.themeIds.includes(filter.themeId));
+export const attractionById = (section: SectionCode, id: string) =>
+  inSection(attractions, section).find((item) => item.id === id) ?? null;
+
+export const listMapThemes = (section: SectionCode) => inSection(mapThemes, section);
+export const findMapTheme = (section: SectionCode, slug: string) => bySlug(mapThemes, section, slug);
+
+export const staticPage = (section: SectionCode, id: StaticPage['id']) =>
+  inSection(staticPages, section).find((page) => page.id === id) ?? null;
 export const findAttraction = (section: SectionCode, slug: string) => bySlug(attractions, section, slug);
 
 export const listArticles = (section: SectionCode, kind: Article['kind']) =>
@@ -84,7 +103,8 @@ export const allContent = (): {
   attractions: readonly Attraction[];
   articles: readonly Article[];
   packages: readonly Package[];
-} => ({ destinations, categories, tours, attractions, articles, packages });
+  mapThemes: readonly MapTheme[];
+} => ({ destinations, categories, tours, attractions, articles, packages, mapThemes });
 
 export const destinationSlug = (destinationId: string, section: SectionCode): string | null =>
   destinationById(destinationId)?.t[section]?.slug ?? null;

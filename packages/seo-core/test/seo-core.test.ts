@@ -64,6 +64,9 @@ describe('routes', () => {
     expect(pathFor('en', { type: 'home' })).toBe('/en');
     expect(pathFor('ar', { type: 'historyIndex' })).toBe('/ar/history');
     expect(pathFor('en', { type: 'packages' })).toBe('/en/packages');
+    expect(pathFor('en', { type: 'mapIndex' })).toBe('/en/map');
+    expect(pathFor('ar', { type: 'mapTheme', slug: 'القاهرة-الإسلامية' })).toBe('/ar/map/القاهرة-الإسلامية');
+    expect(() => pathFor('en', { type: 'destination', destination: 'map' })).toThrow(/reserved/);
     expect(pathFor('en', { type: 'category', destination: 'cairo', category: 'pyramids-tours' })).toBe(
       '/en/cairo/pyramids-tours',
     );

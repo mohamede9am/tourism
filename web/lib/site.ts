@@ -23,3 +23,12 @@ export const enabledSections = (): SectionCode[] => {
 export const whatsappNumber = (): string => (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '').replace(/\D/g, '');
 
 export const organizationId = (): string => `${siteUrl()}#organization`;
+
+/**
+ * Where map tiles come from. The default is OpenStreetMap's own server, which is meant for light use: a tile provider
+ * with a plan is set here before launch (docs/engineering/06-maps.md).
+ */
+export const mapTiles = (): { url: string; attribution: string } => ({
+  url: process.env.NEXT_PUBLIC_MAP_TILES_URL ?? 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+  attribution: process.env.NEXT_PUBLIC_MAP_ATTRIBUTION ?? '© OpenStreetMap contributors',
+});

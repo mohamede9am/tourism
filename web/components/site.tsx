@@ -20,6 +20,7 @@ export function SiteHeader({ section }: { section: SectionCode }) {
     { label: t.tours, path: pathFor(section, { type: 'toursIndex' }) },
     { label: t.packages, path: pathFor(section, { type: 'packages' }) },
     { label: t.attractions, path: pathFor(section, { type: 'attractionsIndex' }) },
+    { label: t.map, path: pathFor(section, { type: 'mapIndex' }) },
     { label: t.history, path: pathFor(section, { type: 'historyIndex' }) },
     { label: t.guide, path: pathFor(section, { type: 'guideIndex' }) },
   ];
@@ -79,13 +80,32 @@ export function SectionSwitcher({
 
 export function SiteFooter({ section, translations }: { section: SectionCode; translations: readonly Translation[] }) {
   const t = dictionary(section);
+  const links = [
+    { label: t.planTrip, path: pathFor(section, { type: 'planYourTrip' }) },
+    { label: t.questions, path: pathFor(section, { type: 'static', page: 'faq' }) },
+    { label: t.aboutUs, path: pathFor(section, { type: 'static', page: 'about' }) },
+    { label: t.contact, path: pathFor(section, { type: 'static', page: 'contact' }) },
+  ];
   return (
     <footer className="mt-16 border-t border-line">
-      <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-4 px-4 py-8 text-sm text-muted">
-        <p>
-          © {new Date().getFullYear()} {brandName(section)}. {t.rights}
-        </p>
-        <SectionSwitcher section={section} translations={translations} />
+      <div className="mx-auto max-w-page px-4 py-8 text-sm text-muted">
+        <nav aria-label={t.aboutUs}>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            {links.map((link) => (
+              <li key={link.path}>
+                <Link href={link.path} className="underline-offset-4 hover:underline">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+          <p>
+            © {new Date().getFullYear()} {brandName(section)}. {t.rights}
+          </p>
+          <SectionSwitcher section={section} translations={translations} />
+        </div>
       </div>
     </footer>
   );

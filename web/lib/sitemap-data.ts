@@ -16,29 +16,43 @@ const EVERYWHERE: readonly Route[] = [
   { type: 'attractionsIndex' },
   { type: 'guideIndex' },
   { type: 'historyIndex' },
+  { type: 'mapIndex' },
+  { type: 'planYourTrip' },
+  { type: 'static', page: 'about' },
+  { type: 'static', page: 'contact' },
+  { type: 'static', page: 'faq' },
 ];
+
+/** Home, indexes, destinations, categories and maps. */
+const generalPages = (content: ReturnType<typeof allContent>): SitemapPage[] => {
+  return [
+    ...EVERYWHERE.map((route) => ({
+      translations: enabledSections().map((section) => ({ section, path: pathFor(section, route) })),
+    })),
+    ...content.destinations.map((item) => ({
+      translations: translationsOf(item.t, (text) => ({ type: 'destination', destination: text.slug })),
+      lastModified: item.updatedAt,
+    })),
+    ...content.mapThemes.map((item) => ({
+      translations: translationsOf(item.t, (text) => ({ type: 'mapTheme', slug: text.slug })),
+      lastModified: item.updatedAt,
+    })),
+    ...content.categories.map((item) => ({
+      translations: translationsOf(item.t, (text, section) => {
+        const parent = destinationSlug(item.destinationId, section);
+        return parent ? { type: 'category', destination: parent, category: text.slug } : null;
+      }),
+      lastModified: item.updatedAt,
+    })),
+  ];
+};
 
 /** Every indexable page of one type, with all its published translations. Booking pages never appear here. */
 export const sitemapPages = (name: SitemapName): SitemapPage[] => {
   const content = allContent();
   switch (name) {
     case 'pages':
-      return [
-        ...EVERYWHERE.map((route) => ({
-          translations: enabledSections().map((section) => ({ section, path: pathFor(section, route) })),
-        })),
-        ...content.destinations.map((item) => ({
-          translations: translationsOf(item.t, (text) => ({ type: 'destination', destination: text.slug })),
-          lastModified: item.updatedAt,
-        })),
-        ...content.categories.map((item) => ({
-          translations: translationsOf(item.t, (text, section) => {
-            const parent = destinationSlug(item.destinationId, section);
-            return parent ? { type: 'category', destination: parent, category: text.slug } : null;
-          }),
-          lastModified: item.updatedAt,
-        })),
-      ];
+      return generalPages(content);
     case 'tours':
       return content.tours.map((item) => ({
         translations: translationsOf(item.t, (text) => ({ type: 'tour', slug: text.slug })),

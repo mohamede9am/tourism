@@ -70,7 +70,7 @@ export default tseslint.config(
   },
   {
     // Content and test tables are data, not logic.
-    files: ['**/seed.ts', '**/i18n.ts', '**/*.test.ts'],
+    files: ['**/seed.ts', '**/seed/*.ts', '**/i18n.ts', '**/*.test.ts'],
     rules: { 'max-lines': 'off', 'max-lines-per-function': 'off' },
   },
 );

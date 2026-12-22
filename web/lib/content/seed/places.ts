@@ -1,0 +1,376 @@
+import type { Attraction, Category, Destination, MapTheme, SourceLink } from '../types';
+import { DRAFT, NOTE_AR, NOTE_EN } from './shared';
+
+export const destinations: readonly Destination[] = [
+  {
+    id: 'cairo',
+    updatedAt: DRAFT,
+    t: {
+      en: { slug: 'cairo', name: 'Cairo', title: 'Cairo tours and day trips', intro: NOTE_EN },
+      ar: { slug: 'القاهرة', name: 'القاهرة', title: 'رحلات وجولات القاهرة', intro: NOTE_AR },
+    },
+  },
+];
+
+const category = (id: string, en: [slug: string, name: string, title: string], ar: typeof en): Category => ({
+  id,
+  destinationId: 'cairo',
+  updatedAt: DRAFT,
+  t: {
+    en: { slug: en[0], name: en[1], title: en[2], intro: NOTE_EN },
+    ar: { slug: ar[0], name: ar[1], title: ar[2], intro: NOTE_AR },
+  },
+});
+
+export const categories: readonly Category[] = [
+  category(
+    'pyramids',
+    ['pyramids-tours', 'Pyramids tours', 'Giza Pyramids tours from Cairo'],
+    ['جولات-الأهرامات', 'جولات الأهرامات', 'جولات أهرامات الجيزة من القاهرة'],
+  ),
+  category(
+    'museums',
+    ['museum-tours', 'Museum tours', 'Cairo museum tours with a private guide'],
+    ['جولات-المتاحف', 'جولات المتاحف', 'جولات متاحف القاهرة مع مرشد خاص'],
+  ),
+  category(
+    'old-city',
+    ['islamic-and-coptic-cairo-tours', 'Islamic and Coptic Cairo', 'Islamic and Coptic Cairo tours'],
+    ['جولات-القاهرة-الإسلامية-والقبطية', 'القاهرة الإسلامية والقبطية', 'جولات القاهرة الإسلامية والقبطية'],
+  ),
+  category(
+    'day-trips',
+    ['day-trips', 'Day trips', 'Day trips from Cairo'],
+    ['رحلات-اليوم-الواحد', 'رحلات اليوم الواحد', 'رحلات اليوم الواحد من القاهرة'],
+  ),
+];
+
+const theme = (
+  id: string,
+  en: [slug: string, name: string, title: string, intro: string],
+  ar: typeof en,
+): MapTheme => ({
+  id,
+  updatedAt: DRAFT,
+  t: {
+    en: { slug: en[0], name: en[1], title: en[2], intro: en[3] },
+    ar: { slug: ar[0], name: ar[1], title: ar[2], intro: ar[3] },
+  },
+});
+
+export const mapThemes: readonly MapTheme[] = [
+  theme(
+    'pharaonic',
+    [
+      'pyramids-and-ancient-egypt',
+      'Pyramids and ancient Egypt',
+      'Map of the pyramids near Cairo: Giza, Saqqara, Dahshur and Memphis',
+      'The pyramid fields run along the west bank of the Nile, from Giza in the north to Dahshur in the south. This map shows where each site is and which tours visit it.',
+    ],
+    [
+      'الأهرامات-ومصر-القديمة',
+      'الأهرامات ومصر القديمة',
+      'خريطة الأهرامات قرب القاهرة: الجيزة وسقارة ودهشور وممفيس',
+      'تمتد حقول الأهرامات على الضفة الغربية للنيل، من الجيزة شمالًا إلى دهشور جنوبًا. توضح هذه الخريطة موقع كل منطقة والجولات التي تزورها.',
+    ],
+  ),
+  theme(
+    'islamic',
+    [
+      'islamic-cairo',
+      'Islamic Cairo',
+      'Map of Islamic Cairo: mosques, the Citadel and Khan el-Khalili',
+      'The mosques, the Citadel and the old bazaar of Historic Cairo sit close together on the east side of the city. This map shows where they are and how a day there fits together.',
+    ],
+    [
+      'القاهرة-الإسلامية',
+      'القاهرة الإسلامية',
+      'خريطة القاهرة الإسلامية: المساجد والقلعة وخان الخليلي',
+      'تتقارب مساجد القاهرة التاريخية وقلعتها وسوقها القديم في شرق المدينة. توضح هذه الخريطة مواقعها وكيف تجتمع في يوم واحد.',
+    ],
+  ),
+  theme(
+    'old-cairo',
+    [
+      'coptic-cairo',
+      'Coptic Cairo',
+      'Map of Coptic Cairo: the Hanging Church, the Coptic Museum and Ben Ezra Synagogue',
+      'Old Cairo keeps a church, a museum and a synagogue within a few minutes’ walk of each other. This map shows where they are.',
+    ],
+    [
+      'القاهرة-القبطية',
+      'القاهرة القبطية',
+      'خريطة القاهرة القبطية: الكنيسة المعلقة والمتحف القبطي ومعبد بن عزرا',
+      'تضم مصر القديمة كنيسة ومتحفًا ومعبدًا على بعد دقائق سيرًا بعضها من بعض. توضح هذه الخريطة مواقعها.',
+    ],
+  ),
+  theme(
+    'museums',
+    [
+      'cairo-museums',
+      'Museums',
+      'Map of Cairo museums',
+      'Cairo’s main museums are spread across the city, from Giza to the city centre and Old Cairo. This map helps you see which ones fit in the same day.',
+    ],
+    [
+      'متاحف-القاهرة',
+      'المتاحف',
+      'خريطة متاحف القاهرة',
+      'تتوزع متاحف القاهرة الرئيسية بين الجيزة ووسط المدينة ومصر القديمة. تساعدك هذه الخريطة على معرفة ما يمكن جمعه في يوم واحد.',
+    ],
+  ),
+];
+
+const MEMPHIS: readonly SourceLink[] = [
+  {
+    label: 'UNESCO World Heritage Centre: Memphis and its Necropolis – the Pyramid Fields from Giza to Dahshur',
+    url: 'https://whc.unesco.org/en/list/86',
+  },
+];
+const HISTORIC_CAIRO: readonly SourceLink[] = [
+  { label: 'UNESCO World Heritage Centre: Historic Cairo', url: 'https://whc.unesco.org/en/list/89' },
+];
+const NO_SOURCE: readonly SourceLink[] = [];
+
+const HOURS_EN =
+  'Ticket prices and opening hours are added here once checked against the official source, with the date of the check.';
+const HOURS_AR = 'تُضاف أسعار التذاكر والمواعيد هنا بعد مراجعتها من المصدر الرسمي، مع تاريخ المراجعة.';
+const IN_MEMPHIS_EN = 'It is part of the UNESCO World Heritage property “Memphis and its Necropolis”.';
+const IN_MEMPHIS_AR = 'وهي جزء من موقع التراث العالمي لليونسكو «ممفيس ومقبرتها».';
+const IN_HISTORIC_EN = 'It stands in Historic Cairo, a UNESCO World Heritage property since 1979.';
+const IN_HISTORIC_AR = 'ويقع في القاهرة التاريخية، المسجلة في قائمة التراث العالمي لليونسكو منذ 1979.';
+
+interface PlaceInput {
+  readonly id: string;
+  /** Latitude and longitude. To be checked against OpenStreetMap before launch. */
+  readonly at: readonly [number, number];
+  readonly themes: readonly string[];
+  readonly sources: readonly SourceLink[];
+  readonly en: readonly [slug: string, name: string, summary: string];
+  readonly ar: readonly [slug: string, name: string, summary: string];
+}
+
+const place = (input: PlaceInput): Attraction => ({
+  id: input.id,
+  destinationId: 'cairo',
+  latitude: input.at[0],
+  longitude: input.at[1],
+  themeIds: input.themes,
+  sources: { en: input.sources, ar: input.sources },
+  updatedAt: DRAFT,
+  t: {
+    en: {
+      slug: input.en[0],
+      name: input.en[1],
+      title: `${input.en[1]}: visitor guide and tours`,
+      summary: input.en[2],
+      body: [HOURS_EN],
+      facts: [],
+      faq: [],
+    },
+    ar: {
+      slug: input.ar[0],
+      name: input.ar[1],
+      title: `${input.ar[1]}: دليل الزيارة والجولات`,
+      summary: input.ar[2],
+      body: [HOURS_AR],
+      facts: [],
+      faq: [],
+    },
+  },
+});
+
+export const attractions: readonly Attraction[] = [
+  place({
+    id: 'giza-pyramids',
+    at: [29.9773, 31.1325],
+    themes: ['pharaonic'],
+    sources: MEMPHIS,
+    en: [
+      'giza-pyramids',
+      'Giza Pyramids',
+      `The three great pyramids on the Giza plateau, west of Cairo. ${IN_MEMPHIS_EN}`,
+    ],
+    ar: ['أهرامات-الجيزة', 'أهرامات الجيزة', `الأهرامات الثلاثة الكبرى على هضبة الجيزة غرب القاهرة. ${IN_MEMPHIS_AR}`],
+  }),
+  place({
+    id: 'sphinx',
+    at: [29.9753, 31.1376],
+    themes: ['pharaonic'],
+    sources: MEMPHIS,
+    en: [
+      'great-sphinx-of-giza',
+      'Great Sphinx of Giza',
+      `The Sphinx sits below the pyramids on the Giza plateau. ${IN_MEMPHIS_EN}`,
+    ],
+    ar: ['أبو-الهول', 'أبو الهول', `يقع أبو الهول أسفل الأهرامات على هضبة الجيزة. ${IN_MEMPHIS_AR}`],
+  }),
+  place({
+    id: 'gem',
+    at: [29.9945, 31.1195],
+    themes: ['pharaonic', 'museums'],
+    sources: NO_SOURCE,
+    en: [
+      'grand-egyptian-museum',
+      'Grand Egyptian Museum',
+      'The museum of ancient Egyptian civilisation beside the Giza plateau.',
+    ],
+    ar: ['المتحف-المصري-الكبير', 'المتحف المصري الكبير', 'متحف الحضارة المصرية القديمة بجوار هضبة الجيزة.'],
+  }),
+  place({
+    id: 'saqqara',
+    at: [29.8713, 31.2165],
+    themes: ['pharaonic'],
+    sources: MEMPHIS,
+    en: ['saqqara', 'Saqqara', `The necropolis south of Giza, known for the Step Pyramid. ${IN_MEMPHIS_EN}`],
+    ar: ['سقارة', 'سقارة', `الجبانة الواقعة جنوب الجيزة، وتشتهر بالهرم المدرج. ${IN_MEMPHIS_AR}`],
+  }),
+  place({
+    id: 'dahshur',
+    at: [29.8086, 31.2061],
+    themes: ['pharaonic'],
+    sources: MEMPHIS,
+    en: [
+      'dahshur',
+      'Dahshur',
+      `The southern end of the pyramid fields, with the Bent Pyramid and the Red Pyramid. ${IN_MEMPHIS_EN}`,
+    ],
+    ar: ['دهشور', 'دهشور', `الطرف الجنوبي لحقول الأهرامات، وفيها الهرم المنحني والهرم الأحمر. ${IN_MEMPHIS_AR}`],
+  }),
+  place({
+    id: 'memphis',
+    at: [29.8494, 31.255],
+    themes: ['pharaonic', 'museums'],
+    sources: MEMPHIS,
+    en: [
+      'memphis',
+      'Memphis',
+      `The site of ancient Egypt’s capital, now an open-air museum at Mit Rahina. ${IN_MEMPHIS_EN}`,
+    ],
+    ar: ['ممفيس', 'ممفيس', `موقع عاصمة مصر القديمة، وهو اليوم متحف مفتوح في ميت رهينة. ${IN_MEMPHIS_AR}`],
+  }),
+  place({
+    id: 'egyptian-museum',
+    at: [30.0478, 31.2336],
+    themes: ['museums'],
+    sources: NO_SOURCE,
+    en: [
+      'egyptian-museum-cairo',
+      'Egyptian Museum in Tahrir',
+      'The museum of Egyptian antiquities on Tahrir Square in central Cairo.',
+    ],
+    ar: ['المتحف-المصري-بالتحرير', 'المتحف المصري بالتحرير', 'متحف الآثار المصرية في ميدان التحرير بوسط القاهرة.'],
+  }),
+  place({
+    id: 'nmec',
+    at: [30.0086, 31.2483],
+    themes: ['museums'],
+    sources: NO_SOURCE,
+    en: [
+      'national-museum-of-egyptian-civilization',
+      'National Museum of Egyptian Civilization',
+      'The museum in Fustat that presents Egyptian civilisation from its earliest periods to the present.',
+    ],
+    ar: [
+      'المتحف-القومي-للحضارة-المصرية',
+      'المتحف القومي للحضارة المصرية',
+      'متحف في الفسطاط يعرض الحضارة المصرية من أقدم عصورها إلى اليوم.',
+    ],
+  }),
+  place({
+    id: 'citadel',
+    at: [30.0299, 31.2611],
+    themes: ['islamic'],
+    sources: HISTORIC_CAIRO,
+    en: ['cairo-citadel', 'Cairo Citadel', `The hilltop fortress overlooking the old city. ${IN_HISTORIC_EN}`],
+    ar: ['قلعة-صلاح-الدين', 'قلعة صلاح الدين', `القلعة المطلة على المدينة القديمة من أعلى التل. ${IN_HISTORIC_AR}`],
+  }),
+  place({
+    id: 'sultan-hassan',
+    at: [30.0321, 31.2567],
+    themes: ['islamic'],
+    sources: HISTORIC_CAIRO,
+    en: [
+      'sultan-hassan-mosque',
+      'Mosque-Madrasa of Sultan Hassan',
+      `The mosque and school at the foot of the Citadel. ${IN_HISTORIC_EN}`,
+    ],
+    ar: ['مسجد-السلطان-حسن', 'مسجد ومدرسة السلطان حسن', `المسجد والمدرسة عند سفح القلعة. ${IN_HISTORIC_AR}`],
+  }),
+  place({
+    id: 'ibn-tulun',
+    at: [30.0287, 31.2494],
+    themes: ['islamic'],
+    sources: HISTORIC_CAIRO,
+    en: [
+      'ibn-tulun-mosque',
+      'Mosque of Ibn Tulun',
+      `One of the oldest mosques in Cairo, built around a wide courtyard. ${IN_HISTORIC_EN}`,
+    ],
+    ar: ['جامع-ابن-طولون', 'جامع ابن طولون', `من أقدم مساجد القاهرة، مبني حول صحن واسع. ${IN_HISTORIC_AR}`],
+  }),
+  place({
+    id: 'al-azhar',
+    at: [30.0457, 31.2627],
+    themes: ['islamic'],
+    sources: HISTORIC_CAIRO,
+    en: [
+      'al-azhar-mosque',
+      'Al-Azhar Mosque',
+      `The mosque at the heart of the old city, beside Khan el-Khalili. ${IN_HISTORIC_EN}`,
+    ],
+    ar: ['الجامع-الأزهر', 'الجامع الأزهر', `الجامع القائم في قلب المدينة القديمة بجوار خان الخليلي. ${IN_HISTORIC_AR}`],
+  }),
+  place({
+    id: 'khan-el-khalili',
+    at: [30.0477, 31.2622],
+    themes: ['islamic'],
+    sources: HISTORIC_CAIRO,
+    en: [
+      'khan-el-khalili',
+      'Khan el-Khalili',
+      `The old bazaar of Cairo, with its lanes of workshops, shops and cafes. ${IN_HISTORIC_EN}`,
+    ],
+    ar: ['خان-الخليلي', 'خان الخليلي', `سوق القاهرة القديم بأزقته وورشه ومحاله ومقاهيه. ${IN_HISTORIC_AR}`],
+  }),
+  place({
+    id: 'hanging-church',
+    at: [30.0053, 31.2302],
+    themes: ['old-cairo'],
+    sources: NO_SOURCE,
+    en: [
+      'hanging-church',
+      'Hanging Church',
+      'The Coptic church in Old Cairo built above a gate of the Roman fortress of Babylon.',
+    ],
+    ar: [
+      'الكنيسة-المعلقة',
+      'الكنيسة المعلقة',
+      'الكنيسة القبطية في مصر القديمة، المبنية فوق أحد أبواب حصن بابليون الروماني.',
+    ],
+  }),
+  place({
+    id: 'coptic-museum',
+    at: [30.006, 31.2305],
+    themes: ['old-cairo', 'museums'],
+    sources: NO_SOURCE,
+    en: ['coptic-museum', 'Coptic Museum', 'The museum of Coptic art in Old Cairo, next to the Hanging Church.'],
+    ar: ['المتحف-القبطي', 'المتحف القبطي', 'متحف الفن القبطي في مصر القديمة بجوار الكنيسة المعلقة.'],
+  }),
+  place({
+    id: 'ben-ezra',
+    at: [30.0059, 31.2312],
+    themes: ['old-cairo'],
+    sources: NO_SOURCE,
+    en: [
+      'ben-ezra-synagogue',
+      'Ben Ezra Synagogue',
+      'The historic synagogue in Old Cairo, a short walk from the Hanging Church.',
+    ],
+    ar: [
+      'معبد-بن-عزرا',
+      'معبد بن عزرا',
+      'المعبد اليهودي التاريخي في مصر القديمة، على بعد دقائق سيرًا من الكنيسة المعلقة.',
+    ],
+  }),
+];

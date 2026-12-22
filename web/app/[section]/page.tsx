@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { pathFor } from '@siyaha/seo-core';
 import { TourCard } from '@/components/blocks';
 import { PageShell } from '@/components/page-shell';
-import { listArticles, listAttractions, listDestinations, listTours } from '@/lib/content/repository';
+import { listArticles, listDestinations, listTours } from '@/lib/content/repository';
 import { dictionary } from '@/lib/i18n';
 import { requireSection } from '@/lib/params';
 import { pageMetadata } from '@/lib/seo';
@@ -30,11 +30,6 @@ export default async function HomePage({ params }: Props) {
   const section = requireSection((await params).section);
   const t = dictionary(section);
   const reading = [
-    ...listAttractions(section).map((item) => ({
-      key: item.id,
-      title: item.text.title,
-      path: pathFor(section, { type: 'attraction', slug: item.text.slug }),
-    })),
     ...listArticles(section, 'guide').map((item) => ({
       key: item.id,
       title: item.text.title,
@@ -63,6 +58,22 @@ export default async function HomePage({ params }: Props) {
               </Link>
             </li>
           ))}
+          <li>
+            <Link
+              href={pathFor(section, { type: 'mapIndex' })}
+              className="inline-flex rounded-md border border-ink px-5 py-3 font-medium"
+            >
+              {t.mapTitle}
+            </Link>
+          </li>
+          <li>
+            <Link
+              href={pathFor(section, { type: 'planYourTrip' })}
+              className="inline-flex rounded-md border border-ink px-5 py-3 font-medium"
+            >
+              {t.planTrip}
+            </Link>
+          </li>
         </ul>
       </section>
 

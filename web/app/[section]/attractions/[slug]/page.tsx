@@ -1,10 +1,13 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { SECTIONS, absoluteUrl, pathFor, touristAttraction } from '@siyaha/seo-core';
 import { Faq, TourCard, TourCta } from '@/components/blocks';
+import { PlaceMap } from '@/components/map/place-map';
 import { PageShell } from '@/components/page-shell';
 import { JsonLd } from '@/components/seo';
 import { decodeSlug, findAttraction, listAttractions, listTours, translationsOf } from '@/lib/content/repository';
+import { nearest } from '@/lib/geo';
 import { dictionary } from '@/lib/i18n';
 import { requireSection } from '@/lib/params';
 import { pageMetadata } from '@/lib/seo';
@@ -41,6 +44,8 @@ export default async function AttractionPage({ params }: Props) {
   const t = dictionary(section);
   const tours = listTours(section).filter((tour) => tour.attractionIds.includes(attraction.id));
   const [primary, ...others] = tours;
+  const nearby = nearest(attraction, listAttractions(section), 4);
+  const sources = attraction.sources[section] ?? [];
   const formatDate = new Intl.DateTimeFormat(SECTIONS[section].language, { dateStyle: 'long' });
 
   return (
@@ -50,6 +55,7 @@ export default async function AttractionPage({ params }: Props) {
       narrow
       crumbs={[
         { name: t.home, path: pathFor(section, { type: 'home' }) },
+        { name: t.attractions, path: pathFor(section, { type: 'attractionsIndex' }) },
         { name: attraction.text.name, path },
       ]}
     >
@@ -82,6 +88,44 @@ export default async function AttractionPage({ params }: Props) {
         ))}
 
         <Faq section={section} items={attraction.text.faq} />
+
+        <section className="mt-10">
+          <h2 className="mb-4 text-2xl font-semibold">{t.whereItIs}</h2>
+          <PlaceMap section={section} places={[attraction]} list={false} label={attraction.text.name} />
+        </section>
+
+        {nearby.length > 0 && (
+          <section className="mt-10">
+            <h2 className="text-2xl font-semibold">{t.nearby}</h2>
+            <ul className="mt-3 space-y-2">
+              {nearby.map((item) => (
+                <li key={item.id}>
+                  <Link
+                    href={pathFor(section, { type: 'attraction', slug: item.text.slug })}
+                    className="underline underline-offset-4"
+                  >
+                    {item.text.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {sources.length > 0 && (
+          <section className="mt-10">
+            <h2 className="text-lg font-semibold">{t.sources}</h2>
+            <ul className="mt-2 space-y-1 text-sm">
+              {sources.map((source) => (
+                <li key={source.url}>
+                  <a href={source.url} rel="noopener nofollow" className="text-muted underline underline-offset-4">
+                    {source.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </article>
 
       {others.length > 0 && (

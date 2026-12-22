@@ -21,10 +21,43 @@ export interface Category {
   readonly t: PerSection<{ slug: string; name: string; title: string; intro: string }>;
 }
 
+export type StopKind = 'pickup' | 'visit' | 'meal' | 'dropoff';
+
 export interface ItineraryStop {
+  /** Local start time as HH:MM. Approximate until the booking is confirmed. */
   readonly time?: string;
+  /** Time spent at the stop, in minutes. */
+  readonly minutes?: number;
+  readonly kind?: StopKind;
+  /** The attraction visited here. It gives the stop its link and its point on the route map. */
+  readonly attractionId?: string;
   readonly name: string;
   readonly description: string;
+}
+
+export interface SourceLink {
+  readonly label: string;
+  readonly url: string;
+}
+
+/** A themed map: a named set of attractions shown together. */
+export interface MapTheme {
+  readonly id: string;
+  readonly updatedAt: string;
+  readonly t: PerSection<{ slug: string; name: string; title: string; intro: string }>;
+}
+
+/** A page that is the same kind of thing in every section: about, contact, questions. */
+export interface StaticPage {
+  readonly id: 'about' | 'contact' | 'faq';
+  readonly updatedAt: string;
+  readonly t: PerSection<{
+    name: string;
+    title: string;
+    description: string;
+    paragraphs: readonly string[];
+    faq: readonly FaqEntry[];
+  }>;
 }
 
 export interface TourText {
@@ -63,6 +96,10 @@ export interface Attraction {
   readonly destinationId: string;
   readonly latitude?: number;
   readonly longitude?: number;
+  /** Themed maps this place appears on. */
+  readonly themeIds: readonly string[];
+  /** Where the description comes from. Shown on the page. */
+  readonly sources: PerSection<readonly SourceLink[]>;
   /** When ticket prices and hours were last checked, and where. Shown on the page. */
   readonly verified?: { readonly at: string; readonly source: string };
   readonly updatedAt: string;

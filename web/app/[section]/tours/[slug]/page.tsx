@@ -5,6 +5,7 @@ import { SECTIONS, absoluteUrl, pathFor, tourGraph } from '@siyaha/seo-core';
 import { BulletList, Faq, PriceLine, TourCard, WhatsAppButton } from '@/components/blocks';
 import { PageShell } from '@/components/page-shell';
 import { JsonLd } from '@/components/seo';
+import { Itinerary } from '@/components/tour/itinerary';
 import {
   decodeSlug,
   destinationById,
@@ -83,20 +84,7 @@ export default async function TourPage({ params }: Props) {
 
           <BulletList title={t.highlights} items={tour.text.highlights} />
 
-          <section className="mt-8">
-            <h2 className="text-2xl font-semibold">{t.itinerary}</h2>
-            <ol className="mt-4 space-y-4 border-s border-line ps-5">
-              {tour.text.itinerary.map((stop) => (
-                <li key={stop.name}>
-                  <p className="font-medium">
-                    {stop.time && <span className="text-muted">{stop.time} </span>}
-                    {stop.name}
-                  </p>
-                  <p className="text-muted">{stop.description}</p>
-                </li>
-              ))}
-            </ol>
-          </section>
+          <Itinerary section={section} stops={tour.text.itinerary} places={visited} />
 
           <BulletList title={t.included} items={tour.text.included} />
           <BulletList title={t.excluded} items={tour.text.excluded} />

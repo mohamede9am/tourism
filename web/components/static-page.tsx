@@ -1,0 +1,59 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { pathFor, type Route } from '@siyaha/seo-core';
+import { staticPage } from '@/lib/content/repository';
+import type { StaticPage } from '@/lib/content/types';
+import { dictionary } from '@/lib/i18n';
+import { requireSection } from '@/lib/params';
+import { pageMetadata } from '@/lib/seo';
+import { enabledSections } from '@/lib/site';
+import { Faq, WhatsAppButton } from './blocks';
+import { PageShell } from './page-shell';
+
+type Params = Promise<{ section: string }>;
+
+const routeOf = (id: StaticPage['id']): Route => ({ type: 'static', page: id });
+
+const load = async (params: Params, id: StaticPage['id']) => {
+  const section = requireSection((await params).section);
+  const page = staticPage(section, id);
+  if (!page) notFound();
+  const route = routeOf(id);
+  const translations = enabledSections()
+    .filter((code) => staticPage(code, id))
+    .map((code) => ({ section: code, path: pathFor(code, route) }));
+  return { section, page, path: pathFor(section, route), translations };
+};
+
+export const staticMetadata = async (params: Params, id: StaticPage['id']): Promise<Metadata> => {
+  const { section, page, path, translations } = await load(params, id);
+  return pageMetadata({ section, path, title: page.text.title, description: page.text.description, translations });
+};
+
+/** About, contact and questions share one frame: a heading, a few paragraphs, questions if any, and WhatsApp. */
+export async function StaticPageView({ params, id }: { params: Params; id: StaticPage['id'] }) {
+  const { section, page, path, translations } = await load(params, id);
+  const t = dictionary(section);
+  return (
+    <PageShell
+      section={section}
+      translations={translations}
+      narrow
+      crumbs={[
+        { name: t.home, path: pathFor(section, { type: 'home' }) },
+        { name: page.text.name, path },
+      ]}
+    >
+      <h1 className="text-4xl font-semibold leading-tight">{page.text.title}</h1>
+      {page.text.paragraphs.map((paragraph) => (
+        <p key={paragraph} className="mt-4 text-lg leading-relaxed">
+          {paragraph}
+        </p>
+      ))}
+      <Faq section={section} items={page.text.faq} />
+      <div className="mt-8">
+        <WhatsAppButton section={section} subject={page.text.name} path={path} />
+      </div>
+    </PageShell>
+  );
+}
