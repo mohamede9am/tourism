@@ -43,7 +43,27 @@ export const faqPage = (items: readonly FaqItem[]): JsonLd | null =>
       }
     : null;
 
+export interface WebSiteInput {
+  readonly name: string;
+  readonly url: string;
+  readonly language: string;
+  readonly organizationId: string;
+}
+
+/** The site itself, for the home page: it gives search engines the site name and ties it to the organisation. */
+export const webSite = (input: WebSiteInput): JsonLd => ({
+  '@context': CONTEXT,
+  '@type': 'WebSite',
+  '@id': `${input.url}#website`,
+  name: input.name,
+  url: input.url,
+  inLanguage: input.language,
+  publisher: { '@id': input.organizationId },
+});
+
 export interface OrganizationInput {
+  /** One identifier for the organisation on every page, so other data can point at it. */
+  readonly id?: string;
   readonly name: string;
   readonly url: string;
   readonly logoUrl: string;
@@ -55,7 +75,7 @@ export interface OrganizationInput {
 export const travelAgency = (input: OrganizationInput): JsonLd => ({
   '@context': CONTEXT,
   '@type': 'TravelAgency',
-  '@id': `${input.url}#organization`,
+  '@id': input.id ?? `${input.url}#organization`,
   name: input.name,
   url: input.url,
   logo: input.logoUrl,

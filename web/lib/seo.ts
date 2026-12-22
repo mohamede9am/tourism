@@ -21,9 +21,21 @@ export const titleFor = (title: string): Metadata['title'] =>
   Array.from(`${title} | ${BRAND.name}`).length > TITLE_MAX ? { absolute: title } : title;
 
 /** A long summary is cut at the last whole word that fits, never in the middle of one. */
+const DESCRIPTION_MIN = 70;
+
+/** The longest run of whole sentences that fits the limit, when it is still long enough to be a description. */
+const wholeSentences = (clean: string): string | null => {
+  const head = Array.from(clean).slice(0, DESCRIPTION_MAX).join('');
+  const end = Math.max(head.lastIndexOf('. '), head.lastIndexOf('؟ '), head.lastIndexOf('? '), head.lastIndexOf('! '));
+  const kept = end > 0 ? head.slice(0, end + 1) : '';
+  return Array.from(kept).length >= DESCRIPTION_MIN ? kept : null;
+};
+
 export const clampDescription = (text: string): string => {
   const clean = text.replace(/\s+/g, ' ').trim();
   if (Array.from(clean).length <= DESCRIPTION_MAX) return clean;
+  const sentences = wholeSentences(clean);
+  if (sentences) return sentences;
   const cut = Array.from(clean)
     .slice(0, DESCRIPTION_MAX - 1)
     .join('');

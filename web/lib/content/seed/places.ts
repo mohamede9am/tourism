@@ -9,14 +9,14 @@ export const destinations: readonly Destination[] = [
       en: {
         slug: 'cairo',
         name: 'Cairo',
-        title: 'Cairo tours and day trips',
+        title: 'Visit Cairo: tours, places to see and day trips',
         intro:
           'Private tours of Cairo and Giza with your own guide and car: the pyramids, the museums, the old city, and day trips out of town. Every tour page shows the day hour by hour and the route on a map.',
       },
       ar: {
         slug: 'القاهرة',
         name: 'القاهرة',
-        title: 'رحلات وجولات القاهرة',
+        title: 'زيارة القاهرة: الجولات والمعالم ورحلات اليوم الواحد',
         intro:
           'جولات خاصة في القاهرة والجيزة مع مرشدك وسيارتك: الأهرامات والمتاحف والمدينة القديمة ورحلات اليوم الواحد خارجها. كل صفحة جولة تعرض اليوم ساعة بساعة والمسار على الخريطة.',
       },
@@ -42,7 +42,7 @@ export const categories: readonly Category[] = [
     [
       'pyramids-tours',
       'Pyramids tours',
-      'Giza Pyramids tours from Cairo',
+      'Pyramids tours from Cairo: Giza, Saqqara and Dahshur',
       'Private tours of the pyramid fields, from Giza to Saqqara and Dahshur, with a guide who explains what you are looking at.',
     ],
     [
@@ -87,7 +87,7 @@ export const categories: readonly Category[] = [
     [
       'day-trips',
       'Day trips',
-      'Day trips from Cairo',
+      'Day tours from Cairo: private day trips',
       'Full days out of Cairo and back with your own guide and car, starting and ending at your hotel.',
     ],
     [

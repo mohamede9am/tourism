@@ -73,7 +73,8 @@ export default async function CategoryPage({ params }: Props) {
     >
       <h1 className="text-4xl font-semibold">{category.text.title}</h1>
       <p className="mt-4 max-w-prose text-lg text-muted">{category.text.intro}</p>
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <h2 className="mt-10 text-2xl font-semibold">{category.text.name}</h2>
+      <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {listTours(section, { categoryId: category.id }).map((tour) => (
           <TourCard key={tour.id} section={section} tour={tour} />
         ))}

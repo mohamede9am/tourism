@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { SECTIONS, absoluteUrl, pathFor, travelAgency } from '@siyaha/seo-core';
 import { JsonLd } from '@/components/seo';
 import { requireSection, sectionParams } from '@/lib/params';
-import { BRAND, siteUrl } from '@/lib/site';
+import { BRAND, siteUrl, organizationId } from '@/lib/site';
 import '../globals.css';
 
 export const generateStaticParams = sectionParams;
@@ -23,6 +23,7 @@ export default async function SectionLayout(props: { children: ReactNode; params
         {props.children}
         <JsonLd
           data={travelAgency({
+            id: organizationId(),
             name: BRAND.name,
             url: absoluteUrl(base, pathFor(section, { type: 'home' })),
             logoUrl: `${base}${BRAND.logoPath}`,

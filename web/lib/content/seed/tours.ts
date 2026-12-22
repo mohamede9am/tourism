@@ -88,7 +88,9 @@ export const tours: readonly Tour[] = [
         slug: 'giza-pyramids-grand-egyptian-museum-private-tour',
         summary:
           'A full day on the Giza plateau with your own guide and car: the three pyramids, the Sphinx, and then the Grand Egyptian Museum, where what you saw outside starts to make sense.',
-        title: 'Giza Pyramids and Grand Egyptian Museum private tour',
+        metaDescription:
+          'Private pyramids and Grand Egyptian Museum tour from Cairo with your own guide and car: the three pyramids, the Sphinx, then the museum, hour by hour.',
+        title: 'Pyramids and Grand Egyptian Museum tour from Cairo',
         highlights: [
           'The three pyramids and the Sphinx with a private guide',
           'The Grand Egyptian Museum the same day',
@@ -134,7 +136,9 @@ export const tours: readonly Tour[] = [
         slug: 'saqqara-memphis-dahshur-private-tour',
         summary:
           'The pyramids before the pyramids. A day south of Giza with your own guide, following the shape of the pyramid from the Step Pyramid at Saqqara to the Bent and Red pyramids at Dahshur, with a stop at Memphis.',
-        title: 'Saqqara, Memphis and Dahshur private tour',
+        metaDescription:
+          'Private day tour from Cairo to Saqqara, Memphis and Dahshur with your own guide: the Step Pyramid, the Bent and Red pyramids, and ancient Memphis.',
+        title: 'Saqqara, Memphis and Dahshur day tour from Cairo',
         highlights: ['The pyramid fields south of Giza in one day', 'Quieter sites with a private guide'],
         itinerary: itinerary(PYRAMID_FIELDS, [
           PICKUP_EN,
@@ -150,6 +154,8 @@ export const tours: readonly Tour[] = [
         slug: 'جولة-خاصة-سقارة-وممفيس-ودهشور',
         summary:
           'الأهرامات التي سبقت أهرامات الجيزة. يوم جنوب الجيزة مع مرشدك الخاص، تتتبع فيه شكل الهرم من الهرم المدرج في سقارة إلى الهرم المنحني والهرم الأحمر في دهشور، مع توقف في ممفيس.',
+        metaDescription:
+          'جولة خاصة ليوم واحد من القاهرة إلى سقارة وممفيس ودهشور مع مرشدك: الهرم المدرج، والهرم المنحني والهرم الأحمر، وممفيس القديمة.',
         title: 'جولة خاصة: سقارة وممفيس ودهشور',
         highlights: ['حقول الأهرامات جنوب الجيزة في يوم واحد', 'مواقع أهدأ مع مرشد خاص'],
         itinerary: itinerary(PYRAMID_FIELDS, [
@@ -185,6 +191,8 @@ export const tours: readonly Tour[] = [
         slug: 'islamic-and-coptic-cairo-private-tour',
         summary:
           'The old city in one day with your own guide: the church, synagogue and museum of Old Cairo in the morning, then the Citadel, the great mosques and the lanes of Khan el-Khalili.',
+        metaDescription:
+          'Private tour of Islamic and Coptic Cairo in one day: the Hanging Church, the Citadel, the great mosques and Khan el-Khalili, with your own guide.',
         title: 'Islamic and Coptic Cairo private tour',
         highlights: ['Old Cairo’s church, synagogue and museum', 'The Citadel, the great mosques and Khan el-Khalili'],
         itinerary: itinerary(OLD_CITY, [
@@ -236,6 +244,8 @@ export const tours: readonly Tour[] = [
         slug: 'egyptian-museum-and-civilization-museum-private-tour',
         summary:
           'Two museums with a guide who tells you what you are looking at and why it matters: the Egyptian Museum in Tahrir in the morning, the National Museum of Egyptian Civilization after lunch.',
+        metaDescription:
+          'Private tour of the Egyptian Museum in Tahrir and the National Museum of Egyptian Civilization in one day, with a guide who explains what you see.',
         title: 'Egyptian Museum and Civilization Museum private tour',
         highlights: ['Two museums with a guide who explains what you are looking at', 'A day mostly indoors'],
         itinerary: itinerary(MUSEUMS, [

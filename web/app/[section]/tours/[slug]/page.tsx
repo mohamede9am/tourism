@@ -42,7 +42,13 @@ const load = async (params: Props['params']) => {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { section, tour, path, translations } = await load(params);
-  return pageMetadata({ section, path, title: tour.text.title, description: tour.text.summary, translations });
+  return pageMetadata({
+    section,
+    path,
+    title: tour.text.title,
+    description: tour.text.metaDescription ?? tour.text.summary,
+    translations,
+  });
 }
 
 export default async function TourPage({ params }: Props) {

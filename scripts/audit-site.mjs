@@ -51,6 +51,7 @@ const readPage = (file) => {
     path,
     title: first(html, /<title>([^<]*)<\/title>/),
     description: first(html, /<meta name="description" content="([^"]*)"/),
+    headings: [...html.matchAll(/<h([1-6])[ >]/g)].map((match) => Number(match[1])),
     h1: all(html, /(<h1[\s>])/g).length,
     canonical: pathOf(first(html, /<link rel="canonical" href="([^"]+)"/)),
     hreflang,
@@ -103,6 +104,9 @@ const checkData = (page) => {
       report(errors, page, 'structured data is not valid JSON');
     }
   }
+  if (page.description.endsWith('…')) report(warnings, page, 'description is cut mid-sentence');
+  if (page.headings.some((level, index) => index > 0 && level - page.headings[index - 1] > 1))
+    report(errors, page, `heading levels skip: ${page.headings.join(' ')}`);
   if (!page.shareImage) report(errors, page, 'no og:image');
   else if (!existsSync(join(root, `${page.shareImage}.body`)))
     report(errors, page, `og:image was not built: ${page.shareImage}`);

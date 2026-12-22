@@ -17,6 +17,8 @@ export const packages: readonly Package[] = [
         title: 'Cairo in 4 days: private package',
         summary:
           'Four days in Cairo with everything arranged: your hotel at the level you choose, airport transfers, and two full days with your own guide, one at the pyramids and the Grand Egyptian Museum and one in the old city.',
+        metaDescription:
+          'Cairo tour package for 4 days: hotel at the level you choose, airport transfers, and two full days with a private guide at the pyramids and the old city.',
         itinerary: [
           { title: 'Arrival in Cairo', description: 'Airport pickup and transfer to your hotel.' },
           { title: 'Giza Pyramids and Grand Egyptian Museum', description: 'Full day with your private guide.' },
@@ -32,6 +34,8 @@ export const packages: readonly Package[] = [
         title: 'القاهرة في 4 أيام: برنامج خاص',
         summary:
           'أربعة أيام في القاهرة وكل شيء مرتب: فندقك بالمستوى الذي تختاره، والتوصيل من وإلى المطار، ويومان كاملان مع مرشدك الخاص، يوم للأهرامات والمتحف المصري الكبير ويوم للمدينة القديمة.',
+        metaDescription:
+          'باقة القاهرة 4 أيام: فندق بالمستوى الذي تختاره، وتوصيل المطار، ويومان كاملان مع مرشد خاص في الأهرامات والمدينة القديمة.',
         itinerary: [
           { title: 'الوصول إلى القاهرة', description: 'الاستقبال من المطار والتوصيل إلى الفندق.' },
           { title: 'أهرامات الجيزة والمتحف المصري الكبير', description: 'يوم كامل مع مرشدك الخاص.' },

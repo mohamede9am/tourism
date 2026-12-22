@@ -74,6 +74,8 @@ export interface TourText {
   readonly slug: string;
   readonly title: string;
   readonly summary: string;
+  /** A search-result description of at most 160 characters, for when the summary is longer than that. */
+  readonly metaDescription?: string;
   readonly highlights: readonly string[];
   readonly itinerary: readonly ItineraryStop[];
   readonly included: readonly string[];
@@ -164,6 +166,8 @@ export interface Package {
     slug: string;
     title: string;
     summary: string;
+    /** A search-result description of at most 160 characters, for when the summary is longer than that. */
+    metaDescription?: string;
     itinerary: readonly { title: string; description: string }[];
     included: readonly string[];
     excluded: readonly string[];

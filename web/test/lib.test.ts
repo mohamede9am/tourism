@@ -83,6 +83,12 @@ describe('page metadata', () => {
     expect(long[cut.length - 1]).toBe(' ');
   });
 
+  it('ends on a whole sentence when one fits, instead of cutting mid-sentence', () => {
+    const first = 'The three great pyramids on the Giza plateau, west of Cairo, built for three kings of one family.';
+    const text = `${first} ${'And then a much longer second sentence that would not fit in the space. '.repeat(3)}`;
+    expect(clampDescription(text)).toBe(first);
+  });
+
   it('counts Arabic by characters and does not leave a trailing comma before the mark', () => {
     const long = `${'كلمة، '.repeat(40)}نهاية`;
     const cut = clampDescription(long);

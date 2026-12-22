@@ -1,14 +1,16 @@
 import type { Metadata } from 'next';
-import { pathFor } from '@siyaha/seo-core';
+import { SECTIONS, absoluteUrl, pathFor, webSite } from '@siyaha/seo-core';
 import { TourCard } from '@/components/blocks';
 import { DayPreview } from '@/components/home/day-preview';
 import { HeroActions, HomeSection, HowItWorks, LinkCards } from '@/components/home/sections';
 import { PageShell } from '@/components/page-shell';
+import { JsonLd } from '@/components/seo';
+import { brandName } from '@/components/site';
 import { listArticles, listItineraries, listMapThemes, listTours } from '@/lib/content/repository';
 import { dictionary } from '@/lib/i18n';
 import { requireSection } from '@/lib/params';
 import { pageMetadata } from '@/lib/seo';
-import { enabledSections } from '@/lib/site';
+import { enabledSections, organizationId, siteUrl } from '@/lib/site';
 
 type Props = { params: Promise<{ section: string }> };
 
@@ -21,8 +23,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({
     section,
     path: pathFor(section, { type: 'home' }),
-    title: t.heroTitle,
-    description: t.heroText,
+    title: t.homeTitle,
+    description: t.homeDescription,
     translations: homeTranslations(),
   });
 }
@@ -128,6 +130,14 @@ export default async function HomePage({ params }: Props) {
       <HomeSection title={t.howItWorks}>
         <HowItWorks section={section} />
       </HomeSection>
+      <JsonLd
+        data={webSite({
+          name: brandName(section),
+          url: absoluteUrl(siteUrl(), pathFor(section, { type: 'home' })),
+          language: SECTIONS[section].language,
+          organizationId: organizationId(),
+        })}
+      />
     </PageShell>
   );
 }

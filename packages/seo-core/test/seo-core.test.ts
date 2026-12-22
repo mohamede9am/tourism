@@ -27,6 +27,8 @@ import {
   slugify,
   tourGraph,
   touristTrip,
+  travelAgency,
+  webSite,
   type PageFacts,
   type SectionCode,
 } from '../src';
@@ -418,5 +420,24 @@ describe('tourist trip structured data', () => {
 
   it('is left out when the plan has no days', () => {
     expect(touristTrip({ ...base, days: [] })).toBeNull();
+  });
+});
+
+describe('organisation and site structured data', () => {
+  const organizationId = 'https://example.com#organization';
+
+  it('uses one organisation identifier whatever the section', () => {
+    const agency = travelAgency({
+      id: organizationId,
+      name: 'Brand',
+      url: 'https://example.com/ar',
+      logoUrl: 'https://example.com/l.svg',
+    });
+    expect(agency['@id']).toBe(organizationId);
+  });
+
+  it('describes the site in its language and points at the organisation', () => {
+    const site = webSite({ name: 'Brand', url: 'https://example.com/en', language: 'en', organizationId });
+    expect(site).toMatchObject({ '@type': 'WebSite', inLanguage: 'en', publisher: { '@id': organizationId } });
   });
 });
