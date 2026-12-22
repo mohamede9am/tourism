@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { listItineraries, tourById } from '../lib/content/repository';
 import { llmsGroups } from '../lib/llms';
 import { SITEMAP_NAMES, sitemapPages } from '../lib/sitemap-data';
 
@@ -8,7 +9,15 @@ const sitemapPaths = (): string[] =>
 describe('sitemaps', () => {
   const paths = sitemapPaths();
 
-  it.each(['/en/map', '/en/plan-your-trip', '/en/legal/privacy', '/en/faq', '/ar/map'])('lists %s', (path) => {
+  it.each([
+    '/en/itineraries',
+    '/en/itineraries/two-days-in-cairo',
+    '/en/map',
+    '/en/plan-your-trip',
+    '/en/legal/privacy',
+    '/en/faq',
+    '/ar/map',
+  ])('lists %s', (path) => {
     expect(paths).toContain(path);
   });
 
@@ -40,5 +49,15 @@ describe('llms.txt', () => {
     const known = new Set(sitemapPaths());
     const missing = urls.map((url) => new URL(url).pathname).filter((path) => !known.has(path));
     expect(missing).toEqual([]);
+  });
+});
+
+describe('itineraries', () => {
+  it.each(['en', 'ar'] as const)('only use tours that exist in %s, one per day', (section) => {
+    for (const itinerary of listItineraries(section)) {
+      expect(itinerary.dayTourIds.length).toBeGreaterThan(0);
+      expect(new Set(itinerary.dayTourIds).size).toBe(itinerary.dayTourIds.length);
+      expect(itinerary.dayTourIds.map((id) => tourById(section, id)?.id)).toEqual([...itinerary.dayTourIds]);
+    }
   });
 });

@@ -7,6 +7,7 @@ import {
   attractions as samplePlaces,
   categories,
   destinations,
+  itineraries,
   mapThemes,
   packages,
   staticPages,
@@ -18,6 +19,7 @@ import type {
   Attraction,
   Category,
   Destination,
+  Itinerary,
   MapTheme,
   Package,
   PerSection,
@@ -121,6 +123,9 @@ export const attractionById = (section: SectionCode, id: string) =>
 export const listMapThemes = (section: SectionCode) => inSection(mapThemes, section);
 export const findMapTheme = (section: SectionCode, slug: string) => bySlug(mapThemes, section, slug);
 
+export const listItineraries = (section: SectionCode) => inSection(itineraries, section);
+export const findItinerary = (section: SectionCode, slug: string) => bySlug(itineraries, section, slug);
+
 export const staticPage = (section: SectionCode, id: StaticPage['id']) =>
   inSection(staticPages, section).find((page) => page.id === id) ?? null;
 export const findAttraction = (section: SectionCode, slug: string) => bySlug(attractions, section, slug);
@@ -162,7 +167,8 @@ export const allContent = (): {
   packages: readonly Package[];
   mapThemes: readonly MapTheme[];
   topics: readonly Topic[];
-} => ({ destinations, categories, tours, attractions, articles, packages, mapThemes, topics });
+  itineraries: readonly Itinerary[];
+} => ({ destinations, categories, tours, attractions, articles, packages, mapThemes, topics, itineraries });
 
 export const destinationSlug = (destinationId: string, section: SectionCode): string | null =>
   destinationById(destinationId)?.t[section]?.slug ?? null;

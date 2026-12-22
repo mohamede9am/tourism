@@ -3,6 +3,7 @@ import {
   listArticles,
   listAttractions,
   listDestinations,
+  listItineraries,
   listMapThemes,
   listPackages,
   listTopics,
@@ -53,6 +54,11 @@ const planningGroups = (section: SectionCode): LlmsGroup[] => {
     ]),
     group(section, t.planTrip, [
       { title: t.planTitle, route: { type: 'planYourTrip' }, note: t.planIntro },
+      { title: t.itinerariesTitle, route: { type: 'itinerariesIndex' } },
+      ...listItineraries(section).map((item): Entry => ({
+        title: item.text.title,
+        route: { type: 'itinerary', slug: item.text.slug },
+      })),
       { title: t.faq, route: { type: 'static', page: 'faq' } },
       { title: t.aboutUs, route: { type: 'static', page: 'about' } },
     ]),

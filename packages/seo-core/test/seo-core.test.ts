@@ -68,6 +68,9 @@ describe('routes', () => {
     expect(pathFor('en', { type: 'mapIndex' })).toBe('/en/map');
     expect(pathFor('ar', { type: 'mapTheme', slug: 'القاهرة-الإسلامية' })).toBe('/ar/map/القاهرة-الإسلامية');
     expect(() => pathFor('en', { type: 'destination', destination: 'map' })).toThrow(/reserved/);
+    expect(pathFor('en', { type: 'itinerariesIndex' })).toBe('/en/itineraries');
+    expect(pathFor('ar', { type: 'itinerary', slug: 'يومان-في-القاهرة' })).toBe('/ar/itineraries/يومان-في-القاهرة');
+    expect(() => pathFor('en', { type: 'destination', destination: 'itineraries' })).toThrow(/reserved/);
     expect(pathFor('en', { type: 'category', destination: 'cairo', category: 'pyramids-tours' })).toBe(
       '/en/cairo/pyramids-tours',
     );

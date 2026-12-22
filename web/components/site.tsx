@@ -27,12 +27,12 @@ export function SiteHeader({ section }: { section: SectionCode }) {
   return (
     <header className="border-b border-line bg-paper">
       {!siteIndexable() && <p className="bg-ink px-4 py-1 text-center text-xs text-paper">{t.draftNotice}</p>}
-      <div className="mx-auto flex max-w-page items-center justify-between gap-6 px-4 py-4">
+      <div className="mx-auto flex max-w-page flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
         <Link href={pathFor(section, { type: 'home' })} className="text-xl font-semibold">
           {brandName(section)}
         </Link>
-        <nav aria-label={t.home}>
-          <ul className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
+        <nav aria-label={t.home} className="max-w-full overflow-x-auto">
+          <ul className="flex items-center gap-x-5 whitespace-nowrap text-sm sm:flex-wrap sm:gap-y-1">
             {links.map((link) => (
               <li key={link.path}>
                 <Link href={link.path} className="underline-offset-4 hover:underline">
@@ -82,6 +82,7 @@ export function SiteFooter({ section, translations }: { section: SectionCode; tr
   const t = dictionary(section);
   const links = [
     { label: t.planTrip, path: pathFor(section, { type: 'planYourTrip' }) },
+    { label: t.itineraries, path: pathFor(section, { type: 'itinerariesIndex' }) },
     { label: t.questions, path: pathFor(section, { type: 'static', page: 'faq' }) },
     { label: t.aboutUs, path: pathFor(section, { type: 'static', page: 'about' }) },
     { label: t.contact, path: pathFor(section, { type: 'static', page: 'contact' }) },

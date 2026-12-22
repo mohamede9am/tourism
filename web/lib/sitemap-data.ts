@@ -17,6 +17,7 @@ const EVERYWHERE: readonly Route[] = [
   { type: 'guideIndex' },
   { type: 'historyIndex' },
   { type: 'mapIndex' },
+  { type: 'itinerariesIndex' },
   { type: 'planYourTrip' },
   { type: 'static', page: 'about' },
   { type: 'static', page: 'contact' },
@@ -36,6 +37,10 @@ const generalPages = (content: ReturnType<typeof allContent>): SitemapPage[] => 
     })),
     ...content.mapThemes.map((item) => ({
       translations: translationsOf(item.t, (text) => ({ type: 'mapTheme', slug: text.slug })),
+      lastModified: item.updatedAt,
+    })),
+    ...content.itineraries.map((item) => ({
+      translations: translationsOf(item.t, (text) => ({ type: 'itinerary', slug: text.slug })),
       lastModified: item.updatedAt,
     })),
     ...content.categories.map((item) => ({

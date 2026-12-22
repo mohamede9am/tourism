@@ -47,6 +47,14 @@ export interface MapTheme {
   readonly t: PerSection<{ slug: string; name: string; title: string; intro: string }>;
 }
 
+/** A suggested plan for a stay: one existing tour per day, in order. It adds no price and no schedule of its own. */
+export interface Itinerary {
+  readonly id: string;
+  readonly updatedAt: string;
+  readonly dayTourIds: readonly string[];
+  readonly t: PerSection<{ slug: string; name: string; title: string; intro: string }>;
+}
+
 /** A page that is the same kind of thing in every section: about, contact, questions. */
 export interface StaticPage {
   readonly id: 'about' | 'contact' | 'faq' | 'privacy';
