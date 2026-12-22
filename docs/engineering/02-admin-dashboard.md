@@ -96,7 +96,9 @@ Site sections (enable `de`, `ru`, `eg`), brand, operator line in the footer, int
 
 ## Built so far (2026-12-22)
 
-Screens under `/dashboard`: overview, calendar, notebook, booking platforms, assistant, and sign-in. Arabic (right to
+Screens under `/dashboard`: overview, requests, calendar, tours, places, content, notebook, booking platforms,
+assistant, and sign-in. Content is read-only: it lists every article and itinerary the site publishes with its
+languages, source count and linked tour (`web/lib/dashboard/content-rows.ts`), until the article editor exists. Arabic (right to
 left) is the default and English is one click away in the account menu.
 
 | Need | Library | Why this one |

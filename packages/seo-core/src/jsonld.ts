@@ -215,6 +215,8 @@ export interface ArticleInput {
   readonly authorName: string;
   readonly authorUrl?: string;
   readonly organizationId: string;
+  /** The sources the article lists on the page. */
+  readonly citations?: readonly { name: string; url: string }[];
 }
 
 export const article = (input: ArticleInput): JsonLd => ({
@@ -229,6 +231,9 @@ export const article = (input: ArticleInput): JsonLd => ({
   ...(input.image ? { image: input.image } : {}),
   author: { '@type': 'Person', name: input.authorName, ...(input.authorUrl ? { url: input.authorUrl } : {}) },
   publisher: { '@id': input.organizationId },
+  ...(input.citations?.length
+    ? { citation: input.citations.map((item) => ({ '@type': 'CreativeWork', name: item.name, url: item.url })) }
+    : {}),
 });
 
 /** Safe to place inside a script tag: `<` can never close the tag early. */

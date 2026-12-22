@@ -1,5 +1,6 @@
 import {
   CalendarDays,
+  FileText,
   Inbox,
   LayoutDashboard,
   Map,
@@ -24,6 +25,7 @@ export const NAV: readonly NavItem[] = [
   { href: '/dashboard/calendar', key: 'calendar', icon: CalendarDays },
   { href: '/dashboard/tours', key: 'tours', icon: Map },
   { href: '/dashboard/places', key: 'places', icon: MapPin },
+  { href: '/dashboard/content', key: 'content', icon: FileText },
   { href: '/dashboard/notes', key: 'notes', icon: NotebookPen },
   { href: '/dashboard/platforms', key: 'platforms', icon: Share2 },
   { href: '/dashboard/assistant', key: 'assistant', icon: Sparkles },

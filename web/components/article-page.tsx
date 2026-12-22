@@ -144,6 +144,7 @@ export async function ArticlePage({ kind, params }: { kind: Kind; params: Articl
           modifiedAt: item.updatedAt,
           authorName: item.author,
           organizationId: organizationId(),
+          citations: item.text.sources.map((source) => ({ name: source.label, url: source.url })),
         })}
       />
     </PageShell>

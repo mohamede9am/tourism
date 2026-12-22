@@ -1,7 +1,7 @@
 // Reads every built public page and checks what a search engine and a visitor would trip over.
 // Run after `pnpm build`. Errors fail the run; warnings are listed and do not.
 // The length limits are the ones in packages/seo-core/src/audit.ts.
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import process from 'node:process';
 import { URL } from 'node:url';
@@ -56,6 +56,8 @@ const readPage = (file) => {
     hreflang,
     jsonLd: all(html, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
     links: [...new Set(all(html, /<a [^>]*href="(\/[^"#?]*)/g).map(pathOf))],
+    shareImage: pathOf(first(html, /<meta property="og:image" content="([^"]+)"/)),
+    twitterCard: first(html, /<meta name="twitter:card" content="([^"]+)"/),
     isArticle: /^\/[a-z]{2}\/(history|guide)\/(?!topics\/)[^/]+$/.test(path),
     hasTourLink: /href="\/[a-z]{2}\/tours\/[^"]+"/.test(html),
     hasSources: /whc\.unesco\.org|rel="noopener"/.test(html),
@@ -101,6 +103,10 @@ const checkData = (page) => {
       report(errors, page, 'structured data is not valid JSON');
     }
   }
+  if (!page.shareImage) report(errors, page, 'no og:image');
+  else if (!existsSync(join(root, `${page.shareImage}.body`)))
+    report(errors, page, `og:image was not built: ${page.shareImage}`);
+  if (page.twitterCard !== 'summary_large_image') report(errors, page, 'no large Twitter card');
   if (page.isArticle && !page.hasTourLink) report(errors, page, 'article has no link to a tour');
   if (page.isArticle && !page.hasSources) report(errors, page, 'article lists no sources');
 };
