@@ -87,7 +87,7 @@ export default async function PackagePage({ params }: Props) {
           <Faq section={section} items={item.text.faq} />
         </article>
 
-        <aside className="h-fit rounded-lg border border-line p-6 lg:sticky lg:top-6">
+        <aside className="h-fit rounded-lg border border-line bg-paper p-6 lg:sticky lg:top-6">
           <h2 className="text-lg font-semibold">{t.hotelTiers}</h2>
           <ul className="mt-4 divide-y divide-line">
             {item.tiers.map(({ tier, fromPriceMinor }) => (

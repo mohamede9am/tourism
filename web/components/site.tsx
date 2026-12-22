@@ -25,7 +25,7 @@ export function SiteHeader({ section }: { section: SectionCode }) {
     { label: t.guide, path: pathFor(section, { type: 'guideIndex' }) },
   ];
   return (
-    <header className="border-b border-line">
+    <header className="border-b border-line bg-paper">
       {!siteIndexable() && <p className="bg-ink px-4 py-1 text-center text-xs text-paper">{t.draftNotice}</p>}
       <div className="mx-auto flex max-w-page items-center justify-between gap-6 px-4 py-4">
         <Link href={pathFor(section, { type: 'home' })} className="text-xl font-semibold">
@@ -87,7 +87,7 @@ export function SiteFooter({ section, translations }: { section: SectionCode; tr
     { label: t.contact, path: pathFor(section, { type: 'static', page: 'contact' }) },
   ];
   return (
-    <footer className="mt-16 border-t border-line">
+    <footer className="mt-16 border-t border-line bg-paper">
       <div className="mx-auto max-w-page px-4 py-8 text-sm text-muted">
         <nav aria-label={t.aboutUs}>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">

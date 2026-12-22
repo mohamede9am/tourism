@@ -62,7 +62,7 @@ export function TopicLinks({ section, kind, label }: { section: SectionCode; kin
           <li key={topic.id}>
             <Link
               href={pathFor(section, topicRoute(kind, topic.text.slug))}
-              className="inline-flex rounded-full border border-line px-4 py-2 text-sm hover:border-ink"
+              className="inline-flex rounded-full border border-line bg-paper px-4 py-2 text-sm hover:border-ink"
             >
               {topic.text.name}
             </Link>

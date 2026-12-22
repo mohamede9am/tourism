@@ -75,6 +75,9 @@ importers:
 
   web:
     dependencies:
+      '@fontsource/ibm-plex-sans':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource/ibm-plex-sans-arabic':
         specifier: ^5.3.1
         version: 5.3.1
@@ -519,6 +522,9 @@ packages:
 
   '@fontsource/ibm-plex-sans-arabic@5.3.1':
     resolution: {integrity: sha512-MGCFBnmbHH3AAsJCVVQE6MteuXGHhTub4RiRkgWog/Gqso7U1tGVQfH7Y6QgxKaF5am/b3i4g1wMvA/OpKuafw==}
+
+  '@fontsource/ibm-plex-sans@5.3.1':
+    resolution: {integrity: sha512-hoPG0UApEs3Ih291ylTaf0nRsX8XJOC6xixDJrjyycEUtsNaEG7u4d2YSljBtxfeMtyBJYITGZXq2ssa1J4nQA==}
 
   '@hookform/resolvers@7.0.25':
     resolution: {integrity: sha512-sC3RennrJRsos764wuWyEV59mgXaiGJHuBJmjqtjT8wEFsdBucNA9LGDzzjM5v61hSD5MfOGrPhuucZ5U53lnA==}
@@ -3178,6 +3184,8 @@ snapshots:
   '@floating-ui/utils@0.2.13': {}
 
   '@fontsource/ibm-plex-sans-arabic@5.3.1': {}
+
+  '@fontsource/ibm-plex-sans@5.3.1': {}
 
   '@hookform/resolvers@7.0.25(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(zod@3.25.76)':
     dependencies:

@@ -83,7 +83,7 @@ export function Itinerary({ section, stops, places }: ItineraryProps) {
   return (
     <section className="mt-10">
       <h2 className="text-2xl font-semibold">{t.itinerary}</h2>
-      <div className="mt-4 rounded-lg border border-line p-5 sm:p-6">
+      <div className="mt-4 rounded-lg border border-line bg-paper p-5 sm:p-6">
         <ol>
           {stops.map((stop) => {
             const place = stop.attractionId ? byId.get(stop.attractionId) : undefined;

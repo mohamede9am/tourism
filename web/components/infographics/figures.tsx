@@ -53,7 +53,7 @@ export function Stats({ figure }: { figure: Of<'stats'> }) {
   return (
     <dl className="grid gap-4 sm:grid-cols-3">
       {figure.items.map((item) => (
-        <div key={item.label} className="rounded-lg border border-line p-4">
+        <div key={item.label} className="rounded-lg border border-line bg-paper p-4">
           <dd className="text-3xl font-semibold tabular-nums text-accent">{item.value}</dd>
           <dt className="mt-1 text-sm text-muted">{item.label}</dt>
         </div>
@@ -66,7 +66,7 @@ export function Steps({ figure }: { figure: Of<'steps'> }) {
   return (
     <ol className="grid gap-4 sm:grid-cols-2">
       {figure.items.map((item, index) => (
-        <li key={item.title} className="rounded-lg border border-line p-4">
+        <li key={item.title} className="rounded-lg border border-line bg-paper p-4">
           <span className="text-sm font-semibold tabular-nums text-accent">{String(index + 1).padStart(2, '0')}</span>
           <p className="mt-1 font-medium">{item.title}</p>
           <p className="mt-1 text-muted">{item.text}</p>

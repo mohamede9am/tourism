@@ -34,7 +34,8 @@ type Length = 'all' | 'half' | 'full';
 const HALF_DAY_HOURS = 5;
 
 const CHIP = 'rounded-full border px-4 py-2 text-sm transition-colors';
-const chip = (active: boolean) => `${CHIP} ${active ? 'border-ink bg-ink text-paper' : 'border-line hover:border-ink'}`;
+const chip = (active: boolean) =>
+  `${CHIP} ${active ? 'border-ink bg-ink text-paper' : 'border-line bg-paper hover:border-ink'}`;
 
 const fits = (tour: FilterTour, category: string, length: Length): boolean =>
   (category === 'all' || tour.categoryIds.includes(category)) &&
@@ -94,7 +95,7 @@ export function TourFilter({ tours, categories, copy }: TourFilterProps) {
       {shown.length === 0 && <p className="mt-8 text-muted">{copy.none}</p>}
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((tour) => (
-          <article key={tour.id} className="flex flex-col gap-3 rounded-lg border border-line p-5">
+          <article key={tour.id} className="flex flex-col gap-3 rounded-lg border border-line bg-paper p-5">
             <h2 className="text-lg font-semibold">
               <Link href={tour.path} className="underline-offset-4 hover:underline">
                 {tour.title}

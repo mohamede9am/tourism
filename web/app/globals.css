@@ -1,25 +1,49 @@
+@import '@fontsource/ibm-plex-sans/latin-400.css';
+@import '@fontsource/ibm-plex-sans/latin-600.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * The public palette shares the dashboard's materials: basalt for text, limestone for the page, faience turquoise
+ * for what you can act on, gold leaf for small marks. Interim until the brand identity is chosen; every colour is a
+ * variable, so the identity changes here and nowhere else.
+ */
 :root {
-  --ink: 24 24 27;
+  --ink: 28 36 48;
   --paper: 255 255 255;
-  --line: 228 228 231;
-  --muted: 113 113 122;
-  --accent: 180 83 9;
-  --whatsapp: 22 163 74;
+  --canvas: 243 246 245;
+  --line: 219 226 226;
+  --muted: 88 101 116;
+  --accent: 15 118 122;
+  --gold: 161 122 34;
+  --whatsapp: 21 128 61;
 }
 
 body {
-  background: rgb(var(--paper));
+  background: rgb(var(--canvas));
   color: rgb(var(--ink));
-  font-family:
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    'Noto Sans Arabic',
-    Tahoma,
-    sans-serif;
+  font-family: 'IBM Plex Sans', 'IBM Plex Sans Arabic', system-ui, 'Segoe UI', Tahoma, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+:lang(ar) body,
+[dir='rtl'] {
+  font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', system-ui, Tahoma, sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

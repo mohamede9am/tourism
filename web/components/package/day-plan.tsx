@@ -54,7 +54,7 @@ export function DayPlan({ section, days }: { section: SectionCode; days: readonl
       <h2 className="text-2xl font-semibold">{t.itinerary}</h2>
       <ol className="mt-4 space-y-4">
         {days.map((day, index) => (
-          <li key={day.title} className="rounded-lg border border-line p-5 sm:p-6">
+          <li key={day.title} className="rounded-lg border border-line bg-paper p-5 sm:p-6">
             <p className="text-sm font-medium text-accent">
               {t.day} {index + 1}
             </p>

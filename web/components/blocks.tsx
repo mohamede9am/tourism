@@ -51,7 +51,7 @@ export function WhatsAppButton({ section, subject, path }: { section: SectionCod
 export function TourCard({ section, tour }: { section: SectionCode; tour: TourView }) {
   const t = dictionary(section);
   return (
-    <article className="flex flex-col gap-3 rounded-lg border border-line p-5">
+    <article className="flex flex-col gap-3 rounded-lg border border-line bg-paper p-5">
       <h3 className="text-lg font-semibold">
         <Link
           href={pathFor(section, { type: 'tour', slug: tour.text.slug })}
@@ -73,7 +73,7 @@ export function TourCta({ section, tour, fromPath }: { section: SectionCode; tou
   const t = dictionary(section);
   return (
     <aside className="my-8 rounded-lg border border-accent/40 bg-accent/5 p-6">
-      <p className="text-sm font-medium uppercase tracking-wide text-accent">{t.seeItYourself}</p>
+      <p className="text-sm font-medium text-accent">{t.seeItYourself}</p>
       <p className="mt-2 text-xl font-semibold">{tour.text.title}</p>
       <div className="mt-2">
         <PriceLine section={section} priceMinor={tour.fromPriceMinor} />
