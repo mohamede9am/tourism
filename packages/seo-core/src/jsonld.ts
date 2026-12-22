@@ -204,6 +204,38 @@ export const itemList = (name: string, entries: readonly ListEntry[]): JsonLd | 
         })),
       };
 
+export interface TripInput {
+  readonly name: string;
+  readonly description: string;
+  readonly url: string;
+  readonly organizationId: string;
+  /** The days in order: each is a page of ours (a tour). No price is stated here: a plan has none of its own. */
+  readonly days: readonly ListEntry[];
+}
+
+/** A suggested multi-day plan. Null when it has no days. */
+export const touristTrip = (input: TripInput): JsonLd | null =>
+  input.days.length === 0
+    ? null
+    : {
+        '@context': CONTEXT,
+        '@type': 'TouristTrip',
+        name: input.name,
+        description: input.description,
+        url: input.url,
+        provider: { '@id': input.organizationId },
+        itinerary: {
+          '@type': 'ItemList',
+          numberOfItems: input.days.length,
+          itemListElement: input.days.map((day, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: day.name,
+            url: day.url,
+          })),
+        },
+      };
+
 export interface ArticleInput {
   readonly headline: string;
   readonly description: string;

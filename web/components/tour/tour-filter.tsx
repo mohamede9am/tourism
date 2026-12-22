@@ -10,6 +10,7 @@ export interface FilterTour {
   readonly path: string;
   readonly hours: number;
   readonly categoryIds: readonly string[];
+  readonly summary: string;
   /** Already formatted on the server: duration and price lines. */
   readonly durationText: string;
   readonly priceText: string;
@@ -94,7 +95,8 @@ export function TourFilter({ tours, categories, copy }: TourFilterProps) {
                 {tour.title}
               </Link>
             </h2>
-            <p className="text-sm text-muted">{tour.durationText}</p>
+            <p className="line-clamp-3 text-sm leading-relaxed text-muted">{tour.summary}</p>
+            <p className="mt-auto text-sm font-medium">{tour.durationText}</p>
             <p className="text-sm text-muted">{tour.priceText}</p>
           </article>
         ))}

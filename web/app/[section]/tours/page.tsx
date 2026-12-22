@@ -25,6 +25,7 @@ export default async function ToursIndexPage({ params }: { params: SectionParams
     path: pathFor(section, { type: 'tour', slug: tour.text.slug }),
     hours: tour.durationHours,
     categoryIds: tour.categoryIds,
+    summary: tour.text.summary,
     durationText: `${t.duration}: ${tour.durationHours} ${t.hours}`,
     priceText:
       tour.fromPriceMinor === undefined

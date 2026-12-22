@@ -63,7 +63,7 @@ export function LinkList({ items }: { items: readonly { key: string; title: stri
           <Link href={item.path} className="text-lg font-medium underline-offset-4 hover:underline">
             {item.title}
           </Link>
-          {item.note && <p className="mt-1 text-muted">{item.note}</p>}
+          {item.note && <p className="mt-1 max-w-prose text-muted">{item.note}</p>}
         </li>
       ))}
     </ul>

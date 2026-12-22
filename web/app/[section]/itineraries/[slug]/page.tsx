@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { absoluteUrl, itemList, pathFor } from '@siyaha/seo-core';
+import { absoluteUrl, pathFor, touristTrip } from '@siyaha/seo-core';
 import { ItineraryDay } from '@/components/itinerary/day';
 import { LinkList } from '@/components/listing-page';
 import { PageShell } from '@/components/page-shell';
@@ -10,7 +10,7 @@ import { decodeSlug, findItinerary, listItineraries, tourById, translationsOf } 
 import { dictionary } from '@/lib/i18n';
 import { requireSection } from '@/lib/params';
 import { pageMetadata } from '@/lib/seo';
-import { enabledSections, siteUrl } from '@/lib/site';
+import { enabledSections, organizationId, siteUrl } from '@/lib/site';
 
 type Props = { params: Promise<{ section: string; slug: string }> };
 
@@ -76,13 +76,16 @@ export default async function ItineraryPage({ params }: Props) {
         </div>
       </section>
       <JsonLd
-        data={itemList(
-          itinerary.text.title,
-          tours.map((tour) => ({
+        data={touristTrip({
+          name: itinerary.text.title,
+          description: itinerary.text.intro,
+          url: absoluteUrl(siteUrl(), path),
+          organizationId: organizationId(),
+          days: tours.map((tour) => ({
             name: tour.text.title,
             url: absoluteUrl(siteUrl(), pathFor(section, { type: 'tour', slug: tour.text.slug })),
           })),
-        )}
+        })}
       />
     </PageShell>
   );

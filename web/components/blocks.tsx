@@ -60,7 +60,8 @@ export function TourCard({ section, tour }: { section: SectionCode; tour: TourVi
           {tour.text.title}
         </Link>
       </h3>
-      <p className="text-sm text-muted">
+      <p className="line-clamp-3 text-sm leading-relaxed text-muted">{tour.text.summary}</p>
+      <p className="mt-auto text-sm font-medium">
         {t.duration}: {tour.durationHours} {t.hours}
       </p>
       <PriceLine section={section} priceMinor={tour.fromPriceMinor} />

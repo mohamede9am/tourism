@@ -25,6 +25,7 @@ import {
   sitemapEntries,
   slugify,
   tourGraph,
+  touristTrip,
   type PageFacts,
   type SectionCode,
 } from '../src';
@@ -384,5 +385,35 @@ describe('article structured data', () => {
     expect(cited.citation).toEqual([
       { '@type': 'CreativeWork', name: 'UNESCO', url: 'https://whc.unesco.org/en/list/89' },
     ]);
+  });
+});
+
+describe('tourist trip structured data', () => {
+  const base = {
+    name: 'Two days',
+    description: 'A plan',
+    url: 'https://example.com/en/itineraries/two',
+    organizationId: 'https://example.com#organization',
+  };
+
+  it('lists the days in order and states no price', () => {
+    const trip = touristTrip({
+      ...base,
+      days: [
+        { name: 'Giza', url: 'https://example.com/en/tours/giza' },
+        { name: 'Old city', url: 'https://example.com/en/tours/old' },
+      ],
+    });
+    expect(trip?.['@type']).toBe('TouristTrip');
+    expect(JSON.stringify(trip)).not.toMatch(/offers|price/i);
+    const itinerary = trip?.itinerary as { itemListElement: { position: number; name: string }[] };
+    expect(itinerary.itemListElement.map((item) => [item.position, item.name])).toEqual([
+      [1, 'Giza'],
+      [2, 'Old city'],
+    ]);
+  });
+
+  it('is left out when the plan has no days', () => {
+    expect(touristTrip({ ...base, days: [] })).toBeNull();
   });
 });
