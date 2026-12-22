@@ -1,4 +1,13 @@
-import { CalendarDays, LayoutDashboard, Map, NotebookPen, Share2, Sparkles, type LucideIcon } from 'lucide-react';
+import {
+  CalendarDays,
+  LayoutDashboard,
+  Map,
+  MapPin,
+  NotebookPen,
+  Share2,
+  Sparkles,
+  type LucideIcon,
+} from 'lucide-react';
 import type { Dictionary } from '@/lib/dashboard/i18n';
 
 export interface NavItem {
@@ -12,6 +21,7 @@ export const NAV: readonly NavItem[] = [
   { href: '/dashboard', key: 'overview', icon: LayoutDashboard },
   { href: '/dashboard/calendar', key: 'calendar', icon: CalendarDays },
   { href: '/dashboard/tours', key: 'tours', icon: Map },
+  { href: '/dashboard/places', key: 'places', icon: MapPin },
   { href: '/dashboard/notes', key: 'notes', icon: NotebookPen },
   { href: '/dashboard/platforms', key: 'platforms', icon: Share2 },
   { href: '/dashboard/assistant', key: 'assistant', icon: Sparkles },

@@ -140,3 +140,21 @@ export interface CatalogTour {
   readonly texts: Readonly<Partial<Record<string, TourText>>>;
   readonly updatedAt: string;
 }
+
+export interface PlaceText {
+  readonly slug: string;
+  readonly name: string;
+  readonly title: string;
+  readonly summary: string;
+}
+
+export interface CatalogPlace {
+  readonly id: string;
+  readonly ref: string;
+  readonly status: TourStatus;
+  readonly latitude?: number;
+  readonly longitude?: number;
+  readonly themeIds: readonly string[];
+  readonly sources: readonly { label: string; url: string }[];
+  readonly texts: Readonly<Partial<Record<string, PlaceText>>>;
+}

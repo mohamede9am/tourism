@@ -3,6 +3,7 @@ import { connectMongo, disconnectMongo } from '../db/mongo';
 import { loadEnv } from '../infra/env';
 import { createLogger } from '../infra/logger';
 import { MongoBookingsRepository } from '../modules/bookings/bookings.mongo';
+import { MongoAttractionsRepository } from '../modules/catalog/attractions.mongo';
 import { MongoToursRepository } from '../modules/catalog/catalog.mongo';
 import { MongoListingsRepository } from '../modules/integrations/integrations.mongo';
 import { MongoNotesRepository } from '../modules/notes/notes.mongo';
@@ -20,6 +21,7 @@ const app = buildApp({
   listings: new MongoListingsRepository(),
   bookings: new MongoBookingsRepository(),
   tours: new MongoToursRepository(),
+  attractions: new MongoAttractionsRepository(),
   assistantModel: null,
 });
 

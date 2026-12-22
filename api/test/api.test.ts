@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { buildApp, type AppDeps } from '../src/app';
 import { loadEnv } from '../src/infra/env';
 import { MemoryBookingsRepository } from '../src/modules/bookings';
-import { MemoryToursRepository } from '../src/modules/catalog';
+import { MemoryAttractionsRepository, MemoryToursRepository } from '../src/modules/catalog';
 import { MemoryListingsRepository } from '../src/modules/integrations';
 import { MemoryNotesRepository } from '../src/modules/notes';
 
@@ -19,6 +19,7 @@ const deps = (overrides: Partial<AppDeps> = {}): AppDeps => ({
   listings: new MemoryListingsRepository(),
   bookings: new MemoryBookingsRepository(),
   tours: new MemoryToursRepository(),
+  attractions: new MemoryAttractionsRepository(),
   assistantModel: null,
   ...overrides,
 });
@@ -318,5 +319,41 @@ describe('tour catalogue', () => {
     expect(open.body.items[0]).not.toHaveProperty('status');
     await request(app).post('/api/public/tours').send(tour).expect(404);
     expect(draft.body.status).toBe('draft');
+  });
+});
+
+describe('places', () => {
+  const place = {
+    ref: 'cairo-citadel',
+    latitude: 30.0299,
+    longitude: 31.2611,
+    themeIds: ['islamic'],
+    sources: [{ label: 'UNESCO: Historic Cairo', url: 'https://whc.unesco.org/en/list/89' }],
+    texts: { en: { slug: 'cairo-citadel', name: 'Cairo Citadel', title: 'Cairo Citadel: visitor guide' } },
+  };
+  const post = (body: object) => request(app).post('/api/admin/catalog/attractions').set(auth).send(body);
+
+  it('creates a place with its point and sources, edits it and lists it', async () => {
+    const created = await post(place).expect(201);
+    expect(created.body).toMatchObject({ status: 'draft', latitude: 30.0299, themeIds: ['islamic'] });
+    const id = created.body.id as string;
+    const patched = await request(app)
+      .patch(`/api/admin/catalog/attractions/${id}`)
+      .set(auth)
+      .send({ status: 'published', themeIds: ['islamic', 'museums'] })
+      .expect(200);
+    expect(patched.body).toMatchObject({ status: 'published', longitude: 31.2611 });
+    const listed = await request(app).get('/api/admin/catalog/attractions?search=citadel').set(auth).expect(200);
+    expect(listed.body.total).toBe(1);
+    await request(app).delete(`/api/admin/catalog/attractions/${id}`).set(auth).expect(204);
+  });
+
+  it('refuses half a coordinate, a source that is not https, and a taken reference or slug', async () => {
+    await post({ ...place, longitude: undefined }).expect(400);
+    await post({ ...place, latitude: 120 }).expect(400);
+    await post({ ...place, sources: [{ label: 'x', url: 'http://example.com' }] }).expect(400);
+    await post(place).expect(201);
+    expect((await post(place).expect(409)).body.error.code).toBe('ref_taken');
+    expect((await post({ ...place, ref: 'other' }).expect(409)).body.error.code).toBe('slug_taken');
   });
 });

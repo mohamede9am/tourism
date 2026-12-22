@@ -9,6 +9,15 @@ import { useDash } from '../providers';
 import { Button } from '../ui/button';
 import { Field, Input, Select, Textarea } from '../ui/field';
 
+/** A list typed one item per line. */
+const toLines = (text: string): string[] =>
+  text
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean);
+const lines = (max: number) =>
+  z.string().refine((text) => toLines(text).length <= max && toLines(text).every((line) => line.length <= 300));
+
 const schema = z.object({
   ref: z
     .string()
@@ -28,6 +37,9 @@ const schema = z.object({
   title: z.string().trim().min(1).max(160),
   summary: z.string().trim().max(600),
   pickup: z.string().trim().max(300),
+  highlights: lines(10),
+  included: lines(20),
+  excluded: lines(20),
   stops: z.array(
     z.object({
       time: z.union([z.literal(''), z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/)]),
@@ -66,6 +78,9 @@ const defaults = (tour: CatalogTour | null, text: TourText): FormValues => ({
   title: text.title,
   summary: text.summary,
   pickup: text.pickup,
+  highlights: text.highlights.join('\n'),
+  included: text.included.join('\n'),
+  excluded: text.excluded.join('\n'),
   stops: text.itinerary.map((stop) => ({ time: stop.time ?? '', minutes: stop.minutes ?? '', name: stop.name })),
 });
 
@@ -99,6 +114,9 @@ const toBody = ({ values, tour, section }: BodyInput): TourBody => {
     title: values.title,
     summary: values.summary,
     pickup: values.pickup,
+    highlights: toLines(values.highlights),
+    included: toLines(values.included),
+    excluded: toLines(values.excluded),
     itinerary: toStops(values, before),
   };
   return {
@@ -147,6 +165,8 @@ function Stops({ control, register }: StopsProps) {
     </fieldset>
   );
 }
+
+const LIST_FIELDS = ['highlights', 'included', 'excluded'] as const;
 
 interface TourFormProps {
   readonly tour: CatalogTour | null;
@@ -206,6 +226,11 @@ export function TourForm({ tour, section, busy, onSubmit, onCancel }: TourFormPr
         <Input {...register('pickup')} />
       </Field>
       <Stops control={control} register={register} />
+      {LIST_FIELDS.map((name) => (
+        <Field key={name} label={`${t.tours[name]} (${t.tours.perLine})`} error={error(name, t.tours.perLine)}>
+          <Textarea rows={3} className="min-h-20" {...register(name)} />
+        </Field>
+      ))}
       {formState.errors.stops && (
         <p role="alert" className="text-sm text-danger">
           {t.tours.invalid}

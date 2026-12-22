@@ -1,7 +1,7 @@
 import { buildApp } from '../app';
 import { createLogger } from '../infra/logger';
 import { MemoryBookingsRepository } from '../modules/bookings';
-import { MemoryToursRepository } from '../modules/catalog';
+import { MemoryAttractionsRepository, MemoryToursRepository } from '../modules/catalog';
 import { MemoryListingsRepository } from '../modules/integrations';
 import { MemoryNotesRepository } from '../modules/notes';
 
@@ -22,5 +22,6 @@ buildApp({
   listings: new MemoryListingsRepository(),
   bookings: new MemoryBookingsRepository(),
   tours: new MemoryToursRepository(),
+  attractions: new MemoryAttractionsRepository(),
   assistantModel: null,
 }).listen(port, () => logger.info({ port }, 'Preview API listening (in-memory storage)'));

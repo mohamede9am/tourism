@@ -138,10 +138,17 @@ Known gaps, in the order to close them:
    runs both after a tour is published is not built yet. `pnpm import:seed-tours` loads the sample tours into the
    catalogue once (`--publish` to publish them). Attractions, packages and articles still come from the sample
    content only.
-2. The form does not edit highlights, included and excluded lists, questions, categories or attractions yet; it keeps
-   whatever a tour already has.
+2. The tour form does not edit questions, categories or attractions yet; it keeps whatever a tour already has.
+   Highlights and the included and excluded lists are edited one item per line.
 3. A price cannot be cleared once set, only changed.
 4. `catalog.mongo.ts` follows the tested in-memory behaviour but has not run against a real MongoDB.
 
-Not built yet: attractions, packages and articles editors, SEO screens, payments, WhatsApp inbox link, accounts and
+### Places (2026-12-22)
+
+`/dashboard/places` edits the attractions: name, page title, slug and description per language, the point on the map,
+the themed maps it appears on, and its sources (`name | https link`, one per line). A row says when a place has no
+point or no source. The API is `api/src/modules/catalog/attractions.*`: both coordinates or neither, https sources
+only, unique reference and slug. Places are not synced to the public site yet; only tours are.
+
+Not built yet: packages and articles editors, SEO screens, payments, WhatsApp inbox link, accounts and
 roles.
