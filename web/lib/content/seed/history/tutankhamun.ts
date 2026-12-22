@@ -1,6 +1,6 @@
 import type { Article } from '../../types';
 import { DRAFT } from '../shared';
-import { AUTHOR, LP_GEM, NATGEO_KIDS_TUT, NATGEO_TUT, PAST_GEM, PAST_KV62 } from './sources';
+import { LP_GEM, NATGEO_KIDS_TUT, NATGEO_TUT, PAST_GEM, PAST_KV62 } from './sources';
 
 export const tutankhamun: Article = {
   id: 'tutankhamun-tomb-and-treasure',
@@ -8,7 +8,6 @@ export const tutankhamun: Article = {
   topicIds: [],
   attractionIds: ['gem'],
   primaryTourId: 'pyramids-gem',
-  author: AUTHOR,
   publishedAt: DRAFT,
   updatedAt: DRAFT,
   t: {

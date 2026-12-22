@@ -4,8 +4,6 @@ import type { SourceLink } from '../../types';
  * Sources for the history articles. Every number, date and name in an article is covered by a source in its
  * own list (docs/content/01-history-style-guide.md). Sources were read on 2026-12-22.
  */
-export const AUTHOR = 'Siyaha editorial team';
-
 export const DISCOVER: SourceLink = {
   label: 'Discover Magazine: Everything Worth Knowing About the Giza Pyramids (heights, base areas, family)',
   url: 'https://www.discovermagazine.com/the-sciences/giza-pyramids',

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   absoluteUrl,
+  article,
   aggregateRows,
   auditPage,
   blocksPublishing,
@@ -359,5 +360,29 @@ describe('page audit', () => {
         { keyword: 'saqqara tour', url: '/en/tours/y' },
       ]),
     ).toEqual([{ keyword: 'cairo tours', urls: ['/en/cairo', '/en/tours/x'] }]);
+  });
+});
+
+describe('article structured data', () => {
+  const base = {
+    headline: 'A title',
+    description: 'A description',
+    url: 'https://example.com/en/history/a',
+    language: 'en',
+    publishedAt: '2026-12-22',
+    organizationId: 'https://example.com#organization',
+  };
+
+  it('credits the organisation when no person is named, and a person when one is', () => {
+    expect(article(base).author).toEqual({ '@id': base.organizationId });
+    expect(article({ ...base, authorName: 'Mona Adel' }).author).toEqual({ '@type': 'Person', name: 'Mona Adel' });
+  });
+
+  it('lists the sources as citations only when there are some', () => {
+    expect(article(base)).not.toHaveProperty('citation');
+    const cited = article({ ...base, citations: [{ name: 'UNESCO', url: 'https://whc.unesco.org/en/list/89' }] });
+    expect(cited.citation).toEqual([
+      { '@type': 'CreativeWork', name: 'UNESCO', url: 'https://whc.unesco.org/en/list/89' },
+    ]);
   });
 });

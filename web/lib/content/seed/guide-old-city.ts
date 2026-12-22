@@ -27,7 +27,6 @@ export const oldCityDay: Article = {
   topicIds: ['planning-guide'],
   attractionIds: ['hanging-church', 'citadel', 'sultan-hassan', 'al-azhar', 'khan-el-khalili'],
   primaryTourId: 'old-city',
-  author: 'Siyaha editorial team',
   publishedAt: DRAFT,
   updatedAt: DRAFT,
   t: {
@@ -69,7 +68,7 @@ export const oldCityDay: Article = {
         {
           heading: 'What should I read before the day?',
           paragraphs: [
-            'Three short histories on this site cover the day: Coptic Cairo, the Citadel, and the three mosques that mark three ages of the city. Each one lists its sources, and each takes a few minutes.',
+            'Three short histories on this site cover the day: [[article:coptic-cairo-history|Coptic Cairo]], [[article:cairo-citadel-history|the Citadel]], and [[article:three-mosques-three-ages|the three mosques that mark three ages of the city]]. Each one lists its sources, and each takes a few minutes.',
           ],
         },
         {
@@ -130,7 +129,7 @@ export const oldCityDay: Article = {
         {
           heading: 'ماذا أقرأ قبل هذا اليوم؟',
           paragraphs: [
-            'ثلاث مقالات تاريخية قصيرة في هذا الموقع تغطي اليوم: القاهرة القبطية، والقلعة، والمساجد الثلاثة التي تمثل ثلاثة عصور من المدينة. كل مقال يذكر مصادره، وقراءته تأخذ دقائق.',
+            'ثلاث مقالات تاريخية قصيرة في هذا الموقع تغطي اليوم: [[article:coptic-cairo-history|القاهرة القبطية]]، و[[article:cairo-citadel-history|القلعة]]، و[[article:three-mosques-three-ages|المساجد الثلاثة التي تمثل ثلاثة عصور من المدينة]]. كل مقال يذكر مصادره، وقراءته تأخذ دقائق.',
           ],
         },
         {

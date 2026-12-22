@@ -1,6 +1,6 @@
 import type { Article } from '../../types';
 import { DRAFT } from '../shared';
-import { AUTHOR, LS_AGE, LS_GIZA, LS_STEP, NATGEO_EDU, WHE_DJOSER } from './sources';
+import { LS_AGE, LS_GIZA, LS_STEP, NATGEO_EDU, WHE_DJOSER } from './sources';
 
 export const pyramidShapes: Article = {
   id: 'from-saqqara-to-giza',
@@ -8,7 +8,6 @@ export const pyramidShapes: Article = {
   topicIds: ['pyramids-age'],
   attractionIds: ['saqqara', 'dahshur', 'giza-pyramids'],
   primaryTourId: 'pyramid-fields',
-  author: AUTHOR,
   publishedAt: DRAFT,
   updatedAt: DRAFT,
   t: {

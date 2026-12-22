@@ -212,7 +212,8 @@ export interface ArticleInput {
   readonly language: string;
   readonly publishedAt: string;
   readonly modifiedAt?: string;
-  readonly authorName: string;
+  /** A named person. Left out when the organisation itself is the author. */
+  readonly authorName?: string;
   readonly authorUrl?: string;
   readonly organizationId: string;
   /** The sources the article lists on the page. */
@@ -229,7 +230,9 @@ export const article = (input: ArticleInput): JsonLd => ({
   datePublished: input.publishedAt,
   dateModified: input.modifiedAt ?? input.publishedAt,
   ...(input.image ? { image: input.image } : {}),
-  author: { '@type': 'Person', name: input.authorName, ...(input.authorUrl ? { url: input.authorUrl } : {}) },
+  author: input.authorName
+    ? { '@type': 'Person', name: input.authorName, ...(input.authorUrl ? { url: input.authorUrl } : {}) }
+    : { '@id': input.organizationId },
   publisher: { '@id': input.organizationId },
   ...(input.citations?.length
     ? { citation: input.citations.map((item) => ({ '@type': 'CreativeWork', name: item.name, url: item.url })) }

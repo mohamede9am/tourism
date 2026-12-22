@@ -1,6 +1,6 @@
 import type { Article } from '../../types';
 import { DRAFT } from '../shared';
-import { AUTHOR, UNESCO_CAIRO } from './sources';
+import { UNESCO_CAIRO } from './sources';
 
 export const historicCairo: Article = {
   id: 'historic-cairo-thousand-years',
@@ -8,7 +8,6 @@ export const historicCairo: Article = {
   topicIds: ['islamic-cairo-history'],
   attractionIds: ['citadel', 'ibn-tulun', 'al-azhar', 'sultan-hassan', 'khan-el-khalili'],
   primaryTourId: 'old-city',
-  author: AUTHOR,
   publishedAt: DRAFT,
   updatedAt: DRAFT,
   t: {

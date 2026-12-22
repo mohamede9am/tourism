@@ -178,7 +178,8 @@ export interface Article {
   readonly attractionIds: readonly string[];
   /** The tour this article sells. Required: an article without one is not published. */
   readonly primaryTourId: string;
-  readonly author: string;
+  /** A named writer. Left out when the editorial team wrote the article, which is then credited to the brand. */
+  readonly author?: string;
   readonly publishedAt: string;
   readonly updatedAt: string;
   readonly t: PerSection<{

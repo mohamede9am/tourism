@@ -1,7 +1,6 @@
 import type { Article } from '../../types';
 import { DRAFT } from '../shared';
 import {
-  AUTHOR,
   CAIRO_GOV_RELIGIONS,
   CNN_BEN_EZRA,
   EGYMON_COPTIC_MUSEUM,
@@ -27,7 +26,6 @@ export const copticCairo: Article = {
   topicIds: ['coptic-cairo-history'],
   attractionIds: ['hanging-church', 'coptic-museum', 'ben-ezra'],
   primaryTourId: 'old-city',
-  author: AUTHOR,
   publishedAt: DRAFT,
   updatedAt: DRAFT,
   t: {

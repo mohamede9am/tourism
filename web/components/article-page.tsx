@@ -15,11 +15,13 @@ import { requireSection } from '@/lib/params';
 import { pageMetadata } from '@/lib/seo';
 import { enabledSections, organizationId, siteUrl } from '@/lib/site';
 import { Faq, TourCta } from './blocks';
+import { brandName } from './site';
 import { ItineraryLinks } from './itinerary/links';
 import { InfographicFigure } from './infographics';
 import { PlaceMap } from './map/place-map';
 import { PageShell } from './page-shell';
 import { RelatedArticles } from './related-articles';
+import { RichText } from './rich-text';
 import { JsonLd } from './seo';
 
 type Kind = Article['kind'];
@@ -59,6 +61,7 @@ export const articleMetadata = async (kind: Kind, params: ArticleParams): Promis
 export async function ArticlePage({ kind, params }: { kind: Kind; params: ArticleParams }) {
   const { section, item, path, translations } = await load(kind, params);
   const t = dictionary(section);
+  const author = item.author ?? t.editorialTeam.replace('{brand}', brandName(section));
   const tour = tourById(section, item.primaryTourId);
   const places = attractionsById(section, item.attractionIds);
   const formatDate = new Intl.DateTimeFormat(SECTIONS[section].language, { dateStyle: 'long' });
@@ -80,7 +83,7 @@ export async function ArticlePage({ kind, params }: { kind: Kind; params: Articl
       <article>
         <h1 className="text-4xl font-semibold leading-tight">{item.text.title}</h1>
         <p className="mt-3 text-sm text-muted">
-          {t.by} {item.author} · {t.updated} {formatDate.format(new Date(item.updatedAt))}
+          {t.by} {author} · {t.updated} {formatDate.format(new Date(item.updatedAt))}
         </p>
         <p className="mt-6 rounded-lg bg-ink/5 p-5 text-lg leading-relaxed">{item.text.answer}</p>
 
@@ -91,7 +94,7 @@ export async function ArticlePage({ kind, params }: { kind: Kind; params: Articl
             <h2 className="text-2xl font-semibold">{part.heading}</h2>
             {part.paragraphs.map((paragraph) => (
               <p key={paragraph} className="mt-3 leading-relaxed">
-                {paragraph}
+                <RichText section={section} text={paragraph} />
               </p>
             ))}
             {part.figures?.map((figure) => (
@@ -142,7 +145,7 @@ export async function ArticlePage({ kind, params }: { kind: Kind; params: Articl
           language: SECTIONS[section].language,
           publishedAt: item.publishedAt,
           modifiedAt: item.updatedAt,
-          authorName: item.author,
+          ...(item.author ? { authorName: item.author } : {}),
           organizationId: organizationId(),
           citations: item.text.sources.map((source) => ({ name: source.label, url: source.url })),
         })}

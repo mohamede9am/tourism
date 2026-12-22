@@ -1,6 +1,6 @@
 import type { Article } from '../../types';
 import { DRAFT } from '../shared';
-import { AUTHOR, EGYMON_MUIZZ, EGYPT_TODAY_MUIZZ, MIT_KHAN, WIKIPEDIA_KHAN } from './sources';
+import { EGYMON_MUIZZ, EGYPT_TODAY_MUIZZ, MIT_KHAN, WIKIPEDIA_KHAN } from './sources';
 
 const SOURCES = [EGYMON_MUIZZ, EGYPT_TODAY_MUIZZ, WIKIPEDIA_KHAN, MIT_KHAN];
 
@@ -10,7 +10,6 @@ export const khanAndMuizz: Article = {
   topicIds: ['islamic-cairo-history'],
   attractionIds: ['khan-el-khalili', 'al-azhar'],
   primaryTourId: 'old-city',
-  author: AUTHOR,
   publishedAt: DRAFT,
   updatedAt: DRAFT,
   t: {

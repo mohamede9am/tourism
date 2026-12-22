@@ -1,6 +1,6 @@
 import type { Article } from '../../types';
 import { DRAFT } from '../shared';
-import { AUTHOR, EBSCO_SPHINX, LS_GIZA, MEMPHIS_EDU, NATGEO_SPHINX } from './sources';
+import { EBSCO_SPHINX, LS_GIZA, MEMPHIS_EDU, NATGEO_SPHINX } from './sources';
 
 export const sphinx: Article = {
   id: 'great-sphinx-story',
@@ -8,7 +8,6 @@ export const sphinx: Article = {
   topicIds: ['pyramids-age'],
   attractionIds: ['sphinx', 'giza-pyramids'],
   primaryTourId: 'pyramids-gem',
-  author: AUTHOR,
   publishedAt: DRAFT,
   updatedAt: DRAFT,
   t: {

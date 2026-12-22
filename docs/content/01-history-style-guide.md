@@ -95,3 +95,12 @@
 | عصور مصر القديمة في صفحة واحدة                  | خط زمني: الدولة القديمة والوسطى والحديثة |
 
 الأرقام نفسها بتتجاب وقت الكتابة من المصادر في القسم 2؛ الجدول ده بيحدد الشكل بس.
+
+## Links inside the text and the byline
+
+- A paragraph is plain text. To link to one of our own pages, write `[[kind:id|words]]`, where kind is `article`,
+  `attraction`, `itinerary` or `tour` and id is the content id, not the slug: `[[itinerary:cairo-2-days|two days in Cairo]]`.
+  The path is built for the reader's language. Without the words, the page's own title is shown. If the page does not
+  exist in that language, the words stay and the link is dropped. A test fails on a link to an id that does not exist.
+- An article has an `author` only when a named person wrote it. Without one it is credited to the editorial team under
+  the brand name, and its structured data names the organisation as the author.

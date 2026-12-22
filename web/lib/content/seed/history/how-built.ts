@@ -1,6 +1,6 @@
 import type { Article } from '../../types';
 import { DRAFT } from '../shared';
-import { AUTHOR, DISCOVER, HARVARD, LIVE_SCIENCE, NATGEO_SCROLLS, NOVA, SMITHSONIAN } from './sources';
+import { DISCOVER, HARVARD, LIVE_SCIENCE, NATGEO_SCROLLS, NOVA, SMITHSONIAN } from './sources';
 
 export const howBuilt: Article = {
   id: 'how-pyramids-built',
@@ -8,7 +8,6 @@ export const howBuilt: Article = {
   topicIds: ['pyramids-age'],
   attractionIds: ['giza-pyramids'],
   primaryTourId: 'pyramids-gem',
-  author: AUTHOR,
   publishedAt: DRAFT,
   updatedAt: DRAFT,
   t: {

@@ -1,6 +1,6 @@
 import type { Article } from '../../types';
 import { DRAFT } from '../shared';
-import { ARCHNET_CITADEL, AUTHOR, CAIRO_GOV_CITADEL, CAIRO_GOV_CITADEL_VISIT, UNESCO_CAIRO } from './sources';
+import { ARCHNET_CITADEL, CAIRO_GOV_CITADEL, CAIRO_GOV_CITADEL_VISIT, UNESCO_CAIRO } from './sources';
 
 export const citadel: Article = {
   id: 'cairo-citadel-history',
@@ -8,7 +8,6 @@ export const citadel: Article = {
   topicIds: ['islamic-cairo-history'],
   attractionIds: ['citadel', 'sultan-hassan'],
   primaryTourId: 'old-city',
-  author: AUTHOR,
   publishedAt: DRAFT,
   updatedAt: DRAFT,
   t: {

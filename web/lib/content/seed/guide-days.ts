@@ -16,7 +16,6 @@ export const howManyDays: Article = {
   topicIds: ['planning-guide'],
   attractionIds: ['giza-pyramids', 'gem', 'saqqara'],
   primaryTourId: 'pyramids-gem',
-  author: 'Siyaha editorial team',
   publishedAt: DRAFT,
   updatedAt: DRAFT,
   t: {
@@ -31,6 +30,7 @@ export const howManyDays: Article = {
         {
           heading: 'What does each extra day add?',
           paragraphs: [
+            'Each plan is laid out day by day with its map: [[itinerary:cairo-1-day|one day in Cairo]], [[itinerary:cairo-2-days|two days]] and [[itinerary:cairo-3-days|three days]].',
             'Cairo holds two World Heritage sites, and they lie on opposite sides of the Nile: the pyramid fields from Giza to Dahshur on the west, and Historic Cairo on the east. Each one fills a day, which is why the days below do not mix them.',
           ],
           figures: [
@@ -94,6 +94,7 @@ export const howManyDays: Article = {
         {
           heading: 'ماذا يضيف كل يوم زائد؟',
           paragraphs: [
+            'كل خطة معروضة يومًا بيوم مع خريطتها: [[itinerary:cairo-1-day|يوم واحد في القاهرة]]، و[[itinerary:cairo-2-days|يومان]]، و[[itinerary:cairo-3-days|ثلاثة أيام]].',
             'في القاهرة موقعان للتراث العالمي، وهما على ضفتين متقابلتين من النيل: حقول الأهرامات من الجيزة إلى دهشور في الغرب، والقاهرة التاريخية في الشرق. كل موقع يملأ يومًا كاملًا، ولهذا لا تخلط الأيام التالية بينهما.',
           ],
           figures: [

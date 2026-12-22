@@ -34,7 +34,6 @@ const guides: readonly Article[] = [
     topicIds: ['museums-guide'],
     attractionIds: ['gem'],
     primaryTourId: 'pyramids-gem',
-    author: 'Siyaha editorial team',
     publishedAt: DRAFT,
     updatedAt: DRAFT,
     t: {

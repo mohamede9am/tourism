@@ -1,6 +1,6 @@
 import type { Article } from '../../types';
 import { DRAFT } from '../shared';
-import { ARCHNET_AZHAR, ARCHNET_HASAN, AUTHOR, MIT_AZHAR, SMARTHISTORY_HASAN, UNESCO_CAIRO } from './sources';
+import { ARCHNET_AZHAR, ARCHNET_HASAN, MIT_AZHAR, SMARTHISTORY_HASAN, UNESCO_CAIRO } from './sources';
 
 export const threeMosques: Article = {
   id: 'three-mosques-three-ages',
@@ -8,7 +8,6 @@ export const threeMosques: Article = {
   topicIds: ['islamic-cairo-history'],
   attractionIds: ['ibn-tulun', 'al-azhar', 'sultan-hassan'],
   primaryTourId: 'old-city',
-  author: AUTHOR,
   publishedAt: DRAFT,
   updatedAt: DRAFT,
   t: {
