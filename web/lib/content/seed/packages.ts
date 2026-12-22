@@ -1,5 +1,5 @@
 import type { Package } from '../types';
-import { DRAFT, NOTE_AR, NOTE_EN } from './shared';
+import { DRAFT } from './shared';
 
 export const packages: readonly Package[] = [
   {
@@ -15,7 +15,8 @@ export const packages: readonly Package[] = [
       en: {
         slug: 'cairo-4-days',
         title: 'Cairo in 4 days: private package',
-        summary: NOTE_EN,
+        summary:
+          'Four days in Cairo with everything arranged: your hotel at the level you choose, airport transfers, and two full days with your own guide, one at the pyramids and the Grand Egyptian Museum and one in the old city.',
         itinerary: [
           { title: 'Arrival in Cairo', description: 'Airport pickup and transfer to your hotel.' },
           { title: 'Giza Pyramids and Grand Egyptian Museum', description: 'Full day with your private guide.' },
@@ -29,7 +30,8 @@ export const packages: readonly Package[] = [
       ar: {
         slug: 'القاهرة-4-أيام',
         title: 'القاهرة في 4 أيام: برنامج خاص',
-        summary: NOTE_AR,
+        summary:
+          'أربعة أيام في القاهرة وكل شيء مرتب: فندقك بالمستوى الذي تختاره، والتوصيل من وإلى المطار، ويومان كاملان مع مرشدك الخاص، يوم للأهرامات والمتحف المصري الكبير ويوم للمدينة القديمة.',
         itinerary: [
           { title: 'الوصول إلى القاهرة', description: 'الاستقبال من المطار والتوصيل إلى الفندق.' },
           { title: 'أهرامات الجيزة والمتحف المصري الكبير', description: 'يوم كامل مع مرشدك الخاص.' },

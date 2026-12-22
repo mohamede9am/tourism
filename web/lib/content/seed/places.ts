@@ -1,47 +1,96 @@
 import type { Attraction, Category, Destination, MapTheme, SourceLink } from '../types';
-import { DRAFT, NOTE_AR, NOTE_EN } from './shared';
+import { DRAFT } from './shared';
 
 export const destinations: readonly Destination[] = [
   {
     id: 'cairo',
     updatedAt: DRAFT,
     t: {
-      en: { slug: 'cairo', name: 'Cairo', title: 'Cairo tours and day trips', intro: NOTE_EN },
-      ar: { slug: 'القاهرة', name: 'القاهرة', title: 'رحلات وجولات القاهرة', intro: NOTE_AR },
+      en: {
+        slug: 'cairo',
+        name: 'Cairo',
+        title: 'Cairo tours and day trips',
+        intro:
+          'Private tours of Cairo and Giza with your own guide and car: the pyramids, the museums, the old city, and day trips out of town. Every tour page shows the day hour by hour and the route on a map.',
+      },
+      ar: {
+        slug: 'القاهرة',
+        name: 'القاهرة',
+        title: 'رحلات وجولات القاهرة',
+        intro:
+          'جولات خاصة في القاهرة والجيزة مع مرشدك وسيارتك: الأهرامات والمتاحف والمدينة القديمة ورحلات اليوم الواحد خارجها. كل صفحة جولة تعرض اليوم ساعة بساعة والمسار على الخريطة.',
+      },
     },
   },
 ];
 
-const category = (id: string, en: [slug: string, name: string, title: string], ar: typeof en): Category => ({
+type CategoryWords = [slug: string, name: string, title: string, intro: string];
+
+const category = (id: string, en: CategoryWords, ar: CategoryWords): Category => ({
   id,
   destinationId: 'cairo',
   updatedAt: DRAFT,
   t: {
-    en: { slug: en[0], name: en[1], title: en[2], intro: NOTE_EN },
-    ar: { slug: ar[0], name: ar[1], title: ar[2], intro: NOTE_AR },
+    en: { slug: en[0], name: en[1], title: en[2], intro: en[3] },
+    ar: { slug: ar[0], name: ar[1], title: ar[2], intro: ar[3] },
   },
 });
 
 export const categories: readonly Category[] = [
   category(
     'pyramids',
-    ['pyramids-tours', 'Pyramids tours', 'Giza Pyramids tours from Cairo'],
-    ['جولات-الأهرامات', 'جولات الأهرامات', 'جولات أهرامات الجيزة من القاهرة'],
+    [
+      'pyramids-tours',
+      'Pyramids tours',
+      'Giza Pyramids tours from Cairo',
+      'Private tours of the pyramid fields, from Giza to Saqqara and Dahshur, with a guide who explains what you are looking at.',
+    ],
+    [
+      'جولات-الأهرامات',
+      'جولات الأهرامات',
+      'جولات أهرامات الجيزة من القاهرة',
+      'جولات خاصة في حقول الأهرامات، من الجيزة إلى سقارة ودهشور، مع مرشد يشرح لك ما تراه.',
+    ],
   ),
   category(
     'museums',
-    ['museum-tours', 'Museum tours', 'Cairo museum tours with a private guide'],
-    ['جولات-المتاحف', 'جولات المتاحف', 'جولات متاحف القاهرة مع مرشد خاص'],
+    [
+      'museum-tours',
+      'Museum tours',
+      'Cairo museum tours with a private guide',
+      'Cairo’s museums are large. A private guide chooses the route, tells the story behind each piece and keeps the day at your pace.',
+    ],
+    [
+      'جولات-المتاحف',
+      'جولات المتاحف',
+      'جولات متاحف القاهرة مع مرشد خاص',
+      'متاحف القاهرة واسعة. المرشد الخاص يختار المسار ويحكي قصة كل قطعة ويجعل اليوم على وتيرتك.',
+    ],
   ),
   category(
     'old-city',
-    ['islamic-and-coptic-cairo-tours', 'Islamic and Coptic Cairo', 'Islamic and Coptic Cairo tours'],
-    ['جولات-القاهرة-الإسلامية-والقبطية', 'القاهرة الإسلامية والقبطية', 'جولات القاهرة الإسلامية والقبطية'],
+    [
+      'islamic-and-coptic-cairo-tours',
+      'Islamic and Coptic Cairo',
+      'Islamic and Coptic Cairo tours',
+      'The old city on foot and by car with your own guide: churches, a synagogue, mosques, the Citadel and the bazaar.',
+    ],
+    [
+      'جولات-القاهرة-الإسلامية-والقبطية',
+      'القاهرة الإسلامية والقبطية',
+      'جولات القاهرة الإسلامية والقبطية',
+      'المدينة القديمة سيرًا وبالسيارة مع مرشدك الخاص: الكنائس والمعبد والمساجد والقلعة والسوق.',
+    ],
   ),
   category(
     'day-trips',
-    ['day-trips', 'Day trips', 'Day trips from Cairo'],
-    ['رحلات-اليوم-الواحد', 'رحلات اليوم الواحد', 'رحلات اليوم الواحد من القاهرة'],
+    ['day-trips', 'Day trips', 'Day trips from Cairo', 'Full days out of Cairo and back, with your own guide and car.'],
+    [
+      'رحلات-اليوم-الواحد',
+      'رحلات اليوم الواحد',
+      'رحلات اليوم الواحد من القاهرة',
+      'أيام كاملة خارج القاهرة والعودة إليها، مع مرشدك وسيارتك الخاصة.',
+    ],
   ),
 ];
 
@@ -148,8 +197,9 @@ const HANGING_CHURCH: readonly SourceLink[] = [
     url: 'https://egymonuments.gov.eg/en/monuments/the-hanging-church',
   },
 ];
-/** No official page has been checked for this place yet; its description stays to what its name says. */
-const NO_SOURCE: readonly SourceLink[] = [];
+const GEM_OFFICIAL: readonly SourceLink[] = [
+  { label: 'Grand Egyptian Museum: official ticketing website', url: 'https://visit-gem.com/en/home' },
+];
 
 const HOURS_EN =
   'Ticket prices and opening hours are added here once checked against the official source, with the date of the check.';
@@ -228,13 +278,17 @@ export const attractions: readonly Attraction[] = [
     id: 'gem',
     at: [29.9945, 31.1195],
     themes: ['pharaonic', 'museums'],
-    sources: NO_SOURCE,
+    sources: GEM_OFFICIAL,
     en: [
       'grand-egyptian-museum',
       'Grand Egyptian Museum',
-      'The museum of ancient Egyptian civilisation beside the Giza plateau.',
+      'The museum of ancient Egyptian civilisation near the Giza pyramids, home to the Tutankhamun Galleries and Khufu’s Boats Museum.',
     ],
-    ar: ['المتحف-المصري-الكبير', 'المتحف المصري الكبير', 'متحف الحضارة المصرية القديمة بجوار هضبة الجيزة.'],
+    ar: [
+      'المتحف-المصري-الكبير',
+      'المتحف المصري الكبير',
+      'متحف الحضارة المصرية القديمة قرب أهرامات الجيزة، ويضم قاعات توت عنخ آمون ومتحف مراكب خوفو.',
+    ],
   }),
   place({
     id: 'saqqara',

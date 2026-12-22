@@ -1,5 +1,5 @@
 import type { ItineraryStop, Tour, TourText } from '../types';
-import { DRAFT, NOTE_AR, NOTE_EN } from './shared';
+import { DRAFT } from './shared';
 
 type Stop = readonly [time: string, minutes: number, kind: NonNullable<ItineraryStop['kind']>, attractionId: string];
 
@@ -18,19 +18,17 @@ const itinerary = (stops: readonly Stop[], words: readonly (readonly [name: stri
   });
 
 const COMMON_EN = {
-  summary: NOTE_EN,
   included: ['Private guide', 'Private air-conditioned car', 'Hotel pickup and drop-off'],
   excluded: ['Anything not listed as included'],
   pickup: 'Any hotel in Cairo or Giza.',
   faq: [],
-} satisfies Partial<TourText>;
+} satisfies Omit<TourText, 'slug' | 'title' | 'summary' | 'highlights' | 'itinerary'>;
 const COMMON_AR = {
-  summary: NOTE_AR,
   included: ['مرشد خاص', 'سيارة خاصة مكيفة', 'الاستقبال والتوصيل من وإلى الفندق'],
   excluded: ['كل ما لم يُذكر ضمن المشمول'],
   pickup: 'أي فندق في القاهرة أو الجيزة.',
   faq: [],
-} satisfies Partial<TourText>;
+} satisfies Omit<TourText, 'slug' | 'title' | 'summary' | 'highlights' | 'itinerary'>;
 
 const PICKUP_EN = ['Hotel pickup', 'Your guide meets you in the hotel lobby.'] as const;
 const PICKUP_AR = ['الاستقبال من الفندق', 'يلتقي بك المرشد في بهو الفندق.'] as const;
@@ -88,6 +86,8 @@ export const tours: readonly Tour[] = [
       en: {
         ...COMMON_EN,
         slug: 'giza-pyramids-grand-egyptian-museum-private-tour',
+        summary:
+          'A full day on the Giza plateau with your own guide and car: the three pyramids, the Sphinx, and then the Grand Egyptian Museum, where what you saw outside starts to make sense.',
         title: 'Giza Pyramids and Grand Egyptian Museum private tour',
         highlights: [
           'The three pyramids and the Sphinx with a private guide',
@@ -105,6 +105,8 @@ export const tours: readonly Tour[] = [
       ar: {
         ...COMMON_AR,
         slug: 'جولة-خاصة-الأهرامات-والمتحف-المصري-الكبير',
+        summary:
+          'يوم كامل في هضبة الجيزة مع مرشدك وسيارتك الخاصة: الأهرامات الثلاثة وأبو الهول، ثم المتحف المصري الكبير حيث يكتمل فهم ما رأيته في الخارج.',
         title: 'جولة خاصة: أهرامات الجيزة والمتحف المصري الكبير',
         highlights: ['الأهرامات الثلاثة وأبو الهول مع مرشد خاص', 'المتحف المصري الكبير في اليوم نفسه'],
         itinerary: itinerary(PYRAMIDS_GEM, [
@@ -130,6 +132,8 @@ export const tours: readonly Tour[] = [
       en: {
         ...COMMON_EN,
         slug: 'saqqara-memphis-dahshur-private-tour',
+        summary:
+          'The pyramids before the pyramids. A day south of Giza with your own guide, following the shape of the pyramid from the Step Pyramid at Saqqara to the Bent and Red pyramids at Dahshur, with a stop at Memphis.',
         title: 'Saqqara, Memphis and Dahshur private tour',
         highlights: ['The pyramid fields south of Giza in one day', 'Quieter sites with a private guide'],
         itinerary: itinerary(PYRAMID_FIELDS, [
@@ -144,6 +148,8 @@ export const tours: readonly Tour[] = [
       ar: {
         ...COMMON_AR,
         slug: 'جولة-خاصة-سقارة-وممفيس-ودهشور',
+        summary:
+          'الأهرامات التي سبقت أهرامات الجيزة. يوم جنوب الجيزة مع مرشدك الخاص، تتتبع فيه شكل الهرم من الهرم المدرج في سقارة إلى الهرم المنحني والهرم الأحمر في دهشور، مع توقف في ممفيس.',
         title: 'جولة خاصة: سقارة وممفيس ودهشور',
         highlights: ['حقول الأهرامات جنوب الجيزة في يوم واحد', 'مواقع أهدأ مع مرشد خاص'],
         itinerary: itinerary(PYRAMID_FIELDS, [
@@ -177,6 +183,8 @@ export const tours: readonly Tour[] = [
       en: {
         ...COMMON_EN,
         slug: 'islamic-and-coptic-cairo-private-tour',
+        summary:
+          'The old city in one day with your own guide: the church, synagogue and museum of Old Cairo in the morning, then the Citadel, the great mosques and the lanes of Khan el-Khalili.',
         title: 'Islamic and Coptic Cairo private tour',
         highlights: ['Old Cairo’s church, synagogue and museum', 'The Citadel, the great mosques and Khan el-Khalili'],
         itinerary: itinerary(OLD_CITY, [
@@ -195,6 +203,8 @@ export const tours: readonly Tour[] = [
       ar: {
         ...COMMON_AR,
         slug: 'جولة-خاصة-القاهرة-الإسلامية-والقبطية',
+        summary:
+          'المدينة القديمة في يوم واحد مع مرشدك الخاص: كنيسة مصر القديمة ومعبدها ومتحفها صباحًا، ثم القلعة والمساجد الكبرى وأزقة خان الخليلي.',
         title: 'جولة خاصة: القاهرة الإسلامية والقبطية',
         highlights: ['كنيسة مصر القديمة ومعبدها ومتحفها', 'القلعة والمساجد الكبرى وخان الخليلي'],
         itinerary: itinerary(OLD_CITY, [
@@ -224,6 +234,8 @@ export const tours: readonly Tour[] = [
       en: {
         ...COMMON_EN,
         slug: 'egyptian-museum-and-civilization-museum-private-tour',
+        summary:
+          'Two museums with a guide who tells you what you are looking at and why it matters: the Egyptian Museum in Tahrir in the morning, the National Museum of Egyptian Civilization after lunch.',
         title: 'Egyptian Museum and Museum of Egyptian Civilization private tour',
         highlights: ['Two museums with a guide who explains what you are looking at', 'A day mostly indoors'],
         itinerary: itinerary(MUSEUMS, [
@@ -237,6 +249,8 @@ export const tours: readonly Tour[] = [
       ar: {
         ...COMMON_AR,
         slug: 'جولة-خاصة-المتحف-المصري-ومتحف-الحضارة',
+        summary:
+          'متحفان مع مرشد يشرح لك ما تراه ولماذا يهم: المتحف المصري بالتحرير صباحًا، والمتحف القومي للحضارة المصرية بعد الغداء.',
         title: 'جولة خاصة: المتحف المصري ومتحف الحضارة',
         highlights: ['متحفان مع مرشد يشرح لك ما تراه', 'يوم أغلبه في أماكن مغلقة'],
         itinerary: itinerary(MUSEUMS, [
@@ -261,6 +275,8 @@ export const tours: readonly Tour[] = [
       en: {
         ...COMMON_EN,
         slug: 'alexandria-day-tour-from-cairo',
+        summary:
+          'A long day out of Cairo and back, with your own guide and car: the drive to the Mediterranean, the city of Alexandria, and your hotel again in the evening.',
         title: 'Alexandria day tour from Cairo',
         highlights: ['Private guide and car', 'Full day'],
         itinerary: [
@@ -272,6 +288,8 @@ export const tours: readonly Tour[] = [
       ar: {
         ...COMMON_AR,
         slug: 'رحلة-الإسكندرية-من-القاهرة',
+        summary:
+          'يوم طويل خارج القاهرة والعودة إليها، مع مرشدك وسيارتك الخاصة: الطريق إلى البحر المتوسط، ثم مدينة الإسكندرية، والعودة إلى فندقك مساءً.',
         title: 'رحلة يوم واحد إلى الإسكندرية من القاهرة',
         highlights: ['مرشد وسيارة خاصة', 'يوم كامل'],
         itinerary: [
