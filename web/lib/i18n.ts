@@ -107,6 +107,10 @@ const en = {
   bookDate: 'Date',
   bookArrival: 'Arrival date',
   privacy: 'Privacy',
+  readHistory: 'Read about this place',
+  readBefore: 'Read before you go',
+  placesMentioned: 'Places in this article',
+  moreReading: 'More to read',
   bookPeople: 'People',
   bookSend: 'Check this date on WhatsApp',
 };
@@ -218,6 +222,10 @@ const ar: Dictionary = {
   bookDate: 'التاريخ',
   bookArrival: 'تاريخ الوصول',
   privacy: 'الخصوصية',
+  readHistory: 'اقرأ عن هذا المكان',
+  readBefore: 'اقرأ قبل الرحلة',
+  placesMentioned: 'الأماكن المذكورة في المقال',
+  moreReading: 'اقرأ أيضًا',
   bookPeople: 'عدد الأفراد',
   bookSend: 'اسأل عن هذا التاريخ عبر واتساب',
 };

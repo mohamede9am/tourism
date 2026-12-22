@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { SECTIONS, absoluteUrl, pathFor, tourGraph } from '@siyaha/seo-core';
 import { BulletList, Faq, PriceLine, TourCard } from '@/components/blocks';
 import { PageShell } from '@/components/page-shell';
+import { RelatedArticles } from '@/components/related-articles';
 import { JsonLd } from '@/components/seo';
 import { StickyCta } from '@/components/sticky-cta';
 import { BookingBox } from '@/components/tour/booking-box';
@@ -114,6 +115,8 @@ export default async function TourPage({ params }: Props) {
               </ul>
             </section>
           )}
+
+          <RelatedArticles section={section} attractionIds={tour.attractionIds} title={t.readBefore} />
 
           <Faq section={section} items={tour.text.faq} />
         </article>

@@ -30,6 +30,7 @@ const guides: readonly Article[] = [
     id: 'gem-what-to-see',
     kind: 'guide',
     topicIds: ['museums-guide'],
+    attractionIds: ['gem'],
     primaryTourId: 'pyramids-gem',
     author: 'Siyaha editorial team',
     publishedAt: DRAFT,

@@ -166,6 +166,8 @@ export interface Article {
   readonly kind: 'guide' | 'history';
   /** Topics this article is filed under. */
   readonly topicIds: readonly string[];
+  /** The places this article is about. They link the article to their pages, and their pages to it. */
+  readonly attractionIds: readonly string[];
   /** The tour this article sells. Required: an article without one is not published. */
   readonly primaryTourId: string;
   readonly author: string;

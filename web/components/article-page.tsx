@@ -1,7 +1,14 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { SECTIONS, absoluteUrl, article as articleJsonLd, pathFor, type Route } from '@siyaha/seo-core';
-import { decodeSlug, findArticle, listArticles, tourById, translationsOf } from '@/lib/content/repository';
+import {
+  attractionsById,
+  decodeSlug,
+  findArticle,
+  listArticles,
+  tourById,
+  translationsOf,
+} from '@/lib/content/repository';
 import type { Article } from '@/lib/content/types';
 import { dictionary } from '@/lib/i18n';
 import { requireSection } from '@/lib/params';
@@ -9,7 +16,9 @@ import { pageMetadata } from '@/lib/seo';
 import { enabledSections, organizationId, siteUrl } from '@/lib/site';
 import { Faq, TourCta } from './blocks';
 import { InfographicFigure } from './infographics';
+import { PlaceMap } from './map/place-map';
 import { PageShell } from './page-shell';
+import { RelatedArticles } from './related-articles';
 import { JsonLd } from './seo';
 
 type Kind = Article['kind'];
@@ -50,6 +59,7 @@ export async function ArticlePage({ kind, params }: { kind: Kind; params: Articl
   const { section, item, path, translations } = await load(kind, params);
   const t = dictionary(section);
   const tour = tourById(section, item.primaryTourId);
+  const places = attractionsById(section, item.attractionIds);
   const formatDate = new Intl.DateTimeFormat(SECTIONS[section].language, { dateStyle: 'long' });
 
   return (
@@ -103,6 +113,20 @@ export async function ArticlePage({ kind, params }: { kind: Kind; params: Articl
             </ul>
           </section>
         )}
+
+        {places.length > 0 && (
+          <section className="mt-10">
+            <h2 className="mb-4 text-2xl font-semibold">{t.placesMentioned}</h2>
+            <PlaceMap section={section} places={places} label={t.placesMentioned} />
+          </section>
+        )}
+
+        <RelatedArticles
+          section={section}
+          attractionIds={item.attractionIds}
+          title={t.moreReading}
+          exceptId={item.id}
+        />
 
         <Faq section={section} items={item.text.faq} />
         {tour && <TourCta section={section} tour={tour} fromPath={path} />}

@@ -5,6 +5,7 @@ import { SECTIONS, absoluteUrl, pathFor, touristAttraction } from '@siyaha/seo-c
 import { Faq, TourCard, TourCta } from '@/components/blocks';
 import { PlaceMap } from '@/components/map/place-map';
 import { PageShell } from '@/components/page-shell';
+import { RelatedArticles } from '@/components/related-articles';
 import { JsonLd } from '@/components/seo';
 import { decodeSlug, findAttraction, listAttractions, listTours, translationsOf } from '@/lib/content/repository';
 import { nearest } from '@/lib/geo';
@@ -88,6 +89,8 @@ export default async function AttractionPage({ params }: Props) {
         ))}
 
         <Faq section={section} items={attraction.text.faq} />
+
+        <RelatedArticles section={section} attractionIds={[attraction.id]} title={t.readHistory} />
 
         <section className="mt-10">
           <h2 className="mb-4 text-2xl font-semibold">{t.whereItIs}</h2>

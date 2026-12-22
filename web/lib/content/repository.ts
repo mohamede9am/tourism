@@ -113,6 +113,16 @@ export const findArticle = (section: SectionCode, kind: Article['kind'], slug: s
   return match && match.kind === kind ? match : null;
 };
 
+/** Articles of either kind about any of these places, history first. One article appears once. */
+export const articlesAbout = (section: SectionCode, attractionIds: readonly string[]) =>
+  inSection(articles, section)
+    .filter((item) => item.attractionIds.some((id) => attractionIds.includes(id)))
+    .sort((a, b) => Number(b.kind === 'history') - Number(a.kind === 'history'));
+
+/** These places, in the order given, leaving out any not written in this section. */
+export const attractionsById = (section: SectionCode, ids: readonly string[]) =>
+  ids.flatMap((id) => attractionById(section, id) ?? []);
+
 /** Topics of one kind that have at least one article in this section. */
 export const listTopics = (section: SectionCode, kind: Article['kind']) => {
   const used = new Set(listArticles(section, kind).flatMap((item) => item.topicIds));
