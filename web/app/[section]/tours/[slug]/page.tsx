@@ -5,6 +5,7 @@ import { SECTIONS, absoluteUrl, pathFor, tourGraph } from '@siyaha/seo-core';
 import { BulletList, Faq, PriceLine, TourCard } from '@/components/blocks';
 import { PageShell } from '@/components/page-shell';
 import { ItineraryLinks } from '@/components/itinerary/links';
+import { ThemeLinks } from '@/components/map/theme-links';
 import { RelatedArticles } from '@/components/related-articles';
 import { JsonLd } from '@/components/seo';
 import { StickyCta } from '@/components/sticky-cta';
@@ -114,6 +115,7 @@ export default async function TourPage({ params }: Props) {
                   </li>
                 ))}
               </ul>
+              <ThemeLinks section={section} themeIds={visited.flatMap((item) => item.themeIds)} />
             </section>
           )}
 
