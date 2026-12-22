@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { listItineraries, tourById } from '../lib/content/repository';
+import { allContent, listItineraries, tourById } from '../lib/content/repository';
+import type { SourceLink } from '../lib/content/types';
 import { contentRows } from '../lib/dashboard/content-rows';
 import { llmsGroups } from '../lib/llms';
 import { SITEMAP_NAMES, sitemapPages } from '../lib/sitemap-data';
@@ -75,5 +76,17 @@ describe('dashboard content list', () => {
   it('counts sources for articles only, and no article is without one', () => {
     expect(rows.filter((row) => row.kind === 'itinerary').every((row) => row.sources === null)).toBe(true);
     expect(rows.filter((row) => row.kind !== 'itinerary').every((row) => (row.sources ?? 0) > 0)).toBe(true);
+  });
+});
+
+describe('source labels', () => {
+  it('every source shown on an Arabic page has an Arabic label', () => {
+    const content = allContent();
+    const sources: SourceLink[] = [
+      ...content.articles.flatMap((item) => item.t.ar?.sources ?? []),
+      ...content.attractions.flatMap((item) => item.sources.ar ?? []),
+    ];
+    const missing = [...new Set(sources.filter((source) => !source.labelAr).map((source) => source.label))];
+    expect(missing).toEqual([]);
   });
 });

@@ -6,41 +6,49 @@ import type { SourceLink } from '../../types';
  */
 export const DISCOVER: SourceLink = {
   label: 'Discover Magazine: Everything Worth Knowing About the Giza Pyramids (heights, base areas, family)',
+  labelAr: 'مجلة ديسكفر: كل ما يستحق المعرفة عن أهرامات الجيزة (الارتفاعات، مساحات القواعد، الأسرة)',
   url: 'https://www.discovermagazine.com/the-sciences/giza-pyramids',
 };
 
 export const NATGEO_GIZA: SourceLink = {
   label: 'National Geographic: Standing Tall, Egypt’s Great Pyramids (Khafre on higher ground)',
+  labelAr: 'ناشيونال جيوغرافيك: أهرامات مصر الكبرى (هرم خفرع على أرض أعلى)',
   url: 'https://www.nationalgeographic.com/history/history-magazine/article/egypt-great-pyramids-giza-plateau',
 };
 
 export const LIVE_SCIENCE: SourceLink = {
   label: 'Live Science: Pyramids of Giza and the Sphinx (reign dates after the Metropolitan Museum of Art)',
+  labelAr: 'لايف ساينس: أهرامات الجيزة وأبو الهول (تواريخ الحكم نقلًا عن متحف المتروبوليتان)',
   url: 'https://www.livescience.com/22621-pyramids-giza-sphinx.html',
 };
 
 export const CALVERT: SourceLink = {
   label: 'Dr Amy Calvert: The Great Pyramids of Giza (precision of Khufu’s base, casing on Khafre)',
+  labelAr: 'د. إيمي كالفرت: أهرامات الجيزة الكبرى (دقة قاعدة هرم خوفو، وكسوة هرم خفرع)',
   url: 'https://brewminate.com/the-pyramids-of-khufu-khafre-menkaure-and-the-great-sphinx-at-giza/',
 };
 
 export const NOVA: SourceLink = {
   label: 'PBS NOVA: How Was the Great Pyramid Built? (stone sources, copper, ramps and sledges)',
+  labelAr: 'PBS NOVA: كيف بُني الهرم الأكبر؟ (مصادر الحجر، النحاس، المنحدرات والزلاجات)',
   url: 'https://www.pbs.org/wgbh/nova/article/how-was-the-great-pyramid-built',
 };
 
 export const SMITHSONIAN: SourceLink = {
   label: 'Smithsonian Magazine: The World’s Oldest Papyrus and What It Can Tell Us About the Great Pyramids',
+  labelAr: 'مجلة سميثسونيان: أقدم بردية في العالم وما تخبرنا به عن الأهرامات الكبرى',
   url: 'https://www.smithsonianmag.com/history/ancient-egypt-shipping-mining-farming-economy-pyramids-180956619/',
 };
 
 export const NATGEO_SCROLLS: SourceLink = {
   label: 'National Geographic: This ancient diary reveals how Egyptians built the Great Pyramid',
+  labelAr: 'ناشيونال جيوغرافيك: يوميات قديمة تكشف كيف بنى المصريون الهرم الأكبر',
   url: 'https://www.nationalgeographic.com/premium/article/red-sea-scrolls-pyramids-egypt',
 };
 
 export const HARVARD: SourceLink = {
   label: 'Harvard Magazine: Who Built the Pyramids? (Mark Lehner and the workers’ city)',
+  labelAr: 'مجلة هارفارد: من بنى الأهرامات؟ (مارك لينر ومدينة العمال)',
   url: 'https://www.harvardmagazine.com/2003/07/who-built-the-pyramids.html',
 };
 
@@ -52,41 +60,49 @@ export const UNESCO_CAIRO: SourceLink = {
 
 export const LS_STEP: SourceLink = {
   label: 'Live Science: Step Pyramid of Djoser, Egypt’s first pyramid',
+  labelAr: 'لايف ساينس: هرم زوسر المدرج، أول هرم في مصر',
   url: 'https://www.livescience.com/23050-step-pyramid-djoser.html',
 };
 
 export const LS_AGE: SourceLink = {
   label: 'Live Science: How old are the Egyptian pyramids? (Imhotep, Sneferu and the first true pyramids)',
+  labelAr: 'لايف ساينس: كم عمر الأهرامات المصرية؟ (إيمحتب، سنفرو، وأول الأهرامات الكاملة)',
   url: 'https://www.livescience.com/archaeology/ancient-egyptians/how-old-are-the-egyptian-pyramids',
 };
 
 export const WHE_DJOSER: SourceLink = {
   label: 'World History Encyclopedia: The Step Pyramid of Djoser at Saqqara (stacked mastabas)',
+  labelAr: 'موسوعة تاريخ العالم: هرم زوسر المدرج في سقارة (مصاطب بعضها فوق بعض)',
   url: 'https://www.worldhistory.org/article/862/the-step-pyramid-of-djoser/',
 };
 
 export const NATGEO_EDU: SourceLink = {
   label: 'National Geographic Education: Pyramids (the Red Pyramid as the first planned true pyramid)',
+  labelAr: 'ناشيونال جيوغرافيك التعليمية: الأهرامات (الهرم الأحمر أول هرم كامل مخطط له)',
   url: 'https://education.nationalgeographic.org/resource/pyramids/',
 };
 
 export const LS_GIZA: SourceLink = {
   label: 'Live Science: Pyramids of Giza and the Sphinx (reign dates after the Metropolitan Museum of Art)',
+  labelAr: 'لايف ساينس: أهرامات الجيزة وأبو الهول (تواريخ الحكم نقلًا عن متحف المتروبوليتان)',
   url: 'https://www.livescience.com/22621-pyramids-giza-sphinx.html',
 };
 
 export const MEMPHIS_EDU: SourceLink = {
   label: 'University of Memphis, Institute of Egyptian Art and Archaeology: Great Sphinx of Khafra',
+  labelAr: 'جامعة ممفيس، معهد الفن والآثار المصرية: أبو الهول، تمثال خفرع',
   url: 'https://www.memphis.edu/egypt/resources/colortour/giza4.php',
 };
 
 export const NATGEO_SPHINX: SourceLink = {
   label: 'National Geographic: the Great Sphinx of Giza (carved from the bedrock, finished with blocks)',
+  labelAr: 'ناشيونال جيوغرافيك: أبو الهول في الجيزة (منحوت من الصخر ومكمَّل بكتل حجرية)',
   url: 'https://www.nationalgeographic.com/premium/article/great-sphinx-giza-pyramids-pharaoh-ancient-egypt',
 };
 
 export const EBSCO_SPHINX: SourceLink = {
   label: 'EBSCO Research Starters: Great Sphinx of Giza (attribution to Khafre, the name Hor-em-akhet)',
+  labelAr: 'EBSCO Research Starters: أبو الهول في الجيزة (نسبته إلى خفرع، واسم حور إم آخت)',
   url: 'https://www.ebsco.com/research-starters/anthropology/great-sphinx-giza',
 };
 
@@ -98,36 +114,43 @@ export const CAIRO_GOV_CITADEL: SourceLink = {
 
 export const CAIRO_GOV_CITADEL_VISIT: SourceLink = {
   label: 'Cairo Governorate official portal: Salah El-Din’s Citadel, its mosque and museums',
+  labelAr: 'بوابة محافظة القاهرة: قلعة صلاح الدين ومسجدها ومتاحفها',
   url: 'https://www.cairo.gov.eg/en/tourism/tourism-destinations/cultural/saladin-citadel/',
 };
 
 export const ARCHNET_CITADEL: SourceLink = {
   label: 'Archnet: Qal‘a (Cairo), the Citadel and its mosques',
+  labelAr: 'Archnet: قلعة القاهرة ومساجدها',
   url: 'https://archnet.org/sites/218',
 };
 
 export const PAST_KV62: SourceLink = {
   label: 'Ancient Egypt magazine (The Past): the discovery and clearance of KV62, the tomb of Tutankhamun',
+  labelAr: 'مجلة Ancient Egypt (The Past): اكتشاف مقبرة توت عنخ آمون KV62 وإخلاؤها',
   url: 'https://the-past.com/ancient-egypt/134/the-picture-desk/milestones-in-egyptology-the-discovery-and-clearance-of-kv62-the-tomb-of-tutankhamun/',
 };
 
 export const NATGEO_TUT: SourceLink = {
   label: 'National Geographic: 10 things to know about the discovery of King Tut’s tomb',
+  labelAr: 'ناشيونال جيوغرافيك: 10 أشياء عن اكتشاف مقبرة الملك توت',
   url: 'https://www.nationalgeographic.com/history/article/10-things-to-know-about-the-discovery-of-king-tuts-tomb',
 };
 
 export const NATGEO_KIDS_TUT: SourceLink = {
   label: 'National Geographic Kids: The discovery of King Tut’s tomb (reign, 26 November 1922)',
+  labelAr: 'ناشيونال جيوغرافيك للأطفال: اكتشاف مقبرة الملك توت (فترة الحكم، 26 نوفمبر 1922)',
   url: 'https://kids.nationalgeographic.com/history/article/the-discovery-of-king-tuts-tomb',
 };
 
 export const PAST_GEM: SourceLink = {
   label: 'Ancient Egypt magazine (The Past): The Grand Egyptian Museum (Tutankhamun Galleries, the gold mask)',
+  labelAr: 'مجلة Ancient Egypt (The Past): المتحف المصري الكبير (قاعات توت عنخ آمون، القناع الذهبي)',
   url: 'https://the-past.com/feature/the-grand-egyptian-museum/',
 };
 
 export const LP_GEM: SourceLink = {
   label: 'Lonely Planet: Grand Egyptian Museum (objects in the Tutankhamun Galleries, full opening)',
+  labelAr: 'لونلي بلانيت: المتحف المصري الكبير (قطع قاعات توت عنخ آمون، الافتتاح الكامل)',
   url: 'https://www.lonelyplanet.com/points-of-interest/grand-egyptian-museum/1664029',
 };
 

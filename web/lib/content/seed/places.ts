@@ -178,32 +178,44 @@ export const mapThemes: readonly MapTheme[] = [
 const MEMPHIS: readonly SourceLink[] = [
   {
     label: 'UNESCO World Heritage Centre: Memphis and its Necropolis – the Pyramid Fields from Giza to Dahshur',
+    labelAr: 'مركز التراث العالمي باليونسكو: ممفيس ومقبرتها، حقول الأهرامات من الجيزة إلى دهشور',
     url: 'https://whc.unesco.org/en/list/86',
   },
 ];
 const HISTORIC_CAIRO: readonly SourceLink[] = [
-  { label: 'UNESCO World Heritage Centre: Historic Cairo', url: 'https://whc.unesco.org/en/list/89' },
+  {
+    label: 'UNESCO World Heritage Centre: Historic Cairo',
+    labelAr: 'مركز التراث العالمي باليونسكو: القاهرة التاريخية',
+    url: 'https://whc.unesco.org/en/list/89',
+  },
 ];
 const CAIRO_MUSEUMS: readonly SourceLink[] = [
   {
     label: 'Cairo Governorate official portal: Museums',
+    labelAr: 'بوابة محافظة القاهرة: المتاحف',
     url: 'https://cairo.gov.eg/en/tourism/tourism-destinations/cultural/museums/',
   },
 ];
 const CAIRO_RELIGIOUS_COMPLEX: readonly SourceLink[] = [
   {
     label: 'Cairo Governorate official portal: Religions Complex',
+    labelAr: 'بوابة محافظة القاهرة: مجمع الأديان',
     url: 'https://www.cairo.gov.eg/en/tourism/tourism-destinations/cultural/religious-complex/',
   },
 ];
 const HANGING_CHURCH: readonly SourceLink[] = [
   {
     label: 'Ministry of Tourism and Antiquities: The Hanging Church',
+    labelAr: 'وزارة السياحة والآثار: الكنيسة المعلقة',
     url: 'https://egymonuments.gov.eg/en/monuments/the-hanging-church',
   },
 ];
 const GEM_OFFICIAL: readonly SourceLink[] = [
-  { label: 'Grand Egyptian Museum: official ticketing website', url: 'https://visit-gem.com/en/home' },
+  {
+    label: 'Grand Egyptian Museum: official ticketing website',
+    labelAr: 'المتحف المصري الكبير: الموقع الرسمي للتذاكر',
+    url: 'https://visit-gem.com/en/home',
+  },
 ];
 
 const HOURS_EN =

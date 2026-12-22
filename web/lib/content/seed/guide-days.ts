@@ -4,9 +4,14 @@ import { DRAFT } from './shared';
 const SOURCES: readonly SourceLink[] = [
   {
     label: 'UNESCO World Heritage Centre: Memphis and its Necropolis – the Pyramid Fields from Giza to Dahshur',
+    labelAr: 'مركز التراث العالمي باليونسكو: ممفيس ومقبرتها، حقول الأهرامات من الجيزة إلى دهشور',
     url: 'https://whc.unesco.org/en/list/86',
   },
-  { label: 'UNESCO World Heritage Centre: Historic Cairo', url: 'https://whc.unesco.org/en/list/89' },
+  {
+    label: 'UNESCO World Heritage Centre: Historic Cairo',
+    labelAr: 'مركز التراث العالمي باليونسكو: القاهرة التاريخية',
+    url: 'https://whc.unesco.org/en/list/89',
+  },
 ];
 
 /** A planning guide. Its day counts are our own suggested plans (seed/itineraries.ts), not measured facts. */

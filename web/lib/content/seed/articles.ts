@@ -7,22 +7,27 @@ import { DRAFT } from './shared';
 const GEM_SOURCES: readonly SourceLink[] = [
   {
     label: 'Grand Egyptian Museum: official ticketing website (what a visit includes)',
+    labelAr: 'المتحف المصري الكبير: الموقع الرسمي للتذاكر (ما تشمله الزيارة)',
     url: 'https://visit-gem.com/en/home',
   },
   {
     label: 'Ancient Egypt magazine (The Past): The Grand Egyptian Museum, the parts of the museum',
+    labelAr: 'مجلة Ancient Egypt (The Past): المتحف المصري الكبير، أقسام المتحف',
     url: 'https://the-past.com/feature/the-grand-egyptian-museum/',
   },
   {
     label: 'Ancient Egypt magazine (The Past): Visiting the Main Galleries (Grand Hall, staircase, lift)',
+    labelAr: 'مجلة Ancient Egypt (The Past): زيارة القاعات الرئيسية (البهو العظيم، الدرج، المصعد)',
     url: 'https://the-past.com/review/travel/the-grand-egyptian-museum-visiting-the-main-galleries/',
   },
   {
     label: 'World Archaeology (The Past): Grand Egyptian Museum (Khufu’s Boats Museum, time needed)',
+    labelAr: 'مجلة World Archaeology (The Past): المتحف المصري الكبير (متحف مراكب خوفو، الوقت اللازم)',
     url: 'https://the-past.com/world-archaeology/135/museum/grand-egyptian-museum/',
   },
   {
     label: 'Wanderlust: The Grand Egyptian Museum is now officially open (the boats found by the Great Pyramid)',
+    labelAr: 'واندرلست: افتتاح المتحف المصري الكبير رسميًا (المراكب المكتشفة بجوار الهرم الأكبر)',
     url: 'https://www.wanderlustmagazine.com/?p=84170',
   },
 ];
