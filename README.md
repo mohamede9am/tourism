@@ -6,9 +6,10 @@ Status on 2026-12-22:
 - Public site: 110 static pages in English and Arabic. Tours with an hour-by-hour itinerary and a route map, packages
   day by day, 16 attractions, themed maps, three sourced history articles, topic pages, a trip planner, and about,
   contact and questions pages. Tour copy, schedules and coordinates are drafts; there are no prices yet.
-- Dashboard (`/dashboard`): overview, calendar, tours, notebook, booking platforms and assistant, in Arabic and English.
+- Dashboard (`/dashboard`): overview, visitor requests, calendar, tours, places, notebook, booking platforms and
+  assistant, in Arabic and English.
 - API: admin modules with tests for the notebook, booking-platform listings, bookings with a calendar, the tour
-  catalogue and the assistant's knowledge layer. Tests run against in-memory storage; the MongoDB storage classes are
+  and places catalogue, visitor requests and the assistant's knowledge layer. Tests run against in-memory storage; the MongoDB storage classes are
   written and have not been run against a real database yet.
 - Tours edited in the dashboard reach the site through `pnpm sync:catalog` followed by a build.
 - Not built: admin accounts (the API is guarded by one token for now), payments, the Hena link.

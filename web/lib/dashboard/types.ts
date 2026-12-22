@@ -158,3 +158,26 @@ export interface CatalogPlace {
   readonly sources: readonly { label: string; url: string }[];
   readonly texts: Readonly<Partial<Record<string, PlaceText>>>;
 }
+
+export const LEAD_STATUSES = ['new', 'answered', 'booked', 'lost'] as const;
+export type LeadStatus = (typeof LEAD_STATUSES)[number];
+
+/** A visitor's request, recorded before WhatsApp opened. It holds no name and no phone number. */
+export interface Lead {
+  readonly id: string;
+  readonly code: string;
+  readonly kind: 'tour' | 'package' | 'plan';
+  readonly section: string;
+  readonly subject?: string;
+  readonly pageRef: string;
+  readonly date?: string;
+  readonly days?: number;
+  readonly adults: number;
+  readonly children: number;
+  readonly interests: readonly string[];
+  readonly guideLanguage?: string;
+  readonly notes: string;
+  readonly status: LeadStatus;
+  readonly staffNote: string;
+  readonly createdAt: string;
+}

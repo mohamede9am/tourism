@@ -122,6 +122,8 @@ export default async function TourPage({ params }: Props) {
           <PriceLine section={section} priceMinor={price} />
           <BookingBox
             subject={tour.text.title}
+            kind="tour"
+            section={section}
             whatsappNumber={whatsappNumber()}
             reference={pageReference(path)}
             copy={{

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
+import { newLeadCode, sendLead, wholeNumber } from '@/lib/lead';
 
 export interface BookingBoxCopy {
   readonly date: string;
@@ -13,6 +14,8 @@ export interface BookingBoxCopy {
 interface BookingBoxProps {
   readonly copy: BookingBoxCopy;
   readonly subject: string;
+  readonly kind: 'tour' | 'package';
+  readonly section: string;
   /** Digits only. Empty until a number is configured. */
   readonly whatsappNumber: string;
   readonly reference: string;
@@ -24,19 +27,29 @@ const FIELD = 'mt-1 w-full rounded-md border border-line bg-paper px-3 py-2.5';
  * Date and group size, sent as the visitor's first WhatsApp message. A client component because it reads the form.
  * It quotes no price: the price is confirmed in the chat until real prices are loaded.
  */
-export function BookingBox({ copy, subject, whatsappNumber, reference }: BookingBoxProps) {
+export function BookingBox({ copy, subject, kind, section, whatsappNumber, reference }: BookingBoxProps) {
   const [blocked, setBlocked] = useState(false);
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!whatsappNumber) return setBlocked(true);
     const form = new FormData(event.currentTarget);
     const date = String(form.get('date') ?? '');
+    const code = newLeadCode();
     const lines = [
       `${copy.hello} ${subject}`,
       date ? `${copy.date}: ${date}` : '',
       `${copy.people}: ${String(form.get('people') ?? '')}`,
-      `Ref: ${reference}`,
+      `Ref: ${reference} ${code}`,
     ];
+    sendLead({
+      code,
+      kind,
+      section,
+      subject,
+      pageRef: reference,
+      adults: wholeNumber(form.get('people')) ?? 1,
+      ...(date ? { date } : {}),
+    });
     const text = encodeURIComponent(lines.filter(Boolean).join('\n'));
     window.open(`https://wa.me/${whatsappNumber}?text=${text}`, '_blank', 'noopener');
   };

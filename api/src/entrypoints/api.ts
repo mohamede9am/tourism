@@ -6,6 +6,7 @@ import { MongoBookingsRepository } from '../modules/bookings/bookings.mongo';
 import { MongoAttractionsRepository } from '../modules/catalog/attractions.mongo';
 import { MongoToursRepository } from '../modules/catalog/catalog.mongo';
 import { MongoListingsRepository } from '../modules/integrations/integrations.mongo';
+import { MongoLeadsRepository } from '../modules/leads/leads.mongo';
 import { MongoNotesRepository } from '../modules/notes/notes.mongo';
 
 const env = loadEnv();
@@ -22,6 +23,7 @@ const app = buildApp({
   bookings: new MongoBookingsRepository(),
   tours: new MongoToursRepository(),
   attractions: new MongoAttractionsRepository(),
+  leads: new MongoLeadsRepository(),
   assistantModel: null,
 });
 

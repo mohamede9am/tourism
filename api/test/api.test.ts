@@ -6,7 +6,9 @@ import { loadEnv } from '../src/infra/env';
 import { MemoryBookingsRepository } from '../src/modules/bookings';
 import { MemoryAttractionsRepository, MemoryToursRepository } from '../src/modules/catalog';
 import { MemoryListingsRepository } from '../src/modules/integrations';
+import { MemoryLeadsRepository } from '../src/modules/leads';
 import { MemoryNotesRepository } from '../src/modules/notes';
+import { rateLimit } from '../src/infra/rate-limit';
 
 const TOKEN = 'test-token-that-is-long-enough-000000';
 const auth = { Authorization: `Bearer ${TOKEN}` };
@@ -20,6 +22,7 @@ const deps = (overrides: Partial<AppDeps> = {}): AppDeps => ({
   bookings: new MemoryBookingsRepository(),
   tours: new MemoryToursRepository(),
   attractions: new MemoryAttractionsRepository(),
+  leads: new MemoryLeadsRepository(),
   assistantModel: null,
   ...overrides,
 });
@@ -355,5 +358,69 @@ describe('places', () => {
     await post(place).expect(201);
     expect((await post(place).expect(409)).body.error.code).toBe('ref_taken');
     expect((await post({ ...place, ref: 'other' }).expect(409)).body.error.code).toBe('slug_taken');
+  });
+});
+
+describe('visitor requests', () => {
+  const lead = {
+    code: 'L-AB12CD',
+    kind: 'tour',
+    section: 'en',
+    subject: 'Giza Pyramids private tour',
+    pageRef: 'P-0ABC123',
+    date: '2027-02-10',
+    adults: 2,
+  };
+  const send = (body: object) => request(app).post('/api/public/leads').send(body);
+
+  it('records a request without a token, answers with the code only, and records a repeat once', async () => {
+    const first = await send(lead).expect(201);
+    expect(first.body).toEqual({ code: 'L-AB12CD' });
+    await send(lead).expect(201);
+    const listed = await request(app).get('/api/admin/leads').set(auth).expect(200);
+    expect(listed.body.total).toBe(1);
+    expect(listed.body.counts).toMatchObject({ new: 1, booked: 0 });
+    expect(listed.body.items[0]).toMatchObject({ status: 'new', children: 0, subject: lead.subject });
+  });
+
+  it('lets the team mark a request and filter by status, and keeps the list closed to visitors', async () => {
+    await send(lead).expect(201);
+    await request(app).get('/api/public/leads').expect(404);
+    await request(app).get('/api/admin/leads').expect(401);
+    const listed = await request(app).get('/api/admin/leads').set(auth).expect(200);
+    const id = listed.body.items[0].id as string;
+    const marked = await request(app)
+      .patch(`/api/admin/leads/${id}`)
+      .set(auth)
+      .send({ status: 'booked', staffNote: 'Confirmed on WhatsApp' })
+      .expect(200);
+    expect(marked.body).toMatchObject({ status: 'booked', staffNote: 'Confirmed on WhatsApp' });
+    const fresh = await request(app).get('/api/admin/leads?status=new').set(auth).expect(200);
+    expect(fresh.body.total).toBe(0);
+  });
+
+  it('refuses malformed requests', async () => {
+    await send({ ...lead, code: 'nope' }).expect(400);
+    await send({ ...lead, adults: 0 }).expect(400);
+    await send({ ...lead, date: '10/02/2027' }).expect(400);
+    await send({ ...lead, notes: 'x'.repeat(1001) }).expect(400);
+  });
+});
+
+describe('rate limit', () => {
+  it('lets the allowed number through, then answers 429 until the window passes', () => {
+    let time = 0;
+    const limiter = rateLimit({ windowMs: 1000, max: 2, now: () => time });
+    const outcomes: (number | undefined)[] = [];
+    const hit = () =>
+      limiter({ ip: '203.0.113.7' } as never, { set: () => undefined } as never, (error?: unknown) =>
+        outcomes.push((error as { status?: number } | undefined)?.status),
+      );
+    hit();
+    hit();
+    hit();
+    time = 1001;
+    hit();
+    expect(outcomes).toEqual([undefined, undefined, 429, undefined]);
   });
 });

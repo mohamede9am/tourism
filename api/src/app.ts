@@ -2,6 +2,7 @@ import express, { Router, type Express, type RequestHandler } from 'express';
 import helmet from 'helmet';
 import type { Logger } from 'pino';
 import { errorMiddleware, HttpError, requireAdmin } from './infra/http';
+import { rateLimit } from './infra/rate-limit';
 import {
   assistantRouter,
   bookingsKnowledge,
@@ -18,6 +19,7 @@ import {
   type ToursRepository,
 } from './modules/catalog';
 import { integrationsRouter, type ListingsRepository } from './modules/integrations';
+import { leadsRouter, publicLeadsRouter, type LeadsRepository } from './modules/leads';
 import { notesRouter, type NotesRepository } from './modules/notes';
 
 /** Everything the app needs from outside. Tests pass in-memory repositories; the entry point passes Mongo ones. */
@@ -30,8 +32,12 @@ export interface AppDeps {
   readonly bookings: BookingsRepository;
   readonly tours: ToursRepository;
   readonly attractions: AttractionsRepository;
+  readonly leads: LeadsRepository;
   readonly assistantModel: AssistantModel | null;
 }
+
+/** The web server forwards visitors' requests, so this allows a busy hour from one address, not one visitor's. */
+const LEAD_LIMIT = { windowMs: 10 * 60 * 1000, max: 120 };
 
 const cors =
   (origin: string): RequestHandler =>
@@ -52,6 +58,7 @@ const adminRoutes = (deps: AppDeps): Router => {
   router.use('/notes', notesRouter(deps.notes));
   router.use('/integrations', integrationsRouter(deps.listings));
   router.use('/bookings', bookingsRouter(deps.bookings));
+  router.use('/leads', leadsRouter(deps.leads));
   router.use('/catalog/attractions', attractionsRouter(deps.attractions));
   router.use('/catalog', catalogRouter(deps.tours));
   router.use(
@@ -76,6 +83,7 @@ export const buildApp = (deps: AppDeps): Express => {
     res.json({ status: 'ok' });
   });
   app.use('/api/public', publicCatalogRouter(deps.tours));
+  app.use('/api/public/leads', publicLeadsRouter(deps.leads, rateLimit(LEAD_LIMIT)));
   app.use('/api/admin', adminRoutes(deps));
   app.use((_req, _res, next) => next(new HttpError(404, 'not_found', 'No such route')));
   app.use(errorMiddleware(deps.logger));

@@ -32,6 +32,7 @@ export default async function PlanYourTripPage({ params }: { params: SectionPara
           interests={interests}
           languages={GUIDE_LANGUAGES.map((code) => names.of(code) ?? code)}
           whatsappNumber={whatsappNumber()}
+          section={section}
           reference={pageReference(pathFor(section, ROUTE))}
           copy={{
             arrival: t.planArrival,

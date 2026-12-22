@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
+import { newLeadCode, sendLead, wholeNumber, type LeadPayload } from '@/lib/lead';
 
 export interface PlanFormCopy {
   readonly arrival: string;
@@ -22,6 +23,7 @@ interface PlanFormProps {
   /** Digits only. Empty until a number is configured. */
   readonly whatsappNumber: string;
   readonly reference: string;
+  readonly section: string;
 }
 
 const FIELD = 'mt-1 w-full rounded-md border border-line bg-paper px-3 py-2.5';
@@ -45,16 +47,37 @@ const compose = (form: FormData, copy: PlanFormCopy, reference: string): string 
     .join('\n');
 };
 
+/** The same answers as a record for the team, alongside the WhatsApp message. */
+const toLead = (form: FormData, base: Pick<LeadPayload, 'code' | 'section' | 'pageRef'>): LeadPayload => {
+  const text = (name: string) => String(form.get(name) ?? '').trim();
+  const days = wholeNumber(form.get('days'));
+  const children = wholeNumber(form.get('children'));
+  return {
+    ...base,
+    kind: 'plan',
+    adults: wholeNumber(form.get('adults')) ?? 1,
+    interests: form.getAll('interest').map(String),
+    notes: text('notes'),
+    guideLanguage: text('language'),
+    ...(text('arrival') ? { date: text('arrival') } : {}),
+    ...(days === undefined ? {} : { days }),
+    ...(children === undefined ? {} : { children }),
+  };
+};
+
 /**
- * A client component because it reads the form and opens WhatsApp with the answers. Nothing is sent to our servers
- * here; when Hena is connected the same answers go through its API instead.
+ * A client component because it reads the form and opens WhatsApp with the answers. The answers are also
+ * recorded as a request for the team, with no name or phone number; Hena's API takes this over when it is connected.
  */
-export function PlanForm({ copy, interests, languages, whatsappNumber, reference }: PlanFormProps) {
+export function PlanForm({ copy, interests, languages, whatsappNumber, reference, section }: PlanFormProps) {
   const [blocked, setBlocked] = useState(false);
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!whatsappNumber) return setBlocked(true);
-    const text = compose(new FormData(event.currentTarget), copy, reference);
+    const form = new FormData(event.currentTarget);
+    const code = newLeadCode();
+    const text = compose(form, copy, `${reference} ${code}`);
+    sendLead(toLead(form, { code, section, pageRef: reference }));
     window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
   };
 

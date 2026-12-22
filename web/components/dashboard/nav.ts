@@ -1,5 +1,6 @@
 import {
   CalendarDays,
+  Inbox,
   LayoutDashboard,
   Map,
   MapPin,
@@ -19,6 +20,7 @@ export interface NavItem {
 /** The dashboard's sections. A new screen is one line here and its folder under `app/dashboard/(app)`. */
 export const NAV: readonly NavItem[] = [
   { href: '/dashboard', key: 'overview', icon: LayoutDashboard },
+  { href: '/dashboard/leads', key: 'leads', icon: Inbox },
   { href: '/dashboard/calendar', key: 'calendar', icon: CalendarDays },
   { href: '/dashboard/tours', key: 'tours', icon: Map },
   { href: '/dashboard/places', key: 'places', icon: MapPin },
