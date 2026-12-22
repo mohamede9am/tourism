@@ -1,0 +1,338 @@
+import type { Article, SourceLink } from '../types';
+import { DRAFT } from './shared';
+
+/** More history articles, under the same rule as `history.ts`: every figure is covered by a listed source. */
+const AUTHOR = 'Siyaha editorial team';
+
+const LS_STEP: SourceLink = {
+  label: 'Live Science: Step Pyramid of Djoser, Egypt’s first pyramid',
+  url: 'https://www.livescience.com/23050-step-pyramid-djoser.html',
+};
+const LS_AGE: SourceLink = {
+  label: 'Live Science: How old are the Egyptian pyramids? (Imhotep, Sneferu and the first true pyramids)',
+  url: 'https://www.livescience.com/archaeology/ancient-egyptians/how-old-are-the-egyptian-pyramids',
+};
+const WHE_DJOSER: SourceLink = {
+  label: 'World History Encyclopedia: The Step Pyramid of Djoser at Saqqara (stacked mastabas)',
+  url: 'https://www.worldhistory.org/article/862/the-step-pyramid-of-djoser/',
+};
+const NATGEO_EDU: SourceLink = {
+  label: 'National Geographic Education: Pyramids (the Red Pyramid as the first planned true pyramid)',
+  url: 'https://education.nationalgeographic.org/resource/pyramids/',
+};
+const LS_GIZA: SourceLink = {
+  label: 'Live Science: Pyramids of Giza and the Sphinx (reign dates after the Metropolitan Museum of Art)',
+  url: 'https://www.livescience.com/22621-pyramids-giza-sphinx.html',
+};
+const MEMPHIS_EDU: SourceLink = {
+  label: 'University of Memphis, Institute of Egyptian Art and Archaeology: Great Sphinx of Khafra',
+  url: 'https://www.memphis.edu/egypt/resources/colortour/giza4.php',
+};
+const NATGEO_SPHINX: SourceLink = {
+  label: 'National Geographic: the Great Sphinx of Giza (carved from the bedrock, finished with blocks)',
+  url: 'https://www.nationalgeographic.com/premium/article/great-sphinx-giza-pyramids-pharaoh-ancient-egypt',
+};
+const EBSCO_SPHINX: SourceLink = {
+  label: 'EBSCO Research Starters: Great Sphinx of Giza (attribution to Khafre, the name Hor-em-akhet)',
+  url: 'https://www.ebsco.com/research-starters/anthropology/great-sphinx-giza',
+};
+
+const pyramidShapes: Article = {
+  id: 'from-saqqara-to-giza',
+  kind: 'history',
+  topicIds: ['pyramids-age'],
+  primaryTourId: 'pyramid-fields',
+  author: AUTHOR,
+  publishedAt: DRAFT,
+  updatedAt: DRAFT,
+  t: {
+    en: {
+      slug: 'from-step-pyramid-to-great-pyramid',
+      title: 'From Saqqara to Giza: how the pyramid got its shape',
+      description:
+        'The pyramid was not invented in one go. Follow it from the Step Pyramid at Saqqara to the Bent and Red pyramids at Dahshur and on to Giza.',
+      answer:
+        'The first Egyptian pyramid was the Step Pyramid of Djoser at Saqqara, built about 4,700 years ago in six layers. Smooth-sided pyramids came later, under King Sneferu at Dahshur: first the Bent Pyramid, then the Red Pyramid. His successor Khufu built the Great Pyramid at Giza.',
+      sections: [
+        {
+          heading: 'What was the first pyramid?',
+          paragraphs: [
+            'The Step Pyramid of Djoser at Saqqara, built about 4,700 years ago. It rises in six layers above ground, with a network of tunnels beneath it. Ancient inscriptions name the man who directed the work: Imhotep.',
+            'Before it, important people were buried under flat, rectangular tombs called mastabas. The Step Pyramid can be read as mastabas set one on top of another, each smaller than the one below.',
+          ],
+        },
+        {
+          heading: 'When did the sides become smooth?',
+          paragraphs: [
+            'Under Sneferu, who reigned from about 2575 to 2551 BC. He built the first true pyramids, with flat sides, at Dahshur.',
+            'The first is the Bent Pyramid, named for the way its slope changes partway up. The second is the Red Pyramid, named for the colour of its stone, and believed to be the first that was designed as a true pyramid from the start.',
+          ],
+          figures: [
+            {
+              type: 'steps',
+              title: 'Four steps from a flat tomb to the Great Pyramid',
+              items: [
+                { title: 'Mastaba', text: 'A flat, rectangular tomb.' },
+                { title: 'Step Pyramid, Saqqara', text: 'Six layers, built for Djoser. The first pyramid.' },
+                { title: 'Bent Pyramid, Dahshur', text: 'Smooth sides, with a slope that changes partway up.' },
+                { title: 'Red Pyramid, Dahshur', text: 'Planned as a true pyramid from the start.' },
+                { title: 'Great Pyramid, Giza', text: 'Built for Khufu, Sneferu’s successor.' },
+              ],
+            },
+          ],
+        },
+        {
+          heading: 'How quickly did it happen?',
+          paragraphs: [
+            'Quickly. Sneferu’s reign ended in about 2551 BC, and Khufu’s began in the same year. The Bent Pyramid, the Red Pyramid and the Great Pyramid belong to two reigns that follow one another.',
+          ],
+          figures: [
+            {
+              type: 'timeline',
+              title: 'Two reigns took the pyramid from Dahshur to Giza',
+              items: [
+                { label: 'Step Pyramid of Djoser', period: 'about 4,700 years ago', note: 'Saqqara' },
+                { label: 'Sneferu', period: 'c. 2575–2551 BC', note: 'Bent and Red pyramids, Dahshur' },
+                { label: 'Khufu', period: 'c. 2551–2528 BC', note: 'Great Pyramid, Giza' },
+              ],
+            },
+          ],
+        },
+        {
+          heading: 'Can I see all of them in one day?',
+          paragraphs: [
+            'Yes. Dahshur and Saqqara lie south of Giza along the same edge of the desert, and they are visited together. Seeing them in the order they were built makes the Great Pyramid easier to understand when you reach it.',
+          ],
+        },
+      ],
+      sources: [LS_STEP, LS_AGE, WHE_DJOSER, NATGEO_EDU, LS_GIZA],
+      faq: [
+        {
+          question: 'Who designed the first pyramid?',
+          answer:
+            'Ancient inscriptions name Imhotep as the man who directed the building of the Step Pyramid of Djoser.',
+        },
+        {
+          question: 'Why is the Bent Pyramid bent?',
+          answer: 'Its slope changes partway up, which gives it the shape it is named for.',
+        },
+      ],
+    },
+    ar: {
+      slug: 'من-الهرم-المدرج-إلى-الهرم-الأكبر',
+      title: 'من سقارة إلى الجيزة: كيف اكتمل شكل الهرم',
+      description:
+        'لم يُخترع الهرم دفعة واحدة. تتبّع رحلته من الهرم المدرج في سقارة إلى الهرم المنحني والهرم الأحمر في دهشور ثم إلى الجيزة.',
+      answer:
+        'أول هرم مصري هو هرم زوسر المدرج في سقارة، بُني قبل نحو 4700 سنة من ست طبقات. أما الأهرامات ملساء الجوانب فجاءت بعده في عهد الملك سنفرو في دهشور: الهرم المنحني أولًا ثم الهرم الأحمر. ثم بنى خليفته خوفو الهرم الأكبر في الجيزة.',
+      sections: [
+        {
+          heading: 'ما أول هرم؟',
+          paragraphs: [
+            'هرم زوسر المدرج في سقارة، وقد بُني قبل نحو 4700 سنة. يرتفع في ست طبقات فوق الأرض، وتحته شبكة من الأنفاق. وتذكر النقوش القديمة اسم من أشرف على بنائه: إيمحتب.',
+            'قبله كان كبار القوم يُدفنون تحت مقابر مسطحة مستطيلة تسمى المصاطب. ويمكن أن يُقرأ الهرم المدرج على أنه مصاطب وُضعت واحدة فوق أخرى، كل واحدة أصغر مما تحتها.',
+          ],
+        },
+        {
+          heading: 'متى صارت الجوانب ملساء؟',
+          paragraphs: [
+            'في عهد سنفرو، الذي حكم من نحو 2575 إلى 2551 ق.م. بنى أول الأهرامات الحقيقية، ذات الجوانب المستوية، في دهشور.',
+            'أولها الهرم المنحني، وسُمي كذلك لأن ميله يتغير في منتصف ارتفاعه. وثانيها الهرم الأحمر، وسُمي بلون حجره، ويُعتقد أنه أول هرم صُمم هرمًا حقيقيًا من البداية.',
+          ],
+          figures: [
+            {
+              type: 'steps',
+              title: 'أربع خطوات من المقبرة المسطحة إلى الهرم الأكبر',
+              items: [
+                { title: 'المصطبة', text: 'مقبرة مسطحة مستطيلة.' },
+                { title: 'الهرم المدرج، سقارة', text: 'ست طبقات، بُني لزوسر. أول هرم.' },
+                { title: 'الهرم المنحني، دهشور', text: 'جوانب ملساء، بميل يتغير في منتصف الارتفاع.' },
+                { title: 'الهرم الأحمر، دهشور', text: 'صُمم هرمًا حقيقيًا من البداية.' },
+                { title: 'الهرم الأكبر، الجيزة', text: 'بُني لخوفو، خليفة سنفرو.' },
+              ],
+            },
+          ],
+        },
+        {
+          heading: 'كم استغرق هذا التطور؟',
+          paragraphs: [
+            'وقتًا قصيرًا. انتهى حكم سنفرو نحو 2551 ق.م، وبدأ حكم خوفو في السنة نفسها. فالهرم المنحني والهرم الأحمر والهرم الأكبر تنتمي إلى عهدين متتاليين.',
+          ],
+          figures: [
+            {
+              type: 'timeline',
+              title: 'عهدان نقلا الهرم من دهشور إلى الجيزة',
+              items: [
+                { label: 'هرم زوسر المدرج', period: 'قبل نحو 4700 سنة', note: 'سقارة' },
+                { label: 'سنفرو', period: 'نحو 2575–2551 ق.م', note: 'الهرم المنحني والهرم الأحمر، دهشور' },
+                { label: 'خوفو', period: 'نحو 2551–2528 ق.م', note: 'الهرم الأكبر، الجيزة' },
+              ],
+            },
+          ],
+        },
+        {
+          heading: 'هل يمكن أن أراها كلها في يوم واحد؟',
+          paragraphs: [
+            'نعم. تقع دهشور وسقارة جنوب الجيزة على حافة الصحراء نفسها، وتُزاران معًا. ورؤيتها بترتيب بنائها تجعل الهرم الأكبر أسهل فهمًا حين تصل إليه.',
+          ],
+        },
+      ],
+      sources: [LS_STEP, LS_AGE, WHE_DJOSER, NATGEO_EDU, LS_GIZA],
+      faq: [
+        {
+          question: 'من صمم أول هرم؟',
+          answer: 'تذكر النقوش القديمة أن إيمحتب هو من أشرف على بناء هرم زوسر المدرج.',
+        },
+        {
+          question: 'لماذا سُمي الهرم المنحني بهذا الاسم؟',
+          answer: 'لأن ميله يتغير في منتصف ارتفاعه، فأخذ الشكل الذي سُمي به.',
+        },
+      ],
+    },
+  },
+};
+
+const sphinx: Article = {
+  id: 'great-sphinx-story',
+  kind: 'history',
+  topicIds: ['pyramids-age'],
+  primaryTourId: 'pyramids-gem',
+  author: AUTHOR,
+  publishedAt: DRAFT,
+  updatedAt: DRAFT,
+  t: {
+    en: {
+      slug: 'great-sphinx-of-giza-history',
+      title: 'The Great Sphinx: how old it is and what it is',
+      description:
+        'How big the Sphinx is, who it was carved for, what the stone slab between its paws says, and what to look for when you stand in front of it.',
+      answer:
+        'The Great Sphinx is a lion with a king’s head, carved from the limestone of the Giza plateau. It is 73.5 metres long and 20 metres high. Most archaeologists believe it was made for King Khafre, whose pyramid stands behind it, which makes it about 4,500 years old.',
+      sections: [
+        {
+          heading: 'How big is the Sphinx?',
+          paragraphs: ['It is 73.5 metres long and 20 metres high, from the base to the top of the head.'],
+          figures: [
+            {
+              type: 'stats',
+              title: 'The Sphinx is more than three times as long as it is high',
+              items: [
+                { value: '73.5 m', label: 'Length' },
+                { value: '20 m', label: 'Height' },
+              ],
+            },
+          ],
+        },
+        {
+          heading: 'What is it made of?',
+          paragraphs: [
+            'It was not built: it was carved. Much of the Sphinx was cut directly out of the limestone bedrock of Giza, and then completed with limestone blocks. Archaeologists think the rock was exposed while workers were quarrying stone for the temples nearby.',
+          ],
+        },
+        {
+          heading: 'Who is it?',
+          paragraphs: [
+            'Most archaeologists believe the Sphinx was made for Khafre, because it belongs to the same burial complex as his pyramid. The Metropolitan Museum of Art dates his reign to about 2520–2494 BC.',
+            'Later Egyptians gave it another name. Their texts call it Hor-em-akhet, “Horus of the Horizon”.',
+          ],
+        },
+        {
+          heading: 'What is the stone slab between its paws?',
+          paragraphs: [
+            'It is the Dream Stela, a granite slab set up by King Thutmose IV, who reigned from about 1400 to 1390 BC. By then the Sphinx was more than a thousand years old and largely buried in sand.',
+            'The stela tells of a dream the king had as a young man, in which the Sphinx promised him the throne. In return, he would clear away the sand.',
+          ],
+          figures: [
+            {
+              type: 'timeline',
+              title: 'More than a thousand years separate the Sphinx from the stela between its paws',
+              items: [
+                { label: 'Reign of Khafre', period: 'c. 2520–2494 BC', note: 'The Sphinx is carved' },
+                { label: 'Reign of Thutmose IV', period: 'c. 1400–1390 BC', note: 'The Dream Stela is set up' },
+              ],
+            },
+          ],
+        },
+      ],
+      sources: [MEMPHIS_EDU, NATGEO_SPHINX, EBSCO_SPHINX, LS_GIZA],
+      faq: [
+        {
+          question: 'Was the Sphinx built from blocks?',
+          answer:
+            'No. Most of it was carved from the bedrock of the Giza plateau and then completed with limestone blocks.',
+        },
+        {
+          question: 'What did the ancient Egyptians call the Sphinx?',
+          answer: 'Later Egyptian texts call it Hor-em-akhet, which means “Horus of the Horizon”.',
+        },
+      ],
+    },
+    ar: {
+      slug: 'تاريخ-أبو-الهول',
+      title: 'أبو الهول: كم عمره وما حكايته',
+      description:
+        'كم يبلغ حجم أبو الهول، ولمن نُحت، وماذا تقول اللوحة الحجرية بين قدميه، وما الذي تبحث عنه وأنت أمامه.',
+      answer:
+        'أبو الهول أسد برأس ملك، نُحت من الحجر الجيري لهضبة الجيزة. طوله 73.5 مترًا وارتفاعه 20 مترًا. ويرى أغلب علماء الآثار أنه صُنع للملك خفرع، صاحب الهرم الذي خلفه، فيكون عمره نحو 4500 سنة.',
+      sections: [
+        {
+          heading: 'كم حجم أبو الهول؟',
+          paragraphs: ['طوله 73.5 مترًا، وارتفاعه 20 مترًا من القاعدة إلى أعلى الرأس.'],
+          figures: [
+            {
+              type: 'stats',
+              title: 'طول أبو الهول أكثر من ثلاثة أمثال ارتفاعه',
+              items: [
+                { value: '73.5 م', label: 'الطول' },
+                { value: '20 م', label: 'الارتفاع' },
+              ],
+            },
+          ],
+        },
+        {
+          heading: 'مم صُنع؟',
+          paragraphs: [
+            'لم يُبنَ، بل نُحت. قُطع جزء كبير من أبو الهول مباشرة من صخر الجيزة الجيري، ثم استُكمل بكتل من الحجر الجيري. ويرى علماء الآثار أن الصخرة انكشفت حين كان العمال يقطعون الحجر للمعابد المجاورة.',
+          ],
+        },
+        {
+          heading: 'من يمثل؟',
+          paragraphs: [
+            'يرى أغلب علماء الآثار أن أبو الهول صُنع لخفرع، لأنه جزء من المجموعة الجنائزية التي تضم هرمه. ويؤرخ متحف المتروبوليتان حكمه بنحو 2520–2494 ق.م.',
+            'وأعطاه المصريون في العصور اللاحقة اسمًا آخر: تسميه نصوصهم «حور إم آخت»، أي «حورس في الأفق».',
+          ],
+        },
+        {
+          heading: 'ما اللوحة الحجرية بين قدميه؟',
+          paragraphs: [
+            'هي لوحة الحلم، لوح من الجرانيت أقامه الملك تحتمس الرابع، الذي حكم من نحو 1400 إلى 1390 ق.م. وكان عمر أبو الهول حينها أكثر من ألف سنة، وأغلبه مدفون في الرمال.',
+            'تروي اللوحة حلمًا رآه الملك في شبابه، وعده فيه أبو الهول بالعرش، على أن يزيل عنه الرمال.',
+          ],
+          figures: [
+            {
+              type: 'timeline',
+              title: 'أكثر من ألف سنة تفصل بين أبو الهول واللوحة التي بين قدميه',
+              items: [
+                { label: 'عهد خفرع', period: 'نحو 2520–2494 ق.م', note: 'نحت أبو الهول' },
+                { label: 'عهد تحتمس الرابع', period: 'نحو 1400–1390 ق.م', note: 'إقامة لوحة الحلم' },
+              ],
+            },
+          ],
+        },
+      ],
+      sources: [MEMPHIS_EDU, NATGEO_SPHINX, EBSCO_SPHINX, LS_GIZA],
+      faq: [
+        {
+          question: 'هل بُني أبو الهول من أحجار؟',
+          answer: 'لا. نُحت أغلبه من صخر هضبة الجيزة، ثم استُكمل بكتل من الحجر الجيري.',
+        },
+        {
+          question: 'ماذا كان المصريون القدماء يسمون أبو الهول؟',
+          answer: 'تسميه النصوص المصرية اللاحقة «حور إم آخت»، ومعناها «حورس في الأفق».',
+        },
+      ],
+    },
+  },
+};
+
+export const moreHistory: readonly Article[] = [pyramidShapes, sphinx];

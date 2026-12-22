@@ -1,4 +1,5 @@
 import type { Article, SourceLink } from '../types';
+import { moreHistory } from './history-more';
 import { DRAFT } from './shared';
 
 /**
@@ -502,4 +503,4 @@ const historicCairo: Article = {
   },
 };
 
-export const history: readonly Article[] = [howBuilt, threePyramids, historicCairo];
+export const history: readonly Article[] = [howBuilt, threePyramids, historicCairo, ...moreHistory];

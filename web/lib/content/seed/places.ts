@@ -130,6 +130,25 @@ const MEMPHIS: readonly SourceLink[] = [
 const HISTORIC_CAIRO: readonly SourceLink[] = [
   { label: 'UNESCO World Heritage Centre: Historic Cairo', url: 'https://whc.unesco.org/en/list/89' },
 ];
+const CAIRO_MUSEUMS: readonly SourceLink[] = [
+  {
+    label: 'Cairo Governorate official portal: Museums',
+    url: 'https://cairo.gov.eg/en/tourism/tourism-destinations/cultural/museums/',
+  },
+];
+const CAIRO_RELIGIOUS_COMPLEX: readonly SourceLink[] = [
+  {
+    label: 'Cairo Governorate official portal: Religions Complex',
+    url: 'https://www.cairo.gov.eg/en/tourism/tourism-destinations/cultural/religious-complex/',
+  },
+];
+const HANGING_CHURCH: readonly SourceLink[] = [
+  {
+    label: 'Ministry of Tourism and Antiquities: The Hanging Church',
+    url: 'https://egymonuments.gov.eg/en/monuments/the-hanging-church',
+  },
+];
+/** No official page has been checked for this place yet; its description stays to what its name says. */
 const NO_SOURCE: readonly SourceLink[] = [];
 
 const HOURS_EN =
@@ -253,28 +272,32 @@ export const attractions: readonly Attraction[] = [
     id: 'egyptian-museum',
     at: [30.0478, 31.2336],
     themes: ['museums'],
-    sources: NO_SOURCE,
+    sources: CAIRO_MUSEUMS,
     en: [
       'egyptian-museum-cairo',
       'Egyptian Museum in Tahrir',
-      'The museum of Egyptian antiquities on Tahrir Square in central Cairo.',
+      'The Egyptian Museum on the northern side of Tahrir Square in downtown Cairo.',
     ],
-    ar: ['المتحف-المصري-بالتحرير', 'المتحف المصري بالتحرير', 'متحف الآثار المصرية في ميدان التحرير بوسط القاهرة.'],
+    ar: [
+      'المتحف-المصري-بالتحرير',
+      'المتحف المصري بالتحرير',
+      'المتحف المصري في الجهة الشمالية من ميدان التحرير بوسط القاهرة.',
+    ],
   }),
   place({
     id: 'nmec',
     at: [30.0086, 31.2483],
     themes: ['museums'],
-    sources: NO_SOURCE,
+    sources: CAIRO_MUSEUMS,
     en: [
       'national-museum-of-egyptian-civilization',
       'National Museum of Egyptian Civilization',
-      'The museum in Fustat that presents Egyptian civilisation from its earliest periods to the present.',
+      'The museum in Fustat, in Old Cairo, dedicated to the whole of Egyptian civilisation.',
     ],
     ar: [
       'المتحف-القومي-للحضارة-المصرية',
       'المتحف القومي للحضارة المصرية',
-      'متحف في الفسطاط يعرض الحضارة المصرية من أقدم عصورها إلى اليوم.',
+      'متحف في الفسطاط بمصر القديمة مخصص للحضارة المصرية كلها.',
     ],
   }),
   place({
@@ -337,40 +360,44 @@ export const attractions: readonly Attraction[] = [
     id: 'hanging-church',
     at: [30.0053, 31.2302],
     themes: ['old-cairo'],
-    sources: NO_SOURCE,
+    sources: HANGING_CHURCH,
     en: [
       'hanging-church',
       'Hanging Church',
-      'The Coptic church in Old Cairo built above a gate of the Roman fortress of Babylon.',
+      'The Coptic church in Old Cairo, built over the ruins of the Roman fort and close to the Coptic Museum.',
     ],
     ar: [
       'الكنيسة-المعلقة',
       'الكنيسة المعلقة',
-      'الكنيسة القبطية في مصر القديمة، المبنية فوق أحد أبواب حصن بابليون الروماني.',
+      'الكنيسة القبطية في مصر القديمة، المبنية فوق أطلال الحصن الروماني وبالقرب من المتحف القبطي.',
     ],
   }),
   place({
     id: 'coptic-museum',
     at: [30.006, 31.2305],
     themes: ['old-cairo', 'museums'],
-    sources: NO_SOURCE,
-    en: ['coptic-museum', 'Coptic Museum', 'The museum of Coptic art in Old Cairo, next to the Hanging Church.'],
-    ar: ['المتحف-القبطي', 'المتحف القبطي', 'متحف الفن القبطي في مصر القديمة بجوار الكنيسة المعلقة.'],
+    sources: CAIRO_RELIGIOUS_COMPLEX,
+    en: [
+      'coptic-museum',
+      'Coptic Museum',
+      'The museum of Coptic antiquities inside the walls of the Babylon Fortress in Old Cairo, established in 1910.',
+    ],
+    ar: [
+      'المتحف-القبطي',
+      'المتحف القبطي',
+      'متحف الآثار القبطية داخل أسوار حصن بابليون في مصر القديمة، وقد أُنشئ عام 1910.',
+    ],
   }),
   place({
     id: 'ben-ezra',
     at: [30.0059, 31.2312],
     themes: ['old-cairo'],
-    sources: NO_SOURCE,
+    sources: CAIRO_RELIGIOUS_COMPLEX,
     en: [
       'ben-ezra-synagogue',
       'Ben Ezra Synagogue',
-      'The historic synagogue in Old Cairo, a short walk from the Hanging Church.',
+      'The synagogue in Old Cairo, at the end of the area of the Coptic churches.',
     ],
-    ar: [
-      'معبد-بن-عزرا',
-      'معبد بن عزرا',
-      'المعبد اليهودي التاريخي في مصر القديمة، على بعد دقائق سيرًا من الكنيسة المعلقة.',
-    ],
+    ar: ['معبد-بن-عزرا', 'معبد بن عزرا', 'المعبد اليهودي في مصر القديمة، في نهاية منطقة الكنائس القبطية.'],
   }),
 ];
