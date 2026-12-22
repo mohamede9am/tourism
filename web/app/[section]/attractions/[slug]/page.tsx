@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { SECTIONS, absoluteUrl, pathFor, touristAttraction } from '@siyaha/seo-core';
 import { Faq, TourCard, TourCta } from '@/components/blocks';
 import { PlaceMap } from '@/components/map/place-map';
+import { ThemeLinks } from '@/components/map/theme-links';
 import { PageShell } from '@/components/page-shell';
 import { RelatedArticles } from '@/components/related-articles';
 import { JsonLd } from '@/components/seo';
@@ -64,6 +65,7 @@ export default async function AttractionPage({ params }: Props) {
       <article>
         <h1 className="text-4xl font-semibold leading-tight">{attraction.text.title}</h1>
         <p className="mt-4 text-lg text-muted">{attraction.text.summary}</p>
+        <ThemeLinks section={section} themeIds={attraction.themeIds} />
 
         {attraction.text.facts.length > 0 && (
           <dl className="mt-6 divide-y divide-line rounded-lg border border-line bg-paper">
