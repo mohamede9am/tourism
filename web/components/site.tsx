@@ -16,6 +16,7 @@ export const brandName = (section: SectionCode): string =>
 
 export function SiteHeader({ section }: { section: SectionCode }) {
   const t = dictionary(section);
+  const searchPath = pathFor(section, { type: 'search' });
   const links = [
     { label: t.tours, path: pathFor(section, { type: 'toursIndex' }) },
     { label: t.packages, path: pathFor(section, { type: 'packages' }) },
@@ -23,18 +24,25 @@ export function SiteHeader({ section }: { section: SectionCode }) {
     { label: t.map, path: pathFor(section, { type: 'mapIndex' }) },
     { label: t.history, path: pathFor(section, { type: 'historyIndex' }) },
     { label: t.guide, path: pathFor(section, { type: 'guideIndex' }) },
+    { label: t.search, path: searchPath },
   ];
   return (
     <header className="border-b border-line bg-paper">
       {!siteIndexable() && <p className="bg-ink px-4 py-1 text-center text-xs text-paper">{t.draftNotice}</p>}
       <div className="mx-auto flex max-w-page flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-        <Link href={pathFor(section, { type: 'home' })} className="text-xl font-semibold">
-          {brandName(section)}
-        </Link>
+        <div className="flex items-center justify-between gap-4">
+          <Link href={pathFor(section, { type: 'home' })} className="text-xl font-semibold">
+            {brandName(section)}
+          </Link>
+          {/* On a phone the menu scrolls sideways, so search sits beside the name where it is always in reach. */}
+          <Link href={searchPath} className="text-sm underline underline-offset-4 sm:hidden">
+            {t.search}
+          </Link>
+        </div>
         <nav aria-label={t.home} className="max-w-full overflow-x-auto">
           <ul className="flex items-center gap-x-5 whitespace-nowrap text-sm sm:flex-wrap sm:gap-y-1">
             {links.map((link) => (
-              <li key={link.path}>
+              <li key={link.path} className={link.path === searchPath ? 'hidden sm:list-item' : undefined}>
                 <Link href={link.path} className="underline-offset-4 hover:underline">
                   {link.label}
                 </Link>
@@ -83,7 +91,6 @@ export function SiteFooter({ section, translations }: { section: SectionCode; tr
   const links = [
     { label: t.planTrip, path: pathFor(section, { type: 'planYourTrip' }) },
     { label: t.itineraries, path: pathFor(section, { type: 'itinerariesIndex' }) },
-    { label: t.search, path: pathFor(section, { type: 'search' }) },
     { label: t.questions, path: pathFor(section, { type: 'static', page: 'faq' }) },
     { label: t.aboutUs, path: pathFor(section, { type: 'static', page: 'about' }) },
     { label: t.contact, path: pathFor(section, { type: 'static', page: 'contact' }) },

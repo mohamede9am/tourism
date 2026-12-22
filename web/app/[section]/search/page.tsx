@@ -25,6 +25,7 @@ export default async function SearchPage({ params }: { params: SectionParams }) 
           placeholder: t.searchPlaceholder,
           empty: t.searchEmpty,
           start: t.searchStart,
+          count: t.searchCount,
           kinds: {
             tour: t.searchKindTour,
             package: t.searchKindPackage,

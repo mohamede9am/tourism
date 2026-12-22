@@ -9,6 +9,8 @@ export interface SearchCopy {
   readonly placeholder: string;
   readonly empty: string;
   readonly start: string;
+  /** The result count, with `{n}` where the number goes. */
+  readonly count: string;
   readonly kinds: Readonly<Record<SearchKind, string>>;
 }
 
@@ -35,7 +37,7 @@ export function SearchBox({ entries, copy }: { entries: readonly SearchEntry[]; 
         className="mt-2 w-full rounded-md border border-line bg-paper px-4 py-3 text-lg"
       />
       <p className="mt-4 text-sm text-muted" aria-live="polite">
-        {asked ? (hits.length === 0 ? copy.empty : String(hits.length)) : copy.start}
+        {asked ? (hits.length === 0 ? copy.empty : copy.count.replace('{n}', String(hits.length))) : copy.start}
       </p>
       <ul className="mt-2 divide-y divide-line">
         {hits.map((hit) => (

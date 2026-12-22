@@ -15,6 +15,7 @@ const COPY = {
     home: 'Home',
     tours: 'See the tours',
     map: 'Map',
+    search: 'Search the site',
   },
   ar: {
     dir: 'rtl',
@@ -23,6 +24,7 @@ const COPY = {
     home: 'الرئيسية',
     tours: 'شاهد الجولات',
     map: 'الخريطة',
+    search: 'ابحث في الموقع',
   },
 } as const;
 
@@ -54,6 +56,14 @@ export default function NotFound() {
                     className="inline-flex rounded-md border border-line px-5 py-3 font-medium"
                   >
                     {copy.map}
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href={pathFor(section, { type: 'search' })}
+                    className="inline-flex rounded-md border border-line px-5 py-3 font-medium"
+                  >
+                    {copy.search}
                   </Link>
                 </li>
                 <li>

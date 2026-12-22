@@ -88,6 +88,22 @@ siyaha/
 └── scripts/                        seo-audit, boundaries check, seed
 ```
 
+## Built on the public site after the plan above (2026-12-22)
+
+The tree above is the plan. These pieces were built since and live where the list says:
+
+- Maps: `app/[section]/map`, `map/[slug]`; `components/map/` (Leaflet loaded when the map nears the screen).
+- Itineraries: `app/[section]/itineraries`, `itineraries/[slug]`; `components/itinerary/`; `lib/content/seed/itineraries.ts`.
+  A day is an existing tour; the page carries `TouristTrip` structured data and no price.
+- Search: `app/[section]/search` (noindex); `lib/search.ts` (matching, Arabic normalisation), `lib/search-index.ts`,
+  `components/search-box.tsx`.
+- Links inside article text: `lib/content/inline.ts`, `components/rich-text.tsx` (`[[kind:id|words]]`).
+- Article and topic indexes: `components/article-index.tsx`; history articles one file each under
+  `lib/content/seed/history/` with shared `sources.ts`; source labels in two languages (`lib/content/sources.ts`).
+- Share image: `app/[section]/opengraph-image.tsx`, `lib/share-image.tsx`.
+- Discovery: `lib/llms.ts`, `lib/sitemap-data.ts`; build checks in `scripts/audit-site.mjs` and `scripts/check-bundle.mjs`.
+- Dashboard content list (read-only): `lib/dashboard/content-rows.ts`, `components/dashboard/content/`.
+
 ## Rules
 
 1. A module imports another only through its `index.ts`.

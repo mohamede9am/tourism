@@ -3,11 +3,12 @@
 A tourism brand for Cairo: a knowledge site about Egypt's history and how to visit it, where every page leads to a tour we sell and a licensed partner operates.
 
 Status on 2026-12-22:
-- Public site: 153 static pages in English and Arabic. Tours with an hour-by-hour itinerary and a route map, packages
-  day by day, day-by-day itineraries for one, two and three days, 16 attractions grouped by theme, themed maps, twelve
-  sourced history articles and three guides grouped by topic with links between them, a trip planner, a share image
-  per language, and about, contact, questions and privacy pages. Sources are labelled in both languages. Tour copy,
-  schedules and coordinates are drafts; there are no prices yet.
+- Public site: 155 static pages in English and Arabic. Tours with an hour-by-hour itinerary and a route map, packages
+  day by day, day-by-day itineraries for one, two and three days, 16 attractions grouped by theme, themed maps,
+  thirteen sourced history articles and three guides grouped by topic with links between them, a trip planner, site
+  search that understands Arabic spelling variants, a share image per language, and about, contact, questions and
+  privacy pages. Sources are labelled in both languages. Tour copy, schedules and coordinates are drafts; there are
+  no prices yet.
 - Dashboard (`/dashboard`): overview, visitor requests, calendar, tours, places, content (read-only), notebook, booking platforms and
   assistant, in Arabic and English.
 - API: admin modules with tests for the notebook, booking-platform listings, bookings with a calendar, the tour
@@ -52,10 +53,11 @@ The site answers `noindex` and a closed `robots.txt` until `SITE_INDEXABLE=true`
 
 ## Next
 
-1. Run the MongoDB classes against a real database, import the sample tours, and rebuild the site automatically
-   when a tour is published.
-2. Admin accounts and roles in place of the single token.
-3. Editors for attractions, packages and articles.
-4. Leads, payments in US dollars, and the Hena link.
+1. Owner review of the drafts: tour schedules and copy with the partner, coordinates, the privacy page, article facts
+   flagged in `docs/content/01-history-style-guide.md`.
+2. Run the MongoDB classes against a real database, and rebuild the site automatically when a tour is published.
+3. Admin accounts and roles in place of the single token.
+4. Editors for packages, itineraries and articles (the dashboard lists them read-only today).
+5. Prices from the partner's net rates, payments in US dollars, and the Hena link.
 
-Run `pnpm verify`, `pnpm build` and `pnpm check:bundle` before any commit.
+Run `pnpm verify`, `pnpm build`, `pnpm audit:site` and `pnpm check:bundle` before any commit.
