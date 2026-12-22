@@ -1,0 +1,152 @@
+import type { SourceLink } from '../../types';
+
+/**
+ * Sources for the history articles. Every number, date and name in an article is covered by a source in its
+ * own list (docs/content/01-history-style-guide.md). Sources were read on 2026-12-22.
+ */
+export const AUTHOR = 'Siyaha editorial team';
+
+export const DISCOVER: SourceLink = {
+  label: 'Discover Magazine: Everything Worth Knowing About the Giza Pyramids (heights, base areas, family)',
+  url: 'https://www.discovermagazine.com/the-sciences/giza-pyramids',
+};
+
+export const NATGEO_GIZA: SourceLink = {
+  label: 'National Geographic: Standing Tall, Egypt’s Great Pyramids (Khafre on higher ground)',
+  url: 'https://www.nationalgeographic.com/history/history-magazine/article/egypt-great-pyramids-giza-plateau',
+};
+
+export const LIVE_SCIENCE: SourceLink = {
+  label: 'Live Science: Pyramids of Giza and the Sphinx (reign dates after the Metropolitan Museum of Art)',
+  url: 'https://www.livescience.com/22621-pyramids-giza-sphinx.html',
+};
+
+export const CALVERT: SourceLink = {
+  label: 'Dr Amy Calvert: The Great Pyramids of Giza (precision of Khufu’s base, casing on Khafre)',
+  url: 'https://brewminate.com/the-pyramids-of-khufu-khafre-menkaure-and-the-great-sphinx-at-giza/',
+};
+
+export const NOVA: SourceLink = {
+  label: 'PBS NOVA: How Was the Great Pyramid Built? (stone sources, copper, ramps and sledges)',
+  url: 'https://www.pbs.org/wgbh/nova/article/how-was-the-great-pyramid-built',
+};
+
+export const SMITHSONIAN: SourceLink = {
+  label: 'Smithsonian Magazine: The World’s Oldest Papyrus and What It Can Tell Us About the Great Pyramids',
+  url: 'https://www.smithsonianmag.com/history/ancient-egypt-shipping-mining-farming-economy-pyramids-180956619/',
+};
+
+export const NATGEO_SCROLLS: SourceLink = {
+  label: 'National Geographic: This ancient diary reveals how Egyptians built the Great Pyramid',
+  url: 'https://www.nationalgeographic.com/premium/article/red-sea-scrolls-pyramids-egypt',
+};
+
+export const HARVARD: SourceLink = {
+  label: 'Harvard Magazine: Who Built the Pyramids? (Mark Lehner and the workers’ city)',
+  url: 'https://www.harvardmagazine.com/2003/07/who-built-the-pyramids.html',
+};
+
+export const UNESCO_CAIRO: SourceLink = {
+  label: 'UNESCO World Heritage Centre: Historic Cairo',
+  url: 'https://whc.unesco.org/en/list/89',
+};
+
+export const LS_STEP: SourceLink = {
+  label: 'Live Science: Step Pyramid of Djoser, Egypt’s first pyramid',
+  url: 'https://www.livescience.com/23050-step-pyramid-djoser.html',
+};
+
+export const LS_AGE: SourceLink = {
+  label: 'Live Science: How old are the Egyptian pyramids? (Imhotep, Sneferu and the first true pyramids)',
+  url: 'https://www.livescience.com/archaeology/ancient-egyptians/how-old-are-the-egyptian-pyramids',
+};
+
+export const WHE_DJOSER: SourceLink = {
+  label: 'World History Encyclopedia: The Step Pyramid of Djoser at Saqqara (stacked mastabas)',
+  url: 'https://www.worldhistory.org/article/862/the-step-pyramid-of-djoser/',
+};
+
+export const NATGEO_EDU: SourceLink = {
+  label: 'National Geographic Education: Pyramids (the Red Pyramid as the first planned true pyramid)',
+  url: 'https://education.nationalgeographic.org/resource/pyramids/',
+};
+
+export const LS_GIZA: SourceLink = {
+  label: 'Live Science: Pyramids of Giza and the Sphinx (reign dates after the Metropolitan Museum of Art)',
+  url: 'https://www.livescience.com/22621-pyramids-giza-sphinx.html',
+};
+
+export const MEMPHIS_EDU: SourceLink = {
+  label: 'University of Memphis, Institute of Egyptian Art and Archaeology: Great Sphinx of Khafra',
+  url: 'https://www.memphis.edu/egypt/resources/colortour/giza4.php',
+};
+
+export const NATGEO_SPHINX: SourceLink = {
+  label: 'National Geographic: the Great Sphinx of Giza (carved from the bedrock, finished with blocks)',
+  url: 'https://www.nationalgeographic.com/premium/article/great-sphinx-giza-pyramids-pharaoh-ancient-egypt',
+};
+
+export const EBSCO_SPHINX: SourceLink = {
+  label: 'EBSCO Research Starters: Great Sphinx of Giza (attribution to Khafre, the name Hor-em-akhet)',
+  url: 'https://www.ebsco.com/research-starters/anthropology/great-sphinx-giza',
+};
+
+export const CAIRO_GOV_CITADEL: SourceLink = {
+  label: 'Cairo Governorate official portal: Saladin Citadel',
+  url: 'https://cairo.gov.eg/en/culture/cairo-history/ancient-landmarks/salah-el-din-citadel/',
+};
+
+export const CAIRO_GOV_CITADEL_VISIT: SourceLink = {
+  label: 'Cairo Governorate official portal: Salah El-Din’s Citadel, its mosque and museums',
+  url: 'https://www.cairo.gov.eg/en/tourism/tourism-destinations/cultural/saladin-citadel/',
+};
+
+export const ARCHNET_CITADEL: SourceLink = {
+  label: 'Archnet: Qal‘a (Cairo), the Citadel and its mosques',
+  url: 'https://archnet.org/sites/218',
+};
+
+export const PAST_KV62: SourceLink = {
+  label: 'Ancient Egypt magazine (The Past): the discovery and clearance of KV62, the tomb of Tutankhamun',
+  url: 'https://the-past.com/ancient-egypt/134/the-picture-desk/milestones-in-egyptology-the-discovery-and-clearance-of-kv62-the-tomb-of-tutankhamun/',
+};
+
+export const NATGEO_TUT: SourceLink = {
+  label: 'National Geographic: 10 things to know about the discovery of King Tut’s tomb',
+  url: 'https://www.nationalgeographic.com/history/article/10-things-to-know-about-the-discovery-of-king-tuts-tomb',
+};
+
+export const NATGEO_KIDS_TUT: SourceLink = {
+  label: 'National Geographic Kids: The discovery of King Tut’s tomb (reign, 26 November 1922)',
+  url: 'https://kids.nationalgeographic.com/history/article/the-discovery-of-king-tuts-tomb',
+};
+
+export const PAST_GEM: SourceLink = {
+  label: 'Ancient Egypt magazine (The Past): The Grand Egyptian Museum (Tutankhamun Galleries, the gold mask)',
+  url: 'https://the-past.com/feature/the-grand-egyptian-museum/',
+};
+
+export const LP_GEM: SourceLink = {
+  label: 'Lonely Planet: Grand Egyptian Museum (objects in the Tutankhamun Galleries, full opening)',
+  url: 'https://www.lonelyplanet.com/points-of-interest/grand-egyptian-museum/1664029',
+};
+
+export const ARCHNET_AZHAR: SourceLink = {
+  label: 'Archnet: Jami‘ al-Azhar (founded in 970 for the new city)',
+  url: 'https://archnet.org/sites/2311',
+};
+
+export const MIT_AZHAR: SourceLink = {
+  label: 'MIT, The Architecture of Cairo: Fatimid mosques (first Friday prayer, first teaching at al-Azhar)',
+  url: 'https://web.mit.edu/4.615/www/handout05.htm',
+};
+
+export const ARCHNET_HASAN: SourceLink = {
+  label: 'Archnet: Masjid al-Sultan Hasan (built 1356–1363; madrasa, mosque and mausoleum)',
+  url: 'https://archnet.org/sites/1549',
+};
+
+export const SMARTHISTORY_HASAN: SourceLink = {
+  label: 'Smarthistory: Madrasa and Friday Mosque of Sultan Hasan (four schools of law, four iwans)',
+  url: 'https://smarthistory.org/madrasa-and-friday-mosque-of-sultan-hasan-cairo',
+};

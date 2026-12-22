@@ -1,0 +1,21 @@
+import type { Article } from '../../types';
+import { howBuilt } from './how-built';
+import { threePyramids } from './three-pyramids';
+import { historicCairo } from './historic-cairo';
+import { pyramidShapes } from './pyramid-shapes';
+import { sphinx } from './sphinx';
+import { citadel } from './citadel';
+import { tutankhamun } from './tutankhamun';
+import { threeMosques } from './three-mosques';
+
+/** History articles in publishing order. A new article is one new file plus one line here. */
+export const history: readonly Article[] = [
+  howBuilt,
+  threePyramids,
+  historicCairo,
+  pyramidShapes,
+  sphinx,
+  citadel,
+  tutankhamun,
+  threeMosques,
+];
