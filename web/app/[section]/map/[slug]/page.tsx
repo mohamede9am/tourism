@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { pathFor } from '@siyaha/seo-core';
+import { absoluteUrl, itemList, pathFor } from '@siyaha/seo-core';
 import { TourCard } from '@/components/blocks';
 import { PlaceMap } from '@/components/map/place-map';
 import { PageShell } from '@/components/page-shell';
+import { JsonLd } from '@/components/seo';
 import {
   decodeSlug,
   findMapTheme,
@@ -15,7 +16,7 @@ import {
 import { dictionary } from '@/lib/i18n';
 import { requireSection } from '@/lib/params';
 import { pageMetadata } from '@/lib/seo';
-import { enabledSections } from '@/lib/site';
+import { enabledSections, siteUrl } from '@/lib/site';
 
 type Props = { params: Promise<{ section: string; slug: string }> };
 
@@ -69,6 +70,15 @@ export default async function MapThemePage({ params }: Props) {
           </div>
         </section>
       )}
+      <JsonLd
+        data={itemList(
+          theme.text.title,
+          places.map((place) => ({
+            name: place.text.name,
+            url: absoluteUrl(siteUrl(), pathFor(section, { type: 'attraction', slug: place.text.slug })),
+          })),
+        )}
+      />
     </PageShell>
   );
 }

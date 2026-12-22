@@ -182,6 +182,28 @@ export const touristAttraction = (input: AttractionInput): JsonLd => ({
   ...(input.isAccessibleForFree !== undefined ? { isAccessibleForFree: input.isAccessibleForFree } : {}),
 });
 
+export interface ListEntry {
+  readonly name: string;
+  readonly url: string;
+}
+
+/** An ordered list of pages, for index and map pages. Null when there is nothing to list. */
+export const itemList = (name: string, entries: readonly ListEntry[]): JsonLd | null =>
+  entries.length === 0
+    ? null
+    : {
+        '@context': CONTEXT,
+        '@type': 'ItemList',
+        name,
+        numberOfItems: entries.length,
+        itemListElement: entries.map((entry, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: entry.name,
+          url: entry.url,
+        })),
+      };
+
 export interface ArticleInput {
   readonly headline: string;
   readonly description: string;

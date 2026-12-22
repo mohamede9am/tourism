@@ -1,4 +1,4 @@
-import { pathFor, type Route, type SectionCode } from '@siyaha/seo-core';
+import { absoluteUrl, itemList, pathFor, type Route, type SectionCode } from '@siyaha/seo-core';
 import {
   LinkList,
   ListingPage,
@@ -8,8 +8,10 @@ import {
 } from '@/components/listing-page';
 import { PlaceMap } from '@/components/map/place-map';
 import { listAttractions, listMapThemes } from '@/lib/content/repository';
+import { JsonLd } from '@/components/seo';
 import { dictionary } from '@/lib/i18n';
 import { requireSection } from '@/lib/params';
+import { siteUrl } from '@/lib/site';
 
 const ROUTE: Route = { type: 'mapIndex' };
 const copy = (section: SectionCode): ListingCopy => {
@@ -40,6 +42,15 @@ export default async function MapIndexPage({ params }: { params: SectionParams }
         <h2 className="mb-4 text-2xl font-semibold">{t.allPlaces}</h2>
         <PlaceMap section={section} places={listAttractions(section)} label={t.mapTitle} />
       </section>
+      <JsonLd
+        data={itemList(
+          copy(section).title,
+          listAttractions(section).map((item) => ({
+            name: item.text.name,
+            url: absoluteUrl(siteUrl(), pathFor(section, { type: 'attraction', slug: item.text.slug })),
+          })),
+        )}
+      />
     </ListingPage>
   );
 }

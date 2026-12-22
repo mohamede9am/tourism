@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
+import { fits, type Length } from '@/lib/tour-filter';
 
 export interface FilterTour {
   readonly id: string;
@@ -29,17 +30,9 @@ interface TourFilterProps {
   readonly copy: TourFilterCopy;
 }
 
-type Length = 'all' | 'half' | 'full';
-/** A tour of up to this many hours counts as a half day. */
-const HALF_DAY_HOURS = 5;
-
 const CHIP = 'rounded-full border px-4 py-2 text-sm transition-colors';
 const chip = (active: boolean) =>
   `${CHIP} ${active ? 'border-ink bg-ink text-paper' : 'border-line bg-paper hover:border-ink'}`;
-
-const fits = (tour: FilterTour, category: string, length: Length): boolean =>
-  (category === 'all' || tour.categoryIds.includes(category)) &&
-  (length === 'all' || (length === 'half') === tour.hours <= HALF_DAY_HOURS);
 
 /**
  * Filters the list in the browser, so there is one indexable tours page and no thin filtered copies of it. A client

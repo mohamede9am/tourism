@@ -15,6 +15,7 @@ import {
   isValidSlug,
   keywordConflicts,
   negotiateSection,
+  itemList,
   pathFor,
   recommend,
   renderUrlset,
@@ -241,6 +242,20 @@ describe('structured data', () => {
   it('returns no FAQ markup for an empty list and escapes script-closing text', () => {
     expect(faqPage([])).toBeNull();
     expect(serializeJsonLd({ a: '</script>' })).not.toContain('</script>');
+  });
+});
+
+describe('item list', () => {
+  it('numbers entries from one and is null when empty', () => {
+    const list = itemList('Tours', [
+      { name: 'A', url: 'https://example.test/en/tours/a' },
+      { name: 'B', url: 'https://example.test/en/tours/b' },
+    ]);
+    expect(list).toMatchObject({ '@type': 'ItemList', numberOfItems: 2 });
+    expect((list as { itemListElement: { position: number }[] }).itemListElement.map((item) => item.position)).toEqual([
+      1, 2,
+    ]);
+    expect(itemList('Tours', [])).toBeNull();
   });
 });
 

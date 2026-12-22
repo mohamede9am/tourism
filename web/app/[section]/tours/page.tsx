@@ -1,10 +1,12 @@
-import { pathFor, type Route } from '@siyaha/seo-core';
+import { absoluteUrl, itemList, pathFor, type Route } from '@siyaha/seo-core';
 import { formatPrice } from '@/components/blocks';
 import { ListingPage, listingMetadata, type ListingCopy, type SectionParams } from '@/components/listing-page';
 import { TourFilter } from '@/components/tour/tour-filter';
 import { listCategories, listDestinations, listTours } from '@/lib/content/repository';
+import { JsonLd } from '@/components/seo';
 import { dictionary } from '@/lib/i18n';
 import { requireSection } from '@/lib/params';
+import { siteUrl } from '@/lib/site';
 
 const ROUTE: Route = { type: 'toursIndex' };
 const copy = (section: Parameters<typeof dictionary>[0]): ListingCopy => {
@@ -45,6 +47,15 @@ export default async function ToursIndexPage({ params }: { params: SectionParams
           fullDay: t.fullDay,
           none: t.filterNone,
         }}
+      />
+      <JsonLd
+        data={itemList(
+          copy(section).title,
+          listTours(section).map((item) => ({
+            name: item.text.title,
+            url: absoluteUrl(siteUrl(), pathFor(section, { type: 'tour', slug: item.text.slug })),
+          })),
+        )}
       />
     </ListingPage>
   );

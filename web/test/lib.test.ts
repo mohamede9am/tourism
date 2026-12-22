@@ -1,0 +1,69 @@
+import { describe, expect, it } from 'vitest';
+import { distanceKm, hasPoint, nearest } from '../lib/geo';
+import { fits } from '../lib/tour-filter';
+import { pageReference, whatsappLink } from '../lib/whatsapp';
+
+const giza = { id: 'giza', latitude: 29.9773, longitude: 31.1325 };
+const sphinx = { id: 'sphinx', latitude: 29.9753, longitude: 31.1376 };
+const citadel = { id: 'citadel', latitude: 30.0299, longitude: 31.2611 };
+const unplaced: { id: string; latitude?: number; longitude?: number } = { id: 'somewhere' };
+
+describe('geo', () => {
+  it('measures distance symmetrically and gives zero for the same point', () => {
+    expect(distanceKm(giza, giza)).toBe(0);
+    expect(distanceKm(giza, citadel)).toBeCloseTo(distanceKm(citadel, giza), 9);
+    expect(distanceKm(giza, sphinx)).toBeLessThan(1);
+    expect(distanceKm(giza, citadel)).toBeGreaterThan(10);
+  });
+
+  it('orders the nearest places first, skipping the place itself and places without a point', () => {
+    const all = [citadel, unplaced, giza, sphinx];
+    expect(nearest(giza, all, 5).map((place) => place.id)).toEqual(['sphinx', 'citadel']);
+    expect(nearest(giza, all, 1).map((place) => place.id)).toEqual(['sphinx']);
+    expect(nearest(unplaced, all, 3)).toEqual([]);
+  });
+
+  it('knows which items carry a point', () => {
+    expect(hasPoint(giza)).toBe(true);
+    expect(hasPoint(unplaced)).toBe(false);
+    expect(hasPoint({ latitude: 30 })).toBe(false);
+  });
+});
+
+describe('tour filter', () => {
+  const halfDayMuseum = { hours: 4, categoryIds: ['museums'] };
+  const fullDayPyramids = { hours: 8, categoryIds: ['pyramids', 'museums'] };
+
+  it('matches everything when nothing is chosen', () => {
+    expect(fits(halfDayMuseum, 'all', 'all')).toBe(true);
+  });
+
+  it('filters by type and by length together', () => {
+    expect(fits(fullDayPyramids, 'pyramids', 'all')).toBe(true);
+    expect(fits(halfDayMuseum, 'pyramids', 'all')).toBe(false);
+    expect(fits(halfDayMuseum, 'museums', 'half')).toBe(true);
+    expect(fits(fullDayPyramids, 'museums', 'half')).toBe(false);
+    expect(fits(fullDayPyramids, 'museums', 'full')).toBe(true);
+  });
+
+  it('counts exactly five hours as a half day', () => {
+    expect(fits({ hours: 5, categoryIds: [] }, 'all', 'half')).toBe(true);
+    expect(fits({ hours: 6, categoryIds: [] }, 'all', 'half')).toBe(false);
+  });
+});
+
+describe('whatsapp', () => {
+  it('gives the same short reference for the same page, including Arabic paths', () => {
+    expect(pageReference('/en/tours/a')).toBe(pageReference('/en/tours/a'));
+    expect(pageReference('/en/tours/a')).not.toBe(pageReference('/en/tours/b'));
+    expect(pageReference('/ar/tours/جولة')).toMatch(/^P-[0-9A-Z]{7}$/);
+  });
+
+  it('builds no link without a number and an encoded one with it', () => {
+    const message = { greeting: 'Hello', subject: 'Tour & more', path: '/en/tours/a' };
+    expect(whatsappLink('', message)).toBeNull();
+    expect(whatsappLink('201000000000', message)).toContain(
+      'https://wa.me/201000000000?text=Hello%20Tour%20%26%20more',
+    );
+  });
+});
