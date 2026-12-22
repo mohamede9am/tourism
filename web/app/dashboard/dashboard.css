@@ -1,0 +1,51 @@
+@import '@fontsource/ibm-plex-sans-arabic/400.css';
+@import '@fontsource/ibm-plex-sans-arabic/500.css';
+@import '@fontsource/ibm-plex-sans-arabic/600.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Dashboard palette, taken from Egyptian faience and stone rather than a generic admin kit:
+ * basalt for text, limestone for the canvas, faience turquoise for actions, gold leaf for what is pinned,
+ * carnelian for what is destructive.
+ */
+:root {
+  --ink: 28 36 48;
+  --muted: 94 107 122;
+  --line: 221 227 228;
+  --canvas: 240 244 243;
+  --surface: 255 255 255;
+  --paper: 255 255 255;
+  --primary: 15 118 122;
+  --accent: 15 118 122;
+  --gold: 184 134 22;
+  --danger: 176 42 48;
+  --whatsapp: 22 163 74;
+}
+
+html {
+  font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+}
+
+body {
+  background: rgb(var(--canvas));
+  color: rgb(var(--ink));
+  -webkit-font-smoothing: antialiased;
+}
+
+/* One visible focus style everywhere, for keyboard users. */
+:focus-visible {
+  outline: 2px solid rgb(var(--primary));
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}

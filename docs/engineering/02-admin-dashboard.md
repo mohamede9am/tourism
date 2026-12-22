@@ -93,3 +93,34 @@ Site sections (enable `de`, `ru`, `eg`), brand, operator line in the footer, int
 4. Opportunities, Index status, Decay, Internal links, Keyword map.
 5. Packages, Pricing rules, Partners, Reviews.
 6. Analytics, Content queue, AI visibility.
+
+## Built so far (2026-12-22)
+
+Screens under `/dashboard`: overview, calendar, notebook, booking platforms, assistant, and sign-in. Arabic (right to
+left) is the default and English is one click away in the account menu.
+
+| Need | Library | Why this one |
+|---|---|---|
+| Dialogs, menus, tooltips | Radix primitives | Focus trap, Escape, screen-reader roles done correctly; no styling imposed |
+| Motion | `motion` | Sidebar width, the gliding active-link highlight, dialog and sheet springs, month slide |
+| Server data | TanStack Query | Caching, refetch after a change, loading and error states in one place |
+| Forms | react-hook-form + zod | The same kind of schema the API validates with |
+| Toasts | sonner | Confirms a save or a delete, says plainly when one failed |
+| Icons | lucide-react | One icon per import, so only the used ones ship |
+
+How it is put together:
+
+- `components/dashboard/ui/` holds the shared pieces (button, dialog, field, badges, empty and error states). A screen
+  never styles its own dialog.
+- Each screen has a folder: a screen file that wires data to parts, and one file per part (form, card, grid).
+- `use-resource.ts` gives every screen the same save and delete behaviour.
+- A dialog is a centred pop-up on a wide screen and a bottom sheet on a phone; the day panel is a side sheet. The
+  sidebar collapses to icons on a wide screen and becomes a drawer on a phone.
+- The browser never holds the API token: sign-in stores it in an httpOnly cookie and every call goes through
+  `/dashboard/api/proxy`.
+- Motion follows the person's action only, and stops when the device asks for reduced motion.
+
+Preview without a database: `ADMIN_TOKEN=<32+ characters> pnpm --filter @siyaha/api dev:memory`, then start `web` with
+`API_INTERNAL_URL` pointing at it. Sign-in is still the single admin token; real accounts come with the auth module.
+
+Not built yet: tours, packages and articles editors, SEO screens, payments, WhatsApp inbox link, accounts and roles.

@@ -20,7 +20,7 @@ The owner is a marketer and former developer. Reply in Egyptian Arabic. Code, co
 9. Limits enforced by ESLint and Prettier: a file is at most 300 lines, a function 50 lines (150 for a `.tsx` component), a line 120 characters, 3 parameters, complexity 10, depth 3; no `any`, no `console`. A file that grows past a limit is split, not excused.
 11. SOLID in practice: one job per file; new page types, sections and figure types are added to a registry (`routes.ts`, `sections.ts`, `components/infographics/index.tsx`) without editing the pages that use them; pages depend on `lib/content/repository.ts`, never on where content is stored.
 12. Performance: public pages are server components; a client component needs a reason. A heavy library is loaded on demand and only on pages that use it. First-load JavaScript of a public page stays under 130 kB.
-13. History and guide articles carry figures (`Infographic` blocks). Every number in a figure is covered by a source listed on the page.
+13. History and guide articles carry figures (`Infographic` blocks). Every number in a figure is covered by a source listed on the page. The full rules are in `docs/content/01-history-style-guide.md`.
 10. `pnpm verify` and `pnpm build` pass before any commit.
 
 ## Open decisions for the owner

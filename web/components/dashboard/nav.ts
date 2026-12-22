@@ -1,0 +1,20 @@
+import { CalendarDays, LayoutDashboard, NotebookPen, Share2, Sparkles, type LucideIcon } from 'lucide-react';
+import type { Dictionary } from '@/lib/dashboard/i18n';
+
+export interface NavItem {
+  readonly href: string;
+  readonly key: keyof Dictionary['nav'];
+  readonly icon: LucideIcon;
+}
+
+/** The dashboard's sections. A new screen is one line here and its folder under `app/dashboard/(app)`. */
+export const NAV: readonly NavItem[] = [
+  { href: '/dashboard', key: 'overview', icon: LayoutDashboard },
+  { href: '/dashboard/calendar', key: 'calendar', icon: CalendarDays },
+  { href: '/dashboard/notes', key: 'notes', icon: NotebookPen },
+  { href: '/dashboard/platforms', key: 'platforms', icon: Share2 },
+  { href: '/dashboard/assistant', key: 'assistant', icon: Sparkles },
+];
+
+export const isActive = (pathname: string, href: string): boolean =>
+  href === '/dashboard' ? pathname === href : pathname.startsWith(href);

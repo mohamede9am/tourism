@@ -16,13 +16,15 @@ Hena's billing module is about 17,000 lines and is built for subscriptions: plan
 | `billing-double-pay.ts` | Stops a second payment for the same thing | Same, keyed by booking | |
 | `billing-kashier-held.service.ts`, `billing-kashier-reconcile.ts` | A payment with no clear answer is held, then checked against Kashier's own records | Same | Hold the booking as "payment being confirmed" and tell the customer on WhatsApp |
 | Refund check (a payment notification resent as a refund is refused) | Security | Same | Add cancellation policy rules: free until 24 hours before |
-| `billing-fx.ts` | Converts dollars to pounds at the day's rate for Kashier | Needed if Kashier is the provider | See the open point below |
+| `billing-fx.ts` | Converts dollars to pounds at the day's rate for Kashier | Not taken | The charge is in dollars; see below |
 | `billing-coupon*.ts` | Discount codes | Later | One-off codes only |
 | `billing-documents.*`, receipts | Receipts | Booking voucher and receipt | PDF voucher with the pickup details |
 
 Not taken: plans, plan versions, renewals, add-ons, packs, auto top-up, pause, agreements, entitlements, usage.
 
-Open point for the owner: the site shows prices in US dollars only. Hena's notes say Kashier charges in Egyptian pounds at the day's rate. A foreign card can be charged that way, but the customer's statement then shows pounds. If the charge itself must be in dollars, the provider has to be one that settles in dollars (Hena also has a Paddle path). Decide before the checkout is built.
+Decided by the owner (2026-12-22): the charge itself is in US dollars. The customer sees dollars on the site, pays dollars, and sees dollars on the card statement; no Egyptian pound amount exists anywhere. So `billing-fx.ts` is not taken, and Hena's Kashier adapter is not reused as it is, because it charges in pounds. Everything around it (checkout record before payment, signature check on the raw body, settle once, held payments, ledger) is provider-independent and is taken behind one `PaymentProvider` interface.
+
+Still open: which provider. It must charge and settle in dollars for the legal entity that receives the money, and that entity is not decided yet (the partner's company or the owner's own). No provider is named here until its dollar terms are confirmed in writing by the provider.
 
 ## Engineering base
 
