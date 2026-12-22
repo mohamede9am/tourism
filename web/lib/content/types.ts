@@ -145,6 +145,8 @@ export interface Package {
   readonly nights: number;
   /** Tours this package is built from, in order. */
   readonly tourIds: readonly string[];
+  /** The tour run on each day, in day order; null for a day without one (arrival, departure, free day). */
+  readonly dayTourIds: readonly (string | null)[];
   /** Hotel tiers offered, each with its lowest price per person in US cents once a real price exists. */
   readonly tiers: readonly { readonly tier: HotelTier; readonly fromPriceMinor?: number }[];
   readonly updatedAt: string;
@@ -162,6 +164,8 @@ export interface Package {
 export interface Article {
   readonly id: string;
   readonly kind: 'guide' | 'history';
+  /** Topics this article is filed under. */
+  readonly topicIds: readonly string[];
   /** The tour this article sells. Required: an article without one is not published. */
   readonly primaryTourId: string;
   readonly author: string;
@@ -177,4 +181,12 @@ export interface Article {
     sources: readonly { label: string; url: string }[];
     faq: readonly FaqEntry[];
   }>;
+}
+
+/** A subject that groups articles of one kind, with its own page. */
+export interface Topic {
+  readonly id: string;
+  readonly kind: Article['kind'];
+  readonly updatedAt: string;
+  readonly t: PerSection<{ slug: string; name: string; title: string; intro: string }>;
 }

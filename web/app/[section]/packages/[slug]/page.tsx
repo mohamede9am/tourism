@@ -2,8 +2,17 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { pathFor } from '@siyaha/seo-core';
 import { BulletList, Faq, PriceLine, TourCard, WhatsAppButton } from '@/components/blocks';
+import { DayPlan, type PackageDay } from '@/components/package/day-plan';
 import { PageShell } from '@/components/page-shell';
-import { decodeSlug, findPackage, listPackages, tourById, translationsOf } from '@/lib/content/repository';
+import { StickyCta } from '@/components/sticky-cta';
+import {
+  decodeSlug,
+  findPackage,
+  listAttractions,
+  listPackages,
+  tourById,
+  translationsOf,
+} from '@/lib/content/repository';
 import type { HotelTier } from '@/lib/content/types';
 import { dictionary, type Dictionary } from '@/lib/i18n';
 import { requireSection } from '@/lib/params';
@@ -41,6 +50,17 @@ export default async function PackagePage({ params }: Props) {
   const { section, item, path, translations } = await load(params);
   const t = dictionary(section);
   const tours = item.tourIds.flatMap((id) => tourById(section, id) ?? []);
+  const places = listAttractions(section);
+  const days: PackageDay[] = item.text.itinerary.map((day, index) => {
+    const tour = tourById(section, item.dayTourIds[index] ?? '');
+    if (!tour) return day;
+    const visited = places.filter((place) => tour.attractionIds.includes(place.id));
+    return {
+      ...day,
+      tour: { slug: tour.text.slug, title: tour.text.title, stops: tour.text.itinerary, places: visited },
+    };
+  });
+  const lowest = item.tiers.flatMap((tier) => tier.fromPriceMinor ?? []).sort((a, b) => a - b)[0];
 
   return (
     <PageShell
@@ -60,20 +80,7 @@ export default async function PackagePage({ params }: Props) {
           </p>
           <p className="mt-4 text-lg text-muted">{item.text.summary}</p>
 
-          <section className="mt-8">
-            <h2 className="text-2xl font-semibold">{t.itinerary}</h2>
-            <ol className="mt-4 space-y-5 border-s border-line ps-5">
-              {item.text.itinerary.map((day, index) => (
-                <li key={day.title}>
-                  <p className="text-sm font-medium text-accent">
-                    {t.day} {index + 1}
-                  </p>
-                  <p className="font-medium">{day.title}</p>
-                  <p className="text-muted">{day.description}</p>
-                </li>
-              ))}
-            </ol>
-          </section>
+          <DayPlan section={section} days={days} />
 
           <BulletList title={t.included} items={item.text.included} />
           <BulletList title={t.excluded} items={item.text.excluded} />
@@ -106,6 +113,7 @@ export default async function PackagePage({ params }: Props) {
           </div>
         </section>
       )}
+      <StickyCta section={section} subject={item.text.title} path={path} priceMinor={lowest} />
     </PageShell>
   );
 }

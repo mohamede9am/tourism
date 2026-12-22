@@ -6,6 +6,7 @@ import {
   type ListingCopy,
   type SectionParams,
 } from '@/components/listing-page';
+import { TopicLinks } from '@/components/topic-page';
 import { listArticles } from '@/lib/content/repository';
 import { dictionary } from '@/lib/i18n';
 import { requireSection } from '@/lib/params';
@@ -20,6 +21,7 @@ export const generateMetadata = ({ params }: { params: SectionParams }) => listi
 
 export default async function IndexPage({ params }: { params: SectionParams }) {
   const section = requireSection((await params).section);
+  const t = dictionary(section);
   const items = listArticles(section, 'guide').map((item) => ({
     key: item.id,
     title: item.text.title,
@@ -28,6 +30,7 @@ export default async function IndexPage({ params }: { params: SectionParams }) {
   }));
   return (
     <ListingPage section={section} route={ROUTE} copy={copy(section)}>
+      <TopicLinks section={section} kind="guide" label={t.topics} />
       <LinkList items={items} />
     </ListingPage>
   );

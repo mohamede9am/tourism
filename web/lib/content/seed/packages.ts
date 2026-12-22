@@ -7,7 +7,8 @@ export const packages: readonly Package[] = [
     destinationId: 'cairo',
     days: 4,
     nights: 3,
-    tourIds: ['pyramids-gem', 'alexandria-day'],
+    tourIds: ['pyramids-gem', 'old-city'],
+    dayTourIds: [null, 'pyramids-gem', 'old-city', null],
     tiers: [{ tier: 'comfort' }, { tier: 'pyramidsView' }, { tier: 'deluxe' }, { tier: 'luxury' }],
     updatedAt: DRAFT,
     t: {
@@ -18,7 +19,7 @@ export const packages: readonly Package[] = [
         itinerary: [
           { title: 'Arrival in Cairo', description: 'Airport pickup and transfer to your hotel.' },
           { title: 'Giza Pyramids and Grand Egyptian Museum', description: 'Full day with your private guide.' },
-          { title: 'Alexandria', description: 'Day trip from Cairo with your private guide.' },
+          { title: 'Islamic and Coptic Cairo', description: 'The old city with your private guide.' },
           { title: 'Departure', description: 'Transfer to Cairo airport.' },
         ],
         included: ['3 nights in the hotel tier you choose', 'Private guide and car on tour days', 'Airport transfers'],
@@ -32,7 +33,7 @@ export const packages: readonly Package[] = [
         itinerary: [
           { title: 'الوصول إلى القاهرة', description: 'الاستقبال من المطار والتوصيل إلى الفندق.' },
           { title: 'أهرامات الجيزة والمتحف المصري الكبير', description: 'يوم كامل مع مرشدك الخاص.' },
-          { title: 'الإسكندرية', description: 'رحلة يوم واحد من القاهرة مع مرشدك الخاص.' },
+          { title: 'القاهرة الإسلامية والقبطية', description: 'المدينة القديمة مع مرشدك الخاص.' },
           { title: 'المغادرة', description: 'التوصيل إلى مطار القاهرة.' },
         ],
         included: ['3 ليالٍ في فئة الفندق التي تختارها', 'مرشد وسيارة خاصة في أيام الجولات', 'التوصيل من وإلى المطار'],

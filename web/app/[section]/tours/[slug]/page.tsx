@@ -5,6 +5,7 @@ import { SECTIONS, absoluteUrl, pathFor, tourGraph } from '@siyaha/seo-core';
 import { BulletList, Faq, PriceLine, TourCard } from '@/components/blocks';
 import { PageShell } from '@/components/page-shell';
 import { JsonLd } from '@/components/seo';
+import { StickyCta } from '@/components/sticky-cta';
 import { BookingBox } from '@/components/tour/booking-box';
 import { Itinerary } from '@/components/tour/itinerary';
 import {
@@ -144,6 +145,8 @@ export default async function TourPage({ params }: Props) {
           </div>
         </section>
       )}
+
+      <StickyCta section={section} subject={tour.text.title} path={path} priceMinor={price} />
 
       <JsonLd
         data={tourGraph({

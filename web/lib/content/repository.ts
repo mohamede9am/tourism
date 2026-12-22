@@ -1,6 +1,16 @@
 import { pathFor, type Route, type SectionCode, type Translation } from '@siyaha/seo-core';
 import { enabledSections } from '../site';
-import { articles, attractions, categories, destinations, mapThemes, packages, staticPages, tours } from './seed';
+import {
+  articles,
+  attractions,
+  categories,
+  destinations,
+  mapThemes,
+  packages,
+  staticPages,
+  topics,
+  tours,
+} from './seed';
 import type {
   Article,
   Attraction,
@@ -10,6 +20,7 @@ import type {
   Package,
   PerSection,
   StaticPage,
+  Topic,
   Tour,
 } from './types';
 
@@ -95,6 +106,16 @@ export const findArticle = (section: SectionCode, kind: Article['kind'], slug: s
   return match && match.kind === kind ? match : null;
 };
 
+/** Topics of one kind that have at least one article in this section. */
+export const listTopics = (section: SectionCode, kind: Article['kind']) => {
+  const used = new Set(listArticles(section, kind).flatMap((item) => item.topicIds));
+  return inSection(topics, section).filter((item) => item.kind === kind && used.has(item.id));
+};
+export const findTopic = (section: SectionCode, kind: Article['kind'], slug: string) =>
+  listTopics(section, kind).find((item) => item.text.slug === slug) ?? null;
+export const articlesInTopic = (section: SectionCode, topic: Topic) =>
+  listArticles(section, topic.kind).filter((item) => item.topicIds.includes(topic.id));
+
 /** Raw lists for the sitemap, which needs every section at once. */
 export const allContent = (): {
   destinations: readonly Destination[];
@@ -104,7 +125,8 @@ export const allContent = (): {
   articles: readonly Article[];
   packages: readonly Package[];
   mapThemes: readonly MapTheme[];
-} => ({ destinations, categories, tours, attractions, articles, packages, mapThemes });
+  topics: readonly Topic[];
+} => ({ destinations, categories, tours, attractions, articles, packages, mapThemes, topics });
 
 export const destinationSlug = (destinationId: string, section: SectionCode): string | null =>
   destinationById(destinationId)?.t[section]?.slug ?? null;

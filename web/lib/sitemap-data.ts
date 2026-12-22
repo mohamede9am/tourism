@@ -1,5 +1,5 @@
 import { pathFor, type Route, type SitemapPage } from '@siyaha/seo-core';
-import { allContent, destinationSlug, translationsOf } from './content/repository';
+import { allContent, destinationSlug, listTopics, translationsOf } from './content/repository';
 import { enabledSections } from './site';
 
 export const SITEMAP_NAMES = ['pages', 'tours', 'packages', 'attractions', 'guide', 'history'] as const;
@@ -47,6 +47,35 @@ const generalPages = (content: ReturnType<typeof allContent>): SitemapPage[] => 
   ];
 };
 
+type ArticleKind = 'guide' | 'history';
+
+const articlePages = (content: ReturnType<typeof allContent>, kind: ArticleKind): SitemapPage[] =>
+  content.articles
+    .filter((item) => item.kind === kind)
+    .map((item) => ({
+      translations: translationsOf(item.t, (text) =>
+        kind === 'guide' ? { type: 'guideArticle', slug: text.slug } : { type: 'historyArticle', slug: text.slug },
+      ),
+      lastModified: item.updatedAt,
+    }));
+
+/** A topic is listed only in the sections where it has an article. */
+const topicPages = (kind: ArticleKind): SitemapPage[] => {
+  const bySection = enabledSections().map((section) => ({ section, topics: listTopics(section, kind) }));
+  const ids = [...new Set(bySection.flatMap((entry) => entry.topics.map((topic) => topic.id)))];
+  return ids.map((id) => ({
+    translations: bySection.flatMap(({ section, topics }) => {
+      const topic = topics.find((item) => item.id === id);
+      if (!topic) return [];
+      const route: Route =
+        kind === 'guide'
+          ? { type: 'guideTopic', topic: topic.text.slug }
+          : { type: 'historyTopic', topic: topic.text.slug };
+      return [{ section, path: pathFor(section, route) }];
+    }),
+  }));
+};
+
 /** Every indexable page of one type, with all its published translations. Booking pages never appear here. */
 export const sitemapPages = (name: SitemapName): SitemapPage[] => {
   const content = allContent();
@@ -70,14 +99,7 @@ export const sitemapPages = (name: SitemapName): SitemapPage[] => {
       }));
     case 'guide':
     case 'history':
-      return content.articles
-        .filter((item) => item.kind === name)
-        .map((item) => ({
-          translations: translationsOf(item.t, (text) =>
-            name === 'guide' ? { type: 'guideArticle', slug: text.slug } : { type: 'historyArticle', slug: text.slug },
-          ),
-          lastModified: item.updatedAt,
-        }));
+      return [...topicPages(name), ...articlePages(content, name)];
   }
 };
 
