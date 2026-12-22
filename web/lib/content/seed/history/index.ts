@@ -1,6 +1,7 @@
 import type { Article } from '../../types';
 import { howBuilt } from './how-built';
 import { threePyramids } from './three-pyramids';
+import { copticCairo } from './coptic-cairo';
 import { historicCairo } from './historic-cairo';
 import { pyramidShapes } from './pyramid-shapes';
 import { sphinx } from './sphinx';
@@ -18,4 +19,5 @@ export const history: readonly Article[] = [
   citadel,
   tutankhamun,
   threeMosques,
+  copticCairo,
 ];

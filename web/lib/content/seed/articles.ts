@@ -222,6 +222,21 @@ export const topics: readonly Topic[] = [
     ],
   ),
   topic(
+    'history:coptic-cairo-history',
+    [
+      'coptic-cairo',
+      'Coptic Cairo',
+      'History of Coptic Cairo',
+      'The oldest part of the city: the Roman fortress, the churches, the museum and the synagogue, in articles that list their sources.',
+    ],
+    [
+      'القاهرة-القبطية',
+      'القاهرة القبطية',
+      'تاريخ القاهرة القبطية',
+      'أقدم جزء في المدينة: الحصن الروماني والكنائس والمتحف والمعبد، في مقالات تذكر مصادرها.',
+    ],
+  ),
+  topic(
     'guide:museums-guide',
     [
       'museums',

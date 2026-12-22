@@ -150,3 +150,32 @@ export const SMARTHISTORY_HASAN: SourceLink = {
   label: 'Smarthistory: Madrasa and Friday Mosque of Sultan Hasan (four schools of law, four iwans)',
   url: 'https://smarthistory.org/madrasa-and-friday-mosque-of-sultan-hasan-cairo',
 };
+
+export const EGYMON_HANGING: SourceLink = {
+  label: 'Ministry of Tourism and Antiquities: The Hanging Church (built over the Roman fort; its icons and ceiling)',
+  url: 'https://egymonuments.gov.eg/en/monuments/the-hanging-church',
+};
+export const CAIRO_GOV_RELIGIONS: SourceLink = {
+  label: 'Cairo Governorate portal: Religions Complex (Babylon Fortress, Hanging Church, Coptic Museum)',
+  url: 'https://www.cairo.gov.eg/en/Tourism/Pages/cultural_text.aspx?ID=5',
+};
+export const EGYMON_COPTIC_MUSEUM: SourceLink = {
+  label: 'Ministry of Tourism and Antiquities: Coptic Museum (inaugurated in 1910; how the collection was built)',
+  url: 'https://egymonuments.gov.eg/en/subportals-group/coptic-museum/coptic-museum',
+};
+export const EGYMON_COPTIC_OPENING: SourceLink = {
+  label: 'Ministry of Tourism and Antiquities: anniversary of the Coptic Museum opening (1908 and 14 March 1910)',
+  url: 'https://egymonuments.gov.eg/en/news/today-we-celebrate-the-anniversary-of-the-opening-of-the-coptic-museum-in-cairo',
+};
+export const NATGEO_GENIZA: SourceLink = {
+  label: 'National Geographic: the Ben Ezra genizah (Fustat and the Roman fortress; the documents retrieved in 1897)',
+  url: 'https://www.nationalgeographic.com/history/article/ben-ezra-synagogue',
+};
+export const CNN_BEN_EZRA: SourceLink = {
+  label: 'CNN: Ben Ezra Synagogue reopens (rebuilt in 1889; a decade of restoration)',
+  url: 'https://amp.cnn.com/cnn/style/article/egypt-synagogue-restoration-mime-intl',
+};
+export const JNS_BEN_EZRA: SourceLink = {
+  label: 'JNS: Ben Ezra Synagogue in Cairo reopens after significant restoration (2023)',
+  url: 'https://www.jns.org/jewish-life/ben-ezra-synagogue-in-cairo-reopens-after-significant-restoration',
+};
