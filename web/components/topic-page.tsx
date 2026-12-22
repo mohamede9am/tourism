@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { pathFor, type Route, type SectionCode } from '@siyaha/seo-core';
+import { pathFor, type Route } from '@siyaha/seo-core';
 import { articlesInTopic, decodeSlug, findTopic, listTopics } from '@/lib/content/repository';
 import type { Article, Topic } from '@/lib/content/types';
 import { dictionary } from '@/lib/i18n';
@@ -50,28 +49,6 @@ export const topicMetadata = async (kind: Kind, params: TopicParams): Promise<Me
     translations: translationsOf(topic),
   });
 };
-
-/** The topics of one kind as links, for the index page of that kind. Renders nothing when there are none. */
-export function TopicLinks({ section, kind, label }: { section: SectionCode; kind: Kind; label: string }) {
-  const topics = listTopics(section, kind);
-  if (topics.length === 0) return null;
-  return (
-    <nav aria-label={label} className="mb-8">
-      <ul className="flex flex-wrap gap-2">
-        {topics.map((topic) => (
-          <li key={topic.id}>
-            <Link
-              href={pathFor(section, topicRoute(kind, topic.text.slug))}
-              className="inline-flex rounded-full border border-line bg-paper px-4 py-2 text-sm hover:border-ink"
-            >
-              {topic.text.name}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
-}
 
 export async function TopicPage({ kind, params }: { kind: Kind; params: TopicParams }) {
   const { section, topic, path } = await load(kind, params);
