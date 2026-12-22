@@ -10,6 +10,12 @@ import {
   notesKnowledge,
   type AssistantModel,
 } from './modules/assistant';
+import {
+  availabilityRouter,
+  publicAvailabilityRouter,
+  type AvailabilityDeps,
+  type SchedulesRepository,
+} from './modules/availability';
 import { bookingsRouter, type BookingsRepository } from './modules/bookings';
 import {
   attractionsRouter,
@@ -22,6 +28,16 @@ import { integrationsRouter, type ListingsRepository } from './modules/integrati
 import { leadsRouter, publicLeadsRouter, type LeadsRepository } from './modules/leads';
 import { publicSettingsRouter, settingsRouter, type SettingsRepository } from './modules/settings';
 import { notesRouter, type NotesRepository } from './modules/notes';
+import {
+  paymentWebhooksRouter,
+  paymentsRouter,
+  publicCheckoutRouter,
+  type CheckoutDeps,
+  type PaymentsConfig,
+  type PaymentsRepository,
+  type ProviderHttpDeps,
+  type ProviderStatus,
+} from './modules/payments';
 
 /** Everything the app needs from outside. Tests pass in-memory repositories; the entry point passes Mongo ones. */
 export interface AppDeps {
@@ -35,8 +51,36 @@ export interface AppDeps {
   readonly attractions: AttractionsRepository;
   readonly leads: LeadsRepository;
   readonly settings: SettingsRepository;
+  readonly schedules: SchedulesRepository;
+  readonly payments: PaymentsRepository;
+  readonly paymentsConfig: PaymentsConfig;
+  /** What the dashboard shows about each payment provider: ready or not, and which settings are missing. */
+  readonly providerStatuses: readonly ProviderStatus[];
+  /** Replaced in tests, so no test ever calls a real payment provider. */
+  readonly providerHttp?: ProviderHttpDeps;
+  /** Replaced in tests, so time can be set by hand. */
+  readonly now?: () => Date;
   readonly assistantModel: AssistantModel | null;
 }
+
+/** What the booking flow and the calendar need, built once from the app's own dependencies. */
+const flows = (deps: AppDeps): { availability: AvailabilityDeps; checkout: CheckoutDeps } => {
+  const now = deps.now ?? (() => new Date());
+  const availability = { schedules: deps.schedules, bookings: deps.bookings, now };
+  const checkout = {
+    ...availability,
+    tours: deps.tours,
+    payments: deps.payments,
+    config: deps.paymentsConfig,
+    http: deps.providerHttp ?? {},
+    logger: deps.logger,
+  };
+  return { availability, checkout };
+};
+
+/** Looking at the calendar is cheap and frequent; starting a payment is neither. */
+const BROWSE_LIMIT = { windowMs: 60 * 1000, max: 600 };
+const CHECKOUT_LIMIT = { windowMs: 10 * 60 * 1000, max: 300 };
 
 /** The web server forwards visitors' requests, so this allows a busy hour from one address, not one visitor's. */
 const LEAD_LIMIT = { windowMs: 10 * 60 * 1000, max: 120 };
@@ -62,6 +106,8 @@ const adminRoutes = (deps: AppDeps): Router => {
   router.use('/bookings', bookingsRouter(deps.bookings));
   router.use('/leads', leadsRouter(deps.leads));
   router.use('/settings', settingsRouter(deps.settings));
+  router.use('/availability', availabilityRouter(flows(deps).availability));
+  router.use('/payments', paymentsRouter(deps.payments, deps.providerStatuses));
   router.use('/catalog/attractions', attractionsRouter(deps.attractions));
   router.use('/catalog', catalogRouter(deps.tours));
   router.use(
@@ -80,6 +126,9 @@ export const buildApp = (deps: AppDeps): Express => {
   app.disable('x-powered-by');
   app.use(helmet());
   app.use(cors(deps.webOrigin));
+  const { availability, checkout } = flows(deps);
+  // Before the JSON parser: a webhook's signature is checked on the body exactly as it arrived.
+  app.use('/api/webhooks', paymentWebhooksRouter(checkout));
   app.use(express.json({ limit: '100kb' }));
 
   app.get('/api/health', (_req, res) => {
@@ -88,6 +137,8 @@ export const buildApp = (deps: AppDeps): Express => {
   app.use('/api/public', publicCatalogRouter(deps.tours, deps.attractions));
   app.use('/api/public/settings', publicSettingsRouter(deps.settings));
   app.use('/api/public/leads', publicLeadsRouter(deps.leads, rateLimit(LEAD_LIMIT)));
+  app.use('/api/public/availability', publicAvailabilityRouter(availability, rateLimit(BROWSE_LIMIT)));
+  app.use('/api/public', publicCheckoutRouter(checkout, rateLimit(CHECKOUT_LIMIT)));
   app.use('/api/admin', adminRoutes(deps));
   app.use((_req, _res, next) => next(new HttpError(404, 'not_found', 'No such route')));
   app.use(errorMiddleware(deps.logger));

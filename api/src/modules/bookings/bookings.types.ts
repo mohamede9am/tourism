@@ -59,7 +59,32 @@ export const bookingPatch = fields
   .refine(endsAfterStart, { message: 'endDate is before date', path: ['endDate'] });
 export type BookingPatch = z.infer<typeof bookingPatch>;
 
+export const PAYMENT_STATES = ['unpaid', 'paid', 'refunded'] as const;
+export type PaymentState = (typeof PAYMENT_STATES)[number];
+
+/** What a booking made on the website carries on top of the booking itself. One typed in by the team has none. */
+export interface OnlineDetails {
+  /** The section the visitor booked in: the language of the messages they get. */
+  readonly section: string;
+  readonly adults: number;
+  readonly children: number;
+  readonly guideLanguage?: string;
+  /** Until when an unpaid booking keeps its place. After that the day is offered to others again. */
+  readonly holdExpiresAt: string;
+  /** The secret half of the customer's link to their booking. Never listed and never logged. */
+  readonly accessToken: string;
+  readonly paymentStatus: PaymentState;
+  readonly paidAt?: string;
+}
+
+/** A change the booking flow makes by itself: a payment arrived, a hold ran out. */
+export interface BookingChange {
+  readonly status?: BookingStatus;
+  readonly online?: Partial<OnlineDetails>;
+}
+
 export interface Booking extends BookingInput {
+  readonly online?: OnlineDetails;
   readonly id: string;
   /** Short code the customer and the team quote, e.g. S-7KQ2MD. */
   readonly reference: string;
@@ -73,10 +98,29 @@ export interface BookingFilter {
 }
 
 export interface BookingsRepository {
-  create(input: BookingInput, reference: string): Promise<Booking>;
+  create(input: BookingInput, reference: string, online?: OnlineDetails): Promise<Booking>;
+  findByReference(reference: string): Promise<Booking | null>;
+  /** Bookings of one tour or package whose days touch the range, oldest booking first. */
+  forItem(itemRef: string, from: string, to: string): Promise<Booking[]>;
+  settle(id: string, change: BookingChange): Promise<Booking | null>;
   list(filter: BookingFilter, page: PageQuery): Promise<Page<Booking>>;
   findById(id: string): Promise<Booking | null>;
   update(id: string, patch: BookingPatch): Promise<Booking | null>;
   /** Bookings whose days touch the range, earliest first. Cancelled ones included: the calendar greys them. */
   between(from: string, to: string): Promise<Booking[]>;
 }
+
+/** Whether a booking keeps its place on the day: confirmed, or waiting with a hold that has not run out. */
+export const holdsPlace = (booking: Booking, now: Date): boolean => {
+  if (booking.status === 'cancelled') return false;
+  if (booking.status !== 'pending' || !booking.online) return true;
+  return booking.online.paymentStatus === 'paid' || Date.parse(booking.online.holdExpiresAt) > now.getTime();
+};
+
+/** A booking as the dashboard may see it: everything but the customer's secret link. */
+export const withoutToken = (booking: Booking): Booking => {
+  if (!booking.online) return booking;
+  const { accessToken: _hidden, ...online } = booking.online;
+  void _hidden;
+  return { ...booking, online: { ...online, accessToken: '' } };
+};

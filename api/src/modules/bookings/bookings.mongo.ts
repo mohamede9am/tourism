@@ -3,14 +3,18 @@ import type { Page, PageQuery } from '../../infra/pagination';
 import {
   BOOKING_SOURCES,
   BOOKING_STATUSES,
+  PAYMENT_STATES,
   type Booking,
+  type BookingChange,
   type BookingFilter,
   type BookingInput,
   type BookingPatch,
   type BookingsRepository,
+  type OnlineDetails,
 } from './bookings.types';
 
 interface BookingDoc extends BookingInput {
+  online?: OnlineDetails;
   reference: string;
   /** `endDate` or, for a day tour, `date`: lets one index answer "which bookings touch this range". */
   lastDay: string;
@@ -37,11 +41,28 @@ const schema = new Schema<BookingDoc>(
     externalReference: String,
     pickup: String,
     notes: { type: String, default: '' },
+    online: {
+      type: new Schema<OnlineDetails>(
+        {
+          section: { type: String, required: true },
+          adults: { type: Number, required: true, min: 1 },
+          children: { type: Number, required: true, min: 0 },
+          guideLanguage: String,
+          holdExpiresAt: { type: String, required: true },
+          accessToken: { type: String, required: true },
+          paymentStatus: { type: String, enum: PAYMENT_STATES, required: true },
+          paidAt: String,
+        },
+        { _id: false },
+      ),
+      required: false,
+    },
   },
   { timestamps: true },
 );
 schema.index({ reference: 1 }, { name: 'reference', unique: true });
 schema.index({ date: 1, lastDay: 1 }, { name: 'calendar' });
+schema.index({ itemRef: 1, date: 1, lastDay: 1 }, { name: 'by_item_day' });
 schema.index({ status: 1, date: -1 }, { name: 'by_status' });
 schema.index({ source: 1, date: -1 }, { name: 'by_source' });
 
@@ -68,12 +89,22 @@ const toBooking = (doc: Lean): Booking => {
     createdAt: doc.createdAt.toISOString(),
     updatedAt: doc.updatedAt.toISOString(),
     ...optional,
+    ...(doc.online ? { online: { ...doc.online } } : {}),
   };
 };
 
+/** `{ paymentStatus: 'paid' }` as `{ 'online.paymentStatus': 'paid' }`, so one field changes and the rest stay. */
+const onlinePaths = (online: BookingChange['online']): Record<string, unknown> =>
+  Object.fromEntries(Object.entries(online ?? {}).map(([key, value]) => [`online.${key}`, value]));
+
 export class MongoBookingsRepository implements BookingsRepository {
-  async create(input: BookingInput, reference: string): Promise<Booking> {
-    const doc = await BookingModel.create({ ...input, reference, lastDay: input.endDate ?? input.date });
+  async create(input: BookingInput, reference: string, online?: OnlineDetails): Promise<Booking> {
+    const doc = await BookingModel.create({
+      ...input,
+      ...(online ? { online } : {}),
+      reference,
+      lastDay: input.endDate ?? input.date,
+    });
     return toBooking(doc.toObject());
   }
 
@@ -121,5 +152,28 @@ export class MongoBookingsRepository implements BookingsRepository {
       .maxTimeMS(5000)
       .lean<Lean[]>();
     return docs.map(toBooking);
+  }
+
+  async findByReference(reference: string): Promise<Booking | null> {
+    const doc = await BookingModel.findOne({ reference }).maxTimeMS(5000).lean<Lean>();
+    return doc ? toBooking(doc) : null;
+  }
+
+  async forItem(itemRef: string, from: string, to: string): Promise<Booking[]> {
+    const docs = await BookingModel.find({ itemRef, date: { $lte: to }, lastDay: { $gte: from } })
+      .sort({ createdAt: 1, _id: 1 })
+      .limit(2000)
+      .maxTimeMS(5000)
+      .lean<Lean[]>();
+    return docs.map(toBooking);
+  }
+
+  async settle(id: string, change: BookingChange): Promise<Booking | null> {
+    if (!isValidObjectId(id)) return null;
+    const set = { ...(change.status ? { status: change.status } : {}), ...onlinePaths(change.online) };
+    const doc = await BookingModel.findByIdAndUpdate(id, { $set: set }, { new: true, runValidators: true })
+      .maxTimeMS(5000)
+      .lean<Lean>();
+    return doc ? toBooking(doc) : null;
   }
 }

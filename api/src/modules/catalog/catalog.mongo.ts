@@ -104,6 +104,11 @@ export class MongoToursRepository implements ToursRepository {
     return doc ? toTour(doc) : null;
   }
 
+  async findPublishedByRef(ref: string): Promise<Tour | null> {
+    const doc = await TourModel.findOne({ ref, status: 'published' }).maxTimeMS(5000).lean<Lean>();
+    return doc ? toTour(doc) : null;
+  }
+
   async update(id: string, patch: TourPatch): Promise<Tour | null> {
     if (!isValidObjectId(id)) return null;
     const { fromPriceMinor, ...rest } = patch;

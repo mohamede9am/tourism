@@ -2,12 +2,15 @@ import { buildApp } from '../app';
 import { connectMongo, disconnectMongo } from '../db/mongo';
 import { loadEnv } from '../infra/env';
 import { createLogger } from '../infra/logger';
+import { MongoSchedulesRepository } from '../modules/availability/availability.mongo';
 import { MongoBookingsRepository } from '../modules/bookings/bookings.mongo';
 import { MongoAttractionsRepository } from '../modules/catalog/attractions.mongo';
 import { MongoToursRepository } from '../modules/catalog/catalog.mongo';
 import { MongoListingsRepository } from '../modules/integrations/integrations.mongo';
 import { MongoLeadsRepository } from '../modules/leads/leads.mongo';
 import { MongoNotesRepository } from '../modules/notes/notes.mongo';
+import { providerStatuses, readPaymentsConfig } from '../modules/payments';
+import { MongoPaymentsRepository } from '../modules/payments/payments.mongo';
 import { MongoSettingsRepository } from '../modules/settings/settings.mongo';
 
 const env = loadEnv();
@@ -26,6 +29,14 @@ const app = buildApp({
   attractions: new MongoAttractionsRepository(),
   leads: new MongoLeadsRepository(),
   settings: new MongoSettingsRepository(),
+  schedules: new MongoSchedulesRepository(),
+  payments: new MongoPaymentsRepository(),
+  // Payment keys are read from the environment here and nowhere else; none is ever logged or sent to the dashboard.
+  paymentsConfig: readPaymentsConfig(process.env, {
+    webOrigin: env.WEB_ORIGIN,
+    apiPublicUrl: env.API_PUBLIC_URL ?? `http://localhost:${env.PORT}`,
+  }),
+  providerStatuses: providerStatuses(process.env),
   assistantModel: null,
 });
 

@@ -11,6 +11,8 @@ const schema = z.object({
     .min(32, 'ADMIN_TOKEN must be at least 32 characters')
     .refine((value) => !WEAK_TOKENS.includes(value.toLowerCase()), 'ADMIN_TOKEN is a known weak value'),
   WEB_ORIGIN: z.string().url().default('http://localhost:3000'),
+  /** This API's own public address. Kashier is told to send its payment webhook here. */
+  API_PUBLIC_URL: z.string().url().optional(),
 });
 
 export type Env = z.infer<typeof schema>;

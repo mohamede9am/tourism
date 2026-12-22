@@ -1,0 +1,95 @@
+import { z } from 'zod';
+import { isoDay } from '../bookings';
+
+const time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Use HH:MM');
+const weekday = z.number().int().min(0).max(6);
+const unique = <T>(values: readonly T[]): boolean => new Set(values).size === values.length;
+
+/** One step of the price list: a party of up to this many people pays this much per adult, in US cents. */
+const tier = z.object({
+  upTo: z.number().int().min(1).max(50),
+  perPersonMinor: z.number().int().min(100).max(10_000_000),
+});
+
+/** One date that does not follow the week: closed, a different number of parties, or a different price. */
+const exception = z.object({
+  date: isoDay,
+  closed: z.boolean().default(false),
+  /** Parties that can go out on this date. It also opens a date the week leaves closed. */
+  parties: z.number().int().min(0).max(50).optional(),
+  /** The day's price as a percentage of the usual one: 120 is a fifth dearer. */
+  pricePercent: z.number().int().min(10).max(500).optional(),
+});
+
+/** A line the calendar shows on certain weekdays, e.g. "The museum stays open until 9 PM". */
+const dayTag = z.object({
+  weekdays: z.array(weekday).min(1).max(7).refine(unique, 'A weekday is listed twice'),
+  en: z.string().trim().min(1).max(120),
+  ar: z.string().trim().max(120).default(''),
+});
+
+/**
+ * When a tour runs and what it costs: the week it follows, how many parties a day can take, how late it can be
+ * booked, and the price list. Every price is in US cents; there is no other currency.
+ */
+export const scheduleInput = z
+  .object({
+    /** Online booking is offered only when this is on and there is a price list. */
+    enabled: z.boolean().default(false),
+    /** The days of the week the tour runs: 0 is Sunday. */
+    weekdays: z.array(weekday).max(7).refine(unique, 'A weekday is listed twice').default([0, 1, 2, 3, 4, 5, 6]),
+    /** Separate parties one day can take. A private tour needs a guide and a car for each. */
+    partiesPerDay: z.number().int().min(1).max(50).default(1),
+    maxPartySize: z.number().int().min(1).max(50).default(8),
+    /** Hours before the start after which the day can no longer be booked online. */
+    cutoffHours: z.number().int().min(0).max(240).default(12),
+    /** How many days ahead a visitor can book. */
+    horizonDays: z.number().int().min(7).max(540).default(180),
+    startTime: time.default('08:00'),
+    priceTiers: z.array(tier).max(8).default([]),
+    /** What a child pays, as a percentage of the adult price. */
+    childPercent: z.number().int().min(0).max(100).default(50),
+    dayTags: z.array(dayTag).max(6).default([]),
+    exceptions: z.array(exception).max(400).default([]),
+  })
+  .superRefine((schedule, context) => {
+    const sizes = schedule.priceTiers.map((item) => item.upTo);
+    if (sizes.some((size, index) => index > 0 && size <= (sizes[index - 1] ?? 0))) {
+      context.addIssue({ code: 'custom', path: ['priceTiers'], message: 'Each step must cover a larger party' });
+    }
+    if (schedule.enabled && schedule.priceTiers.length === 0) {
+      context.addIssue({ code: 'custom', path: ['priceTiers'], message: 'Add a price before switching booking on' });
+    }
+    if (!unique(schedule.exceptions.map((item) => item.date))) {
+      context.addIssue({ code: 'custom', path: ['exceptions'], message: 'A date is listed twice' });
+    }
+  });
+export type ScheduleInput = z.infer<typeof scheduleInput>;
+
+export interface TourSchedule extends ScheduleInput {
+  readonly tourRef: string;
+  readonly updatedAt: string;
+}
+
+export interface SchedulesRepository {
+  get(tourRef: string): Promise<TourSchedule | null>;
+  save(tourRef: string, input: ScheduleInput): Promise<TourSchedule>;
+  list(): Promise<TourSchedule[]>;
+}
+
+/** What a day is to a visitor. `last` is an open day with one party left. */
+export const DAY_STATES = ['available', 'last', 'full', 'closed', 'too_late', 'past'] as const;
+export type DayState = (typeof DAY_STATES)[number];
+
+export interface Party {
+  readonly adults: number;
+  readonly children: number;
+}
+
+export interface DayView {
+  readonly date: string;
+  readonly state: DayState;
+  /** The whole party's price on this day, in US cents. Only on a day that can be booked. */
+  readonly totalMinor?: number;
+  readonly tag?: { readonly en: string; readonly ar: string };
+}

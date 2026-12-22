@@ -49,6 +49,10 @@ export class MemoryToursRepository implements ToursRepository {
     return paginate(found, page);
   }
 
+  async findPublishedByRef(ref: string): Promise<Tour | null> {
+    return [...this.tours.values()].find((tour) => tour.ref === ref && tour.status === 'published') ?? null;
+  }
+
   async findById(id: string): Promise<Tour | null> {
     return this.tours.get(id) ?? null;
   }

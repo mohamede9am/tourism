@@ -9,6 +9,7 @@ import {
   bookingInput,
   bookingPatch,
   isoDay,
+  withoutToken,
   type BookingsRepository,
 } from './bookings.types';
 
@@ -37,7 +38,8 @@ export const bookingsRouter = (bookings: BookingsRepository): Router => {
     '/calendar',
     handle(async (req, res) => {
       const { from, to } = checkedRange(req.query);
-      res.json({ from, to, days: buildCalendar(from, to, await bookings.between(from, to)) });
+      const found = (await bookings.between(from, to)).map(withoutToken);
+      res.json({ from, to, days: buildCalendar(from, to, found) });
     }),
   );
 
@@ -45,7 +47,8 @@ export const bookingsRouter = (bookings: BookingsRepository): Router => {
     '/',
     handle(async (req, res) => {
       const { page, limit, ...filter } = parse(listQuery, req.query);
-      res.json(await bookings.list(filter, { page, limit }));
+      const found = await bookings.list(filter, { page, limit });
+      res.json({ ...found, items: found.items.map(withoutToken) });
     }),
   );
 
@@ -61,7 +64,7 @@ export const bookingsRouter = (bookings: BookingsRepository): Router => {
     handle(async (req, res) => {
       const booking = await bookings.findById(String(req.params.id));
       if (!booking) throw notFound('Booking');
-      res.json(booking);
+      res.json(withoutToken(booking));
     }),
   );
 
@@ -70,7 +73,7 @@ export const bookingsRouter = (bookings: BookingsRepository): Router => {
     handle(async (req, res) => {
       const booking = await bookings.update(String(req.params.id), parse(bookingPatch, req.body));
       if (!booking) throw notFound('Booking');
-      res.json(booking);
+      res.json(withoutToken(booking));
     }),
   );
 

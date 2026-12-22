@@ -121,6 +121,8 @@ export interface ToursRepository {
   create(input: TourInput): Promise<Tour>;
   list(filter: TourFilter, page: PageQuery): Promise<Page<Tour>>;
   findById(id: string): Promise<Tour | null>;
+  /** The tour visitors can see under this reference, or null when there is none or it is still a draft. */
+  findPublishedByRef(ref: string): Promise<Tour | null>;
   /** @throws TourConflict */
   update(id: string, patch: TourPatch): Promise<Tour | null>;
   remove(id: string): Promise<boolean>;

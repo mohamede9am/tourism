@@ -1,9 +1,11 @@
 import { buildApp } from '../app';
 import { createLogger } from '../infra/logger';
+import { MemorySchedulesRepository } from '../modules/availability';
 import { MemoryBookingsRepository } from '../modules/bookings';
 import { MemoryAttractionsRepository, MemoryToursRepository } from '../modules/catalog';
 import { MemoryListingsRepository } from '../modules/integrations';
 import { MemoryLeadsRepository } from '../modules/leads';
+import { MemoryPaymentsRepository, providerStatuses, readPaymentsConfig } from '../modules/payments';
 import { MemorySettingsRepository } from '../modules/settings';
 import { MemoryNotesRepository } from '../modules/notes';
 
@@ -27,5 +29,12 @@ buildApp({
   attractions: new MemoryAttractionsRepository(),
   leads: new MemoryLeadsRepository(),
   settings: new MemorySettingsRepository(),
+  schedules: new MemorySchedulesRepository(),
+  payments: new MemoryPaymentsRepository(),
+  paymentsConfig: readPaymentsConfig(process.env, {
+    webOrigin: process.env.WEB_ORIGIN ?? 'http://localhost:3000',
+    apiPublicUrl: process.env.API_PUBLIC_URL ?? `http://localhost:${port}`,
+  }),
+  providerStatuses: providerStatuses(process.env),
   assistantModel: null,
 }).listen(port, () => logger.info({ port }, 'Preview API listening (in-memory storage)'));

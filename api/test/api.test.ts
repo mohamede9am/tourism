@@ -3,11 +3,13 @@ import request from 'supertest';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { buildApp, type AppDeps } from '../src/app';
 import { loadEnv } from '../src/infra/env';
+import { MemorySchedulesRepository } from '../src/modules/availability';
 import { MemoryBookingsRepository } from '../src/modules/bookings';
 import { MemoryAttractionsRepository, MemoryToursRepository } from '../src/modules/catalog';
 import { MemoryListingsRepository } from '../src/modules/integrations';
 import { MemoryLeadsRepository } from '../src/modules/leads';
 import { MemoryNotesRepository } from '../src/modules/notes';
+import { MemoryPaymentsRepository, providerStatuses, readPaymentsConfig } from '../src/modules/payments';
 import { DEFAULT_SETTINGS, MemorySettingsRepository } from '../src/modules/settings';
 import { rateLimit } from '../src/infra/rate-limit';
 
@@ -25,6 +27,10 @@ const deps = (overrides: Partial<AppDeps> = {}): AppDeps => ({
   attractions: new MemoryAttractionsRepository(),
   leads: new MemoryLeadsRepository(),
   settings: new MemorySettingsRepository(),
+  schedules: new MemorySchedulesRepository(),
+  payments: new MemoryPaymentsRepository(),
+  paymentsConfig: readPaymentsConfig({}, { webOrigin: 'http://localhost:3000', apiPublicUrl: 'http://localhost:5000' }),
+  providerStatuses: providerStatuses({}),
   assistantModel: null,
   ...overrides,
 });

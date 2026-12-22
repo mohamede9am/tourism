@@ -1,13 +1,28 @@
 import { randomUUID } from 'node:crypto';
 import { paginate, type Page, type PageQuery } from '../../infra/pagination';
-import type { Booking, BookingFilter, BookingInput, BookingPatch, BookingsRepository } from './bookings.types';
+import type {
+  Booking,
+  BookingChange,
+  BookingFilter,
+  BookingInput,
+  BookingPatch,
+  BookingsRepository,
+  OnlineDetails,
+} from './bookings.types';
 
 export class MemoryBookingsRepository implements BookingsRepository {
   private readonly bookings = new Map<string, Booking>();
 
-  async create(input: BookingInput, reference: string): Promise<Booking> {
+  async create(input: BookingInput, reference: string, online?: OnlineDetails): Promise<Booking> {
     const now = new Date().toISOString();
-    const booking: Booking = { ...input, id: randomUUID(), reference, createdAt: now, updatedAt: now };
+    const booking: Booking = {
+      ...input,
+      ...(online ? { online } : {}),
+      id: randomUUID(),
+      reference,
+      createdAt: now,
+      updatedAt: now,
+    };
     this.bookings.set(booking.id, booking);
     return booking;
   }
@@ -37,5 +52,29 @@ export class MemoryBookingsRepository implements BookingsRepository {
     return [...this.bookings.values()]
       .filter((item) => item.date <= to && (item.endDate ?? item.date) >= from)
       .sort((a, b) => a.date.localeCompare(b.date));
+  }
+
+  async findByReference(reference: string): Promise<Booking | null> {
+    return [...this.bookings.values()].find((item) => item.reference === reference) ?? null;
+  }
+
+  async forItem(itemRef: string, from: string, to: string): Promise<Booking[]> {
+    return (await this.between(from, to))
+      .filter((item) => item.itemRef === itemRef)
+      .sort((a, b) => a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id));
+  }
+
+  async settle(id: string, change: BookingChange): Promise<Booking | null> {
+    const current = this.bookings.get(id);
+    if (!current) return null;
+    const online = current.online && change.online ? { ...current.online, ...change.online } : current.online;
+    const next: Booking = {
+      ...current,
+      ...(change.status ? { status: change.status } : {}),
+      ...(online ? { online } : {}),
+      updatedAt: new Date().toISOString(),
+    };
+    this.bookings.set(id, next);
+    return next;
   }
 }
