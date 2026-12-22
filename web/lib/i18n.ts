@@ -48,8 +48,9 @@ const en = {
   guideTitle: 'Egypt travel guide',
   guideIntro:
     'Practical guides for planning your days in Cairo: what each place holds, where to start and how long it takes.',
-  historyTitle: 'History of ancient Egypt',
-  historyIntro: 'Kings, monuments and ideas of ancient Egypt, explained with sources and figures.',
+  historyTitle: 'History of Egypt: from the pyramids to historic Cairo',
+  historyIntro:
+    'The pyramids, Coptic Cairo and Islamic Cairo, in articles that list their sources and explain with figures.',
   days: 'days',
   nights: 'nights',
   day: 'Day',
@@ -179,7 +180,7 @@ const ar: Dictionary = {
     'الأماكن التي نزورها في القاهرة والجيزة: ما هو كل مكان، وأين يقع على الخريطة، وماذا تقرأ عنه، وأي الجولات تزوره.',
   guideTitle: 'دليل السفر إلى مصر',
   guideIntro: 'أدلة عملية لترتيب أيامك في القاهرة: ماذا يضم كل مكان، ومن أين تبدأ، وكم تحتاج من الوقت.',
-  historyTitle: 'تاريخ مصر القديمة',
+  historyTitle: 'تاريخ مصر: من الأهرامات إلى القاهرة التاريخية',
   historyIntro: 'ملوك مصر ومعالمها من الأهرامات إلى القاهرة التاريخية، في مقالات موثقة بالمصادر والأشكال التوضيحية.',
   days: 'أيام',
   nights: 'ليالٍ',
