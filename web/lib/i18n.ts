@@ -42,7 +42,7 @@ const en = {
   toursTitle: 'Private tours in Egypt',
   toursIntro:
     'Private day tours of Cairo and Giza with your own guide and car. Each tour shows the day hour by hour and its route on a map.',
-  attractionsTitle: 'Attractions in Egypt: tickets, hours and tours',
+  attractionsTitle: 'Attractions in Cairo and Giza: what to see',
   attractionsIntro:
     'The places we visit in Cairo and Giza: what each one is, where it is on the map, what to read first and which tours go there.',
   guideTitle: 'Egypt travel guide',
@@ -59,6 +59,7 @@ const en = {
   tierDeluxe: 'Deluxe: 5-star hotel',
   tierLuxury: 'Luxury hotel',
   map: 'Map',
+  seeOnMap: 'See these on the map',
   mapTitle: 'Map of Cairo attractions',
   mapIntro:
     'Every place we write about and visit, on one map. Pick a theme to see what sits close together and plan your days.',
@@ -173,7 +174,7 @@ const ar: Dictionary = {
   toursTitle: 'جولات خاصة في مصر',
   toursIntro:
     'جولات يومية خاصة في القاهرة والجيزة مع مرشدك وسيارتك. كل جولة تعرض اليوم ساعة بساعة ومسارها على الخريطة.',
-  attractionsTitle: 'معالم مصر: التذاكر والمواعيد والجولات',
+  attractionsTitle: 'معالم القاهرة والجيزة: ماذا ترى؟',
   attractionsIntro:
     'الأماكن التي نزورها في القاهرة والجيزة: ما هو كل مكان، وأين يقع على الخريطة، وماذا تقرأ عنه، وأي الجولات تزوره.',
   guideTitle: 'دليل السفر إلى مصر',
@@ -189,6 +190,7 @@ const ar: Dictionary = {
   tierDeluxe: 'فاخر: فندق 5 نجوم',
   tierLuxury: 'فندق فائق الفخامة',
   map: 'الخريطة',
+  seeOnMap: 'شاهدها على الخريطة',
   mapTitle: 'خريطة معالم القاهرة',
   mapIntro: 'كل مكان نكتب عنه ونزوره على خريطة واحدة. اختر موضوعًا لترى الأماكن المتقاربة وترتب أيامك.',
   mapThemes: 'خرائط حسب الموضوع',

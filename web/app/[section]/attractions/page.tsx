@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { pathFor, type Route } from '@siyaha/seo-core';
 import {
   LinkList,
@@ -6,7 +7,7 @@ import {
   type ListingCopy,
   type SectionParams,
 } from '@/components/listing-page';
-import { listAttractions } from '@/lib/content/repository';
+import { listAttractions, listMapThemes } from '@/lib/content/repository';
 import { dictionary } from '@/lib/i18n';
 import { requireSection } from '@/lib/params';
 
@@ -20,14 +21,46 @@ export const generateMetadata = ({ params }: { params: SectionParams }) => listi
 
 export default async function IndexPage({ params }: { params: SectionParams }) {
   const section = requireSection((await params).section);
-  const items = listAttractions(section).map((item) => ({
+  const t = dictionary(section);
+  const toItem = (item: ReturnType<typeof listAttractions>[number]) => ({
     key: item.id,
     title: item.text.title,
     path: pathFor(section, { type: 'attraction', slug: item.text.slug }),
+    note: item.text.summary,
+  });
+  const groups = listMapThemes(section).map((theme) => ({
+    theme,
+    items: listAttractions(section, { themeId: theme.id }).map(toItem),
   }));
+  const grouped = new Set(groups.flatMap((group) => group.items.map((item) => item.key)));
+  const rest = listAttractions(section)
+    .filter((item) => !grouped.has(item.id))
+    .map(toItem);
   return (
     <ListingPage section={section} route={ROUTE} copy={copy(section)}>
-      <LinkList items={items} />
+      {groups
+        .filter((group) => group.items.length > 0)
+        .map(({ theme, items }) => (
+          <section key={theme.id} className="mt-10 first:mt-0">
+            <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
+              <h2 className="text-2xl font-semibold">{theme.text.name}</h2>
+              <Link
+                href={pathFor(section, { type: 'mapTheme', slug: theme.text.slug })}
+                className="font-medium text-accent underline underline-offset-4"
+              >
+                {t.seeOnMap}
+              </Link>
+            </div>
+            <div className="mt-2">
+              <LinkList items={items} />
+            </div>
+          </section>
+        ))}
+      {rest.length > 0 && (
+        <section className="mt-10">
+          <LinkList items={rest} />
+        </section>
+      )}
     </ListingPage>
   );
 }
