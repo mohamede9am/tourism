@@ -124,3 +124,21 @@
   exist in that language, the words stay and the link is dropped. A test fails on a link to an id that does not exist.
 - An article has an `author` only when a named person wrote it. Without one it is credited to the editorial team under
   the brand name, and its structured data names the organisation as the author.
+
+## Photos and new figure types (added 2026-12-23)
+
+**Photos** live in one registry, `web/lib/content/images.ts`, keyed by place. Each is from Wikimedia Commons under a
+free licence and carries its author and licence, which are printed under the picture wherever it appears. Rules:
+
+- Look at the photo before describing it. The `alt` text says what is in the picture and nothing else.
+- No photo whose licence or author is unknown, and no photo that is mainly of identifiable people.
+- A place with no checked photo simply has none; pages are built to look right without one.
+- Until `pnpm fetch:images` has copied the files into `web/public/images/places`, the pages load them from Commons.
+  Run it on a machine with open internet access and commit the result; Commons limits bursts of requests.
+
+Places still without a photo: the Hanging Church, Ben Ezra Synagogue, Al-Azhar Mosque, Khan el-Khalili and the
+National Museum of Egyptian Civilization.
+
+**Figure types** added to the registry (`components/infographics/index.tsx`): `silhouettes` (pyramid outlines drawn to
+scale by height), `week` (seven days with their hours, the different days marked) and `table`. The same rule holds:
+every number in a figure is covered by a source on the page.

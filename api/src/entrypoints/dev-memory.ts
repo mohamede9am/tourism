@@ -4,6 +4,7 @@ import { MemoryBookingsRepository } from '../modules/bookings';
 import { MemoryAttractionsRepository, MemoryToursRepository } from '../modules/catalog';
 import { MemoryListingsRepository } from '../modules/integrations';
 import { MemoryLeadsRepository } from '../modules/leads';
+import { MemorySettingsRepository } from '../modules/settings';
 import { MemoryNotesRepository } from '../modules/notes';
 
 /**
@@ -25,5 +26,6 @@ buildApp({
   tours: new MemoryToursRepository(),
   attractions: new MemoryAttractionsRepository(),
   leads: new MemoryLeadsRepository(),
+  settings: new MemorySettingsRepository(),
   assistantModel: null,
 }).listen(port, () => logger.info({ port }, 'Preview API listening (in-memory storage)'));

@@ -3,13 +3,13 @@ import { join } from 'node:path';
 import type { ReactElement } from 'react';
 import { SECTIONS, type SectionCode } from '@siyaha/seo-core';
 import { dictionary } from './i18n';
+import { siteSettings } from './settings';
 import { BRAND } from './site';
 
 export const SHARE_IMAGE_SIZE = { width: 1200, height: 630 } as const;
 
-const INK = 'rgb(28, 36, 48)';
-const CANVAS = 'rgb(243, 246, 245)';
-const ACCENT = 'rgb(15, 118, 122)';
+/** The share image is drawn in the identity colours, so it follows the settings like the pages do. */
+const { ink: INK, canvas: CANVAS, accent: ACCENT } = siteSettings().colors;
 
 const FONT_DIR = 'node_modules/@fontsource';
 const FONT_FILES = {

@@ -7,6 +7,7 @@ import { PageShell } from '@/components/page-shell';
 import { ItineraryLinks } from '@/components/itinerary/links';
 import { ThemeLinks } from '@/components/map/theme-links';
 import { RelatedArticles } from '@/components/related-articles';
+import { PlacePhotos, placeImageUrls } from '@/components/place-photos';
 import { JsonLd } from '@/components/seo';
 import { StickyCta } from '@/components/sticky-cta';
 import { BookingBox } from '@/components/tour/booking-box';
@@ -78,6 +79,7 @@ export default async function TourPage({ params }: Props) {
         <article>
           <h1 className="text-4xl font-semibold leading-tight">{tour.text.title}</h1>
           <p className="mt-4 text-lg text-muted">{tour.text.summary}</p>
+          <PlacePhotos section={section} placeIds={tour.attractionIds} label={t.placesInPhotos} />
 
           <dl className="mt-6 grid gap-4 sm:grid-cols-2">
             <div>
@@ -168,7 +170,7 @@ export default async function TourPage({ params }: Props) {
           name: tour.text.title,
           description: tour.text.summary,
           url: absoluteUrl(siteUrl(), path),
-          images: [],
+          images: placeImageUrls(tour.attractionIds),
           currency: SECTIONS[section].currency,
           organizationId: organizationId(),
           itinerary: tour.text.itinerary.map((stop) => ({ name: stop.name, description: stop.description })),

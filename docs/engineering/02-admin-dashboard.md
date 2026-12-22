@@ -156,3 +156,18 @@ and is joined on by id. The sync refuses to run when a published tour visits a p
 
 Not built yet: packages and articles editors, SEO screens, payments, WhatsApp inbox link, accounts and
 roles.
+
+## Settings (added 2026-12-23)
+
+`/dashboard/settings` is where the owner sets the identity and the contact details, without a developer:
+
+- **Brand name** in English and Arabic. It feeds the header, page titles, structured data and the share image.
+- **Identity colours**: seven tokens (`ink`, `paper`, `canvas`, `line`, `muted`, `accent`, `gold`). No page names a
+  colour; every one reads these tokens. The screen draws a live preview and shows the contrast of each pair the site
+  puts text on. A set that falls under 4.5 cannot be saved.
+- **Contact**: WhatsApp number (it powers the booking buttons), email and an optional licence line for the footer.
+
+How a change reaches the site: the screen saves to the API (`api/src/modules/settings`, `PUT /api/admin/settings`),
+`pnpm sync:catalog` copies the saved values into `web/lib/content/generated/settings.json`, and the next build prints
+them (`web/lib/settings.ts`: names through `BRAND`, colours as CSS variables in the public layout). In the repository
+that file stays `{}`, which means "the defaults". Pages stay static, so a change shows after a sync and a rebuild.

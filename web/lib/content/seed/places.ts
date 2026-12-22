@@ -214,7 +214,7 @@ const GEM_OFFICIAL: readonly SourceLink[] = [
   {
     label: 'Grand Egyptian Museum: official ticketing website',
     labelAr: 'المتحف المصري الكبير: الموقع الرسمي للتذاكر',
-    url: 'https://visit-gem.com/en/home',
+    url: 'https://tickets.gem.eg/',
   },
 ];
 

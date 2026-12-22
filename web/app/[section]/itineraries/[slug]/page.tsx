@@ -5,6 +5,7 @@ import { absoluteUrl, pathFor, touristTrip } from '@siyaha/seo-core';
 import { ItineraryDay } from '@/components/itinerary/day';
 import { LinkList } from '@/components/listing-page';
 import { PageShell } from '@/components/page-shell';
+import { PlacePhotos } from '@/components/place-photos';
 import { JsonLd } from '@/components/seo';
 import { decodeSlug, findItinerary, listItineraries, tourById, translationsOf } from '@/lib/content/repository';
 import { dictionary } from '@/lib/i18n';
@@ -56,6 +57,7 @@ export default async function ItineraryPage({ params }: Props) {
     >
       <h1 className="text-4xl font-semibold leading-tight">{itinerary.text.title}</h1>
       <p className="mt-4 max-w-prose text-lg text-muted">{itinerary.text.intro}</p>
+      <PlacePhotos section={section} placeIds={tours.flatMap((tour) => tour.attractionIds)} label={t.placesInPhotos} />
       {tours.map((tour, index) => (
         <ItineraryDay key={tour.id} section={section} tour={tour} day={index + 1} />
       ))}

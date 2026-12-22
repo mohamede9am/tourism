@@ -140,7 +140,28 @@ export type Infographic =
       readonly items: readonly { label: string; value: number }[];
     }
   | { readonly type: 'stats'; readonly title: string; readonly items: readonly { value: string; label: string }[] }
-  | { readonly type: 'steps'; readonly title: string; readonly items: readonly { title: string; text: string }[] };
+  | { readonly type: 'steps'; readonly title: string; readonly items: readonly { title: string; text: string }[] }
+  | {
+      /** Pyramid outlines drawn to scale by height. */
+      readonly type: 'silhouettes';
+      readonly title: string;
+      readonly unit: string;
+      readonly items: readonly { label: string; value: number }[];
+    }
+  | {
+      /** The seven days with their hours; `late` marks the days that differ. */
+      readonly type: 'week';
+      readonly title: string;
+      readonly caption?: string;
+      readonly items: readonly { day: string; hours: string; late?: boolean; note?: string }[];
+    }
+  | {
+      readonly type: 'table';
+      readonly title: string;
+      readonly columns: readonly string[];
+      /** One row per line; the first cell names the row. */
+      readonly rows: readonly (readonly string[])[];
+    };
 
 export interface ArticleSection {
   readonly heading: string;

@@ -20,6 +20,7 @@ import {
 } from './modules/catalog';
 import { integrationsRouter, type ListingsRepository } from './modules/integrations';
 import { leadsRouter, publicLeadsRouter, type LeadsRepository } from './modules/leads';
+import { publicSettingsRouter, settingsRouter, type SettingsRepository } from './modules/settings';
 import { notesRouter, type NotesRepository } from './modules/notes';
 
 /** Everything the app needs from outside. Tests pass in-memory repositories; the entry point passes Mongo ones. */
@@ -33,6 +34,7 @@ export interface AppDeps {
   readonly tours: ToursRepository;
   readonly attractions: AttractionsRepository;
   readonly leads: LeadsRepository;
+  readonly settings: SettingsRepository;
   readonly assistantModel: AssistantModel | null;
 }
 
@@ -45,7 +47,7 @@ const cors =
     res.set({
       'Access-Control-Allow-Origin': origin,
       'Access-Control-Allow-Headers': 'Authorization, Content-Type',
-      'Access-Control-Allow-Methods': 'GET, POST, PATCH, DELETE, OPTIONS',
+      'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
       Vary: 'Origin',
     });
     if (req.method === 'OPTIONS') res.status(204).end();
@@ -59,6 +61,7 @@ const adminRoutes = (deps: AppDeps): Router => {
   router.use('/integrations', integrationsRouter(deps.listings));
   router.use('/bookings', bookingsRouter(deps.bookings));
   router.use('/leads', leadsRouter(deps.leads));
+  router.use('/settings', settingsRouter(deps.settings));
   router.use('/catalog/attractions', attractionsRouter(deps.attractions));
   router.use('/catalog', catalogRouter(deps.tours));
   router.use(
@@ -83,6 +86,7 @@ export const buildApp = (deps: AppDeps): Express => {
     res.json({ status: 'ok' });
   });
   app.use('/api/public', publicCatalogRouter(deps.tours, deps.attractions));
+  app.use('/api/public/settings', publicSettingsRouter(deps.settings));
   app.use('/api/public/leads', publicLeadsRouter(deps.leads, rateLimit(LEAD_LIMIT)));
   app.use('/api/admin', adminRoutes(deps));
   app.use((_req, _res, next) => next(new HttpError(404, 'not_found', 'No such route')));

@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { SECTIONS, absoluteUrl, pathFor, travelAgency } from '@siyaha/seo-core';
 import { JsonLd } from '@/components/seo';
 import { requireSection, sectionParams } from '@/lib/params';
+import { themeCss } from '@/lib/settings';
 import { BRAND, siteUrl, organizationId } from '@/lib/site';
 import '../globals.css';
 
@@ -19,6 +20,10 @@ export default async function SectionLayout(props: { children: ReactNode; params
   const base = siteUrl();
   return (
     <html lang={language} dir={dir}>
+      <head>
+        {/* The identity colours from the settings, after the stylesheet's defaults so they win. */}
+        <style id="theme">{themeCss()}</style>
+      </head>
       <body>
         {props.children}
         <JsonLd

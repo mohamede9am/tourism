@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { NAV, isActive, type NavItem } from './nav';
+import { BRAND } from '@/lib/site';
 import { useDash } from './providers';
 import { cn } from './ui/button';
 
@@ -81,7 +82,7 @@ export function NavList({ collapsed, onNavigate }: { collapsed: boolean; onNavig
 }
 
 export function Brand({ collapsed }: { collapsed: boolean }) {
-  const { t } = useDash();
+  const { locale } = useDash();
   return (
     <div className="flex h-16 items-center gap-3 px-5">
       <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-primary text-surface" aria-hidden="true">
@@ -89,7 +90,7 @@ export function Brand({ collapsed }: { collapsed: boolean }) {
           <path d="M12 3 2.5 20h19z" />
         </svg>
       </span>
-      {!collapsed && <span className="text-lg font-semibold">{t.brand}</span>}
+      {!collapsed && <span className="text-lg font-semibold">{locale === 'ar' ? BRAND.nameAr : BRAND.name}</span>}
     </div>
   );
 }

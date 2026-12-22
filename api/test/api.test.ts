@@ -8,6 +8,7 @@ import { MemoryAttractionsRepository, MemoryToursRepository } from '../src/modul
 import { MemoryListingsRepository } from '../src/modules/integrations';
 import { MemoryLeadsRepository } from '../src/modules/leads';
 import { MemoryNotesRepository } from '../src/modules/notes';
+import { DEFAULT_SETTINGS, MemorySettingsRepository } from '../src/modules/settings';
 import { rateLimit } from '../src/infra/rate-limit';
 
 const TOKEN = 'test-token-that-is-long-enough-000000';
@@ -23,6 +24,7 @@ const deps = (overrides: Partial<AppDeps> = {}): AppDeps => ({
   tours: new MemoryToursRepository(),
   attractions: new MemoryAttractionsRepository(),
   leads: new MemoryLeadsRepository(),
+  settings: new MemorySettingsRepository(),
   assistantModel: null,
   ...overrides,
 });
@@ -414,6 +416,41 @@ describe('visitor requests', () => {
     await send({ ...lead, adults: 0 }).expect(400);
     await send({ ...lead, date: '10/02/2027' }).expect(400);
     await send({ ...lead, notes: 'x'.repeat(1001) }).expect(400);
+  });
+});
+
+describe('site settings', () => {
+  const next = {
+    ...DEFAULT_SETTINGS,
+    brandName: 'Nile Days',
+    brandNameAr: 'أيام النيل',
+    colors: { ...DEFAULT_SETTINGS.colors, accent: '#0B5FA5' },
+    whatsappNumber: '+20 100 000 0000',
+    contactEmail: 'hello@example.com',
+  };
+
+  it('answers the defaults before anything is saved, to the public too', async () => {
+    const res = await request(app).get('/api/public/settings').expect(200);
+    expect(res.body).toMatchObject({ brandName: 'Siyaha', updatedAt: null });
+  });
+
+  it('saves as a whole, cleans the number and the colour, and shows the result publicly', async () => {
+    await request(app).put('/api/admin/settings').set(auth).send(next).expect(200);
+    const res = await request(app).get('/api/public/settings').expect(200);
+    expect(res.body).toMatchObject({ brandName: 'Nile Days', whatsappNumber: '201000000000' });
+    expect(res.body.colors.accent).toBe('#0b5fa5');
+    expect(typeof res.body.updatedAt).toBe('string');
+  });
+
+  it('refuses a colour that is not a colour, a bad number, and a change without the token', async () => {
+    const badColor = { ...next, colors: { ...next.colors, accent: 'teal' } };
+    await request(app).put('/api/admin/settings').set(auth).send(badColor).expect(400);
+    await request(app)
+      .put('/api/admin/settings')
+      .set(auth)
+      .send({ ...next, whatsappNumber: '123' })
+      .expect(400);
+    await request(app).put('/api/admin/settings').send(next).expect(401);
   });
 });
 

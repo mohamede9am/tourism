@@ -4,7 +4,7 @@ import { apiBase, sessionToken } from '@/lib/dashboard/session';
 type Context = { params: Promise<{ path: string[] }> };
 
 // Only the admin areas the dashboard uses may be reached through the proxy.
-const ALLOWED = new Set(['notes', 'integrations', 'bookings', 'assistant', 'catalog', 'leads']);
+const ALLOWED = new Set(['notes', 'integrations', 'bookings', 'assistant', 'catalog', 'leads', 'settings']);
 
 /**
  * Forwards a dashboard request to the API with the session's token. The token stays on the server: the browser
@@ -35,4 +35,4 @@ const forward = async (request: Request, { params }: Context): Promise<Response>
   }
 };
 
-export { forward as GET, forward as POST, forward as PATCH, forward as DELETE };
+export { forward as GET, forward as POST, forward as PUT, forward as PATCH, forward as DELETE };

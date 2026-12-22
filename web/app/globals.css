@@ -47,3 +47,14 @@ body {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* The photo row: a thin scrollbar that stays visible, so it is clear there is more to swipe to. */
+.photo-strip {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--line)) transparent;
+  scroll-padding-inline: 1rem;
+}
+.photo-strip:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 4px;
+}

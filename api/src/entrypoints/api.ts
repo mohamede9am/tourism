@@ -8,6 +8,7 @@ import { MongoToursRepository } from '../modules/catalog/catalog.mongo';
 import { MongoListingsRepository } from '../modules/integrations/integrations.mongo';
 import { MongoLeadsRepository } from '../modules/leads/leads.mongo';
 import { MongoNotesRepository } from '../modules/notes/notes.mongo';
+import { MongoSettingsRepository } from '../modules/settings/settings.mongo';
 
 const env = loadEnv();
 const logger = createLogger(env.NODE_ENV === 'production' ? 'info' : 'debug');
@@ -24,6 +25,7 @@ const app = buildApp({
   tours: new MongoToursRepository(),
   attractions: new MongoAttractionsRepository(),
   leads: new MongoLeadsRepository(),
+  settings: new MongoSettingsRepository(),
   assistantModel: null,
 });
 

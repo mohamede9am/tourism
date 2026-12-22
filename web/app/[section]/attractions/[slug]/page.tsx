@@ -7,7 +7,10 @@ import { PlaceMap } from '@/components/map/place-map';
 import { ThemeLinks } from '@/components/map/theme-links';
 import { PageShell } from '@/components/page-shell';
 import { RelatedArticles } from '@/components/related-articles';
+import type { SectionCode } from '@siyaha/seo-core';
+import { PhotoFigure, PhotoStrip } from '@/components/photo';
 import { JsonLd } from '@/components/seo';
+import { photoUrl, photosOf, type Photo } from '@/lib/content/images';
 import { decodeSlug, findAttraction, listAttractions, listTours, translationsOf } from '@/lib/content/repository';
 import { nearest } from '@/lib/geo';
 import { sourceLabel } from '@/lib/content/sources';
@@ -42,6 +45,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
+function LeadPhoto({ section, photos }: { section: SectionCode; photos: readonly Photo[] }) {
+  const [lead] = photos;
+  return lead ? <PhotoFigure photo={lead} section={section} eager /> : null;
+}
+
+function MorePhotos({ section, photos }: { section: SectionCode; photos: readonly Photo[] }) {
+  const t = dictionary(section);
+  if (photos.length === 0) return null;
+  return (
+    <section className="mt-10">
+      <h2 className="text-2xl font-semibold">{t.photos}</h2>
+      <PhotoStrip items={photos.map((photo) => ({ photo }))} section={section} label={t.photos} />
+    </section>
+  );
+}
+
 export default async function AttractionPage({ params }: Props) {
   const { section, attraction, path, translations } = await load(params);
   const t = dictionary(section);
@@ -49,6 +68,7 @@ export default async function AttractionPage({ params }: Props) {
   const [primary, ...others] = tours;
   const nearby = nearest(attraction, listAttractions(section), 4);
   const sources = attraction.sources[section] ?? [];
+  const photos = photosOf(attraction.id);
   const formatDate = new Intl.DateTimeFormat(SECTIONS[section].language, { dateStyle: 'long' });
 
   return (
@@ -66,6 +86,7 @@ export default async function AttractionPage({ params }: Props) {
         <h1 className="text-4xl font-semibold leading-tight">{attraction.text.title}</h1>
         <p className="mt-4 text-lg text-muted">{attraction.text.summary}</p>
         <ThemeLinks section={section} themeIds={attraction.themeIds} />
+        <LeadPhoto section={section} photos={photos} />
 
         {attraction.text.facts.length > 0 && (
           <dl className="mt-6 divide-y divide-line rounded-lg border border-line bg-paper">
@@ -90,6 +111,8 @@ export default async function AttractionPage({ params }: Props) {
             {paragraph}
           </p>
         ))}
+
+        <MorePhotos section={section} photos={photos.slice(1)} />
 
         <Faq section={section} items={attraction.text.faq} />
 
@@ -150,7 +173,7 @@ export default async function AttractionPage({ params }: Props) {
           name: attraction.text.name,
           description: attraction.text.summary,
           url: absoluteUrl(siteUrl(), path),
-          images: [],
+          images: photos.map((photo) => photoUrl(photo, 1920)),
           ...(attraction.latitude !== undefined && attraction.longitude !== undefined
             ? { latitude: attraction.latitude, longitude: attraction.longitude }
             : {}),

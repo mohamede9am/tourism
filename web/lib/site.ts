@@ -1,9 +1,15 @@
 import { LAUNCH_SECTIONS, isSectionCode, orderSections, type SectionCode } from '@siyaha/seo-core';
+import { siteSettings } from './settings';
 
-/** The one place the brand is named. "Siyaha" is a working name until the owner picks the real one. */
+const settings = siteSettings();
+
+/**
+ * The one place the brand is named. The names come from the settings the owner saves in the dashboard
+ * (`lib/settings.ts`); "Siyaha" is the working name until then.
+ */
 export const BRAND = {
-  name: 'Siyaha',
-  nameAr: 'سياحة',
+  name: settings.brandName,
+  nameAr: settings.brandNameAr,
   logoPath: '/logo.svg',
 } as const;
 
@@ -20,7 +26,9 @@ export const enabledSections = (): SectionCode[] => {
   return orderSections(fromEnv.length ? fromEnv : LAUNCH_SECTIONS);
 };
 
-export const whatsappNumber = (): string => (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '').replace(/\D/g, '');
+/** The number saved in the dashboard; the environment variable is the fallback for a build with nothing saved. */
+export const whatsappNumber = (): string =>
+  settings.whatsappNumber || (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '').replace(/\D/g, '');
 
 export const organizationId = (): string => `${siteUrl()}#organization`;
 

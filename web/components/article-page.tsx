@@ -1,6 +1,13 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { SECTIONS, absoluteUrl, article as articleJsonLd, pathFor, type Route } from '@siyaha/seo-core';
+import {
+  SECTIONS,
+  absoluteUrl,
+  article as articleJsonLd,
+  pathFor,
+  type Route,
+  type SectionCode,
+} from '@siyaha/seo-core';
 import {
   attractionsById,
   decodeSlug,
@@ -20,8 +27,10 @@ import { ItineraryLinks } from './itinerary/links';
 import { InfographicFigure } from './infographics';
 import { PlaceMap } from './map/place-map';
 import { PageShell } from './page-shell';
+import { PhotoFigure } from './photo';
 import { RelatedArticles } from './related-articles';
 import { RichText } from './rich-text';
+import { leadPhotos, photoUrl } from '@/lib/content/images';
 import { sourceLabel } from '@/lib/content/sources';
 import { JsonLd } from './seo';
 
@@ -59,6 +68,17 @@ export const articleMetadata = async (kind: Kind, params: ArticleParams): Promis
 };
 
 /** Guide and history articles share one layout: answer first, the tour it sells, the body, sources, questions. */
+/** The picture of the first place the article is about that has one. */
+function LeadPhoto({ section, placeIds }: { section: SectionCode; placeIds: readonly string[] }) {
+  const [lead] = leadPhotos(placeIds);
+  return lead ? <PhotoFigure photo={lead.photo} section={section} /> : null;
+}
+
+const articleImage = (placeIds: readonly string[]): { image?: string } => {
+  const [lead] = leadPhotos(placeIds);
+  return lead ? { image: photoUrl(lead.photo, 1920) } : {};
+};
+
 export async function ArticlePage({ kind, params }: { kind: Kind; params: ArticleParams }) {
   const { section, item, path, translations } = await load(kind, params);
   const t = dictionary(section);
@@ -87,6 +107,7 @@ export async function ArticlePage({ kind, params }: { kind: Kind; params: Articl
           {t.by} {author} · {t.updated} {formatDate.format(new Date(item.updatedAt))}
         </p>
         <p className="mt-6 rounded-lg bg-ink/5 p-5 text-lg leading-relaxed">{item.text.answer}</p>
+        <LeadPhoto section={section} placeIds={item.attractionIds} />
 
         {tour && <TourCta section={section} tour={tour} fromPath={path} />}
 
@@ -148,6 +169,7 @@ export async function ArticlePage({ kind, params }: { kind: Kind; params: Articl
           modifiedAt: item.updatedAt,
           ...(item.author ? { authorName: item.author } : {}),
           organizationId: organizationId(),
+          ...articleImage(item.attractionIds),
           citations: item.text.sources.map((source) => ({ name: sourceLabel(source, section), url: source.url })),
         })}
       />

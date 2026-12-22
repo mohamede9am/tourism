@@ -6,6 +6,7 @@ import {
   Map,
   MapPin,
   NotebookPen,
+  Settings,
   Share2,
   Sparkles,
   type LucideIcon,
@@ -29,6 +30,7 @@ export const NAV: readonly NavItem[] = [
   { href: '/dashboard/notes', key: 'notes', icon: NotebookPen },
   { href: '/dashboard/platforms', key: 'platforms', icon: Share2 },
   { href: '/dashboard/assistant', key: 'assistant', icon: Sparkles },
+  { href: '/dashboard/settings', key: 'settings', icon: Settings },
 ];
 
 export const isActive = (pathname: string, href: string): boolean =>

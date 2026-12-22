@@ -62,6 +62,14 @@ const write = (name, items) => {
 
 const tours = (await fetchAll('tours')).map(toWebTour);
 // An empty catalogue is almost always a mistake (wrong URL, nothing published yet): refuse to blank the site.
+// Settings do not wait for the catalogue: a new name or colour can go live before any tour is published.
+// The identity and contact settings, once the owner has saved them. Until then the site keeps its defaults.
+const settingsResponse = await fetch(`${base}/api/public/settings`);
+if (!settingsResponse.ok) throw new Error(`The API answered ${settingsResponse.status} for settings`);
+const { updatedAt, ...settings } = await settingsResponse.json();
+writeFileSync(join(generated, 'settings.json'), `${JSON.stringify(updatedAt ? settings : {}, null, 2)}\n`);
+process.stdout.write(updatedAt ? 'Wrote the saved settings.\n' : 'No settings saved yet: the defaults stay.\n');
+
 if (tours.length === 0) throw new Error('The catalogue has no published tours; nothing was written.');
 const places = (await fetchAll('attractions')).map(toWebPlace);
 

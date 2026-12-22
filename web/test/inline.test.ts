@@ -1,3 +1,4 @@
+import type { Infographic } from '../lib/content/types';
 import { describe, expect, it } from 'vitest';
 import { parseInline, plainInline, resolveInline } from '../lib/content/inline';
 import { allContent } from '../lib/content/repository';
@@ -52,12 +53,13 @@ describe('article rules from the style guide', () => {
   });
 
   it('no figure carries more than seven items', () => {
+    const size = (figure: Infographic): number => ('rows' in figure ? figure.rows.length : figure.items.length);
     const crowded = content.articles.flatMap((item) =>
       (['en', 'ar'] as const).flatMap((section) =>
         (item.t[section]?.sections ?? [])
           .flatMap((part) => part.figures ?? [])
-          .filter((figure) => figure.items.length > 7)
-          .map((figure) => `${item.id} (${section}): ${figure.title} has ${figure.items.length}`),
+          .filter((figure) => size(figure) > 7)
+          .map((figure) => `${item.id} (${section}): ${figure.title} has ${size(figure)}`),
       ),
     );
     expect(crowded).toEqual([]);

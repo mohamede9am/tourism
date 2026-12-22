@@ -11,7 +11,7 @@ export class ApiError extends Error {
 const PROXY = '/dashboard/api/proxy';
 
 interface Options {
-  readonly method?: 'GET' | 'POST' | 'PATCH' | 'DELETE';
+  readonly method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
   readonly body?: unknown;
 }
 

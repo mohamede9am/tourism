@@ -26,7 +26,7 @@ export const threePyramids: Article = {
           ],
           figures: [
             {
-              type: 'bars',
+              type: 'silhouettes',
               title: 'Khufu and Khafre are ten feet apart; Menkaure is less than half their height',
               unit: 'ft',
               items: [
@@ -99,7 +99,7 @@ export const threePyramids: Article = {
           ],
           figures: [
             {
-              type: 'bars',
+              type: 'silhouettes',
               title: 'الفرق بين خوفو وخفرع عشر أقدام، ومنكاورع أقل من نصف ارتفاعهما',
               unit: 'قدم',
               items: [

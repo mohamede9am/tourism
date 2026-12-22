@@ -3,6 +3,7 @@ import { SECTIONS, absoluteUrl, pathFor, webSite } from '@siyaha/seo-core';
 import { TourCard } from '@/components/blocks';
 import { DayPreview } from '@/components/home/day-preview';
 import { HeroActions, HomeSection, HowItWorks, LinkCards } from '@/components/home/sections';
+import { PlacePhotos } from '@/components/place-photos';
 import { PageShell } from '@/components/page-shell';
 import { JsonLd } from '@/components/seo';
 import { brandName } from '@/components/site';
@@ -11,6 +12,9 @@ import { dictionary } from '@/lib/i18n';
 import { requireSection } from '@/lib/params';
 import { pageMetadata } from '@/lib/seo';
 import { enabledSections, organizationId, siteUrl } from '@/lib/site';
+
+/** The places a first-time visitor comes for, shown in pictures under the opening. */
+const HOME_PLACES = ['giza-pyramids', 'sphinx', 'gem', 'citadel', 'ibn-tulun', 'saqqara'];
 
 type Props = { params: Promise<{ section: string }> };
 
@@ -77,6 +81,10 @@ export default async function HomePage({ params }: Props) {
           />
         </div>
         {featured && <DayPreview section={section} tour={featured} />}
+      </section>
+
+      <section aria-label={t.placesInPhotos}>
+        <PlacePhotos section={section} placeIds={HOME_PLACES} label={t.placesInPhotos} />
       </section>
 
       <HomeSection

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { SECTIONS, pathFor, type SectionCode, type Translation } from '@siyaha/seo-core';
 import { dictionary } from '@/lib/i18n';
+import { siteSettings } from '@/lib/settings';
 import { BRAND, enabledSections, siteIndexable } from '@/lib/site';
 
 const SECTION_LABELS: Readonly<Record<SectionCode, string>> = {
@@ -96,6 +97,8 @@ export function SiteFooter({ section, translations }: { section: SectionCode; tr
     { label: t.contact, path: pathFor(section, { type: 'static', page: 'contact' }) },
     { label: t.privacy, path: pathFor(section, { type: 'legal', slug: 'privacy' }) },
   ];
+  const settings = siteSettings();
+  const legal = SECTIONS[section].dir === 'rtl' ? settings.legalLineAr : settings.legalLine;
   return (
     <footer className="mt-16 border-t border-line bg-paper">
       <div className="mx-auto max-w-page px-4 py-8 text-sm text-muted">
@@ -111,9 +114,19 @@ export function SiteFooter({ section, translations }: { section: SectionCode; tr
           </ul>
         </nav>
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-          <p>
-            © {new Date().getFullYear()} {brandName(section)}. {t.rights}
-          </p>
+          <div>
+            <p>
+              © {new Date().getFullYear()} {brandName(section)}. {t.rights}
+            </p>
+            {legal && <p className="mt-1">{legal}</p>}
+            {settings.contactEmail && (
+              <p className="mt-1">
+                <a href={`mailto:${settings.contactEmail}`} className="underline underline-offset-4">
+                  {settings.contactEmail}
+                </a>
+              </p>
+            )}
+          </div>
           <SectionSwitcher section={section} translations={translations} />
         </div>
       </div>

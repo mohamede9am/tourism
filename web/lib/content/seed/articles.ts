@@ -1,5 +1,6 @@
 import type { Article, SourceLink, Topic } from '../types';
 import { howManyDays } from './guide-days';
+import { gemTickets } from './guide-gem-tickets';
 import { gizaDay } from './guide-giza';
 import { oldCityDay } from './guide-old-city';
 import { history } from './history';
@@ -184,7 +185,7 @@ const guides: readonly Article[] = [
 
 type TopicWords = [slug: string, name: string, title: string, intro: string];
 
-export const articles: readonly Article[] = [...history, ...guides, howManyDays, oldCityDay, gizaDay];
+export const articles: readonly Article[] = [...history, ...guides, howManyDays, oldCityDay, gizaDay, gemTickets];
 
 const topic = (key: `${Topic['kind']}:${string}`, en: TopicWords, ar: TopicWords): Topic => ({
   id: key.slice(key.indexOf(':') + 1),
