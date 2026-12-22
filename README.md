@@ -4,7 +4,7 @@ A tourism brand for Cairo: a knowledge site about Egypt's history and how to vis
 
 Status on 2026-12-22:
 - Public site: 110 static pages in English and Arabic. Tours with an hour-by-hour itinerary and a route map, packages
-  day by day, 16 attractions, themed maps, three sourced history articles, topic pages, a trip planner, and about,
+  day by day, 16 attractions, themed maps, nine sourced history articles, topic pages, a trip planner, and about,
   contact and questions pages. Tour copy, schedules and coordinates are drafts; there are no prices yet.
 - Dashboard (`/dashboard`): overview, visitor requests, calendar, tours, places, notebook, booking platforms and
   assistant, in Arabic and English.
