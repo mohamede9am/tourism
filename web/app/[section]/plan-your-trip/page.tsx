@@ -1,3 +1,4 @@
+import { ItineraryLinks } from '@/components/itinerary/links';
 import { SECTIONS, pathFor, type Route, type SectionCode } from '@siyaha/seo-core';
 import { ListingPage, listingMetadata, type ListingCopy, type SectionParams } from '@/components/listing-page';
 import { PlanForm } from '@/components/plan-form';
@@ -48,6 +49,7 @@ export default async function PlanYourTripPage({ params }: { params: SectionPara
           }}
         />
       </div>
+      <ItineraryLinks section={section} />
     </ListingPage>
   );
 }

@@ -4,7 +4,7 @@ import { TourCard } from '@/components/blocks';
 import { DayPreview } from '@/components/home/day-preview';
 import { HeroActions, HomeSection, HowItWorks, LinkCards } from '@/components/home/sections';
 import { PageShell } from '@/components/page-shell';
-import { listArticles, listMapThemes, listTours } from '@/lib/content/repository';
+import { listArticles, listItineraries, listMapThemes, listTours } from '@/lib/content/repository';
 import { dictionary } from '@/lib/i18n';
 import { requireSection } from '@/lib/params';
 import { pageMetadata } from '@/lib/seo';
@@ -37,6 +37,12 @@ export default async function HomePage({ params }: Props) {
     title: theme.text.name,
     note: theme.text.intro,
     path: pathFor(section, { type: 'mapTheme', slug: theme.text.slug }),
+  }));
+  const plans = listItineraries(section).map((item) => ({
+    key: item.id,
+    title: item.text.title,
+    note: item.text.intro,
+    path: pathFor(section, { type: 'itinerary', slug: item.text.slug }),
   }));
   const reading = [
     ...listArticles(section, 'history').map((item) => ({
@@ -81,6 +87,14 @@ export default async function HomePage({ params }: Props) {
             <TourCard key={tour.id} section={section} tour={tour} />
           ))}
         </div>
+      </HomeSection>
+
+      <HomeSection
+        title={t.itinerariesTitle}
+        intro={t.itinerariesIntro}
+        more={{ label: t.viewAll, path: pathFor(section, { type: 'itinerariesIndex' }) }}
+      >
+        <LinkCards items={plans} />
       </HomeSection>
 
       <HomeSection

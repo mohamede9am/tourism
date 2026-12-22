@@ -90,6 +90,25 @@ export const staticPages: readonly StaticPage[] = [
             answer:
               'They are a guide to how the day runs. Your pickup time is confirmed with your booking, and a private tour can start earlier or later if you ask.',
           },
+          {
+            question: 'What is included in a day tour?',
+            answer:
+              'A private guide, a private air-conditioned car, and pickup and drop-off at your hotel. Each tour page lists what is included; anything not on that list is not included.',
+          },
+          {
+            question: 'Where do you pick me up?',
+            answer: 'From any hotel in Cairo or Giza. Your guide meets you in the hotel lobby.',
+          },
+          {
+            question: 'Can you plan several days for me?',
+            answer:
+              'Yes. The itineraries pages show ready plans for one, two and three days, and the trip planner sends us your dates and interests so we can lay the days out for you.',
+          },
+          {
+            question: 'What do you do with my details?',
+            answer:
+              'The site does not ask for your name or phone number. When you send a request we record what you filled in, such as dates and group size, and WhatsApp opens with your message. The privacy page has the details.',
+          },
         ],
       },
       ar: {
@@ -117,6 +136,25 @@ export const staticPages: readonly StaticPage[] = [
             question: 'هل مواعيد برنامج الجولة ثابتة؟',
             answer:
               'هي تصور لسير اليوم. موعد الاستقبال يتأكد مع الحجز، ويمكن أن تبدأ الجولة الخاصة أبكر أو أبعد إذا طلبت.',
+          },
+          {
+            question: 'ماذا تشمل الجولة اليومية؟',
+            answer:
+              'مرشدًا خاصًا، وسيارة خاصة مكيفة، والاستقبال والتوصيل من وإلى فندقك. صفحة كل جولة تذكر ما تشمله، وكل ما لم يُذكر فيها غير مشمول.',
+          },
+          {
+            question: 'من أين يكون الاستقبال؟',
+            answer: 'من أي فندق في القاهرة أو الجيزة. يلتقي بك المرشد في بهو الفندق.',
+          },
+          {
+            question: 'هل يمكن أن ترتبوا لي عدة أيام؟',
+            answer:
+              'نعم. صفحات خطط الزيارة تعرض خططًا جاهزة ليوم ويومين وثلاثة أيام، وصفحة «خطط رحلتك» ترسل لنا تواريخك واهتماماتك لنرتب لك الأيام.',
+          },
+          {
+            question: 'ماذا تفعلون ببياناتي؟',
+            answer:
+              'الموقع لا يطلب اسمك ولا رقم هاتفك. عند إرسال الطلب نسجل ما كتبته، مثل التواريخ وعدد الأفراد، ويُفتح واتساب برسالتك. التفاصيل في صفحة الخصوصية.',
           },
         ],
       },

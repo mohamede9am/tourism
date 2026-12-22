@@ -32,6 +32,10 @@ Single source of truth in code: `packages/seo-core/src/routes.ts`. No page build
 | History index | `/{s}/history` | `/en/history` | "ancient egypt history" |
 | History article | `/{s}/history/{slug}` | `/en/history/cleopatra` | informational, large volume |
 | History era or theme | `/{s}/history/topics/{topic}` | `/en/history/topics/old-kingdom` | hub |
+| Map index | `/{s}/map` | `/en/map` | "cairo attractions map" |
+| Themed map | `/{s}/map/{slug}` | `/en/map/islamic-cairo` | "islamic cairo map" |
+| Itineraries index | `/{s}/itineraries` | `/en/itineraries` | "cairo itinerary" |
+| Itinerary | `/{s}/itineraries/{slug}` | `/en/itineraries/two-days-in-cairo` | "2 days in cairo" |
 | Guide (person) | `/{s}/guides/{slug}` | `/en/guides/ahmed-hassan` | trust |
 | Reviews | `/{s}/reviews` | `/en/reviews` | trust |
 | Tailor-made request | `/{s}/plan-your-trip` | `/en/plan-your-trip` | lead |
@@ -40,7 +44,7 @@ Single source of truth in code: `packages/seo-core/src/routes.ts`. No page build
 
 Origin hubs reuse the destination pattern: `/de/hurghada` and `/de/hurghada/cairo-day-trips` hold the "Cairo from Hurghada" pages.
 
-Reserved first segments (never a destination slug): `tours`, `packages`, `attractions`, `guide`, `guides`, `history`, `reviews`, `plan-your-trip`, `about`, `contact`, `faq`, `legal`, `booking`, `api`, `dashboard`.
+Reserved first segments (never a destination slug): `tours`, `packages`, `attractions`, `guide`, `guides`, `history`, `map`, `itineraries`, `reviews`, `plan-your-trip`, `about`, `contact`, `faq`, `legal`, `booking`, `api`, `dashboard`.
 
 ## Internal linking model (hub and spoke)
 
@@ -82,3 +86,14 @@ is not returned by it, structured data that is not valid JSON, an internal link 
 article with no link to a tour or no sources. It warns on titles over 60 characters, descriptions outside 70 to 160,
 two pages sharing a title or description, and pages nothing links to. `pnpm check:bundle` holds every public page
 under 130 kB of first-load JavaScript. Both run in CI after the build.
+
+## Discovery files and the share image
+
+- `llms.txt` (`web/lib/llms.ts`) lists destinations, tours, packages, attractions, guide and history articles with
+  their topic pages, the maps, the planner and the itineraries. A test fails when it links a page that is in no
+  sitemap, or when a sitemap lists a page twice (`web/test/discovery.test.ts`).
+- Each section has one share image at `/{s}/opengraph-image`, built at build time from the brand name and the home
+  page headline (`web/lib/share-image.tsx`). Every page points at it in Open Graph and in a large Twitter card. The
+  image renderer joins Arabic letters but lays words left to right, so Arabic words are placed one by one from the
+  right; a designed image per page type would replace this later.
+- An itinerary adds no price and no schedule of its own: each day is an existing tour (`seed/itineraries.ts`).
