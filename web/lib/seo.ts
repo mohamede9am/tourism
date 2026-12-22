@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { SECTIONS, buildAlternates, canonicalUrl, type SectionCode, type Translation } from '@siyaha/seo-core';
-import { BRAND, enabledSections, siteIndexable, siteUrl } from './site';
+import { BRAND, enabledSections, shareImagePath, siteIndexable, siteUrl } from './site';
 
 export interface PageMeta {
   readonly section: SectionCode;
@@ -37,6 +37,7 @@ export const pageMetadata = (page: PageMeta): Metadata => {
   const { languages } = buildAlternates(base, page.translations, enabledSections());
   const indexable = siteIndexable() && page.index !== false;
   const description = clampDescription(page.description);
+  const image = { url: `${base}${shareImagePath(page.section)}`, width: 1200, height: 630 };
   return {
     title: titleFor(page.title),
     description,
@@ -49,6 +50,8 @@ export const pageMetadata = (page: PageMeta): Metadata => {
       siteName: BRAND.name,
       locale: SECTIONS[page.section].language,
       type: page.type ?? 'website',
+      images: [image],
     },
+    twitter: { card: 'summary_large_image', title: page.title, description, images: [image.url] },
   };
 };

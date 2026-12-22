@@ -32,3 +32,6 @@ export const mapTiles = (): { url: string; attribution: string } => ({
   url: process.env.NEXT_PUBLIC_MAP_TILES_URL ?? 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
   attribution: process.env.NEXT_PUBLIC_MAP_ATTRIBUTION ?? '© OpenStreetMap contributors',
 });
+
+/** The picture shown when a page of one section is shared: an asset, not a page, so not in the route registry. */
+export const shareImagePath = (section: SectionCode): string => `/${section}/opengraph-image`;
