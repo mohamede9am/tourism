@@ -27,6 +27,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
+/** The home page shows a few articles of each kind; the index pages hold the rest. */
+const HOME_ARTICLES = 4;
+
 export default async function HomePage({ params }: Props) {
   const section = requireSection((await params).section);
   const t = dictionary(section);
@@ -44,20 +47,17 @@ export default async function HomePage({ params }: Props) {
     note: item.text.intro,
     path: pathFor(section, { type: 'itinerary', slug: item.text.slug }),
   }));
-  const reading = [
-    ...listArticles(section, 'history').map((item) => ({
-      key: item.id,
-      title: item.text.title,
-      note: item.text.description,
-      path: pathFor(section, { type: 'historyArticle', slug: item.text.slug }),
-    })),
-    ...listArticles(section, 'guide').map((item) => ({
-      key: item.id,
-      title: item.text.title,
-      note: item.text.description,
-      path: pathFor(section, { type: 'guideArticle', slug: item.text.slug }),
-    })),
-  ];
+  const cards = (kind: 'history' | 'guide') =>
+    listArticles(section, kind)
+      .slice(0, HOME_ARTICLES)
+      .map((item) => ({
+        key: item.id,
+        title: item.text.title,
+        note: item.text.description,
+        path: pathFor(section, { type: kind === 'guide' ? 'guideArticle' : 'historyArticle', slug: item.text.slug }),
+      }));
+  const history = cards('history');
+  const guides = cards('guide');
 
   return (
     <PageShell section={section} translations={homeTranslations()}>
@@ -105,13 +105,23 @@ export default async function HomePage({ params }: Props) {
         <LinkCards items={maps} />
       </HomeSection>
 
-      {reading.length > 0 && (
+      {guides.length > 0 && (
+        <HomeSection
+          title={t.guide}
+          intro={t.guideIntro}
+          more={{ label: t.viewAll, path: pathFor(section, { type: 'guideIndex' }) }}
+        >
+          <LinkCards items={guides} />
+        </HomeSection>
+      )}
+
+      {history.length > 0 && (
         <HomeSection
           title={t.history}
           intro={t.historyHomeIntro}
           more={{ label: t.viewAll, path: pathFor(section, { type: 'historyIndex' }) }}
         >
-          <LinkCards items={reading} />
+          <LinkCards items={history} />
         </HomeSection>
       )}
 

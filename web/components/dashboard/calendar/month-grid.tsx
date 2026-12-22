@@ -35,7 +35,7 @@ function DayCell({
       className={cn(
         'group flex min-h-16 flex-col items-stretch gap-1 border-b border-e border-line p-1.5 text-start transition-colors sm:min-h-24 sm:p-2',
         'hover:bg-primary/5',
-        outside && 'bg-canvas/60 text-muted/60',
+        outside && 'bg-canvas/60 text-muted',
       )}
     >
       <span

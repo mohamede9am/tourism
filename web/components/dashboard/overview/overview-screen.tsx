@@ -122,7 +122,7 @@ export function OverviewScreen() {
     <>
       <PageHeader title={t.overview.title} />
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Link href="/dashboard/leads" aria-label={t.overview.openLeads} className="rounded-2xl">
+        <Link href="/dashboard/leads" className="rounded-2xl">
           <Stat value={newLeads} label={t.overview.newLeads} />
         </Link>
         <Stat value={days && countBookings(days)} label={`${t.overview.trips} ${week}`} />

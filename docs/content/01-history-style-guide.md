@@ -96,6 +96,26 @@
 
 الأرقام نفسها بتتجاب وقت الكتابة من المصادر في القسم 2؛ الجدول ده بيحدد الشكل بس.
 
+### الحالة في 2026-12-22
+
+اتنشر 10 من الـ12 (كمسودات لحد ما المالك يراجعها)، ومعاهم مقال زيادة مش في القايمة:
+
+| المقال المخطط | الحالة | الملف |
+| --- | --- | --- |
+| مين بنى الأهرامات وإزاي | منشور | `seed/history/how-built.ts` |
+| أهرامات الجيزة التلاتة | منشور | `seed/history/three-pyramids.ts` |
+| من سقارة للجيزة | منشور | `seed/history/pyramid-shapes.ts` |
+| أبو الهول | منشور | `seed/history/sphinx.ts` |
+| المتحف المصري الكبير: إيه اللي جواه | منشور كدليل (guide) مش تاريخ | `seed/articles.ts` |
+| توت عنخ آمون | منشور | `seed/history/tutankhamun.ts` |
+| القاهرة الإسلامية في ألف سنة | منشور | `seed/history/historic-cairo.ts` |
+| قلعة صلاح الدين | منشور | `seed/history/citadel.ts` |
+| ابن طولون والأزهر والسلطان حسن | منشور، بخط زمني بدل الأعمدة (المساحات ملهاش مصدر عندنا) | `seed/history/three-mosques.ts` |
+| القاهرة القبطية ومسار العائلة المقدسة | منشور من غير مسار العائلة المقدسة (محتاج مصدر) | `seed/history/coptic-cairo.ts` |
+| النيل والقاهرة: ليه المدينة اتبنت هنا | لسه | |
+| عصور مصر القديمة في صفحة واحدة | لسه | |
+| خان الخليلي وشارع المعز (زيادة) | منشور، مصدره الأساسي ويكيبيديا ومحتاج مصدر أقوى | `seed/history/khan-and-muizz.ts` |
+
 ## Links inside the text and the byline
 
 - A paragraph is plain text. To link to one of our own pages, write `[[kind:id|words]]`, where kind is `article`,
