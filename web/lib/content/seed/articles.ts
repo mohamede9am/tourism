@@ -213,6 +213,21 @@ export const topics: readonly Topic[] = [
     ],
   ),
   topic(
+    'history:ancient-egypt-history',
+    [
+      'ancient-egypt',
+      'Ancient Egypt',
+      'History of ancient Egypt',
+      'The ages of ancient Egypt and how its dates are known, as a frame for the pyramids, the kings and the museums.',
+    ],
+    [
+      'مصر-القديمة',
+      'مصر القديمة',
+      'تاريخ مصر القديمة',
+      'عصور مصر القديمة وكيف تُعرف تواريخها، إطارًا لفهم الأهرامات والملوك والمتاحف.',
+    ],
+  ),
+  topic(
     'history:islamic-cairo-history',
     [
       'islamic-cairo',

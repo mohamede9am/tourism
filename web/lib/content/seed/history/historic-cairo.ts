@@ -23,7 +23,7 @@ export const historicCairo: Article = {
           heading: 'When was Cairo founded?',
           paragraphs: [
             'The city called Cairo dates from 969, when the Fatimids founded it as the seat of their caliphate. A year later they founded Al-Azhar, which became a leading centre of Islamic learning.',
-            'It was not the first city on the site. Fustat was founded in 642, Al-Askar in 750 and Al-Qata’i in 879. All of them were later absorbed into Cairo.',
+            'It was not the first city on the site. Fustat was founded in 642 (some sources give 641), Al-Askar in 750 and Al-Qata’i in 879. All of them were later absorbed into Cairo.',
           ],
           figures: [
             {
@@ -86,7 +86,7 @@ export const historicCairo: Article = {
           heading: 'متى تأسست القاهرة؟',
           paragraphs: [
             'تعود المدينة التي تحمل اسم القاهرة إلى عام 969، حين أسسها الفاطميون مقرًا لخلافتهم. وبعد عام أسسوا الأزهر، الذي صار من أبرز مراكز العلوم الإسلامية.',
-            'ولم تكن أول مدينة في الموقع. تأسست الفسطاط عام 642، والعسكر عام 750، والقطائع عام 879، وكلها اندمجت لاحقًا في القاهرة.',
+            'ولم تكن أول مدينة في الموقع. تأسست الفسطاط عام 642 (وبعض المصادر تذكر 641)، والعسكر عام 750، والقطائع عام 879، وكلها اندمجت لاحقًا في القاهرة.',
           ],
           figures: [
             {

@@ -252,3 +252,24 @@ export const EGYMON_HISTORIC_CAIRO: SourceLink = {
   labelAr: 'وزارة السياحة والآثار: القاهرة التاريخية (العاصمة الرابعة بعد الفسطاط والعسكر والقطائع)',
   url: 'https://egymonuments.gov.eg/en/collections/historical-cairo/',
 };
+
+export const MET_OLD_KINGDOM: SourceLink = {
+  label: 'The Metropolitan Museum of Art: Egypt in the Old Kingdom (dates, Djoser, Snefru and Khufu)',
+  labelAr: 'متحف المتروبوليتان للفنون: مصر في الدولة القديمة (التواريخ، زوسر وسنفرو وخوفو)',
+  url: 'https://www.metmuseum.org/essays/egypt-in-the-old-kingdom-ca-2649-2150-b-c',
+};
+export const MET_MIDDLE_KINGDOM: SourceLink = {
+  label: 'The Metropolitan Museum of Art: Egypt in the Middle Kingdom (dates, reunification under Mentuhotep II)',
+  labelAr: 'متحف المتروبوليتان للفنون: مصر في الدولة الوسطى (التواريخ، إعادة التوحيد في عهد منتوحتب الثاني)',
+  url: 'https://www.metmuseum.org/essays/egypt-in-the-middle-kingdom-2030-1640-b-c',
+};
+export const MET_TIMELINE: SourceLink = {
+  label: 'The Metropolitan Museum of Art, Heilbrunn Timeline: Egypt, 2000–1000 B.C. (New Kingdom dates, the capitals)',
+  labelAr: 'متحف المتروبوليتان للفنون، الخط الزمني: مصر 2000–1000 ق.م (تواريخ الدولة الحديثة، العواصم)',
+  url: 'https://www.metmuseum.org/toah/ht/03/afe',
+};
+export const AIC_CHRONOLOGY: SourceLink = {
+  label: 'Art Institute of Chicago: Ancient Egyptian Chronology (how the dates are built, and where scholars differ)',
+  labelAr: 'معهد شيكاغو للفنون: التسلسل الزمني لمصر القديمة (كيف تُحدَّد التواريخ، وأين يختلف العلماء)',
+  url: 'https://www.artic.edu/digital-publications/42/ancient-egyptian-art-at-the-art-institute-of-chicago/192/ancient-egyptian-chronology',
+};

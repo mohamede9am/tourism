@@ -9,6 +9,7 @@ import { pyramidShapes } from './pyramid-shapes';
 import { sphinx } from './sphinx';
 import { citadel } from './citadel';
 import { tutankhamun } from './tutankhamun';
+import { threeKingdoms } from './three-kingdoms';
 import { threeMosques } from './three-mosques';
 
 /** History articles in publishing order. A new article is one new file plus one line here. */
@@ -24,4 +25,5 @@ export const history: readonly Article[] = [
   copticCairo,
   khanAndMuizz,
   nileAndCairo,
+  threeKingdoms,
 ];
