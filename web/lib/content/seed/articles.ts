@@ -1,4 +1,5 @@
 import type { Article, SourceLink, Topic } from '../types';
+import { howManyDays } from './guide-days';
 import { history } from './history';
 import { DRAFT } from './shared';
 
@@ -177,7 +178,7 @@ const guides: readonly Article[] = [
 
 type TopicWords = [slug: string, name: string, title: string, intro: string];
 
-export const articles: readonly Article[] = [...history, ...guides];
+export const articles: readonly Article[] = [...history, ...guides, howManyDays];
 
 const topic = (key: `${Topic['kind']}:${string}`, en: TopicWords, ar: TopicWords): Topic => ({
   id: key.slice(key.indexOf(':') + 1),
@@ -234,6 +235,21 @@ export const topics: readonly Topic[] = [
       'القاهرة القبطية',
       'تاريخ القاهرة القبطية',
       'أقدم جزء في المدينة: الحصن الروماني والكنائس والمتحف والمعبد، في مقالات تذكر مصادرها.',
+    ],
+  ),
+  topic(
+    'guide:planning-guide',
+    [
+      'planning',
+      'Planning',
+      'Planning a trip to Cairo',
+      'How long to stay, what to see first and how to split your days in Cairo, based on the tours we run.',
+    ],
+    [
+      'التخطيط',
+      'التخطيط',
+      'التخطيط لرحلة القاهرة',
+      'كم تبقى، وبماذا تبدأ، وكيف تقسم أيامك في القاهرة، بناءً على الجولات التي ننظمها.',
     ],
   ),
   topic(

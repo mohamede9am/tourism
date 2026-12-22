@@ -15,6 +15,7 @@ import { requireSection } from '@/lib/params';
 import { pageMetadata } from '@/lib/seo';
 import { enabledSections, organizationId, siteUrl } from '@/lib/site';
 import { Faq, TourCta } from './blocks';
+import { ItineraryLinks } from './itinerary/links';
 import { InfographicFigure } from './infographics';
 import { PlaceMap } from './map/place-map';
 import { PageShell } from './page-shell';
@@ -128,6 +129,7 @@ export async function ArticlePage({ kind, params }: { kind: Kind; params: Articl
           exceptId={item.id}
         />
 
+        {tour && <ItineraryLinks section={section} tourId={tour.id} />}
         <Faq section={section} items={item.text.faq} />
         {tour && <TourCta section={section} tour={tour} fromPath={path} />}
       </article>
