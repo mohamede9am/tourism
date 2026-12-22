@@ -9,6 +9,7 @@ import { RelatedArticles } from '@/components/related-articles';
 import { JsonLd } from '@/components/seo';
 import { decodeSlug, findAttraction, listAttractions, listTours, translationsOf } from '@/lib/content/repository';
 import { nearest } from '@/lib/geo';
+import { sourceLabel } from '@/lib/content/sources';
 import { dictionary } from '@/lib/i18n';
 import { requireSection } from '@/lib/params';
 import { pageMetadata } from '@/lib/seo';
@@ -122,7 +123,7 @@ export default async function AttractionPage({ params }: Props) {
               {sources.map((source) => (
                 <li key={source.url}>
                   <a href={source.url} rel="noopener nofollow" className="text-muted underline underline-offset-4">
-                    {source.label}
+                    {sourceLabel(source, section)}
                   </a>
                 </li>
               ))}

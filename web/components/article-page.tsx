@@ -22,6 +22,7 @@ import { PlaceMap } from './map/place-map';
 import { PageShell } from './page-shell';
 import { RelatedArticles } from './related-articles';
 import { RichText } from './rich-text';
+import { sourceLabel } from '@/lib/content/sources';
 import { JsonLd } from './seo';
 
 type Kind = Article['kind'];
@@ -110,7 +111,7 @@ export async function ArticlePage({ kind, params }: { kind: Kind; params: Articl
               {item.text.sources.map((source) => (
                 <li key={source.url}>
                   <a href={source.url} rel="noopener" className="underline underline-offset-4">
-                    {source.label}
+                    {sourceLabel(source, section)}
                   </a>
                 </li>
               ))}
@@ -147,7 +148,7 @@ export async function ArticlePage({ kind, params }: { kind: Kind; params: Articl
           modifiedAt: item.updatedAt,
           ...(item.author ? { authorName: item.author } : {}),
           organizationId: organizationId(),
-          citations: item.text.sources.map((source) => ({ name: source.label, url: source.url })),
+          citations: item.text.sources.map((source) => ({ name: sourceLabel(source, section), url: source.url })),
         })}
       />
     </PageShell>

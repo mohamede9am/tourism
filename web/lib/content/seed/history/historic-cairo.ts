@@ -51,7 +51,7 @@ export const historicCairo: Article = {
         {
           heading: 'Who built the Citadel and the great mosques?',
           paragraphs: [
-            'The Citadel was established in 1176, under the Ayyubids, as the seat of government. The mosque of Muhammad Ali that crowns it today is far later.',
+            '[[article:cairo-citadel-history|The Citadel]] was established in 1176, under the Ayyubids, as the seat of government. The mosque of Muhammad Ali that crowns it today is far later.',
             'The Mamluks ruled from 1250 to 1517 and gave the city its skyline. The madrasa of Sultan Hassan and the complex of Sultan Qalawun are theirs. UNESCO places the city’s golden age in the 14th century, in the middle of their rule.',
           ],
         },
@@ -114,7 +114,7 @@ export const historicCairo: Article = {
         {
           heading: 'من بنى القلعة والمساجد الكبرى؟',
           paragraphs: [
-            'أُنشئت القلعة عام 1176 في عهد الأيوبيين مقرًا للحكم. أما مسجد محمد علي الذي يعلوها اليوم فأحدث منها بكثير.',
+            'أُنشئت [[article:cairo-citadel-history|القلعة]] عام 1176 في عهد الأيوبيين مقرًا للحكم. أما مسجد محمد علي الذي يعلوها اليوم فأحدث منها بكثير.',
             'وحكم المماليك من 1250 إلى 1517 وهم من منحوا المدينة أفقها. مدرسة السلطان حسن ومجموعة السلطان قلاوون من عمائرهم. وتضع اليونسكو العصر الذهبي للمدينة في القرن الرابع عشر، في منتصف حكمهم.',
           ],
         },

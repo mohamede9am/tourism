@@ -56,7 +56,7 @@ export const threeMosques: Article = {
         {
           heading: 'Can I see all three in one day?',
           paragraphs: [
-            'Yes. Ibn Tulun and Sultan Hasan are close to the Citadel, and al-Azhar stands beside Khan el-Khalili. Seen in the order they were built, they take you from the city before Cairo to the height of Mamluk rule.',
+            'Yes. Ibn Tulun and Sultan Hasan are close to [[article:cairo-citadel-history|the Citadel]], and al-Azhar stands beside [[article:khan-el-khalili-and-al-muizz|Khan el-Khalili]]. Seen in the order they were built, they take you from the city before Cairo to the height of Mamluk rule.',
           ],
         },
       ],
@@ -117,7 +117,7 @@ export const threeMosques: Article = {
         {
           heading: 'هل يمكن أن أرى الثلاثة في يوم واحد؟',
           paragraphs: [
-            'نعم. ابن طولون والسلطان حسن قريبان من القلعة، والأزهر بجوار خان الخليلي. وإذا رأيتها بترتيب بنائها انتقلت من المدينة التي سبقت القاهرة إلى أوج حكم المماليك.',
+            'نعم. ابن طولون والسلطان حسن قريبان من [[article:cairo-citadel-history|القلعة]]، والأزهر بجوار [[article:khan-el-khalili-and-al-muizz|خان الخليلي]]. وإذا رأيتها بترتيب بنائها انتقلت من المدينة التي سبقت القاهرة إلى أوج حكم المماليك.',
           ],
         },
       ],

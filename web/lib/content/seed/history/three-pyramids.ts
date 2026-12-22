@@ -67,6 +67,7 @@ export const threePyramids: Article = {
           heading: 'Who were the three kings?',
           paragraphs: [
             'One family. Khufu was the father of Khafre, and Khafre was the father of Menkaure. The Metropolitan Museum of Art dates their reigns to about 2551–2528 BC, 2520–2494 BC and 2490–2472 BC.',
+            'For the building itself, read [[article:how-pyramids-built|how the pyramids were built]]; for what came before Giza, [[article:from-saqqara-to-giza|how the pyramid got its shape]].',
           ],
         },
       ],
@@ -139,6 +140,7 @@ export const threePyramids: Article = {
           heading: 'من هم الملوك الثلاثة؟',
           paragraphs: [
             'أسرة واحدة. خوفو والد خفرع، وخفرع والد منكاورع. ويؤرخ متحف المتروبوليتان حكمهم بنحو 2551–2528 ق.م، و2520–2494 ق.م، و2490–2472 ق.م.',
+            'عن البناء نفسه اقرأ [[article:how-pyramids-built|كيف بُنيت الأهرامات]]، وعما سبق الجيزة اقرأ [[article:from-saqqara-to-giza|كيف اكتمل شكل الهرم]].',
           ],
         },
       ],

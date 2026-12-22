@@ -37,6 +37,8 @@ export interface ItineraryStop {
 
 export interface SourceLink {
   readonly label: string;
+  /** The label in Arabic, when it has been written. The English one is shown until then. */
+  readonly labelAr?: string;
   readonly url: string;
 }
 

@@ -46,6 +46,7 @@ export const HARVARD: SourceLink = {
 
 export const UNESCO_CAIRO: SourceLink = {
   label: 'UNESCO World Heritage Centre: Historic Cairo',
+  labelAr: 'مركز التراث العالمي باليونسكو: القاهرة التاريخية',
   url: 'https://whc.unesco.org/en/list/89',
 };
 
@@ -91,6 +92,7 @@ export const EBSCO_SPHINX: SourceLink = {
 
 export const CAIRO_GOV_CITADEL: SourceLink = {
   label: 'Cairo Governorate official portal: Saladin Citadel',
+  labelAr: 'بوابة محافظة القاهرة: قلعة صلاح الدين',
   url: 'https://cairo.gov.eg/en/culture/cairo-history/ancient-landmarks/salah-el-din-citadel/',
 };
 
@@ -131,67 +133,82 @@ export const LP_GEM: SourceLink = {
 
 export const ARCHNET_AZHAR: SourceLink = {
   label: 'Archnet: Jami‘ al-Azhar (founded in 970 for the new city)',
+  labelAr: 'Archnet: الجامع الأزهر (تأسس عام 970 للمدينة الجديدة)',
   url: 'https://archnet.org/sites/2311',
 };
 
 export const MIT_AZHAR: SourceLink = {
   label: 'MIT, The Architecture of Cairo: Fatimid mosques (first Friday prayer, first teaching at al-Azhar)',
+  labelAr: 'MIT، عمارة القاهرة: المساجد الفاطمية (أول صلاة جمعة وأول تدريس في الأزهر)',
   url: 'https://web.mit.edu/4.615/www/handout05.htm',
 };
 
 export const ARCHNET_HASAN: SourceLink = {
   label: 'Archnet: Masjid al-Sultan Hasan (built 1356–1363; madrasa, mosque and mausoleum)',
+  labelAr: 'Archnet: مسجد السلطان حسن (بُني 1356–1363؛ مدرسة وجامع وضريح)',
   url: 'https://archnet.org/sites/1549',
 };
 
 export const SMARTHISTORY_HASAN: SourceLink = {
   label: 'Smarthistory: Madrasa and Friday Mosque of Sultan Hasan (four schools of law, four iwans)',
+  labelAr: 'Smarthistory: مدرسة وجامع السلطان حسن (المذاهب الأربعة والإيوانات الأربعة)',
   url: 'https://smarthistory.org/madrasa-and-friday-mosque-of-sultan-hasan-cairo',
 };
 
 export const EGYMON_HANGING: SourceLink = {
   label: 'Ministry of Tourism and Antiquities: The Hanging Church (built over the Roman fort; its icons and ceiling)',
+  labelAr: 'وزارة السياحة والآثار: الكنيسة المعلقة (بناؤها فوق الحصن الروماني، وأيقوناتها وسقفها)',
   url: 'https://egymonuments.gov.eg/en/monuments/the-hanging-church',
 };
 export const CAIRO_GOV_RELIGIONS: SourceLink = {
   label: 'Cairo Governorate portal: Religions Complex (Babylon Fortress, Hanging Church, Coptic Museum)',
+  labelAr: 'بوابة محافظة القاهرة: مجمع الأديان (حصن بابليون، الكنيسة المعلقة، المتحف القبطي)',
   url: 'https://www.cairo.gov.eg/en/Tourism/Pages/cultural_text.aspx?ID=5',
 };
 export const EGYMON_COPTIC_MUSEUM: SourceLink = {
   label: 'Ministry of Tourism and Antiquities: Coptic Museum (inaugurated in 1910; how the collection was built)',
+  labelAr: 'وزارة السياحة والآثار: المتحف القبطي (افتتاحه عام 1910، وكيف تكوّنت مجموعته)',
   url: 'https://egymonuments.gov.eg/en/subportals-group/coptic-museum/coptic-museum',
 };
 export const EGYMON_COPTIC_OPENING: SourceLink = {
   label: 'Ministry of Tourism and Antiquities: anniversary of the Coptic Museum opening (1908 and 14 March 1910)',
+  labelAr: 'وزارة السياحة والآثار: ذكرى افتتاح المتحف القبطي (1908 و14 مارس 1910)',
   url: 'https://egymonuments.gov.eg/en/news/today-we-celebrate-the-anniversary-of-the-opening-of-the-coptic-museum-in-cairo',
 };
 export const NATGEO_GENIZA: SourceLink = {
   label: 'National Geographic: the Ben Ezra genizah (Fustat and the Roman fortress; the documents retrieved in 1897)',
+  labelAr: 'ناشيونال جيوغرافيك: جنيزة بن عزرا (الفسطاط والحصن الروماني، والوثائق المستخرجة عام 1897)',
   url: 'https://www.nationalgeographic.com/history/article/ben-ezra-synagogue',
 };
 export const CNN_BEN_EZRA: SourceLink = {
   label: 'CNN: Ben Ezra Synagogue reopens (rebuilt in 1889; a decade of restoration)',
+  labelAr: 'سي إن إن: إعادة افتتاح معبد بن عزرا (إعادة بنائه عام 1889، وعقد من الترميم)',
   url: 'https://amp.cnn.com/cnn/style/article/egypt-synagogue-restoration-mime-intl',
 };
 export const JNS_BEN_EZRA: SourceLink = {
   label: 'JNS: Ben Ezra Synagogue in Cairo reopens after significant restoration (2023)',
+  labelAr: 'JNS: إعادة افتتاح معبد بن عزرا في القاهرة بعد ترميم كبير (2023)',
   url: 'https://www.jns.org/jewish-life/ben-ezra-synagogue-in-cairo-reopens-after-significant-restoration',
 };
 
 export const EGYMON_MUIZZ: SourceLink = {
   label:
     'Ministry of Tourism and Antiquities: Al-Mu‘izz Street (the caliph it is named after, the two gates, what it passes)',
+  labelAr: 'وزارة السياحة والآثار: شارع المعز (الخليفة الذي سُمي باسمه، والبابان، وما يمر به)',
   url: 'https://egymonuments.gov.eg/archaeological-sites/al-muizz-street/',
 };
 export const EGYPT_TODAY_MUIZZ: SourceLink = {
   label: 'Egypt Today: Al-Muizz Street, a gem in Islamic Cairo (its length; the 1997 restoration)',
+  labelAr: 'إيجيبت توداي: شارع المعز، جوهرة القاهرة الإسلامية (طوله، وترميم 1997)',
   url: 'https://www.egypttoday.com/Article/4/117456/Al-Muizz-Street-a-gem-in-Islamic-Cairo',
 };
 export const WIKIPEDIA_KHAN: SourceLink = {
   label: 'Wikipedia: Khan el-Khalili (Jaharkas al-Khalili, 1382–1389; al-Ghuri’s rebuilding in 1511)',
+  labelAr: 'ويكيبيديا: خان الخليلي (جهاركس الخليلي، 1382–1389، وبناء الغوري عام 1511)',
   url: 'https://en.wikipedia.org/wiki/Khan_el-Khalili',
 };
 export const MIT_KHAN: SourceLink = {
   label: 'MIT Libraries, Dome: Khan el-Khalili (dated 1382)',
+  labelAr: 'مكتبات MIT، أرشيف Dome: خان الخليلي (مؤرخ بعام 1382)',
   url: 'https://dome.mit.edu/handle/1721.3/176472',
 };

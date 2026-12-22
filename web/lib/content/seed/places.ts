@@ -224,6 +224,10 @@ interface PlaceInput {
   readonly ar: readonly [slug: string, name: string, summary: string];
 }
 
+/** The longer wording where it fits in a search result title, the shorter where the name is already long. */
+const titleEn = (name: string): string =>
+  name.length > 36 ? `${name}: visitor guide` : `${name}: visitor guide and tours`;
+
 const place = (input: PlaceInput): Attraction => ({
   id: input.id,
   destinationId: 'cairo',
@@ -236,7 +240,7 @@ const place = (input: PlaceInput): Attraction => ({
     en: {
       slug: input.en[0],
       name: input.en[1],
-      title: `${input.en[1]}: visitor guide and tours`,
+      title: titleEn(input.en[1]),
       summary: input.en[2],
       body: [HOURS_EN],
       facts: [],

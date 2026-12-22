@@ -52,7 +52,7 @@ export const tutankhamun: Article = {
         {
           heading: 'Where is the treasure now?',
           paragraphs: [
-            'In the Grand Egyptian Museum, beside the pyramids of Giza. Its Tutankhamun Galleries show the objects found in the tomb together, more than 5,000 of them, and they opened with the museum’s full opening in November 2025.',
+            'In the [[article:gem-what-to-see|Grand Egyptian Museum]], beside the pyramids of Giza. Its Tutankhamun Galleries show the objects found in the tomb together, more than 5,000 of them, and they opened with the museum’s full opening in November 2025.',
             'The best-known piece is the gold funerary mask. It is smaller than most people expect: 54 centimetres high.',
           ],
           figures: [
@@ -122,7 +122,7 @@ export const tutankhamun: Article = {
         {
           heading: 'أين الكنز اليوم؟',
           paragraphs: [
-            'في المتحف المصري الكبير بجوار أهرامات الجيزة. تعرض قاعات توت عنخ آمون فيه القطع التي وُجدت في المقبرة مجتمعة، وهي أكثر من 5000 قطعة، وقد فُتحت مع الافتتاح الكامل للمتحف في نوفمبر 2025.',
+            'في [[article:gem-what-to-see|المتحف المصري الكبير]] بجوار أهرامات الجيزة. تعرض قاعات توت عنخ آمون فيه القطع التي وُجدت في المقبرة مجتمعة، وهي أكثر من 5000 قطعة، وقد فُتحت مع الافتتاح الكامل للمتحف في نوفمبر 2025.',
             'وأشهرها القناع الجنائزي الذهبي. وهو أصغر مما يتوقعه أغلب الناس: ارتفاعه 54 سنتيمترًا.',
           ],
           figures: [
