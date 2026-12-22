@@ -2,7 +2,7 @@
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import { api } from '@/lib/dashboard/api';
+import { ApiError, api } from '@/lib/dashboard/api';
 import { useDash } from './providers';
 
 interface SaveInput<Body> {
@@ -15,14 +15,18 @@ interface SaveInput<Body> {
  * Create, update and delete for one admin resource, with the same behaviour everywhere: refresh every list that
  * shows it, then confirm with a toast, or say plainly that it failed.
  */
-export const useResourceMutations = <Body>(path: string, queryKey: string) => {
+/** Messages for API error codes a screen wants to explain itself, e.g. a taken slug. */
+type ErrorMessages = Readonly<Record<string, string>>;
+
+export const useResourceMutations = <Body>(path: string, queryKey: string, messages: ErrorMessages = {}) => {
   const client = useQueryClient();
   const { t } = useDash();
   const done = (message: string) => async () => {
     await client.invalidateQueries({ queryKey: [queryKey] });
     toast.success(message);
   };
-  const failed = () => toast.error(t.common.failed);
+  const failed = (error: unknown) =>
+    toast.error((error instanceof ApiError && messages[error.code]) || t.common.failed);
 
   const save = useMutation({
     mutationFn: ({ id, body }: SaveInput<Body>) =>

@@ -10,6 +10,7 @@ import {
   type AssistantModel,
 } from './modules/assistant';
 import { bookingsRouter, type BookingsRepository } from './modules/bookings';
+import { catalogRouter, type ToursRepository } from './modules/catalog';
 import { integrationsRouter, type ListingsRepository } from './modules/integrations';
 import { notesRouter, type NotesRepository } from './modules/notes';
 
@@ -21,6 +22,7 @@ export interface AppDeps {
   readonly notes: NotesRepository;
   readonly listings: ListingsRepository;
   readonly bookings: BookingsRepository;
+  readonly tours: ToursRepository;
   readonly assistantModel: AssistantModel | null;
 }
 
@@ -43,6 +45,7 @@ const adminRoutes = (deps: AppDeps): Router => {
   router.use('/notes', notesRouter(deps.notes));
   router.use('/integrations', integrationsRouter(deps.listings));
   router.use('/bookings', bookingsRouter(deps.bookings));
+  router.use('/catalog', catalogRouter(deps.tours));
   router.use(
     '/assistant',
     assistantRouter({

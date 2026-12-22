@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { buildApp, type AppDeps } from '../src/app';
 import { loadEnv } from '../src/infra/env';
 import { MemoryBookingsRepository } from '../src/modules/bookings';
+import { MemoryToursRepository } from '../src/modules/catalog';
 import { MemoryListingsRepository } from '../src/modules/integrations';
 import { MemoryNotesRepository } from '../src/modules/notes';
 
@@ -17,6 +18,7 @@ const deps = (overrides: Partial<AppDeps> = {}): AppDeps => ({
   notes: new MemoryNotesRepository(),
   listings: new MemoryListingsRepository(),
   bookings: new MemoryBookingsRepository(),
+  tours: new MemoryToursRepository(),
   assistantModel: null,
   ...overrides,
 });
@@ -232,5 +234,77 @@ describe('assistant groundwork', () => {
     const withModel = buildApp(deps({ assistantModel: { answer: async (q, k) => `${q} | ${k.length} sections` } }));
     const on = await request(withModel).post('/api/admin/assistant/ask').set(auth).send(ask).expect(200);
     expect(on.body.answer).toBe('What is our cancellation policy? | 3 sections');
+  });
+});
+
+describe('tour catalogue', () => {
+  const tour = {
+    ref: 'pyramids-gem',
+    durationHours: 8,
+    guideLanguages: ['en', 'ar'],
+    texts: {
+      en: {
+        slug: 'giza-pyramids-private-tour',
+        title: 'Giza Pyramids private tour',
+        itinerary: [
+          { time: '08:00', kind: 'pickup', name: 'Hotel pickup' },
+          { time: '08:45', minutes: 150, attractionId: 'giza-pyramids', name: 'Giza Pyramids' },
+        ],
+      },
+    },
+  };
+  const post = (body: object) => request(app).post('/api/admin/catalog/tours').set(auth).send(body);
+
+  it('creates a draft with defaults, then lists, edits, publishes and deletes it', async () => {
+    const created = await post(tour).expect(201);
+    expect(created.body).toMatchObject({ status: 'draft', categoryIds: [], ref: 'pyramids-gem' });
+    expect(created.body.fromPriceMinor).toBeUndefined();
+    expect(created.body.texts.en.itinerary[1]).toMatchObject({ kind: 'visit', minutes: 150 });
+
+    const id = created.body.id as string;
+    const patched = await request(app)
+      .patch(`/api/admin/catalog/tours/${id}`)
+      .set(auth)
+      .send({ status: 'published', fromPriceMinor: 9500 })
+      .expect(200);
+    expect(patched.body).toMatchObject({ status: 'published', fromPriceMinor: 9500, durationHours: 8 });
+
+    const drafts = await request(app).get('/api/admin/catalog/tours?status=draft').set(auth).expect(200);
+    expect(drafts.body.total).toBe(0);
+    const found = await request(app).get('/api/admin/catalog/tours?search=pyramids').set(auth).expect(200);
+    expect(found.body.total).toBe(1);
+
+    await request(app).delete(`/api/admin/catalog/tours/${id}`).set(auth).expect(204);
+    await request(app).get(`/api/admin/catalog/tours/${id}`).set(auth).expect(404);
+  });
+
+  it('refuses a second tour with the same reference or the same slug in a section', async () => {
+    await post(tour).expect(201);
+    const sameRef = await post({ ...tour, texts: { en: { ...tour.texts.en, slug: 'another-slug' } } }).expect(409);
+    expect(sameRef.body.error.code).toBe('ref_taken');
+    const sameSlug = await post({ ...tour, ref: 'another-tour' }).expect(409);
+    expect(sameSlug.body.error.code).toBe('slug_taken');
+    // The same slug in another section is a different page.
+    await post({ ...tour, ref: 'arabic-tour', texts: { ar: tour.texts.en } }).expect(201);
+  });
+
+  it('refuses bad input: no text, a price that is not whole cents, times out of order, a changed reference', async () => {
+    await post({ ...tour, texts: {} }).expect(400);
+    await post({ ...tour, fromPriceMinor: 95.5 }).expect(400);
+    await post({ ...tour, guideLanguages: [] }).expect(400);
+    const backwards = [
+      { time: '10:00', name: 'Later' },
+      { time: '09:00', name: 'Earlier' },
+    ];
+    await post({ ...tour, texts: { en: { ...tour.texts.en, itinerary: backwards } } }).expect(400);
+    await post({ ...tour, texts: { en: { ...tour.texts.en, slug: 'Has Spaces' } } }).expect(400);
+
+    const created = await post(tour).expect(201);
+    const renamed = await request(app)
+      .patch(`/api/admin/catalog/tours/${created.body.id as string}`)
+      .set(auth)
+      .send({ ref: 'new-ref' })
+      .expect(200);
+    expect(renamed.body.ref).toBe('pyramids-gem');
   });
 });

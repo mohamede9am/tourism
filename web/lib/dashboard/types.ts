@@ -102,3 +102,41 @@ export const SOURCE_DOT: Readonly<Record<BookingSource, string>> = {
   expedia: 'bg-violet-600',
   other: 'bg-muted',
 };
+
+export const TOUR_SECTIONS = ['en', 'ar'] as const;
+export type TourSection = (typeof TOUR_SECTIONS)[number];
+export const TOUR_STATUSES = ['draft', 'published'] as const;
+export type TourStatus = (typeof TOUR_STATUSES)[number];
+
+export interface TourStop {
+  readonly time?: string;
+  readonly minutes?: number;
+  readonly kind: 'pickup' | 'visit' | 'meal' | 'dropoff';
+  readonly attractionId?: string;
+  readonly name: string;
+  readonly description: string;
+}
+
+export interface TourText {
+  readonly slug: string;
+  readonly title: string;
+  readonly summary: string;
+  readonly highlights: readonly string[];
+  readonly itinerary: readonly TourStop[];
+  readonly included: readonly string[];
+  readonly excluded: readonly string[];
+  readonly pickup: string;
+  readonly faq: readonly { question: string; answer: string }[];
+}
+
+export interface CatalogTour {
+  readonly id: string;
+  readonly ref: string;
+  readonly status: TourStatus;
+  readonly durationHours: number;
+  readonly guideLanguages: readonly string[];
+  /** US cents. Absent until a real price is entered. */
+  readonly fromPriceMinor?: number;
+  readonly texts: Readonly<Partial<Record<string, TourText>>>;
+  readonly updatedAt: string;
+}

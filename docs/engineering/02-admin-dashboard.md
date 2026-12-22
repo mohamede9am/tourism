@@ -123,4 +123,21 @@ How it is put together:
 Preview without a database: `ADMIN_TOKEN=<32+ characters> pnpm --filter @siyaha/api dev:memory`, then start `web` with
 `API_INTERNAL_URL` pointing at it. Sign-in is still the single admin token; real accounts come with the auth module.
 
-Not built yet: tours, packages and articles editors, SEO screens, payments, WhatsApp inbox link, accounts and roles.
+### Tours (2026-12-22)
+
+`/dashboard/tours` lists the catalogue and edits a tour in a side sheet, one language at a time: reference, title,
+slug, status, length, guide languages, the "from" price in US dollars, summary, pickup, and the day hour by hour
+(add, remove and retime stops). The API module is `api/src/modules/catalog`: a tour's reference and its slug within a
+section are unique, itinerary times must run in order, and the price is whole US cents.
+
+Known gaps, in the order to close them:
+
+1. The public site still reads `web/lib/content/seed/`. `lib/content/repository.ts` is the one file to switch to the
+   catalogue API, together with a one-off import of the seed tours.
+2. The form does not edit highlights, included and excluded lists, questions, categories or attractions yet; it keeps
+   whatever a tour already has.
+3. A price cannot be cleared once set, only changed.
+4. `catalog.mongo.ts` follows the tested in-memory behaviour but has not run against a real MongoDB.
+
+Not built yet: attractions, packages and articles editors, SEO screens, payments, WhatsApp inbox link, accounts and
+roles.
