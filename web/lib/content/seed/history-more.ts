@@ -70,7 +70,7 @@ const pyramidShapes: Article = {
           figures: [
             {
               type: 'steps',
-              title: 'Four steps from a flat tomb to the Great Pyramid',
+              title: 'Five stages from a flat tomb to the Great Pyramid',
               items: [
                 { title: 'Mastaba', text: 'A flat, rectangular tomb.' },
                 { title: 'Step Pyramid, Saqqara', text: 'Six layers, built for Djoser. The first pyramid.' },
@@ -142,7 +142,7 @@ const pyramidShapes: Article = {
           figures: [
             {
               type: 'steps',
-              title: 'أربع خطوات من المقبرة المسطحة إلى الهرم الأكبر',
+              title: 'خمس مراحل من المقبرة المسطحة إلى الهرم الأكبر',
               items: [
                 { title: 'المصطبة', text: 'مقبرة مسطحة مستطيلة.' },
                 { title: 'الهرم المدرج، سقارة', text: 'ست طبقات، بُني لزوسر. أول هرم.' },
