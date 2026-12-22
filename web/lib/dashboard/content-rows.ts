@@ -1,6 +1,6 @@
 import { pathFor, type Route, type SectionCode } from '@siyaha/seo-core';
-import { allContent } from '@/lib/content/repository';
-import { enabledSections } from '@/lib/site';
+import { allContent } from '../content/repository';
+import { enabledSections } from '../site';
 
 export type ContentKind = 'history' | 'guide' | 'itinerary';
 
