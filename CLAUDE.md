@@ -1,0 +1,30 @@
+# Siyaha: how Claude works in this repo
+
+Start with `README.md`, then `docs/engineering/01-architecture.md`.
+
+## Who you work with
+
+The owner is a marketer and former developer. Reply in Egyptian Arabic. Code, commits and engineering docs in English; strategy docs in Arabic.
+"Siyaha" is a working name: keep the brand name in one config place and never hard-code it in pages.
+
+## Rules
+
+1. Every public URL is built with `pathFor` from `@siyaha/seo-core`. Never write a path by hand.
+2. Anything indexable is published through the SEO publish pipeline and must pass `auditPage` with no error.
+3. An article without a primary call to action is not published.
+4. No invented numbers: ratings, review counts, prices, opening hours and historical facts come from real data with a source.
+5. Money is an integer in US cents. Every section prices in US dollars; there is no other currency anywhere on the site.
+6. A translation exists only when it is written and published; hreflang lists real pages only.
+7. WhatsApp goes through Hena's public API only (`docs/engineering/03-hena-integration.md`).
+8. Modules import each other through `index.ts`; layers are routes > controllers > services > repositories > models.
+9. Limits enforced by ESLint and Prettier: a file is at most 300 lines, a function 50 lines (150 for a `.tsx` component), a line 120 characters, 3 parameters, complexity 10, depth 3; no `any`, no `console`. A file that grows past a limit is split, not excused.
+11. SOLID in practice: one job per file; new page types, sections and figure types are added to a registry (`routes.ts`, `sections.ts`, `components/infographics/index.tsx`) without editing the pages that use them; pages depend on `lib/content/repository.ts`, never on where content is stored.
+12. Performance: public pages are server components; a client component needs a reason. A heavy library is loaded on demand and only on pages that use it. First-load JavaScript of a public page stays under 130 kB.
+13. History and guide articles carry figures (`Infographic` blocks). Every number in a figure is covered by a source listed on the page.
+10. `pnpm verify` and `pnpm build` pass before any commit.
+
+## Open decisions for the owner
+
+- Final brand name and domain.
+- Whether the operating partner and licence number appear in the footer.
+- Net rates from the partner, which set every price.

@@ -1,0 +1,76 @@
+import { pathFor, type Route, type SitemapPage } from '@siyaha/seo-core';
+import { allContent, destinationSlug, translationsOf } from './content/repository';
+import { enabledSections } from './site';
+
+export const SITEMAP_NAMES = ['pages', 'tours', 'packages', 'attractions', 'guide', 'history'] as const;
+export type SitemapName = (typeof SITEMAP_NAMES)[number];
+
+export const isSitemapName = (value: string): value is SitemapName =>
+  (SITEMAP_NAMES as readonly string[]).includes(value);
+
+/** Pages that exist in every enabled section: the home page and the index of each area. */
+const EVERYWHERE: readonly Route[] = [
+  { type: 'home' },
+  { type: 'toursIndex' },
+  { type: 'packages' },
+  { type: 'attractionsIndex' },
+  { type: 'guideIndex' },
+  { type: 'historyIndex' },
+];
+
+/** Every indexable page of one type, with all its published translations. Booking pages never appear here. */
+export const sitemapPages = (name: SitemapName): SitemapPage[] => {
+  const content = allContent();
+  switch (name) {
+    case 'pages':
+      return [
+        ...EVERYWHERE.map((route) => ({
+          translations: enabledSections().map((section) => ({ section, path: pathFor(section, route) })),
+        })),
+        ...content.destinations.map((item) => ({
+          translations: translationsOf(item.t, (text) => ({ type: 'destination', destination: text.slug })),
+          lastModified: item.updatedAt,
+        })),
+        ...content.categories.map((item) => ({
+          translations: translationsOf(item.t, (text, section) => {
+            const parent = destinationSlug(item.destinationId, section);
+            return parent ? { type: 'category', destination: parent, category: text.slug } : null;
+          }),
+          lastModified: item.updatedAt,
+        })),
+      ];
+    case 'tours':
+      return content.tours.map((item) => ({
+        translations: translationsOf(item.t, (text) => ({ type: 'tour', slug: text.slug })),
+        lastModified: item.updatedAt,
+      }));
+    case 'packages':
+      return content.packages.map((item) => ({
+        translations: translationsOf(item.t, (text) => ({ type: 'package', slug: text.slug })),
+        lastModified: item.updatedAt,
+      }));
+    case 'attractions':
+      return content.attractions.map((item) => ({
+        translations: translationsOf(item.t, (text) => ({ type: 'attraction', slug: text.slug })),
+        lastModified: item.updatedAt,
+      }));
+    case 'guide':
+    case 'history':
+      return content.articles
+        .filter((item) => item.kind === name)
+        .map((item) => ({
+          translations: translationsOf(item.t, (text) =>
+            name === 'guide' ? { type: 'guideArticle', slug: text.slug } : { type: 'historyArticle', slug: text.slug },
+          ),
+          lastModified: item.updatedAt,
+        }));
+  }
+};
+
+/** The newest real content date in a sitemap file, for the index. */
+export const newestDate = (pages: readonly SitemapPage[]): string | undefined =>
+  pages
+    .map((page) => (page.lastModified ? new Date(page.lastModified).toISOString() : ''))
+    .filter(Boolean)
+    .sort()
+    .at(-1);

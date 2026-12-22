@@ -1,0 +1,143 @@
+import type { SectionCode } from '@siyaha/seo-core';
+
+/** One value per section. A missing key means that section has no published version. */
+export type PerSection<T> = Partial<Record<SectionCode, T>>;
+
+export interface FaqEntry {
+  readonly question: string;
+  readonly answer: string;
+}
+
+export interface Destination {
+  readonly id: string;
+  readonly updatedAt: string;
+  readonly t: PerSection<{ slug: string; name: string; title: string; intro: string }>;
+}
+
+export interface Category {
+  readonly id: string;
+  readonly destinationId: string;
+  readonly updatedAt: string;
+  readonly t: PerSection<{ slug: string; name: string; title: string; intro: string }>;
+}
+
+export interface ItineraryStop {
+  readonly time?: string;
+  readonly name: string;
+  readonly description: string;
+}
+
+export interface TourText {
+  readonly slug: string;
+  readonly title: string;
+  readonly summary: string;
+  readonly highlights: readonly string[];
+  readonly itinerary: readonly ItineraryStop[];
+  readonly included: readonly string[];
+  readonly excluded: readonly string[];
+  readonly pickup: string;
+  readonly faq: readonly FaqEntry[];
+}
+
+export interface Tour {
+  readonly id: string;
+  readonly destinationId: string;
+  readonly categoryIds: readonly string[];
+  readonly attractionIds: readonly string[];
+  readonly durationHours: number;
+  /** BCP 47 codes of the languages a guide is available in. */
+  readonly guideLanguages: readonly string[];
+  /** Lowest price in US cents. Absent until the partner's net rate sets a real price. */
+  readonly fromPriceMinor?: number;
+  readonly updatedAt: string;
+  readonly t: PerSection<TourText>;
+}
+
+export interface AttractionFact {
+  readonly label: string;
+  readonly value: string;
+}
+
+export interface Attraction {
+  readonly id: string;
+  readonly destinationId: string;
+  readonly latitude?: number;
+  readonly longitude?: number;
+  /** When ticket prices and hours were last checked, and where. Shown on the page. */
+  readonly verified?: { readonly at: string; readonly source: string };
+  readonly updatedAt: string;
+  readonly t: PerSection<{
+    slug: string;
+    name: string;
+    title: string;
+    summary: string;
+    body: readonly string[];
+    facts: readonly AttractionFact[];
+    faq: readonly FaqEntry[];
+  }>;
+}
+
+/** A figure inside an article. Every number in one must be covered by the article's sources. */
+export type Infographic =
+  | {
+      readonly type: 'timeline';
+      readonly title: string;
+      readonly items: readonly { label: string; period: string; note?: string }[];
+    }
+  | {
+      readonly type: 'bars';
+      readonly title: string;
+      readonly unit: string;
+      readonly items: readonly { label: string; value: number }[];
+    }
+  | { readonly type: 'stats'; readonly title: string; readonly items: readonly { value: string; label: string }[] }
+  | { readonly type: 'steps'; readonly title: string; readonly items: readonly { title: string; text: string }[] };
+
+export interface ArticleSection {
+  readonly heading: string;
+  readonly paragraphs: readonly string[];
+  readonly figures?: readonly Infographic[];
+}
+
+export type HotelTier = 'comfort' | 'pyramidsView' | 'deluxe' | 'luxury';
+
+export interface Package {
+  readonly id: string;
+  readonly destinationId: string;
+  readonly days: number;
+  readonly nights: number;
+  /** Tours this package is built from, in order. */
+  readonly tourIds: readonly string[];
+  /** Hotel tiers offered, each with its lowest price per person in US cents once a real price exists. */
+  readonly tiers: readonly { readonly tier: HotelTier; readonly fromPriceMinor?: number }[];
+  readonly updatedAt: string;
+  readonly t: PerSection<{
+    slug: string;
+    title: string;
+    summary: string;
+    itinerary: readonly { title: string; description: string }[];
+    included: readonly string[];
+    excluded: readonly string[];
+    faq: readonly FaqEntry[];
+  }>;
+}
+
+export interface Article {
+  readonly id: string;
+  readonly kind: 'guide' | 'history';
+  /** The tour this article sells. Required: an article without one is not published. */
+  readonly primaryTourId: string;
+  readonly author: string;
+  readonly publishedAt: string;
+  readonly updatedAt: string;
+  readonly t: PerSection<{
+    slug: string;
+    title: string;
+    description: string;
+    /** The direct answer shown first, in about 50 words. */
+    answer: string;
+    sections: readonly ArticleSection[];
+    sources: readonly { label: string; url: string }[];
+    faq: readonly FaqEntry[];
+  }>;
+}

@@ -1,0 +1,92 @@
+import Link from 'next/link';
+import { SECTIONS, pathFor, type SectionCode, type Translation } from '@siyaha/seo-core';
+import { dictionary } from '@/lib/i18n';
+import { BRAND, enabledSections, siteIndexable } from '@/lib/site';
+
+const SECTION_LABELS: Readonly<Record<SectionCode, string>> = {
+  en: 'English',
+  ar: 'العربية',
+  de: 'Deutsch',
+  ru: 'Русский',
+  eg: 'مصر',
+};
+
+export const brandName = (section: SectionCode): string =>
+  SECTIONS[section].dir === 'rtl' ? BRAND.nameAr : BRAND.name;
+
+export function SiteHeader({ section }: { section: SectionCode }) {
+  const t = dictionary(section);
+  const links = [
+    { label: t.tours, path: pathFor(section, { type: 'toursIndex' }) },
+    { label: t.packages, path: pathFor(section, { type: 'packages' }) },
+    { label: t.attractions, path: pathFor(section, { type: 'attractionsIndex' }) },
+    { label: t.history, path: pathFor(section, { type: 'historyIndex' }) },
+    { label: t.guide, path: pathFor(section, { type: 'guideIndex' }) },
+  ];
+  return (
+    <header className="border-b border-line">
+      {!siteIndexable() && <p className="bg-ink px-4 py-1 text-center text-xs text-paper">{t.draftNotice}</p>}
+      <div className="mx-auto flex max-w-page items-center justify-between gap-6 px-4 py-4">
+        <Link href={pathFor(section, { type: 'home' })} className="text-xl font-semibold">
+          {brandName(section)}
+        </Link>
+        <nav aria-label={t.home}>
+          <ul className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
+            {links.map((link) => (
+              <li key={link.path}>
+                <Link href={link.path} className="underline-offset-4 hover:underline">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+  );
+}
+
+/** Links to the same page in other sections when it exists there, otherwise to that section's home. */
+export function SectionSwitcher({
+  section,
+  translations,
+}: {
+  section: SectionCode;
+  translations: readonly Translation[];
+}) {
+  const others = enabledSections().filter((code) => code !== section);
+  if (!others.length) return null;
+  return (
+    <ul className="flex gap-4 text-sm">
+      {others.map((code) => {
+        const match = translations.find((item) => item.section === code);
+        return (
+          <li key={code}>
+            <Link
+              href={match?.path ?? pathFor(code, { type: 'home' })}
+              hrefLang={SECTIONS[code].hreflang}
+              lang={SECTIONS[code].language}
+              className="text-muted underline-offset-4 hover:underline"
+            >
+              {SECTION_LABELS[code]}
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+export function SiteFooter({ section, translations }: { section: SectionCode; translations: readonly Translation[] }) {
+  const t = dictionary(section);
+  return (
+    <footer className="mt-16 border-t border-line">
+      <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-4 px-4 py-8 text-sm text-muted">
+        <p>
+          © {new Date().getFullYear()} {brandName(section)}. {t.rights}
+        </p>
+        <SectionSwitcher section={section} translations={translations} />
+      </div>
+    </footer>
+  );
+}

@@ -1,0 +1,111 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { SECTIONS, absoluteUrl, pathFor, touristAttraction } from '@siyaha/seo-core';
+import { Faq, TourCard, TourCta } from '@/components/blocks';
+import { PageShell } from '@/components/page-shell';
+import { JsonLd } from '@/components/seo';
+import { decodeSlug, findAttraction, listAttractions, listTours, translationsOf } from '@/lib/content/repository';
+import { dictionary } from '@/lib/i18n';
+import { requireSection } from '@/lib/params';
+import { pageMetadata } from '@/lib/seo';
+import { enabledSections, siteUrl } from '@/lib/site';
+
+type Props = { params: Promise<{ section: string; slug: string }> };
+
+export const generateStaticParams = () =>
+  enabledSections().flatMap((section) => listAttractions(section).map((item) => ({ section, slug: item.text.slug })));
+
+const load = async (params: Props['params']) => {
+  const raw = await params;
+  const section = requireSection(raw.section);
+  const attraction = findAttraction(section, decodeSlug(raw.slug));
+  if (!attraction) notFound();
+  const path = pathFor(section, { type: 'attraction', slug: attraction.text.slug });
+  const translations = translationsOf(attraction.t, (text) => ({ type: 'attraction', slug: text.slug }));
+  return { section, attraction, path, translations };
+};
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { section, attraction, path, translations } = await load(params);
+  return pageMetadata({
+    section,
+    path,
+    title: attraction.text.title,
+    description: attraction.text.summary,
+    translations,
+  });
+}
+
+export default async function AttractionPage({ params }: Props) {
+  const { section, attraction, path, translations } = await load(params);
+  const t = dictionary(section);
+  const tours = listTours(section).filter((tour) => tour.attractionIds.includes(attraction.id));
+  const [primary, ...others] = tours;
+  const formatDate = new Intl.DateTimeFormat(SECTIONS[section].language, { dateStyle: 'long' });
+
+  return (
+    <PageShell
+      section={section}
+      translations={translations}
+      narrow
+      crumbs={[
+        { name: t.home, path: pathFor(section, { type: 'home' }) },
+        { name: attraction.text.name, path },
+      ]}
+    >
+      <article>
+        <h1 className="text-4xl font-semibold leading-tight">{attraction.text.title}</h1>
+        <p className="mt-4 text-lg text-muted">{attraction.text.summary}</p>
+
+        {attraction.text.facts.length > 0 && (
+          <dl className="mt-6 divide-y divide-line rounded-lg border border-line">
+            {attraction.text.facts.map((fact) => (
+              <div key={fact.label} className="flex justify-between gap-4 px-4 py-3">
+                <dt className="text-muted">{fact.label}</dt>
+                <dd className="font-medium">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        {attraction.verified && (
+          <p className="mt-2 text-sm text-muted">
+            {t.lastChecked}: {formatDate.format(new Date(attraction.verified.at))} · {attraction.verified.source}
+          </p>
+        )}
+
+        {primary && <TourCta section={section} tour={primary} fromPath={path} />}
+
+        {attraction.text.body.map((paragraph) => (
+          <p key={paragraph} className="mt-4 leading-relaxed">
+            {paragraph}
+          </p>
+        ))}
+
+        <Faq section={section} items={attraction.text.faq} />
+      </article>
+
+      {others.length > 0 && (
+        <section className="mt-12">
+          <h2 className="text-2xl font-semibold">{t.toursHere}</h2>
+          <div className="mt-4 grid gap-4">
+            {others.map((tour) => (
+              <TourCard key={tour.id} section={section} tour={tour} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      <JsonLd
+        data={touristAttraction({
+          name: attraction.text.name,
+          description: attraction.text.summary,
+          url: absoluteUrl(siteUrl(), path),
+          images: [],
+          ...(attraction.latitude !== undefined && attraction.longitude !== undefined
+            ? { latitude: attraction.latitude, longitude: attraction.longitude }
+            : {}),
+        })}
+      />
+    </PageShell>
+  );
+}

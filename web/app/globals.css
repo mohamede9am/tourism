@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: 24 24 27;
+  --paper: 255 255 255;
+  --line: 228 228 231;
+  --muted: 113 113 122;
+  --accent: 180 83 9;
+  --whatsapp: 22 163 74;
+}
+
+body {
+  background: rgb(var(--paper));
+  color: rgb(var(--ink));
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    'Noto Sans Arabic',
+    Tahoma,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
