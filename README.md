@@ -3,9 +3,15 @@
 A tourism brand for Cairo: a knowledge site about Egypt's history and how to visit it, where every page leads to a tour we sell and a licensed partner operates.
 
 Status on 2026-12-22:
-- Public site: 40 static pages in English and Arabic on sample content, with the full SEO layer.
-- API: foundation plus four admin modules with tests: notebook, booking-platform listings, bookings with a calendar, and the assistant's knowledge layer. Tests run against in-memory storage; the MongoDB storage classes are written and have not been run against a real database yet.
-- Not built: dashboard screens, admin accounts (the API is guarded by one token for now), catalog in the database, payments, the Hena link.
+- Public site: 110 static pages in English and Arabic. Tours with an hour-by-hour itinerary and a route map, packages
+  day by day, 16 attractions, themed maps, three sourced history articles, topic pages, a trip planner, and about,
+  contact and questions pages. Tour copy, schedules and coordinates are drafts; there are no prices yet.
+- Dashboard (`/dashboard`): overview, calendar, tours, notebook, booking platforms and assistant, in Arabic and English.
+- API: admin modules with tests for the notebook, booking-platform listings, bookings with a calendar, the tour
+  catalogue and the assistant's knowledge layer. Tests run against in-memory storage; the MongoDB storage classes are
+  written and have not been run against a real database yet.
+- Not built: admin accounts (the API is guarded by one token for now), the public site reading the catalogue API,
+  payments, the Hena link.
 
 ## Read first
 
@@ -43,6 +49,10 @@ The site answers `noindex` and a closed `robots.txt` until `SITE_INDEXABLE=true`
 
 ## Next
 
-1. Dashboard screens for the notebook, booking platforms and calendar; admin sign-in.
-2. Catalog and tours in the database; swap `web/lib/content/repository.ts` from the seed to the API.
-3. Leads, bookings and the Hena link.
+1. Point `web/lib/content/repository.ts` at the catalogue API and import the seed tours; run the MongoDB classes
+   against a real database.
+2. Admin accounts and roles in place of the single token.
+3. Editors for attractions, packages and articles.
+4. Leads, payments in US dollars, and the Hena link.
+
+Run `pnpm verify`, `pnpm build` and `pnpm check:bundle` before any commit.
