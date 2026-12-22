@@ -91,7 +91,7 @@ siyaha/
 ## Rules
 
 1. A module imports another only through its `index.ts`.
-2. Layers: routes > controllers > services > repositories > models. Only repositories and models import mongoose.
+2. Layers: routes > services > repository interfaces. Each module has `*.types.ts` (schemas and the repository interface), `*.memory.ts` (storage for tests), `*.mongo.ts` (the only files that import mongoose) and `*.routes.ts`. `app.ts` wires them; the entry point picks the Mongo storage.
 3. Money is an integer in minor units with a currency code.
 4. Every list is paginated; every production query has a named index.
 5. Every translatable entity stores one document per section with a shared `translationGroup`; a section's page exists only when its document is published.

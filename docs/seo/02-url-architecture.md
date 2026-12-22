@@ -60,7 +60,8 @@ Reserved first segments (never a destination slug): `tours`, `packages`, `attrac
 | `ru` | Russian | `ru` | USD | phase 2 |
 | `eg` | Arabic (Egypt) | `ar-EG` | USD | phase 3 |
 
-- Every section prices in US dollars. There is no local-currency price list.
+- Every section prices in US dollars today. Each section has its own `currency` field in `sections.ts`, so showing euros in the German section later is a configuration change plus a price list, not a rebuild.
+- The visitor's section is chosen from the browser's language: a German browser opens `/de`, a Russian one `/ru`, once those sections are switched on.
 - `x-default` points at `en`.
 - A page lists only the translations that really exist and are published; a missing translation is never faked.
 - Redirect by browser language happens on `/` only, never on a deep link, and never by IP. The visitor's choice is saved in a cookie.

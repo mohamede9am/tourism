@@ -1,0 +1,34 @@
+import { buildApp } from '../app';
+import { connectMongo, disconnectMongo } from '../db/mongo';
+import { loadEnv } from '../infra/env';
+import { createLogger } from '../infra/logger';
+import { MongoBookingsRepository } from '../modules/bookings/bookings.mongo';
+import { MongoListingsRepository } from '../modules/integrations/integrations.mongo';
+import { MongoNotesRepository } from '../modules/notes/notes.mongo';
+
+const env = loadEnv();
+const logger = createLogger(env.NODE_ENV === 'production' ? 'info' : 'debug');
+
+await connectMongo(env.MONGO_URL, env.NODE_ENV === 'production');
+
+const app = buildApp({
+  logger,
+  adminToken: env.ADMIN_TOKEN,
+  webOrigin: env.WEB_ORIGIN,
+  notes: new MongoNotesRepository(),
+  listings: new MongoListingsRepository(),
+  bookings: new MongoBookingsRepository(),
+  assistantModel: null,
+});
+
+const server = app.listen(env.PORT, () => logger.info({ port: env.PORT }, 'API listening'));
+
+// Finish in-flight requests, then let go of the database, so a deploy never cuts a request in half.
+const shutdown = (signal: string): void => {
+  logger.info({ signal }, 'Shutting down');
+  server.close(() => {
+    void disconnectMongo().finally(() => process.exit(0));
+  });
+};
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT', () => shutdown('SIGINT'));

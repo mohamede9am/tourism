@@ -1,0 +1,71 @@
+import express, { Router, type Express, type RequestHandler } from 'express';
+import helmet from 'helmet';
+import type { Logger } from 'pino';
+import { errorMiddleware, HttpError, requireAdmin } from './infra/http';
+import {
+  assistantRouter,
+  bookingsKnowledge,
+  listingsKnowledge,
+  notesKnowledge,
+  type AssistantModel,
+} from './modules/assistant';
+import { bookingsRouter, type BookingsRepository } from './modules/bookings';
+import { integrationsRouter, type ListingsRepository } from './modules/integrations';
+import { notesRouter, type NotesRepository } from './modules/notes';
+
+/** Everything the app needs from outside. Tests pass in-memory repositories; the entry point passes Mongo ones. */
+export interface AppDeps {
+  readonly logger: Logger;
+  readonly adminToken: string;
+  readonly webOrigin: string;
+  readonly notes: NotesRepository;
+  readonly listings: ListingsRepository;
+  readonly bookings: BookingsRepository;
+  readonly assistantModel: AssistantModel | null;
+}
+
+const cors =
+  (origin: string): RequestHandler =>
+  (req, res, next) => {
+    res.set({
+      'Access-Control-Allow-Origin': origin,
+      'Access-Control-Allow-Headers': 'Authorization, Content-Type',
+      'Access-Control-Allow-Methods': 'GET, POST, PATCH, DELETE, OPTIONS',
+      Vary: 'Origin',
+    });
+    if (req.method === 'OPTIONS') res.status(204).end();
+    else next();
+  };
+
+const adminRoutes = (deps: AppDeps): Router => {
+  const router = Router();
+  router.use(requireAdmin(deps.adminToken));
+  router.use('/notes', notesRouter(deps.notes));
+  router.use('/integrations', integrationsRouter(deps.listings));
+  router.use('/bookings', bookingsRouter(deps.bookings));
+  router.use(
+    '/assistant',
+    assistantRouter({
+      providers: [notesKnowledge(deps.notes), listingsKnowledge(deps.listings), bookingsKnowledge(deps.bookings)],
+      model: deps.assistantModel,
+    }),
+  );
+  return router;
+};
+
+/** The composition root: the only place that knows which modules exist and how they are wired. */
+export const buildApp = (deps: AppDeps): Express => {
+  const app = express();
+  app.disable('x-powered-by');
+  app.use(helmet());
+  app.use(cors(deps.webOrigin));
+  app.use(express.json({ limit: '100kb' }));
+
+  app.get('/api/health', (_req, res) => {
+    res.json({ status: 'ok' });
+  });
+  app.use('/api/admin', adminRoutes(deps));
+  app.use((_req, _res, next) => next(new HttpError(404, 'not_found', 'No such route')));
+  app.use(errorMiddleware(deps.logger));
+  return app;
+};

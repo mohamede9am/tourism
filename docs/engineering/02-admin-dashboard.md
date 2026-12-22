@@ -65,6 +65,17 @@ Today at a glance: new leads, unanswered WhatsApp chats, bookings for the next 7
 | Structured data | Preview the JSON-LD of any page. | new |
 | Sitemaps and indexing | Sitemap files, last IndexNow push, Search Console submit status. | ported |
 
+## Workspace
+
+| Screen | What it does | API |
+|---|---|---|
+| Notebook | Notes in categories (general, SEO, content, partners, pricing, integrations, bookings, ideas), with tags, search and pinning. Each note has a switch for whether the assistant may read it. | built: `/api/admin/notes` |
+| Booking platforms | One row per tour per platform (Viator, Booking.com, GetYourGuide, Expedia): status (draft, submitted, live, paused, rejected), link, platform id, commission, last checked, notes. A summary grid shows the count per platform and status. | built: `/api/admin/integrations` |
+| Calendar | Month and week views of every booking from every source. Each day shows guests and where the bookings came from; a package spans its days; cancelled bookings are greyed and not counted. | built: `/api/admin/bookings/calendar` |
+| Assistant | Ask about the business in plain words. A side panel shows what the assistant was given. | groundwork: `/api/admin/assistant` |
+
+The four APIs above exist and are tested. Their screens are not built yet.
+
 ## Analytics
 
 Funnel per page type (view, booking box opened, enquiry sent, booking confirmed), revenue by source and section, top landing pages by revenue, call-to-action performance.
@@ -75,6 +86,7 @@ Site sections (enable `de`, `ru`, `eg`), brand, operator line in the footer, int
 
 ## Build order
 
+0. Notebook, Booking platforms, Calendar (APIs done; screens next).
 1. Auth, Tours, Destinations, Attractions, Media.
 2. Leads, Bookings, WhatsApp automations and message log.
 3. Articles, Translations, Redirects, Page audit, Sitemaps.

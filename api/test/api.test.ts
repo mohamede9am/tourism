@@ -1,0 +1,236 @@
+import pino from 'pino';
+import request from 'supertest';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { buildApp, type AppDeps } from '../src/app';
+import { loadEnv } from '../src/infra/env';
+import { MemoryBookingsRepository } from '../src/modules/bookings';
+import { MemoryListingsRepository } from '../src/modules/integrations';
+import { MemoryNotesRepository } from '../src/modules/notes';
+
+const TOKEN = 'test-token-that-is-long-enough-000000';
+const auth = { Authorization: `Bearer ${TOKEN}` };
+
+const deps = (overrides: Partial<AppDeps> = {}): AppDeps => ({
+  logger: pino({ level: 'silent' }),
+  adminToken: TOKEN,
+  webOrigin: 'http://localhost:3000',
+  notes: new MemoryNotesRepository(),
+  listings: new MemoryListingsRepository(),
+  bookings: new MemoryBookingsRepository(),
+  assistantModel: null,
+  ...overrides,
+});
+
+let app: ReturnType<typeof buildApp>;
+beforeEach(() => {
+  app = buildApp(deps());
+});
+
+const booking = {
+  customerName: 'Sara Ahmed',
+  customerPhone: '+966500000000',
+  itemKind: 'tour',
+  itemRef: 'pyramids-gem',
+  itemTitle: 'Pyramids and Grand Egyptian Museum',
+  date: '2027-01-10',
+  partySize: 4,
+  source: 'whatsapp',
+};
+
+describe('environment', () => {
+  const base = { MONGO_URL: 'mongodb://localhost:27017/x', ADMIN_TOKEN: TOKEN };
+  it('accepts a complete environment and applies defaults', () => {
+    expect(loadEnv(base)).toMatchObject({ PORT: 5000, NODE_ENV: 'development' });
+  });
+  it('refuses a short or weak admin token', () => {
+    expect(() => loadEnv({ ...base, ADMIN_TOKEN: 'short' })).toThrow(/ADMIN_TOKEN/);
+    expect(() => loadEnv({ ...base, ADMIN_TOKEN: '12345678901234567890123456789012' })).toThrow(/weak/);
+  });
+});
+
+describe('access', () => {
+  it('answers health without a token', async () => {
+    await request(app).get('/api/health').expect(200, { status: 'ok' });
+  });
+  it('refuses every admin route without the right token', async () => {
+    await request(app).get('/api/admin/notes').expect(401);
+    await request(app).get('/api/admin/bookings').set('Authorization', 'Bearer wrong').expect(401);
+    await request(app).post('/api/admin/assistant/ask').send({ question: 'hi there' }).expect(401);
+  });
+  it('answers unknown routes with a clean 404', async () => {
+    const res = await request(app).get('/api/nope').expect(404);
+    expect(res.body.error.code).toBe('not_found');
+  });
+});
+
+describe('notebook', () => {
+  it('creates, filters by category and tag, pins first, updates and deletes', async () => {
+    const seo = await request(app)
+      .post('/api/admin/notes')
+      .set(auth)
+      .send({ title: 'Target GEM tour page first', category: 'seo', tags: ['GEM'] })
+      .expect(201);
+    await request(app)
+      .post('/api/admin/notes')
+      .set(auth)
+      .send({ title: 'Ask partner for net rates', category: 'partners' });
+    await request(app)
+      .post('/api/admin/notes')
+      .set(auth)
+      .send({ title: 'Pinned idea', category: 'ideas', pinned: true });
+
+    const all = await request(app).get('/api/admin/notes').set(auth).expect(200);
+    expect(all.body.total).toBe(3);
+    expect(all.body.items[0].title).toBe('Pinned idea');
+
+    const bySeo = await request(app).get('/api/admin/notes?category=seo').set(auth);
+    expect(bySeo.body.items.map((n: { title: string }) => n.title)).toEqual(['Target GEM tour page first']);
+    const byTag = await request(app).get('/api/admin/notes?tag=gem').set(auth);
+    expect(byTag.body.total).toBe(1);
+    const bySearch = await request(app).get('/api/admin/notes?search=net%20rates').set(auth);
+    expect(bySearch.body.total).toBe(1);
+
+    const updated = await request(app).patch(`/api/admin/notes/${seo.body.id}`).set(auth).send({ body: 'KD 11' });
+    expect(updated.body).toMatchObject({ body: 'KD 11', category: 'seo' });
+    await request(app).delete(`/api/admin/notes/${seo.body.id}`).set(auth).expect(204);
+    await request(app).get(`/api/admin/notes/${seo.body.id}`).set(auth).expect(404);
+  });
+
+  it('refuses a note with no title or an unknown category', async () => {
+    await request(app).post('/api/admin/notes').set(auth).send({ title: '  ' }).expect(400);
+    const res = await request(app)
+      .post('/api/admin/notes')
+      .set(auth)
+      .send({ title: 'x', category: 'nope' })
+      .expect(400);
+    expect(res.body.error.code).toBe('invalid_input');
+  });
+});
+
+describe('booking platforms', () => {
+  it('tracks listings and summarises them per platform', async () => {
+    const live = {
+      channel: 'viator',
+      itemRef: 'pyramids-gem',
+      title: 'Pyramids + GEM',
+      status: 'live',
+      commissionPercent: 20,
+    };
+    await request(app).post('/api/admin/integrations/listings').set(auth).send(live).expect(201);
+    const draft = await request(app)
+      .post('/api/admin/integrations/listings')
+      .set(auth)
+      .send({ channel: 'getyourguide', itemRef: 'pyramids-gem', title: 'Pyramids + GEM' })
+      .expect(201);
+    await request(app)
+      .patch(`/api/admin/integrations/listings/${draft.body.id}`)
+      .set(auth)
+      .send({ status: 'submitted' });
+
+    const summary = await request(app).get('/api/admin/integrations/summary').set(auth).expect(200);
+    expect(summary.body.summary.viator.live).toBe(1);
+    expect(summary.body.summary.getyourguide).toMatchObject({ draft: 0, submitted: 1 });
+    expect(summary.body.summary.expedia.live).toBe(0);
+
+    const onlyViator = await request(app).get('/api/admin/integrations/listings?channel=viator').set(auth);
+    expect(onlyViator.body.total).toBe(1);
+  });
+
+  it('refuses an unknown platform', async () => {
+    const bad = { channel: 'airbnb', itemRef: 'x', title: 'x' };
+    await request(app).post('/api/admin/integrations/listings').set(auth).send(bad).expect(400);
+  });
+});
+
+describe('bookings and calendar', () => {
+  it('creates a booking with a readable reference', async () => {
+    const res = await request(app).post('/api/admin/bookings').set(auth).send(booking).expect(201);
+    expect(res.body.reference).toMatch(/^S-[2-9A-HJKMNP-Z]{6}$/);
+    expect(res.body.status).toBe('pending');
+  });
+
+  it('refuses bad dates, phones and party sizes', async () => {
+    const post = (body: object) => request(app).post('/api/admin/bookings').set(auth).send(body);
+    await post({ ...booking, date: '10/01/2027' }).expect(400);
+    await post({ ...booking, customerPhone: '0100000000' }).expect(400);
+    await post({ ...booking, partySize: 0 }).expect(400);
+    await post({ ...booking, endDate: '2027-01-05' }).expect(400);
+  });
+
+  it('shows each day of a range, spreads a package over its days and leaves cancelled guests out', async () => {
+    const post = (body: object) => request(app).post('/api/admin/bookings').set(auth).send(body);
+    await post(booking);
+    await post({
+      ...booking,
+      customerName: 'Tom',
+      source: 'viator',
+      partySize: 2,
+      date: '2027-01-10',
+      endDate: '2027-01-12',
+      itemKind: 'package',
+    });
+    const cancelled = await post({ ...booking, customerName: 'Lena', source: 'website', date: '2027-01-11' });
+    await request(app).patch(`/api/admin/bookings/${cancelled.body.id}`).set(auth).send({ status: 'cancelled' });
+
+    const res = await request(app)
+      .get('/api/admin/bookings/calendar?from=2027-01-09&to=2027-01-12')
+      .set(auth)
+      .expect(200);
+    const days = res.body.days as {
+      date: string;
+      guests: number;
+      bookings: unknown[];
+      bySource: Record<string, number>;
+    }[];
+    expect(days.map((d) => d.date)).toEqual(['2027-01-09', '2027-01-10', '2027-01-11', '2027-01-12']);
+    expect(days.map((d) => d.guests)).toEqual([0, 6, 2, 2]);
+    expect(days[1]?.bySource).toEqual({ whatsapp: 1, viator: 1 });
+    expect(days[2]?.bookings).toHaveLength(2);
+  });
+
+  it('limits the calendar range', async () => {
+    await request(app).get('/api/admin/bookings/calendar?from=2027-01-10&to=2027-01-01').set(auth).expect(400);
+    const res = await request(app)
+      .get('/api/admin/bookings/calendar?from=2027-01-01&to=2027-06-01')
+      .set(auth)
+      .expect(400);
+    expect(res.body.error.code).toBe('range_too_long');
+  });
+});
+
+describe('assistant groundwork', () => {
+  it('shows what the assistant would know, without customer details and without private notes', async () => {
+    await request(app)
+      .post('/api/admin/notes')
+      .set(auth)
+      .send({ title: 'Cancellation policy', body: 'Free until 24 hours before.' });
+    await request(app)
+      .post('/api/admin/notes')
+      .set(auth)
+      .send({ title: 'Private', body: 'secret', shareWithAssistant: false });
+    const soon = new Date(Date.now() + 3 * 86_400_000).toISOString().slice(0, 10);
+    await request(app)
+      .post('/api/admin/bookings')
+      .set(auth)
+      .send({ ...booking, date: soon });
+
+    const res = await request(app).get('/api/admin/assistant/knowledge').set(auth).expect(200);
+    const text = JSON.stringify(res.body);
+    expect(res.body.configured).toBe(false);
+    expect(text).toContain('Free until 24 hours before.');
+    expect(text).not.toContain('secret');
+    expect(text).toContain('4 guests');
+    expect(text).not.toContain('Sara');
+    expect(text).not.toContain('966500000000');
+  });
+
+  it('says plainly that no model is connected, and answers once one is', async () => {
+    const ask = { question: 'What is our cancellation policy?' };
+    const off = await request(app).post('/api/admin/assistant/ask').set(auth).send(ask).expect(503);
+    expect(off.body.error.code).toBe('assistant_not_configured');
+
+    const withModel = buildApp(deps({ assistantModel: { answer: async (q, k) => `${q} | ${k.length} sections` } }));
+    const on = await request(withModel).post('/api/admin/assistant/ask').set(auth).send(ask).expect(200);
+    expect(on.body.answer).toBe('What is our cancellation policy? | 3 sections');
+  });
+});
