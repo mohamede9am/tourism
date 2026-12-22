@@ -120,4 +120,40 @@ export const staticPages: readonly StaticPage[] = [
       },
     },
   },
+  {
+    // A plain account of what the site does today (docs/engineering/07-leads.md). It is not legal advice and makes
+    // no legal claims: the owner reviews it, and adds the company's name and contact, before the site opens.
+    id: 'privacy',
+    updatedAt: DRAFT,
+    t: {
+      en: {
+        name: 'Privacy',
+        title: 'Privacy: what this site records',
+        description: 'What we record when you use this site, what we do not, and which other services are involved.',
+        paragraphs: [
+          'Draft for review. This page describes what the site does today, in plain words.',
+          'When you send a request from a tour page or from “Plan your trip”, we record what you filled in: the tour or plan, your dates, how many people, your interests, the guide language and your note. We do not ask for your name or phone number on the site, and we do not record them.',
+          'Your request also opens WhatsApp with a message you can read and change before you send it. The message carries a short code so we can match your chat to your request. Once you send it, the conversation happens in WhatsApp, which is run by Meta under its own terms.',
+          'The maps on this site are drawn with map images from OpenStreetMap. Your browser asks its servers for those images, so they see your address as any website you visit does.',
+          'The site sets one cookie, which remembers the language you were shown. It runs no advertising or tracking scripts.',
+          'To ask what we hold about a request or to have it removed, send us its code on WhatsApp.',
+        ],
+        faq: [],
+      },
+      ar: {
+        name: 'الخصوصية',
+        title: 'الخصوصية: ما الذي يسجله هذا الموقع',
+        description: 'ما نسجله عند استخدامك لهذا الموقع، وما لا نسجله، والخدمات الأخرى المشاركة.',
+        paragraphs: [
+          'مسودة للمراجعة. تصف هذه الصفحة ما يفعله الموقع اليوم بكلمات بسيطة.',
+          'عندما ترسل طلبًا من صفحة جولة أو من «خطط رحلتك»، نسجل ما كتبته: الجولة أو الخطة، وتواريخك، وعدد الأفراد، واهتماماتك، ولغة المرشد، وملاحظتك. لا نطلب اسمك ولا رقم هاتفك في الموقع، ولا نسجلهما.',
+          'يفتح طلبك كذلك واتساب برسالة يمكنك قراءتها وتعديلها قبل إرسالها. تحمل الرسالة رمزًا قصيرًا لنربط محادثتك بطلبك. بعد الإرسال تجري المحادثة في واتساب، وهو خدمة تديرها شركة ميتا بشروطها.',
+          'الخرائط في هذا الموقع تُرسم بصور خرائط من OpenStreetMap. يطلب متصفحك هذه الصور من خوادمها، فترى عنوانك كما يراه أي موقع تزوره.',
+          'يضع الموقع ملف تعريف ارتباط واحدًا يتذكر اللغة التي عُرضت لك. ولا يشغّل إعلانات أو أدوات تتبع.',
+          'لتسأل عما نحتفظ به عن طلب ما أو لتطلب حذفه، أرسل لنا رمزه عبر واتساب.',
+        ],
+        faq: [],
+      },
+    },
+  },
 ];

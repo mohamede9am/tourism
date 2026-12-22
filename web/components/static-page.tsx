@@ -12,7 +12,8 @@ import { PageShell } from './page-shell';
 
 type Params = Promise<{ section: string }>;
 
-const routeOf = (id: StaticPage['id']): Route => ({ type: 'static', page: id });
+const routeOf = (id: StaticPage['id']): Route =>
+  id === 'privacy' ? { type: 'legal', slug: 'privacy' } : { type: 'static', page: id };
 
 const load = async (params: Params, id: StaticPage['id']) => {
   const section = requireSection((await params).section);

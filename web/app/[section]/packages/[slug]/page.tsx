@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { pathFor } from '@siyaha/seo-core';
-import { BulletList, Faq, PriceLine, TourCard, WhatsAppButton } from '@/components/blocks';
+import { BulletList, Faq, PriceLine, TourCard } from '@/components/blocks';
 import { DayPlan, type PackageDay } from '@/components/package/day-plan';
 import { PageShell } from '@/components/page-shell';
 import { StickyCta } from '@/components/sticky-cta';
+import { BookingBox } from '@/components/tour/booking-box';
 import {
   decodeSlug,
   findPackage,
@@ -17,7 +18,8 @@ import type { HotelTier } from '@/lib/content/types';
 import { dictionary, type Dictionary } from '@/lib/i18n';
 import { requireSection } from '@/lib/params';
 import { pageMetadata } from '@/lib/seo';
-import { enabledSections } from '@/lib/site';
+import { enabledSections, whatsappNumber } from '@/lib/site';
+import { pageReference } from '@/lib/whatsapp';
 
 type Props = { params: Promise<{ section: string; slug: string }> };
 
@@ -97,9 +99,20 @@ export default async function PackagePage({ params }: Props) {
               </li>
             ))}
           </ul>
-          <div className="mt-4">
-            <WhatsAppButton section={section} subject={item.text.title} path={path} />
-          </div>
+          <BookingBox
+            subject={item.text.title}
+            kind="package"
+            section={section}
+            whatsappNumber={whatsappNumber()}
+            reference={pageReference(path)}
+            copy={{
+              date: t.bookArrival,
+              people: t.bookPeople,
+              send: t.bookSend,
+              hello: t.whatsappHello,
+              noNumber: t.planNoNumber,
+            }}
+          />
         </aside>
       </div>
 

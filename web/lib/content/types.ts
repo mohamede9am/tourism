@@ -49,7 +49,7 @@ export interface MapTheme {
 
 /** A page that is the same kind of thing in every section: about, contact, questions. */
 export interface StaticPage {
-  readonly id: 'about' | 'contact' | 'faq';
+  readonly id: 'about' | 'contact' | 'faq' | 'privacy';
   readonly updatedAt: string;
   readonly t: PerSection<{
     name: string;

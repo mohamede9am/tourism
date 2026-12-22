@@ -21,6 +21,7 @@ const EVERYWHERE: readonly Route[] = [
   { type: 'static', page: 'about' },
   { type: 'static', page: 'contact' },
   { type: 'static', page: 'faq' },
+  { type: 'legal', slug: 'privacy' },
 ];
 
 /** Home, indexes, destinations, categories and maps. */

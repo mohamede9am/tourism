@@ -105,6 +105,8 @@ const en = {
   fullDay: 'Full day',
   filterNone: 'No tour matches this choice. Ask us on WhatsApp and we will plan one.',
   bookDate: 'Date',
+  bookArrival: 'Arrival date',
+  privacy: 'Privacy',
   bookPeople: 'People',
   bookSend: 'Check this date on WhatsApp',
 };
@@ -214,6 +216,8 @@ const ar: Dictionary = {
   fullDay: 'يوم كامل',
   filterNone: 'لا توجد جولة تطابق هذا الاختيار. راسلنا عبر واتساب ونرتب لك واحدة.',
   bookDate: 'التاريخ',
+  bookArrival: 'تاريخ الوصول',
+  privacy: 'الخصوصية',
   bookPeople: 'عدد الأفراد',
   bookSend: 'اسأل عن هذا التاريخ عبر واتساب',
 };

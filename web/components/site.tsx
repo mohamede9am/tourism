@@ -85,6 +85,7 @@ export function SiteFooter({ section, translations }: { section: SectionCode; tr
     { label: t.questions, path: pathFor(section, { type: 'static', page: 'faq' }) },
     { label: t.aboutUs, path: pathFor(section, { type: 'static', page: 'about' }) },
     { label: t.contact, path: pathFor(section, { type: 'static', page: 'contact' }) },
+    { label: t.privacy, path: pathFor(section, { type: 'legal', slug: 'privacy' }) },
   ];
   return (
     <footer className="mt-16 border-t border-line bg-paper">

@@ -113,11 +113,18 @@ export function OverviewScreen() {
   }).data?.summary;
   const live = summary && sum(CHANNELS.map((channel) => summary[channel].live));
   const week = `· ${t.overview.week}`;
+  const newLeads = useQuery({
+    queryKey: ['leads', 'new-count'],
+    queryFn: () => api<{ counts: { new: number } }>('/leads?limit=1'),
+  }).data?.counts.new;
 
   return (
     <>
       <PageHeader title={t.overview.title} />
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <Link href="/dashboard/leads" aria-label={t.overview.openLeads} className="rounded-2xl">
+          <Stat value={newLeads} label={t.overview.newLeads} />
+        </Link>
         <Stat value={days && countBookings(days)} label={`${t.overview.trips} ${week}`} />
         <Stat value={days && sum(days.map((day) => day.guests))} label={`${t.overview.guests} ${week}`} />
         <Stat value={live} label={t.overview.live} />
