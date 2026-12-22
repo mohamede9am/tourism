@@ -11,6 +11,7 @@ export const RESERVED_SEGMENTS = [
   'history',
   'map',
   'itineraries',
+  'search',
   'reviews',
   'plan-your-trip',
   'about',
@@ -48,6 +49,7 @@ export type Route =
   | { type: 'guideProfile'; slug: string }
   | { type: 'reviews' }
   | { type: 'planYourTrip' }
+  | { type: 'search' }
   | { type: 'static'; page: 'about' | 'contact' | 'faq' }
   | { type: 'legal'; slug: string }
   | { type: 'booking'; reference: string };
@@ -55,7 +57,7 @@ export type Route =
 export type RouteType = Route['type'];
 
 /** Page types that must never be indexed or listed in a sitemap. */
-export const NOINDEX_ROUTE_TYPES: readonly RouteType[] = ['booking'];
+export const NOINDEX_ROUTE_TYPES: readonly RouteType[] = ['booking', 'search'];
 
 const slug = (value: string, label: string): string => {
   if (!isValidSlug(value)) throw new Error(`Invalid ${label} slug: "${value}"`);
@@ -97,6 +99,7 @@ const TAILS: { readonly [K in RouteType]: (route: Extract<Route, { type: K }>) =
   guideProfile: (route) => `/guides/${slug(route.slug, 'guide')}`,
   reviews: () => '/reviews',
   planYourTrip: () => '/plan-your-trip',
+  search: () => '/search',
   static: (route) => `/${route.page}`,
   legal: (route) => `/legal/${slug(route.slug, 'legal page')}`,
   booking: (route) => `/booking/${bookingReference(route.reference)}`,

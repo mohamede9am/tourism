@@ -39,12 +39,13 @@ Single source of truth in code: `packages/seo-core/src/routes.ts`. No page build
 | Guide (person) | `/{s}/guides/{slug}` | `/en/guides/ahmed-hassan` | trust |
 | Reviews | `/{s}/reviews` | `/en/reviews` | trust |
 | Tailor-made request | `/{s}/plan-your-trip` | `/en/plan-your-trip` | lead |
+| Search | `/{s}/search` | `/en/search` | noindex, not in the sitemap |
 | Static | `/{s}/about`, `/contact`, `/faq`, `/legal/{slug}` | | |
 | Booking status | `/{s}/booking/{reference}` | | noindex |
 
 Origin hubs reuse the destination pattern: `/de/hurghada` and `/de/hurghada/cairo-day-trips` hold the "Cairo from Hurghada" pages.
 
-Reserved first segments (never a destination slug): `tours`, `packages`, `attractions`, `guide`, `guides`, `history`, `map`, `itineraries`, `reviews`, `plan-your-trip`, `about`, `contact`, `faq`, `legal`, `booking`, `api`, `dashboard`.
+Reserved first segments (never a destination slug): `tours`, `packages`, `attractions`, `guide`, `guides`, `history`, `map`, `itineraries`, `search`, `reviews`, `plan-your-trip`, `about`, `contact`, `faq`, `legal`, `booking`, `api`, `dashboard`.
 
 ## Internal linking model (hub and spoke)
 
@@ -97,3 +98,7 @@ under 130 kB of first-load JavaScript. Both run in CI after the build.
   image renderer joins Arabic letters but lays words left to right, so Arabic words are placed one by one from the
   right; a designed image per page type would replace this later.
 - An itinerary adds no price and no schedule of its own: each day is an existing tour (`seed/itineraries.ts`).
+- Search (`/{s}/search`) runs in the browser over a small index the server sends with the page: tours, packages,
+  itineraries, attractions and articles in the reader's language (`web/lib/search-index.ts`). The query and the text
+  are normalised first, so Arabic spelling variants and vowel marks match (`web/lib/search.ts`). The page is
+  `noindex, follow` and stays out of the sitemap and `llms.txt`.

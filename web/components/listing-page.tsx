@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { pathFor, type Route, type SectionCode } from '@siyaha/seo-core';
+import { NOINDEX_ROUTE_TYPES, pathFor, type Route, type SectionCode } from '@siyaha/seo-core';
 import { dictionary } from '@/lib/i18n';
 import { requireSection } from '@/lib/params';
 import { pageMetadata } from '@/lib/seo';
@@ -32,6 +32,7 @@ export const listingMetadata = async (
     title: text.title,
     description: text.intro,
     translations: translations(route),
+    index: !NOINDEX_ROUTE_TYPES.includes(route.type),
   });
 };
 

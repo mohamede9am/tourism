@@ -83,6 +83,7 @@ export function SiteFooter({ section, translations }: { section: SectionCode; tr
   const links = [
     { label: t.planTrip, path: pathFor(section, { type: 'planYourTrip' }) },
     { label: t.itineraries, path: pathFor(section, { type: 'itinerariesIndex' }) },
+    { label: t.search, path: pathFor(section, { type: 'search' }) },
     { label: t.questions, path: pathFor(section, { type: 'static', page: 'faq' }) },
     { label: t.aboutUs, path: pathFor(section, { type: 'static', page: 'about' }) },
     { label: t.contact, path: pathFor(section, { type: 'static', page: 'contact' }) },
