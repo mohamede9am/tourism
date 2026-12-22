@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     section,
     path,
     title: attraction.text.title,
-    description: attraction.text.summary,
+    description: `${attraction.text.summary} ${dictionary(section).placeMeta}`,
     translations,
   });
 }

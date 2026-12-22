@@ -84,12 +84,17 @@ export const categories: readonly Category[] = [
   ),
   category(
     'day-trips',
-    ['day-trips', 'Day trips', 'Day trips from Cairo', 'Full days out of Cairo and back, with your own guide and car.'],
+    [
+      'day-trips',
+      'Day trips',
+      'Day trips from Cairo',
+      'Full days out of Cairo and back with your own guide and car, starting and ending at your hotel.',
+    ],
     [
       'رحلات-اليوم-الواحد',
       'رحلات اليوم الواحد',
       'رحلات اليوم الواحد من القاهرة',
-      'أيام كاملة خارج القاهرة والعودة إليها، مع مرشدك وسيارتك الخاصة.',
+      'أيام كاملة خارج القاهرة والعودة إليها مع مرشدك وسيارتك الخاصة، تبدأ من فندقك وتنتهي عنده.',
     ],
   ),
 ];
@@ -113,13 +118,13 @@ export const mapThemes: readonly MapTheme[] = [
     [
       'pyramids-and-ancient-egypt',
       'Pyramids and ancient Egypt',
-      'Map of the pyramids near Cairo: Giza, Saqqara, Dahshur and Memphis',
+      'Pyramids map: Giza, Saqqara, Dahshur and Memphis',
       'The pyramid fields run along the west bank of the Nile, from Giza in the north to Dahshur in the south. This map shows where each site is and which tours visit it.',
     ],
     [
       'الأهرامات-ومصر-القديمة',
       'الأهرامات ومصر القديمة',
-      'خريطة الأهرامات قرب القاهرة: الجيزة وسقارة ودهشور وممفيس',
+      'خريطة الأهرامات: الجيزة وسقارة ودهشور وممفيس',
       'تمتد حقول الأهرامات على الضفة الغربية للنيل، من الجيزة شمالًا إلى دهشور جنوبًا. توضح هذه الخريطة موقع كل منطقة والجولات التي تزورها.',
     ],
   ),
@@ -128,13 +133,13 @@ export const mapThemes: readonly MapTheme[] = [
     [
       'islamic-cairo',
       'Islamic Cairo',
-      'Map of Islamic Cairo: mosques, the Citadel and Khan el-Khalili',
+      'Map of Islamic Cairo: mosques, Citadel and bazaar',
       'The mosques, the Citadel and the old bazaar of Historic Cairo sit close together on the east side of the city. This map shows where they are and how a day there fits together.',
     ],
     [
       'القاهرة-الإسلامية',
       'القاهرة الإسلامية',
-      'خريطة القاهرة الإسلامية: المساجد والقلعة وخان الخليلي',
+      'خريطة القاهرة الإسلامية: المساجد والقلعة والسوق',
       'تتقارب مساجد القاهرة التاريخية وقلعتها وسوقها القديم في شرق المدينة. توضح هذه الخريطة مواقعها وكيف تجتمع في يوم واحد.',
     ],
   ),
@@ -143,13 +148,13 @@ export const mapThemes: readonly MapTheme[] = [
     [
       'coptic-cairo',
       'Coptic Cairo',
-      'Map of Coptic Cairo: the Hanging Church, the Coptic Museum and Ben Ezra Synagogue',
+      'Map of Coptic Cairo: church, museum and synagogue',
       'Old Cairo keeps a church, a museum and a synagogue within a few minutes’ walk of each other. This map shows where they are.',
     ],
     [
       'القاهرة-القبطية',
       'القاهرة القبطية',
-      'خريطة القاهرة القبطية: الكنيسة المعلقة والمتحف القبطي ومعبد بن عزرا',
+      'خريطة القاهرة القبطية: الكنيسة والمتحف والمعبد',
       'تضم مصر القديمة كنيسة ومتحفًا ومعبدًا على بعد دقائق سيرًا بعضها من بعض. توضح هذه الخريطة مواقعها.',
     ],
   ),

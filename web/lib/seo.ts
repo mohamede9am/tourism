@@ -13,20 +13,38 @@ export interface PageMeta {
   readonly type?: 'website' | 'article';
 }
 
+const TITLE_MAX = 60;
+const DESCRIPTION_MAX = 160;
+
+/** The brand is added to a title only while the whole still fits on a results page. */
+const titleFor = (title: string): Metadata['title'] =>
+  Array.from(`${title} | ${BRAND.name}`).length > TITLE_MAX ? { absolute: title } : title;
+
+/** A long summary is cut at the last whole word that fits, never in the middle of one. */
+export const clampDescription = (text: string): string => {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (Array.from(clean).length <= DESCRIPTION_MAX) return clean;
+  const cut = Array.from(clean)
+    .slice(0, DESCRIPTION_MAX - 1)
+    .join('');
+  return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:،؛.]+$/, '')}…`;
+};
+
 /** The one place page metadata is built: canonical, hreflang, robots and Open Graph always agree. */
 export const pageMetadata = (page: PageMeta): Metadata => {
   const base = siteUrl();
   const canonical = canonicalUrl(base, page.path);
   const { languages } = buildAlternates(base, page.translations, enabledSections());
   const indexable = siteIndexable() && page.index !== false;
+  const description = clampDescription(page.description);
   return {
-    title: page.title,
-    description: page.description,
+    title: titleFor(page.title),
+    description,
     alternates: { canonical, ...(Object.keys(languages).length ? { languages } : {}) },
     robots: indexable ? { index: true, follow: true } : { index: false, follow: true },
     openGraph: {
       title: page.title,
-      description: page.description,
+      description,
       url: canonical,
       siteName: BRAND.name,
       locale: SECTIONS[page.section].language,

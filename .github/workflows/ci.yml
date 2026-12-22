@@ -22,3 +22,4 @@ jobs:
           NEXT_TELEMETRY_DISABLED: '1'
           NEXT_PUBLIC_SITE_URL: https://example.test
       - run: pnpm check:bundle
+      - run: pnpm audit:site

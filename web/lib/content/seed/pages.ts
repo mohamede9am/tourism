@@ -9,7 +9,7 @@ export const staticPages: readonly StaticPage[] = [
     t: {
       en: {
         name: 'About',
-        title: 'About us: private tours of Cairo, and its history explained',
+        title: 'About us: private Cairo tours and its history',
         description: 'Who we are, how our private Cairo tours work and why we write about history.',
         paragraphs: [
           'We arrange private tours of Cairo and Giza: your own guide, your own car, and a day planned around what you want to see.',
@@ -21,7 +21,7 @@ export const staticPages: readonly StaticPage[] = [
       ar: {
         name: 'من نحن',
         title: 'من نحن: جولات خاصة في القاهرة وتاريخها بشرح موثق',
-        description: 'من نحن، وكيف تعمل جولاتنا الخاصة في القاهرة، ولماذا نكتب عن التاريخ.',
+        description: 'من نحن، وكيف تعمل جولاتنا الخاصة في القاهرة والجيزة، ولماذا نكتب عن تاريخ الأماكن التي نزورها.',
         paragraphs: [
           'ننظم جولات خاصة في القاهرة والجيزة: مرشد خاص بك، وسيارة خاصة بك، ويوم مرتب حسب ما تريد أن تراه.',
           'ونكتب كذلك عن تاريخ الأماكن التي نزورها. كل مقال يذكر مصادره، وكل رقم فيه يمكن التحقق منه.',
@@ -47,7 +47,8 @@ export const staticPages: readonly StaticPage[] = [
       ar: {
         name: 'تواصل معنا',
         title: 'تواصل معنا',
-        description: 'اسأل عن جولة أو موعد أو برنامج خاص. واتساب أسرع وسيلة للوصول إلينا.',
+        description:
+          'اسأل عن جولة أو موعد أو برنامج خاص في القاهرة. واتساب أسرع وسيلة للوصول إلينا، ويرد عليك شخص حقيقي.',
         paragraphs: [
           'واتساب أسرع وسيلة للوصول إلينا. أخبرنا بتواريخك وعددكم وما تودون زيارته، ونرد عليك ببرنامج وسعر بالدولار الأمريكي.',
         ],
@@ -94,7 +95,8 @@ export const staticPages: readonly StaticPage[] = [
       ar: {
         name: 'الأسئلة الشائعة',
         title: 'أسئلة شائعة عن جولاتنا في القاهرة',
-        description: 'طريقة الحجز، ومعنى الجولة الخاصة، ولغات المرشدين، وطريقة عرض الأسعار.',
+        description:
+          'إجابات عن جولاتنا في القاهرة: طريقة الحجز، ومعنى الجولة الخاصة، ولغات المرشدين، وطريقة عرض الأسعار.',
         paragraphs: [],
         faq: [
           {

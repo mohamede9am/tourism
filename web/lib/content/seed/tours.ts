@@ -236,7 +236,7 @@ export const tours: readonly Tour[] = [
         slug: 'egyptian-museum-and-civilization-museum-private-tour',
         summary:
           'Two museums with a guide who tells you what you are looking at and why it matters: the Egyptian Museum in Tahrir in the morning, the National Museum of Egyptian Civilization after lunch.',
-        title: 'Egyptian Museum and Museum of Egyptian Civilization private tour',
+        title: 'Egyptian Museum and Civilization Museum private tour',
         highlights: ['Two museums with a guide who explains what you are looking at', 'A day mostly indoors'],
         itinerary: itinerary(MUSEUMS, [
           PICKUP_EN,

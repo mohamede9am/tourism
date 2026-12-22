@@ -73,3 +73,12 @@ Reserved first segments (never a destination slug): `tours`, `packages`, `attrac
 - `robots.txt` blocks `/dashboard`, `/api/` and `/*/booking/`; a non-production site blocks everything.
 - `llms.txt` lists the hubs, top tours and cornerstone articles for AI answer engines.
 - Publishing a page triggers: revalidate, IndexNow (Bing, Yandex), Search Console sitemap ping.
+
+## Checks that run on every build
+
+`pnpm audit:site` reads every built public page and fails the build on: a missing title or description, anything but
+one `h1`, a canonical that does not point at the page itself, an hreflang that points at a page that was not built or
+is not returned by it, structured data that is not valid JSON, an internal link to a page that was not built, and an
+article with no link to a tour or no sources. It warns on titles over 60 characters, descriptions outside 70 to 160,
+two pages sharing a title or description, and pages nothing links to. `pnpm check:bundle` holds every public page
+under 130 kB of first-load JavaScript. Both run in CI after the build.

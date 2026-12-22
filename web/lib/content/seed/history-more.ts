@@ -536,7 +536,7 @@ const tutankhamun: Article = {
   t: {
     en: {
       slug: 'tutankhamun-tomb-and-treasure',
-      title: 'Tutankhamun: the tomb, the discovery and where the treasure is now',
+      title: 'Tutankhamun: the tomb, the discovery and the treasure today',
       description: 'Who Tutankhamun was, how his tomb was found in 1922, and where to see what was inside it today.',
       answer:
         'Tutankhamun ruled Egypt from about 1333 to 1323 BC, becoming king at the age of nine. His tomb in the Valley of the Kings was found in November 1922 by Howard Carter’s team. The tomb is near Luxor, but the objects from it are in Cairo: the Grand Egyptian Museum shows them together.',

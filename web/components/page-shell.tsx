@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { SectionCode, Translation } from '@siyaha/seo-core';
+import { dictionary } from '@/lib/i18n';
 import { Breadcrumbs, type Crumb } from './seo';
 import { SiteFooter, SiteHeader } from './site';
 
@@ -14,8 +15,14 @@ export function PageShell(props: {
   const { section, translations, crumbs = [], narrow = false, children } = props;
   return (
     <>
+      <a
+        href="#content"
+        className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-[1100] focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
+      >
+        {dictionary(section).skipToContent}
+      </a>
       <SiteHeader section={section} />
-      <main className={`mx-auto px-4 py-8 ${narrow ? 'max-w-prose' : 'max-w-page'}`}>
+      <main id="content" className={`mx-auto px-4 py-8 ${narrow ? 'max-w-prose' : 'max-w-page'}`}>
         <Breadcrumbs crumbs={crumbs} />
         <div className={crumbs.length > 1 ? 'mt-6' : ''}>{children}</div>
       </main>
