@@ -235,3 +235,20 @@ export const MIT_KHAN: SourceLink = {
   labelAr: 'مكتبات MIT، أرشيف Dome: خان الخليلي (مؤرخ بعام 1382)',
   url: 'https://dome.mit.edu/handle/1721.3/176472',
 };
+
+export const MIT_FUSTAT: SourceLink = {
+  label: 'MIT, The Architecture of Cairo: the founding of Fustat (Babylon on the east bank, at the head of the delta)',
+  labelAr: 'MIT، عمارة القاهرة: تأسيس الفسطاط (بابليون على الضفة الشرقية عند رأس الدلتا)',
+  url: 'https://web.mit.edu/4.615/www/handout02.htm',
+};
+export const IDAHO_CAIRO: SourceLink = {
+  label: 'University of Idaho: Cairo, the early Islamic period (why Fustat was placed here; four capitals on one site)',
+  labelAr: 'جامعة أيداهو: القاهرة في العصر الإسلامي المبكر (سبب اختيار موقع الفسطاط؛ أربع عواصم في موقع واحد)',
+  url: 'https://www.webpages.uidaho.edu/arch499/nonwest/cairo/early_islamic_period.htm',
+};
+export const EGYMON_HISTORIC_CAIRO: SourceLink = {
+  label:
+    'Ministry of Tourism and Antiquities: Historical Cairo (the fourth capital after Fustat, al-Askar and al-Qatai)',
+  labelAr: 'وزارة السياحة والآثار: القاهرة التاريخية (العاصمة الرابعة بعد الفسطاط والعسكر والقطائع)',
+  url: 'https://egymonuments.gov.eg/en/collections/historical-cairo/',
+};

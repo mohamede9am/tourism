@@ -4,6 +4,7 @@ import { threePyramids } from './three-pyramids';
 import { copticCairo } from './coptic-cairo';
 import { historicCairo } from './historic-cairo';
 import { khanAndMuizz } from './khan-and-muizz';
+import { nileAndCairo } from './nile-and-cairo';
 import { pyramidShapes } from './pyramid-shapes';
 import { sphinx } from './sphinx';
 import { citadel } from './citadel';
@@ -22,4 +23,5 @@ export const history: readonly Article[] = [
   threeMosques,
   copticCairo,
   khanAndMuizz,
+  nileAndCairo,
 ];

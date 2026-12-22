@@ -42,3 +42,24 @@ describe('inline links', () => {
     expect(broken).toEqual([]);
   });
 });
+
+describe('article rules from the style guide', () => {
+  const content = allContent();
+
+  it('every article sells a tour that exists', () => {
+    const tourIds = new Set(content.tours.map((tour) => tour.id));
+    expect(content.articles.filter((item) => !tourIds.has(item.primaryTourId)).map((item) => item.id)).toEqual([]);
+  });
+
+  it('no figure carries more than seven items', () => {
+    const crowded = content.articles.flatMap((item) =>
+      (['en', 'ar'] as const).flatMap((section) =>
+        (item.t[section]?.sections ?? [])
+          .flatMap((part) => part.figures ?? [])
+          .filter((figure) => figure.items.length > 7)
+          .map((figure) => `${item.id} (${section}): ${figure.title} has ${figure.items.length}`),
+      ),
+    );
+    expect(crowded).toEqual([]);
+  });
+});
