@@ -1,0 +1,72 @@
+import { unsplash, type Photo } from './photo-kit';
+
+/**
+ * Pictures that belong to an article and to no place the tours visit, filed under `article:` and the article's id.
+ * The stories of Islamic history show places only: no picture here shows a person (docs/content/02-...).
+ */
+const FELUCCA = unsplash(
+  '1719659018185-8a239c35fb4a',
+  [1600, 2841],
+  'A felucca with a white sail on the Nile in Cairo, with the Cairo Tower behind it',
+  'فلوكة بشراع أبيض في نيل القاهرة ومن خلفها برج القاهرة',
+);
+const TOWER_AT_SUNSET = unsplash(
+  '1674724545219-29637e41ae04',
+  [1600, 2400],
+  'The Cairo Tower against a pink sky at sunset, above the trees and boats of the Nile bank',
+  'برج القاهرة تحت سماء وردية وقت الغروب فوق أشجار ضفة النيل ومراكبها',
+);
+const DOMES_AT_SUNSET = unsplash(
+  '1653185105481-c5b316c358f6',
+  [1600, 2133],
+  'Two domes in silhouette against an orange sky, with the Cairo Tower in the distance',
+  'قبتان تظهران ظلًّا تحت سماء برتقالية ومن بعيد برج القاهرة',
+);
+
+export const STORY_PHOTOS: Readonly<Record<string, readonly Photo[]>> = {
+  'article:why-cairo-is-here': [FELUCCA],
+  'article:things-to-do-in-cairo': [TOWER_AT_SUNSET],
+  'article:best-time-to-visit-cairo': [FELUCCA],
+  'article:how-many-days-in-cairo': [TOWER_AT_SUNSET],
+  'article:is-cairo-safe': [DOMES_AT_SUNSET],
+  'article:salah-al-din': [
+    unsplash(
+      '1614517453351-6c1522fc7a56',
+      [1600, 1068],
+      'The golden Dome of the Rock among the roofs of the Old City of Jerusalem',
+      'قبة الصخرة الذهبية بين أسطح البلدة القديمة في القدس',
+    ),
+    unsplash(
+      '1542317803-0fc679478393',
+      [1600, 2400],
+      'The grey dome of al-Aqsa Mosque above the stone walls of Jerusalem, behind blurred flowers',
+      'القبة الرصاصية للمسجد الأقصى فوق أسوار القدس الحجرية ومن أمامها زهور غير واضحة',
+    ),
+    unsplash(
+      '1562457764-1daac1f3a4e6',
+      [1600, 1200],
+      'The courtyard of the Umayyad Mosque in Damascus, with its mosaic front and a small domed pavilion',
+      'صحن الجامع الأموي في دمشق وواجهته المزخرفة بالفسيفساء وقبة صغيرة في وسطه',
+    ),
+    unsplash(
+      '1562457141-8c1df886f92c',
+      [1600, 1200],
+      'The arcades of the Umayyad Mosque’s courtyard in Damascus, a small dome raised on columns and a minaret',
+      'أروقة صحن الجامع الأموي في دمشق وقبة صغيرة مرفوعة على أعمدة ومئذنة',
+    ),
+  ],
+  'article:battle-of-badr': [
+    unsplash(
+      '1646424857576-2a66db82a65c',
+      [1600, 2240],
+      'The green dome and minarets of the Prophet’s Mosque in Medina',
+      'القبة الخضراء ومآذن المسجد النبوي في المدينة المنورة',
+    ),
+    unsplash(
+      '1765892272462-bad4a8ba0fb9',
+      [1600, 1067],
+      'The green dome of the Prophet’s Mosque in Medina between its white minarets, under a clear sky',
+      'القبة الخضراء في المسجد النبوي بالمدينة المنورة بين مآذنه البيضاء تحت سماء صافية',
+    ),
+  ],
+};

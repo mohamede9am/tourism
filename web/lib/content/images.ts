@@ -1,7 +1,9 @@
 import type { SectionCode } from '@siyaha/seo-core';
 import selfHosted from './generated/images.json';
+import { BATCH_4_PHOTOS } from './images-batch-4';
 import { EXTRA_PHOTOS } from './images-extra';
 import { MORE_PHOTOS } from './images-more';
+import { STORY_PHOTOS } from './images-stories';
 import { commons, unsplash, type Photo } from './photo-kit';
 
 export type { Photo } from './photo-kit';
@@ -168,10 +170,13 @@ const SAME_PICTURES: Readonly<Record<string, string>> = {
   'menkaure-pyramid': 'giza-pyramids',
 };
 
+/** Every list of photos, in the order they were added: a key's photos are read from each in turn. */
+const REGISTRIES = [PHOTOS, MORE_PHOTOS, EXTRA_PHOTOS, BATCH_4_PHOTOS, STORY_PHOTOS] as const;
+
 /** A place's photos: its lead picture first, then the ones added later. The key may also be `tour:` and a tour's id. */
 export const photosOf = (placeId: string): readonly Photo[] => {
   const key = SAME_PICTURES[placeId] ?? placeId;
-  return [...(PHOTOS[key] ?? []), ...(MORE_PHOTOS[key] ?? []), ...(EXTRA_PHOTOS[key] ?? [])];
+  return REGISTRIES.flatMap((registry) => registry[key] ?? []);
 };
 export const leadPhoto = (placeId: string): Photo | undefined => photosOf(placeId)[0];
 
@@ -183,7 +188,7 @@ export const leadPhotos = (placeIds: readonly string[]): readonly { placeId: str
   });
 
 export const allPhotos = (): readonly Photo[] => {
-  const all = [...Object.values(PHOTOS), ...Object.values(MORE_PHOTOS), ...Object.values(EXTRA_PHOTOS)].flat();
+  const all = REGISTRIES.flatMap((registry) => Object.values(registry).flat());
   return [...new Map(all.map((photo) => [photo.file, photo])).values()];
 };
 

@@ -24,7 +24,7 @@ export const copticCairo: Article = {
   id: 'coptic-cairo-history',
   kind: 'history',
   topicIds: ['coptic-cairo-history', 'religious-landmarks'],
-  attractionIds: ['hanging-church', 'coptic-museum', 'ben-ezra'],
+  attractionIds: ['babylon-fortress', 'hanging-church', 'coptic-museum', 'ben-ezra'],
   primaryTourId: 'old-city',
   publishedAt: DRAFT,
   updatedAt: DRAFT,

@@ -1,9 +1,9 @@
-// Copies the photos in web/lib/content/images.ts and images-more.ts into web/public/images/places as WebP at the three
+// Copies the photos in every web/lib/content/images*.ts file into web/public/images/places as WebP at the four
 // widths the pages use, and lists them in web/lib/content/generated/images.json so the site serves its own copies:
 // no other host is contacted for a picture, and the files are small. A photo that is already there is left alone.
 // Run it after adding photos, then commit the files. Usage: pnpm fetch:images
 import { Buffer } from 'node:buffer';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import process from 'node:process';
 import { setTimeout as sleep } from 'node:timers/promises';
@@ -25,7 +25,10 @@ const RENDITIONS = [
 const PAUSE_MS = { commons: 3000, unsplash: 100 };
 const AGENT = 'SiyahaImageFetch/1.0 (site build; contact via the site)';
 
-const registry = ['images.ts', 'images-more.ts', 'images-extra.ts']
+// Every list of photos: images.ts and the files added after it (images-more.ts, images-extra.ts and so on).
+const registry = readdirSync(join(root, 'lib', 'content'))
+  .filter((name) => /^images(-[a-z0-9-]+)?\.ts$/.test(name))
+  .sort()
   .map((name) => readFileSync(join(root, 'lib', 'content', name), 'utf8'))
   .join('\n');
 const photos = [...registry.matchAll(/(unsplash|commons)\(\s*'((?:[^'\\]|\\.)+)'/g)].map((match) => ({

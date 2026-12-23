@@ -32,7 +32,8 @@ export function GalleryNav({ count, previous, next }: { count: number; previous:
 
   return (
     <div ref={self} className="pointer-events-none absolute inset-x-3 top-3 flex items-center justify-between">
-      <span className="rounded-full bg-ink/70 px-3 py-1 text-xs tabular-nums text-paper" aria-live="polite">
+      {/* Always "1 / 6", first number first: in a right-to-left page the two would otherwise swap places. */}
+      <span dir="ltr" className="rounded-full bg-ink/70 px-3 py-1 text-xs tabular-nums text-paper" aria-live="polite">
         {current + 1} / {count}
       </span>
       <span className="pointer-events-auto flex gap-2">
