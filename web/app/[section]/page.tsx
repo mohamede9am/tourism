@@ -5,6 +5,7 @@ import { SECTIONS, absoluteUrl, pathFor, webSite } from '@siyaha/seo-core';
 import { TourCard } from '@/components/blocks';
 import { DayPreview } from '@/components/home/day-preview';
 import { PlaceExplorer } from '@/components/home/place-explorer';
+import { HeroScene } from '@/components/home/hero-scene';
 import { HomeQuestions } from '@/components/home/questions';
 import { HeroActions, HomeSection, HowItWorks } from '@/components/home/sections';
 import { TripPlanner, type PlannerCopy } from '@/components/home/trip-planner';
@@ -76,27 +77,15 @@ export default async function HomePage({ params }: Props) {
 
   return (
     <PageShell section={section} translations={homeTranslations()}>
-      <section className="grid items-center gap-x-10 gap-y-8 py-6 lg:grid-cols-[1.15fr_1fr] lg:py-10">
-        <div>
-          <h1 className="text-4xl font-semibold leading-[1.15] sm:text-5xl">{t.heroTitle}</h1>
-          <p className="mt-5 max-w-prose text-lg leading-relaxed text-muted">{t.heroText}</p>
-          <HeroActions
-            section={section}
-            actions={[
-              { label: t.seeTours, route: { type: 'toursIndex' } },
-              { label: t.planTrip, route: { type: 'planYourTrip' } },
-              { label: t.map, route: { type: 'mapIndex' } },
-            ]}
-          />
-        </div>
-        {/* On a phone the photos come before the day's programme; on a wide screen they run under both columns. */}
-        <div className="lg:col-span-2 lg:row-start-2">
-          <HeroSlides section={section} placeIds={HOME_PLACES} label={t.placesInPhotos} />
-        </div>
-        <div className="lg:col-start-2 lg:row-start-1">
-          {featured && <DayPreview section={section} tour={featured} />}
-        </div>
-      </section>
+      <HeroScene title={t.heroTitle} text={t.heroText}>
+        <HeroActions
+          section={section}
+          actions={[
+            { label: t.seeTours, route: { type: 'toursIndex' } },
+            { label: t.planTrip, route: { type: 'planYourTrip' } },
+          ]}
+        />
+      </HeroScene>
 
       {planner && (
         <HomeSection
@@ -107,6 +96,11 @@ export default async function HomePage({ params }: Props) {
           <TripPlanner data={planner} copy={plannerCopy(t)} />
         </HomeSection>
       )}
+
+      <section className="mt-12 grid items-center gap-8 lg:grid-cols-[1.6fr_1fr]">
+        <HeroSlides section={section} placeIds={HOME_PLACES} label={t.placesInPhotos} />
+        {featured && <DayPreview section={section} tour={featured} />}
+      </section>
 
       <HomeSection
         title={t.toursTitle}

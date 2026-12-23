@@ -11,7 +11,8 @@ export interface StoryText {
   readonly name: string;
   readonly skip: string;
   readonly metre: string;
-  readonly kings: readonly [khufu: string, khafre: string, menkaure: string];
+  /** Words written inside the drawing, in the order the scene asks for them. */
+  readonly labels: readonly string[];
   readonly steps: readonly StoryStep[];
 }
 

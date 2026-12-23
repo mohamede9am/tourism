@@ -25,11 +25,13 @@
 }
 .story-stage {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
   background: #132029;
 }
 .story-sky {
   position: absolute;
+  z-index: -1;
   inset: 0;
 }
 .story-sky-night {
@@ -118,6 +120,7 @@
   .story-picture {
     height: auto;
     min-height: 0;
+    overflow: hidden;
   }
   .story-panel {
     display: grid;
@@ -150,7 +153,7 @@
     position: relative;
     z-index: 2;
   }
-  .story:not([data-playing]) :is(.story-caption + .story-caption, .story-svg, .story-sky:not(.story-sky-night)) {
+  [data-story]:not([data-playing]) :is(.story-caption + .story-caption, .story-svg, .story-sky ~ .story-sky) {
     visibility: hidden;
   }
   .story-bars {
@@ -218,6 +221,103 @@
       align-content: center;
       align-self: stretch;
       padding: 4rem clamp(1.25rem, 4vw, 4rem);
+    }
+  }
+}
+
+/* The opening of the home page: the same evening, still, with a boat going by. */
+.story.hero-scene {
+  display: grid;
+  height: auto;
+  min-height: min(calc(100svh - 6rem), 56rem);
+  margin-block: -2rem 2rem;
+  grid-template-rows: auto minmax(17rem, 1fr);
+  overflow: hidden;
+  isolation: isolate;
+  background: #132029;
+}
+.hero-scene :is([data-s='stars'], [data-s='dark']) {
+  display: none;
+}
+.hero-scene-words {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 2.25rem 1.25rem 0;
+}
+.hero-scene-words h1 {
+  max-width: 14ch;
+  font-size: clamp(2.35rem, 10.5vw, 4.75rem);
+  font-weight: 700;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.hero-scene-words p {
+  max-width: 32rem;
+  margin-top: 1rem;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: #f3e9ec;
+}
+.hero-scene-picture {
+  position: relative;
+  min-height: 0;
+}
+.hero-scene-picture svg {
+  position: absolute;
+  inset: 0;
+  visibility: visible;
+}
+@media (min-width: 900px) {
+  .hero-scene-words {
+    padding-top: 4rem;
+  }
+  /* Beside the words, and larger: the drawing runs on under them to both edges of the window. */
+  .hero-scene-picture {
+    position: absolute;
+    bottom: 0;
+    inset-inline-end: 0;
+    width: 56%;
+    height: 84%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-scene [data-s='boat'] {
+    animation: hero-sail 48s linear infinite;
+  }
+  .hero-scene [data-s='waves'] {
+    animation: hero-water 48s linear infinite;
+  }
+  .hero-scene [data-s='sun'] {
+    animation: hero-sun 5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  @keyframes hero-sail {
+    from {
+      transform: translate(236px, 372px);
+    }
+    45% {
+      transform: translate(-1000px, 372px);
+    }
+    45.01% {
+      transform: translate(1500px, 372px);
+    }
+    to {
+      transform: translate(236px, 372px);
+    }
+  }
+  @keyframes hero-water {
+    50% {
+      transform: translateX(-90px);
+    }
+  }
+  @keyframes hero-sun {
+    from {
+      transform: translate(70px, 120px);
+    }
+    to {
+      transform: translate(70px, 250px);
     }
   }
 }

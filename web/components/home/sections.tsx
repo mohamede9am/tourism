@@ -93,7 +93,7 @@ export function HeroActions({
           <Link
             href={pathFor(section, action.route)}
             className={`inline-flex rounded-md px-5 py-3 font-medium ${
-              index === 0 ? 'bg-accent text-paper' : 'border border-ink/25 bg-paper hover:border-ink'
+              index === 0 ? 'bg-accent text-paper' : 'border border-ink/25 bg-paper text-ink hover:border-ink'
             }`}
           >
             {action.label}

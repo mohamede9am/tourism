@@ -1,24 +1,4 @@
-import type { gsap as Gsap } from 'gsap';
-
-type Timeline = ReturnType<typeof Gsap.timeline>;
-type Pick = (name: string) => Element[];
-
-/** The time taken to pass from one caption to the next, in scenes. */
-const FADE = 0.16;
-
-const captions = (line: Timeline, items: readonly Element[]): void => {
-  items.forEach((item, index) => {
-    // The title moves inside its caption: a caption that moved itself would carry the title out of the sky.
-    const title = item.querySelector('.story-title');
-    if (index > 0) {
-      line.fromTo(item, { autoAlpha: 0 }, { autoAlpha: 1, duration: FADE }, index);
-      line.fromTo(title, { y: 34 }, { y: 0, duration: FADE, ease: 'power2.out' }, index);
-    }
-    if (index === items.length - 1) return;
-    line.to(item, { autoAlpha: 0, duration: FADE }, index + 1 - FADE);
-    line.to(title, { y: -34, duration: FADE, ease: 'power2.in' }, index + 1 - FADE);
-  });
-};
+import { captions, count, pickIn, type Pick, type StoryTimeline, type Timeline } from './captions';
 
 /** One day passes over the story: night, morning, noon and dusk, with the sun crossing the sky. */
 const day = (line: Timeline, pick: Pick): void => {
@@ -58,10 +38,8 @@ const sledges = (line: Timeline, pick: Pick): void => {
 };
 
 /** Khufu's pyramid: the camera moves in, blocks climb the ramp, the courses land one on another, then the casing. */
-const build = (line: Timeline, pick: Pick, metre: string): void => {
+const build = (line: Timeline, pick: Pick): void => {
   const courses = pick('khufu').flatMap((item) => [...item.children]);
-  const counter = pick('counter')[0];
-  const height = { value: 0 };
   const land = { opacity: 1, y: 0, duration: 0.22, stagger: 0.09, ease: 'power2.in' };
   line
     .fromTo(
@@ -81,15 +59,6 @@ const build = (line: Timeline, pick: Pick, metre: string): void => {
       4,
     )
     .fromTo(pick('counter'), { opacity: 0 }, { opacity: 1, duration: 0.1 }, 4)
-    .to(
-      height,
-      {
-        value: 147,
-        duration: 0.8,
-        onUpdate: () => counter && (counter.textContent = `${Math.round(height.value)} ${metre}`),
-      },
-      4,
-    )
     .to([...pick('counter'), ...pick('measure'), ...pick('ramp')], { opacity: 0, duration: 0.2 }, 5)
     .set(pick('casing-khufu'), { opacity: 1 }, 5.05)
     .fromTo(pick('sweep'), { attr: { width: 0 } }, { attr: { width: 151 }, duration: 0.7 }, 5.1);
@@ -107,14 +76,15 @@ const family = (line: Timeline, pick: Pick): void => {
     .to([...pick('casing-others'), ...pick('casing-khufu')], { opacity: 0, duration: 0.5 }, 7.1);
 };
 
-/** Fills a timeline eight scenes long, one unit of time to a scene. The scroll moves along it. */
-export const pyramidTimeline = (line: Timeline, root: HTMLElement): void => {
-  const pick: Pick = (name) => [...root.querySelectorAll(`[data-s="${name}"]`)];
+/** Eight scenes. */
+export const timeline: StoryTimeline = (line, root) => {
+  const pick = pickIn(root);
   captions(line, pick('caption'));
   day(line, pick);
   river(line, pick);
   sledges(line, pick);
-  build(line, pick, root.dataset.metre ?? '');
+  build(line, pick);
+  count(line, pick('counter')[0], { to: 147, at: 4, tail: ` ${root.dataset.metre ?? ''}` });
   family(line, pick);
   line.to({}, { duration: 0.2 }, 7.8);
 };

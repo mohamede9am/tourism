@@ -40,7 +40,7 @@ function Boat() {
  * The whole picture as the server draws it: Giza as it stands today, at dusk. The player takes it back to an empty
  * plateau and builds it as the reader scrolls. The drawing is 400 wide and spills over its box on wide screens.
  */
-export function PyramidScene({ text }: { text: StoryText }) {
+export function PyramidScene({ text }: { text: Pick<StoryText, 'name' | 'labels' | 'metre'> }) {
   return (
     <svg
       viewBox="0 0 400 420"
@@ -63,7 +63,7 @@ export function PyramidScene({ text }: { text: StoryText }) {
         d={`M-3000 ${GROUND + 9}C0 ${GROUND + 1} 200 ${GROUND + 15} 3400 ${GROUND + 5}V2000H-3000Z`}
         fill="#a58b5a"
       />
-      <Plateau text={text} />
+      <Plateau labels={text.labels} metre={text.metre} />
       <rect x="-3000" y="362" width="6400" height="36" fill="#1c7380" />
       <g data-s="waves" stroke="#7cc4c6" strokeWidth="1" strokeLinecap="round" opacity="0.7">
         {Array.from({ length: 60 }, (_, n) => (

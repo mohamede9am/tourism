@@ -1,13 +1,36 @@
-import type { CSSProperties } from 'react';
+import type { ComponentType, CSSProperties } from 'react';
 import type { SectionCode } from '@siyaha/seo-core';
 import { pyramidStory } from '@/lib/stories/pyramids';
-import type { StoryStep, StoryTexts } from '@/lib/stories/types';
+import { tombStory } from '@/lib/stories/tutankhamun';
+import type { StoryStep, StoryText, StoryTexts } from '@/lib/stories/types';
 import { PyramidScene } from './pyramid-scene';
-import { StoryPlayer } from './player';
+import { StoryPlayer, type StoryId } from './player';
+import { TombScene } from './tomb-scene';
 import './story.css';
 
+interface Story {
+  readonly id: StoryId;
+  readonly texts: StoryTexts;
+  readonly Scene: ComponentType<{ text: StoryText }>;
+  /** The skies it passes through, the opening one first; the server shows the last. */
+  readonly skies: readonly ('night' | 'morning' | 'noon' | 'dusk')[];
+}
+
 /** The articles told as a story first. A new story adds its words, its scene and its timeline, and a line here. */
-const STORIES: Readonly<Record<string, StoryTexts>> = { 'how-pyramids-built': pyramidStory };
+const STORIES: Readonly<Record<string, Story>> = {
+  'how-pyramids-built': {
+    id: 'pyramids',
+    texts: pyramidStory,
+    Scene: PyramidScene,
+    skies: ['night', 'morning', 'noon', 'dusk'],
+  },
+  'tutankhamun-tomb-and-treasure': {
+    id: 'tutankhamun',
+    texts: tombStory,
+    Scene: TombScene,
+    skies: ['noon', 'dusk'],
+  },
+};
 
 function Caption({ step }: { step: StoryStep }) {
   return (
@@ -34,18 +57,21 @@ function Caption({ step }: { step: StoryStep }) {
  * who asked for reduced motion, or has no script, they are a list under a still picture.
  */
 export function Story({ section, articleId }: { section: SectionCode; articleId: string }) {
-  const text = STORIES[articleId]?.[section];
-  if (!text) return null;
+  const story = STORIES[articleId];
+  const text = story?.texts[section];
+  if (!story || !text) return null;
+  const { Scene } = story;
   return (
     <section
       data-story
       data-metre={text.metre}
+      data-labels={text.labels.join('|')}
       aria-label={text.name}
       className="story"
       style={{ '--steps': text.steps.length } as CSSProperties}
     >
       <div className="story-stage">
-        {['night', 'morning', 'noon', 'dusk'].map((time) => (
+        {story.skies.map((time) => (
           <div key={time} data-s={`sky-${time}`} className={`story-sky story-sky-${time}`} aria-hidden="true" />
         ))}
         <div className="story-bars" aria-hidden="true">
@@ -59,7 +85,7 @@ export function Story({ section, articleId }: { section: SectionCode; articleId:
           {text.skip}
         </a>
         <div className="story-picture">
-          <PyramidScene text={text} />
+          <Scene text={text} />
         </div>
         <ol className="story-panel">
           {text.steps.map((step) => (
@@ -67,7 +93,7 @@ export function Story({ section, articleId }: { section: SectionCode; articleId:
           ))}
         </ol>
       </div>
-      <StoryPlayer />
+      <StoryPlayer story={story.id} />
       <span id="after-story" className="story-end" />
     </section>
   );

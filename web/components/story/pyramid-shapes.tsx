@@ -1,5 +1,3 @@
-import type { StoryText } from '@/lib/stories/types';
-
 /**
  * The three pyramids to one scale: 0.62 units to the metre. Heights are 481, 471 and 218 feet; the half widths come
  * from the ground each one covers (13.1, 11.5 and 2.9 acres). `lift` raises Khafre's onto its higher ground.
@@ -67,7 +65,7 @@ function Pyramid({ shape, id, cap = false }: { shape: Shape; id: string; cap?: b
 const label = (shape: Shape) => ({ x: shape.x, y: GROUND - shape.lift - shape.high });
 
 /** The plateau with everything that stands on it. It is one group, so the camera can move in and out of it. */
-export function Plateau({ text }: { text: StoryText }) {
+export function Plateau({ labels, metre }: { labels: readonly string[]; metre: string }) {
   const heights = [147, 144, 66];
   const shapes = [KHUFU, KHAFRE, MENKAURE];
   return (
@@ -93,16 +91,17 @@ export function Plateau({ text }: { text: StoryText }) {
         </g>
       ))}
       <path data-s="measure" d="M393 340V249" stroke="#fff" strokeWidth="0.9" strokeDasharray="2.4 2" opacity="0" />
-      {shapes.map((shape, index) => (
-        <g key={shape.x} data-s="height" textAnchor="middle" className="story-figure" fill="#fff">
-          <text x={label(shape).x} y={label(shape).y - 24} fontSize="11">
-            {text.kings[index]}
-          </text>
-          <text x={label(shape).x} y={label(shape).y - 7} fontSize="15" fontWeight="700">
-            {heights[index]} {text.metre}
-          </text>
-        </g>
-      ))}
+      {labels.length > 0 &&
+        shapes.map((shape, index) => (
+          <g key={shape.x} data-s="height" textAnchor="middle" className="story-figure" fill="#fff">
+            <text x={label(shape).x} y={label(shape).y - 24} fontSize="11">
+              {labels[index]}
+            </text>
+            <text x={label(shape).x} y={label(shape).y - 7} fontSize="15" fontWeight="700">
+              {heights[index]} {metre}
+            </text>
+          </g>
+        ))}
     </g>
   );
 }

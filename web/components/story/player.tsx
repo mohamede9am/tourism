@@ -2,13 +2,21 @@
 
 import { useEffect, useRef } from 'react';
 
+/** The movement of each story, fetched with it. */
+const TIMELINES = {
+  pyramids: () => import('./pyramid-timeline'),
+  tutankhamun: () => import('./tomb-timeline'),
+} as const;
+
+export type StoryId = keyof typeof TIMELINES;
+
 const QUIET = '(prefers-reduced-motion: reduce)';
 
 /**
  * Joins the scroll to the story drawn before it. The animation library is fetched with the first scroll, so a
  * page's first load does not carry it. The reader's scroll is never taken over: it only moves time.
  */
-export function StoryPlayer() {
+export function StoryPlayer({ story }: { story: StoryId }) {
   const self = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const root = self.current?.closest<HTMLElement>('[data-story]');
@@ -16,10 +24,10 @@ export function StoryPlayer() {
     let stop = (): void => undefined;
     let gone = false;
     const start = async () => {
-      const [{ gsap }, { ScrollTrigger }, { pyramidTimeline }] = await Promise.all([
+      const [{ gsap }, { ScrollTrigger }, { timeline }] = await Promise.all([
         import('gsap'),
         import('gsap/ScrollTrigger'),
-        import('./timeline'),
+        TIMELINES[story](),
       ]);
       if (gone) return;
       gsap.registerPlugin(ScrollTrigger);
@@ -40,7 +48,7 @@ export function StoryPlayer() {
               }),
           },
         });
-        pyramidTimeline(line, root);
+        timeline(line, root);
         // The floating buttons step aside while a scene fills the screen.
         ScrollTrigger.create({
           trigger: root,
@@ -64,6 +72,6 @@ export function StoryPlayer() {
       window.removeEventListener('scroll', begin);
       stop();
     };
-  }, []);
+  }, [story]);
   return <span ref={self} hidden />;
 }

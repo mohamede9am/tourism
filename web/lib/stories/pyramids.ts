@@ -11,7 +11,7 @@ export const pyramidStory: StoryTexts = {
     name: 'How the pyramids were built, scene by scene',
     skip: 'Skip to the article',
     metre: 'm',
-    kings: ['Khufu', 'Khafre', 'Menkaure'],
+    labels: ['Khufu', 'Khafre', 'Menkaure'],
     steps: [
       { title: 'An empty plateau', text: 'Giza, in the 26th century BC. Scroll, and watch it being built.' },
       {
@@ -50,7 +50,7 @@ export const pyramidStory: StoryTexts = {
     name: 'كيف بُنيت الأهرامات، مشهدًا بعد مشهد',
     skip: 'تخطَّ إلى المقال',
     metre: 'م',
-    kings: ['خوفو', 'خفرع', 'منكاورع'],
+    labels: ['خوفو', 'خفرع', 'منكاورع'],
     steps: [
       { title: 'هضبة خالية', text: 'الجيزة، في القرن السادس والعشرين قبل الميلاد. مرّر لأسفل وشاهد البناء يرتفع.' },
       {

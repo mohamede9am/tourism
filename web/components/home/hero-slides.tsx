@@ -28,7 +28,7 @@ export function HeroSlides({
     <div
       role="group"
       aria-label={label}
-      className="hero-slides relative aspect-[4/3] overflow-hidden rounded-2xl bg-line sm:aspect-[16/9] lg:aspect-[21/8]"
+      className="hero-slides relative aspect-[4/3] overflow-hidden rounded-2xl bg-line sm:aspect-[16/9]"
     >
       {slides.map(({ placeId, photo }, index) => (
         <figure
