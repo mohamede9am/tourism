@@ -158,6 +158,14 @@ export type Infographic =
       readonly items: readonly { day: string; hours: string; late?: boolean; note?: string }[];
     }
   | {
+      /** A low and a high for each month, drawn as twelve bars on one scale: temperatures through the year. */
+      readonly type: 'months';
+      readonly title: string;
+      readonly unit: string;
+      readonly caption?: string;
+      readonly items: readonly { label: string; low: number; high: number }[];
+    }
+  | {
       readonly type: 'table';
       readonly title: string;
       readonly columns: readonly string[];

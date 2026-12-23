@@ -158,3 +158,6 @@ every number in a figure is covered by a source on the page.
 - **Motion** says what the figure means and nothing else: a bar grows to its value, an outline rises to its height,
   a mark lands on its year, in order of time. A figure on screen when the page opens does not move. Reduced motion
   gets none. Do not add a fade to a section because it looks plain.
+- A `months` figure shows a low and a high for each month of the year on one scale. It is the one figure allowed
+  more than seven items, because a year has twelve months. Give the values exactly as the source does; the bars
+  print them rounded and the article states the exact ones.

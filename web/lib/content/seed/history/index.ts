@@ -11,6 +11,7 @@ import { citadel } from './citadel';
 import { tutankhamun } from './tutankhamun';
 import { threeKingdoms } from './three-kingdoms';
 import { threeMosques } from './three-mosques';
+import { whoBuilt } from './who-built';
 
 /** History articles in publishing order. A new article is one new file plus one line here. */
 export const history: readonly Article[] = [
@@ -26,4 +27,5 @@ export const history: readonly Article[] = [
   khanAndMuizz,
   nileAndCairo,
   threeKingdoms,
+  whoBuilt,
 ];

@@ -52,13 +52,14 @@ describe('article rules from the style guide', () => {
     expect(content.articles.filter((item) => !tourIds.has(item.primaryTourId)).map((item) => item.id)).toEqual([]);
   });
 
-  it('no figure carries more than seven items', () => {
+  it('no figure carries more than seven items, except a year, which has twelve months', () => {
     const size = (figure: Infographic): number => ('rows' in figure ? figure.rows.length : figure.items.length);
+    const limit = (figure: Infographic): number => (figure.type === 'months' ? 12 : 7);
     const crowded = content.articles.flatMap((item) =>
       (['en', 'ar'] as const).flatMap((section) =>
         (item.t[section]?.sections ?? [])
           .flatMap((part) => part.figures ?? [])
-          .filter((figure) => size(figure) > 7)
+          .filter((figure) => size(figure) > limit(figure))
           .map((figure) => `${item.id} (${section}): ${figure.title} has ${size(figure)}`),
       ),
     );
