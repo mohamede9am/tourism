@@ -24,7 +24,7 @@ Status on 2026-12-23:
   layout shift 0 on all four. Photos and fonts are served by the site itself with a one-year cache.
 - Visitor's assistant on every page: answers from the site's own pages, with a model when a key is set.
 - Dashboard (`/dashboard`): overview, requests, calendar, tours, availability and prices, payments, reviews,
-  visitor questions, places, content (read-only), notebook, booking platforms, assistant and settings (brand,
+  visitor questions, places, articles, photos, packages, SEO, redirects, notebook, booking platforms, assistant and settings (brand,
   colours, contact), in Arabic and English.
 - API: Express modules with tests against in-memory storage. The MongoDB classes are written and have not been run
   against a real database.
