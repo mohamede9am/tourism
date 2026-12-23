@@ -17,7 +17,7 @@ interface ImageProps {
 export function PhotoImage({ photo, section, sizes, eager = false, className }: ImageProps) {
   return (
     <img
-      src={photoUrl(photo, 960)}
+      src={photoUrl(photo, 768)}
       srcSet={srcSet(photo)}
       sizes={sizes}
       width={photo.width}

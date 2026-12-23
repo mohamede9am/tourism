@@ -17,7 +17,8 @@ const target = join(root, 'public', 'images', 'places');
 // The widths in `PHOTO_WIDTHS` of images.ts, each with the quality that keeps it sharp at its size.
 const RENDITIONS = [
   { width: 480, quality: 68 },
-  { width: 960, quality: 64 },
+  { width: 768, quality: 66 },
+  { width: 1080, quality: 62 },
   { width: 1440, quality: 58 },
 ];
 // Commons refuses bursts, so its files come one at a time with a pause. Unsplash's image host does not mind.

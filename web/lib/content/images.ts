@@ -132,7 +132,7 @@ const PHOTOS: Readonly<Record<string, readonly Photo[]>> = {
 const HOSTED = new Set(selfHosted as readonly string[]);
 
 /** The widths the pages ask for. `pnpm fetch:images` stores every photo at exactly these, as WebP. */
-export const PHOTO_WIDTHS = [480, 960, 1440] as const;
+export const PHOTO_WIDTHS = [480, 768, 1080, 1440] as const;
 export type PhotoWidth = (typeof PHOTO_WIDTHS)[number];
 
 /** A stable local name for a photo once it is in `public/images/places`. The same rule is in the fetch script. */
@@ -145,7 +145,7 @@ export const hostedName = (file: string, width: PhotoWidth): string =>
     .slice(0, 60)}-${width}.webp`;
 
 /** Wikimedia Commons hands out thumbnails at fixed widths only: the nearest one at or above ours. */
-const COMMONS_WIDTH: Readonly<Record<PhotoWidth, number>> = { 480: 500, 960: 960, 1440: 1920 };
+const COMMONS_WIDTH: Readonly<Record<PhotoWidth, number>> = { 480: 500, 768: 960, 1080: 1280, 1440: 1920 };
 
 /** Where a photo not yet copied to the site is read from. */
 const remoteUrl = (item: Photo, width: PhotoWidth): string =>

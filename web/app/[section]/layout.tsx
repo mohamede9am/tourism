@@ -12,6 +12,12 @@ import '../globals.css';
 
 export const generateStaticParams = sectionParams;
 
+/** An Arabic page also sets its digits and Latin names in the Latin family, so it preloads that one too. */
+const FONTS = {
+  ltr: ['plex-latin-400.woff2', 'plex-latin-600.woff2'],
+  rtl: ['plex-arabic-400.woff2', 'plex-arabic-600.woff2', 'plex-latin-400.woff2'],
+} as const;
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: { default: BRAND.name, template: `%s | ${BRAND.name}` },
@@ -24,6 +30,10 @@ export default async function SectionLayout(props: { children: ReactNode; params
   return (
     <html lang={language} dir={dir}>
       <head>
+        {/* The fonts this page's script is set in, asked for before the stylesheet is read. */}
+        {FONTS[dir].map((file) => (
+          <link key={file} rel="preload" href={`/fonts/${file}`} as="font" type="font/woff2" crossOrigin="anonymous" />
+        ))}
         {/* The identity colours from the settings, after the stylesheet's defaults so they win. */}
         <style id="theme">{themeCss()}</style>
       </head>

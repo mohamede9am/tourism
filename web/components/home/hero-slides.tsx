@@ -31,7 +31,14 @@ export function HeroSlides({
       className="hero-slides relative aspect-[4/3] overflow-hidden rounded-2xl bg-line sm:aspect-[16/9] lg:aspect-[21/8]"
     >
       {slides.map(({ placeId, photo }, index) => (
-        <figure key={photo.file} className="hero-slide absolute inset-0" style={{ '--i': index } as CSSProperties}>
+        <figure
+          key={photo.file}
+          // Only the first photo is part of the first load. The others stay out of the page, and so unfetched,
+          // until the page has finished loading (see `components/motion/figure-motion.tsx`).
+          hidden={index > 0}
+          className="hero-slide absolute inset-0"
+          style={{ '--i': index } as CSSProperties}
+        >
           <PhotoImage
             photo={photo}
             section={section}

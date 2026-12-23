@@ -10,6 +10,11 @@ Status on 2026-12-23:
 - Booking: a tour with a schedule is booked and paid for on the site (Stripe, Kashier), in US dollars, with a
   calendar of free days, a held place during payment, a voucher and reviews from real bookings. **Not yet run with
   real keys or a real database**: see `docs/engineering/08-online-booking.md`.
+- Content this round: 186 static pages. Eight single-monument pages tied to their sites, four- and five-day plans,
+  'Best time to visit Cairo' on official climate averages and 'Who built the pyramids of Giza?'. The 50 pages that
+  matter before launch, with their target searches and status, are in `docs/seo/05-page-plan-50.md`.
+- Performance (Lighthouse, mobile emulation, local build, 2026-12-23): home 92, article 95, tour 94, Arabic home 93;
+  layout shift 0 on all four. Photos and fonts are served by the site itself with a one-year cache.
 - Visitor's assistant on every page: answers from the site's own pages, with a model when a key is set.
 - Dashboard (`/dashboard`): overview, requests, calendar, tours, availability and prices, payments, reviews,
   visitor questions, places, content (read-only), notebook, booking platforms, assistant and settings (brand,
@@ -32,6 +37,7 @@ Status on 2026-12-23:
 | `docs/seo/01-keyword-research.md` | Semrush figures collected so far and the decisions they led to |
 | `docs/seo/02-url-architecture.md` | Every URL pattern, slug rules, hreflang, indexing |
 | `docs/seo/03-content-plan.md` | The knowledge content plan and the call-to-action rule |
+| `docs/seo/05-page-plan-50.md` | The 50 pages that matter before launch: target searches, method, status |
 | `docs/engineering/01-architecture.md` | Stack, folder tree, what is reused from alkottab and Hena |
 | `docs/engineering/02-admin-dashboard.md` | Every dashboard screen and the build order |
 | `docs/engineering/03-hena-integration.md` | WhatsApp through Hena: flows, templates, what to prepare |

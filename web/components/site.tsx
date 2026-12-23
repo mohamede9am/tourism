@@ -76,6 +76,8 @@ export function SectionSwitcher({
               href={match?.path ?? pathFor(code, { type: 'home' })}
               hrefLang={SECTIONS[code].hreflang}
               lang={SECTIONS[code].language}
+              // The other language's name is set in the system font, so one word does not fetch a whole font family.
+              style={{ fontFamily: 'system-ui, sans-serif' }}
               className="text-muted underline-offset-4 hover:underline"
             >
               {SECTION_LABELS[code]}
