@@ -1,0 +1,170 @@
+/* The drawing over the photo it was traced from. One frame, one scale: only the line between them moves. */
+.drawn-real {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 5rem;
+  margin-inline: calc(50% - 50vw);
+  padding: 3rem 1.1rem 0;
+  background: #132029;
+  color: #fff;
+}
+.reveal {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  max-height: 86svh;
+  margin-inline: -1.1rem;
+  overflow: hidden;
+}
+.reveal > img,
+.reveal-drawing,
+.reveal-svg,
+.reveal svg:not(.reveal-line svg) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.reveal-drawing {
+  clip-path: inset(0 calc(100% - var(--shown)) 0 0);
+}
+.reveal-line {
+  position: absolute;
+  inset-block: 0;
+  left: var(--shown);
+  width: 3px;
+  margin-left: -1.5px;
+  background: #fff;
+}
+.reveal-line svg {
+  position: absolute;
+  top: 62%;
+  left: 50%;
+  width: 3.25rem;
+  height: 3.25rem;
+  padding: 0.7rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 6px 24px rgb(12 20 45 / 0.45);
+  fill: none;
+  stroke: #1c2430;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: translate(-50%, -50%);
+}
+.reveal-tag {
+  position: absolute;
+  bottom: 1.1rem;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  background: rgb(19 32 41 / 0.78);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: opacity 200ms;
+}
+.reveal-tag[data-side='drawn'] {
+  left: 1.1rem;
+}
+.reveal-tag[data-side='real'] {
+  right: 1.1rem;
+}
+/* The slider covers the picture. A finger moving up or down still scrolls the page. */
+.reveal input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.reveal:has(input:focus-visible) {
+  outline: 3px solid #ffd08a;
+  outline-offset: -3px;
+}
+@media (min-width: 768px) {
+  .drawn-real {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 32rem);
+    align-items: center;
+    gap: 4rem;
+    padding: 4rem max(1.1rem, calc(50vw - 35rem));
+  }
+  .reveal {
+    margin-inline: 0;
+    border-radius: 1.5rem;
+  }
+}
+
+/* Prints on a table: white borders, each a little crooked. */
+.prints {
+  display: grid;
+  grid-auto-columns: 74%;
+  grid-auto-flow: column;
+  gap: 1rem;
+  margin-inline: -1rem;
+  padding: 1.75rem 1rem 1.5rem;
+  overflow-x: auto;
+  scroll-padding-inline: 1rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.prints li {
+  scroll-snap-align: center;
+}
+.prints figure {
+  padding: 0.6rem 0.6rem 0;
+  border-radius: 0.3rem;
+  background: #fffdf8;
+  box-shadow:
+    0 1px 2px rgb(28 36 48 / 0.2),
+    0 18px 34px -18px rgb(28 36 48 / 0.45);
+  rotate: var(--tilt, -1.2deg);
+}
+.prints li:nth-child(even) {
+  --tilt: 1.3deg;
+}
+.prints li:nth-child(3n) {
+  --tilt: -2deg;
+}
+.prints img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.prints [data-print='bridge'] img {
+  object-position: 78% 50%;
+}
+.prints [data-print='weaver'] img {
+  object-position: 42% 50%;
+}
+.prints figcaption {
+  padding: 0.8rem 0.25rem 0.95rem;
+  font-weight: 600;
+}
+@media (min-width: 768px) {
+  .prints {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-flow: row;
+    gap: 2.25rem 1.75rem;
+    margin-inline: 0;
+    padding-inline: 0.5rem;
+    overflow: visible;
+  }
+  .prints li:nth-child(3n + 2) {
+    margin-top: 2.5rem;
+    margin-bottom: -2.5rem;
+  }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .prints figure {
+    transition:
+      rotate 300ms,
+      translate 300ms;
+  }
+  .prints figure:hover {
+    rotate: 0deg;
+    translate: 0 -6px;
+  }
+}

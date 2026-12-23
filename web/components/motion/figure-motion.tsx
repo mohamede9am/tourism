@@ -23,7 +23,7 @@ export function FigureMotion() {
         }
       },
       // Any part of it past a line a little above the bottom edge: a section taller than the screen still counts.
-      { threshold: 0, rootMargin: '0px 0px -12% 0px' },
+      { threshold: 0, rootMargin: '0px 0px -4% 0px' },
     );
     const moving = '[data-figure]:not([data-armed]), [data-reveal]:not([data-armed]), [data-stagger]:not([data-armed])';
     for (const figure of document.querySelectorAll(moving)) {
@@ -31,7 +31,14 @@ export function FigureMotion() {
       figure.setAttribute('data-armed', '');
       watcher.observe(figure);
     }
-    return () => watcher.disconnect();
+    // The next page may be drawn into the same elements. Whatever is still waiting is let go, or it would wait forever.
+    return () => {
+      watcher.disconnect();
+      for (const figure of document.querySelectorAll('[data-armed]')) {
+        figure.removeAttribute('data-armed');
+        figure.removeAttribute('data-seen');
+      }
+    };
   }, [pathname]);
   return null;
 }

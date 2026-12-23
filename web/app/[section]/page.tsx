@@ -7,6 +7,8 @@ import { HomeSection, HowItWorks, OpeningActions } from '@/components/home/secti
 import { StoryDoors } from '@/components/home/story-doors';
 import { Opening } from '@/components/opening/opening';
 import { PageShell } from '@/components/page-shell';
+import { DrawnAndReal } from '@/components/real/drawn-and-real';
+import { People } from '@/components/real/people';
 import { JsonLd } from '@/components/seo';
 import { brandName } from '@/components/header/site-header';
 import { TripBuilder } from '@/components/trip/trip-builder';
@@ -71,6 +73,8 @@ export default async function HomePage({ params }: Props) {
         <TripBuilder data={tripData(section)} copy={trip} />
       </HomeSection>
 
+      <DrawnAndReal section={section} />
+
       <HomeSection
         title={t.storiesTitle}
         intro={t.storiesIntro}
@@ -98,6 +102,8 @@ export default async function HomePage({ params }: Props) {
           ))}
         </div>
       </HomeSection>
+
+      <People section={section} href="#build" />
 
       {questions.length > 0 && (
         <HomeSection

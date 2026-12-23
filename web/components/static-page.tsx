@@ -2,6 +2,8 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { pathFor, type Route } from '@siyaha/seo-core';
+import type { Photo } from '@/lib/content/images';
+import { PEOPLE } from '@/lib/content/images-people';
 import { staticPage } from '@/lib/content/repository';
 import type { StaticPage } from '@/lib/content/types';
 import { dictionary } from '@/lib/i18n';
@@ -10,9 +12,13 @@ import { backdropOf } from '@/lib/scenes';
 import { pageMetadata } from '@/lib/seo';
 import { enabledSections } from '@/lib/site';
 import { Faq, WhatsAppButton } from './blocks';
+import { People } from './real/people';
 import { PageShell } from './page-shell';
 
 type Params = Promise<{ section: string }>;
+
+/** The pages about us open on the city's people. */
+const PHOTOS: Partial<Record<StaticPage['id'], Photo>> = { about: PEOPLE.market, contact: PEOPLE.bridge };
 
 const routeOf = (id: StaticPage['id']): Route =>
   id === 'privacy' ? { type: 'legal', slug: 'privacy' } : { type: 'static', page: id };
@@ -46,13 +52,14 @@ export async function StaticPageView({ params, id }: { params: Params; id: Stati
         { name: t.home, path: pathFor(section, { type: 'home' }) },
         { name: page.text.name, path },
       ]}
-      intro={{ title: page.text.title, backdrop: backdropOf(route.type) }}
+      intro={{ title: page.text.title, backdrop: backdropOf(route.type), photo: PHOTOS[id] }}
     >
       {page.text.paragraphs.map((paragraph) => (
         <p key={paragraph} className="mt-4 text-lg leading-relaxed">
           {paragraph}
         </p>
       ))}
+      {id === 'about' && <People section={section} />}
       <Faq section={section} items={page.text.faq} />
       <div className="mt-8 flex flex-wrap items-center gap-3">
         <WhatsAppButton section={section} subject={page.text.name} path={path} />

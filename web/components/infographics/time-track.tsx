@@ -8,7 +8,7 @@ const INSET = 'absolute inset-y-0 start-2 end-2';
 /** The round years of a scale, written above the tracks that share it. */
 export function AxisLabels({ axis, words }: { axis: Axis; words: EraWords }) {
   return (
-    <div className="relative h-5 text-[0.625rem] tabular-nums sm:text-xs text-muted" aria-hidden="true">
+    <div className="relative h-5 text-[0.6875rem] tracking-tight tabular-nums sm:text-xs text-muted" aria-hidden="true">
       <div className={INSET}>
         {axis.ticks.map((year) => (
           <span

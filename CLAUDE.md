@@ -33,6 +33,10 @@ The owner is a marketer and former developer. Reply in Egyptian Arabic. Code, co
     page's only `h1`. Links to pages are cards (`components/link-cards.tsx`), and a tour, plan or place leads into the
     trip builder with its places in it (`lib/trip-link.ts`). One type family, Alexandria, for both languages.
 18. English is the main language (owner, 2026-12-23): it is designed and checked first, and `/` opens it.
+19. Every page is listed once, in `lib/navigation.ts`; the header, the phone's menu and the footer read it. The header
+    never leaves the window. Content waiting for its scroll animation may move but is never invisible.
+20. Drawings and real photos go together. Photos of people (`images-people.ts`) are of the city, never presented as our
+    team, and never stand beside a story of Islamic history.
 10. `pnpm verify` and `pnpm build` pass before any commit.
 
 ## Open decisions for the owner

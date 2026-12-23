@@ -1,27 +1,25 @@
-/* The header: clear over a page's opening, paper once the page moves, out of sight while reading down. */
+/* The header: clear over a page's opening, paper once the page moves, and never out of sight. */
 .header {
   position: fixed;
   inset: 0 0 auto;
   z-index: 1050;
   color: rgb(var(--ink));
   transition:
-    transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1),
     background-color 250ms,
     color 250ms;
 }
-.header[data-over]:not([data-solid]) {
+.header:not([data-solid]) {
   color: #fff;
 }
 .header[data-solid] {
-  background: rgb(var(--paper) / 0.94);
+  background: rgb(var(--paper));
   box-shadow: 0 1px 0 rgb(var(--ink) / 0.08);
-  backdrop-filter: blur(14px);
 }
-.header[data-hidden]:not(:focus-within) {
-  transform: translateY(-105%);
-}
-[data-in-story] .header[data-solid] {
-  transform: translateY(-105%);
+/* Over a story or the home page's opening it stays, clear, so the menu is always one touch away. */
+[data-in-story] .header {
+  background: transparent;
+  box-shadow: none;
+  color: #fff;
 }
 .header-row {
   display: flex;
@@ -31,7 +29,11 @@
   max-width: 80rem;
   height: 4.25rem;
   margin-inline: auto;
-  padding-inline: 1.1rem;
+  padding-inline: 1.1rem 0.6rem;
+  transition: height 250ms;
+}
+[data-solid] .header-row {
+  height: 3.5rem;
 }
 .logo {
   display: inline-flex;
@@ -48,7 +50,7 @@
   width: 2.15rem;
   height: 2.15rem;
 }
-.header-nav {
+.mega {
   display: none;
 }
 .header-tools {
@@ -117,9 +119,11 @@
   height: 100dvh;
   max-height: none;
   margin: 0;
-  padding: 0 1.1rem max(1.5rem, env(safe-area-inset-bottom));
+  padding: 0;
   border: 0;
-  background: linear-gradient(#131c2e, #26336b 55%, #8d5384);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: linear-gradient(#131c2e, #232f62 60%, #5d4078);
   color: #fff;
 }
 .menu[open] {
@@ -127,32 +131,62 @@
   flex-direction: column;
 }
 .menu-top {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   display: flex;
   height: 4.25rem;
   flex: none;
   align-items: center;
-  justify-content: space-between;
+  padding-inline: 1.1rem 0.6rem;
+  background: #131c2e;
 }
-.menu-links {
+.menu-groups {
   display: grid;
   flex: 1;
-  align-content: center;
-  gap: 0.15rem;
+  align-content: start;
+  gap: 1rem;
+  padding: 0.35rem 1.1rem 1.25rem;
 }
-.menu-links a {
-  display: block;
-  padding-block: 0.6rem;
-  font-size: clamp(1.75rem, 9vw, 2.5rem);
-  font-weight: 700;
+.menu-groups h2 {
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid rgb(255 255 255 / 0.18);
+  color: #ffd08a;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.menu-groups ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1rem;
+}
+.menu-groups a {
+  display: flex;
+  min-height: 2.9rem;
+  align-items: center;
+  font-size: 1.0625rem;
+  font-weight: 600;
   line-height: 1.3;
 }
-.menu-links [aria-current] {
+.menu-groups [aria-current] {
   color: #ffd08a;
 }
 .menu-foot {
+  position: sticky;
+  bottom: 0;
   display: flex;
+  flex: none;
   align-items: center;
   justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.1rem max(0.85rem, env(safe-area-inset-bottom));
+  background: #5d4078;
+}
+.menu-foot .header-build {
+  flex: 1;
+  padding-block: 0.9rem;
+  text-align: center;
+  font-size: 1.0625rem;
 }
 
 @media (min-width: 640px) {
@@ -167,38 +201,109 @@
     display: none;
   }
 }
-@media (min-width: 1120px) {
+@media (min-width: 700px) {
+  .menu-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 3rem;
+  }
+}
+@media (min-width: 1060px) {
   .header-burger {
     display: none;
   }
-  .header-nav {
+  .mega {
     display: block;
   }
-  .header-nav ul {
+  .mega > ul {
     display: flex;
     gap: 0.25rem;
   }
-  .header-nav a {
-    display: block;
-    padding: 0.55rem 0.85rem;
+  .mega > ul > li {
+    position: relative;
+  }
+  .mega-button {
+    display: flex;
+    height: 2.75rem;
+    align-items: center;
+    gap: 0.15rem;
+    padding-inline: 0.9rem 0.6rem;
     border-radius: 999px;
     font-size: 0.9375rem;
     font-weight: 500;
   }
-  .header-nav a:hover {
-    background: rgb(127 140 150 / 0.2);
+  .mega-button svg {
+    width: 1.2rem;
+    height: 1.2rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 180ms;
   }
-  .header-nav [aria-current] {
-    background: rgb(127 140 150 / 0.28);
-    font-weight: 600;
+  .mega-button[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+  .mega-button:is(:hover, [aria-expanded='true'], [data-here]) {
+    background: rgb(127 140 150 / 0.24);
+  }
+  .mega-panel {
+    position: absolute;
+    top: calc(100% + 0.6rem);
+    inset-inline-start: 0;
+    display: grid;
+    width: max-content;
+    grid-template-columns: minmax(13rem, auto) 11rem;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border-radius: 1.25rem;
+    background: rgb(var(--paper));
+    color: rgb(var(--ink));
+    box-shadow: 0 24px 60px -20px rgb(12 20 45 / 0.55);
+  }
+  .mega-panel:not(:has(img)) {
+    grid-template-columns: minmax(12rem, auto);
+  }
+  .mega-panel[hidden] {
+    display: none;
+  }
+  /* The gap between a button and its panel still belongs to the panel, so the mouse can cross it. */
+  .mega-panel::before {
+    content: '';
+    position: absolute;
+    inset: -0.7rem 0 100%;
+  }
+  .mega-panel a {
+    display: block;
+    padding: 0.65rem 0.9rem;
+    border-radius: 0.75rem;
+    font-weight: 500;
+  }
+  .mega-panel a:is(:hover, :focus-visible) {
+    background: rgb(var(--canvas));
+  }
+  .mega-panel [aria-current] {
+    color: rgb(var(--accent));
+    font-weight: 700;
+  }
+  .mega-panel img {
+    width: 100%;
+    height: 100%;
+    min-height: 11rem;
+    max-height: 17rem;
+    border-radius: 0.85rem;
+    object-fit: cover;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
   .menu[open] {
-    animation: menu-page 280ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    animation: menu-page 260ms cubic-bezier(0.2, 0.7, 0.2, 1);
   }
-  .menu[open] li {
-    animation: menu-link 420ms calc(60ms + var(--i) * 45ms) cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  .menu[open] section {
+    animation: menu-group 380ms calc(var(--i) * 45ms) cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .mega-panel {
+    animation: menu-group 180ms ease-out;
   }
   @keyframes menu-page {
     from {
@@ -206,10 +311,9 @@
       opacity: 0;
     }
   }
-  @keyframes menu-link {
+  @keyframes menu-group {
     from {
-      transform: translateY(26px);
-      opacity: 0;
+      transform: translateY(14px);
     }
   }
 }

@@ -1,0 +1,45 @@
+import Link from 'next/link';
+import type { SectionCode } from '@siyaha/seo-core';
+import { PhotoImage } from '@/components/photo';
+import { PEOPLE, type PersonPhotoId } from '@/lib/content/images-people';
+import { dictionary } from '@/lib/i18n';
+import './real.css';
+
+type Words = Readonly<Record<'en' | 'ar', string>>;
+
+/** What each print says under it: what is in the picture, in a few words, and nothing about who the person is. */
+const PRINTS: readonly { readonly id: PersonPhotoId; readonly says: Words }[] = [
+  { id: 'cameleer', says: { en: 'At the foot of the pyramid', ar: 'عند سفح الهرم' } },
+  { id: 'market', says: { en: 'Market day', ar: 'يوم سوق' } },
+  { id: 'weaver', says: { en: 'At the loom', ar: 'على النول' } },
+  { id: 'bridge', says: { en: 'Talk by the Nile', ar: 'حديث على النيل' } },
+  { id: 'rider', says: { en: 'The best seat on the plateau', ar: 'أحلى مقعد في الهضبة' } },
+  { id: 'morning', says: { en: 'Before the shops open', ar: 'قبل أن تفتح المحال' } },
+];
+
+/** Real faces among the drawings: a handful of prints laid out on a table. On a phone they are swiped through. */
+export function People({ section, href }: { section: SectionCode; href?: string }) {
+  const t = dictionary(section);
+  const language = section === 'ar' || section === 'eg' ? 'ar' : 'en';
+  return (
+    <section className="mt-20 sm:mt-28">
+      <h2 className="home-title">{t.peopleTitle}</h2>
+      <p className="mt-3 max-w-prose text-muted">{t.peopleText}</p>
+      <ul className="prints">
+        {PRINTS.map(({ id, says }) => (
+          <li key={id} data-print={id}>
+            <figure>
+              <PhotoImage photo={PEOPLE[id]} section={section} sizes="(min-width: 768px) 360px, 68vw" />
+              <figcaption>{says[language]}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+      {href && (
+        <Link href={href} className="mt-6 inline-block py-2 font-semibold text-accent underline underline-offset-4">
+          {t.peopleLink}
+        </Link>
+      )}
+    </section>
+  );
+}

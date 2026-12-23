@@ -45,7 +45,7 @@ export default async function IndexPage({ params }: { params: SectionParams }) {
               <h2 className="home-title">{theme.text.name}</h2>
               <Link
                 href={pathFor(section, { type: 'mapTheme', slug: theme.text.slug })}
-                className="font-medium text-accent underline underline-offset-4"
+                className="inline-block py-2.5 font-medium text-accent underline underline-offset-4"
               >
                 {t.seeOnMap}
               </Link>

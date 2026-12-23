@@ -6,8 +6,8 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-rows: auto minmax(13.5rem, 1fr);
-  min-height: min(82svh, 46rem);
+  grid-template-rows: auto minmax(12rem, 1fr);
+  min-height: min(74svh, 40rem);
   overflow: hidden;
   opacity: 1;
   color: #fff;
@@ -18,7 +18,7 @@
   width: 100%;
   max-width: 72rem;
   margin-inline: auto;
-  padding: 8.25rem 1.1rem 1rem;
+  padding: 6rem 1.1rem 1rem;
   text-shadow: 0 1px 16px rgb(12 20 45 / 0.5);
 }
 .page-opening-words nav {

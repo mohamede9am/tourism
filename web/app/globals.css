@@ -153,14 +153,12 @@ body {
 @media (prefers-reduced-motion: no-preference) {
   [data-reveal][data-armed],
   [data-stagger][data-armed] > * {
-    transition:
-      opacity 600ms ease-out,
-      transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
   }
+  /* They only move: text that waits to be seen before it can be read is lost to a reader who scrolls fast. */
   [data-reveal][data-armed]:not([data-seen]),
   [data-stagger][data-armed]:not([data-seen]) > * {
-    opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(26px);
   }
   [data-stagger][data-armed] > :nth-child(2) {
     transition-delay: 70ms;
@@ -281,8 +279,26 @@ body {
   }
 }
 
-/* A part of the home page that is far from the window is not laid out until it is near. */
-.later {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 46rem;
+/* A page's opening is read without anything floating over it. */
+[data-at-opening] [data-floating] {
+  visibility: hidden;
+}
+
+/* Choices in a row; on a phone they slide sideways and stay one line high. */
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.chip-row[hidden] {
+  display: none;
+}
+@media (max-width: 639px) {
+  .chip-row {
+    flex-wrap: nowrap;
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
 }

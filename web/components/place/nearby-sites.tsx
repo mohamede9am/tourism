@@ -22,11 +22,11 @@ export function NearbySites({ section, sites }: { section: SectionCode; sites: r
         <figcaption className="mb-5 text-lg font-semibold">{t.nearbyTitle}</figcaption>
         <ul className="space-y-4">
           {sites.map((site, index) => (
-            <li key={site.id}>
+            <li key={site.id} className="relative">
               <div className="flex items-baseline justify-between gap-4">
                 <Link
                   href={pathFor(section, { type: 'attraction', slug: site.slug })}
-                  className="font-medium underline underline-offset-4"
+                  className="font-medium underline underline-offset-4 after:absolute after:-inset-y-2 after:inset-x-0"
                 >
                   {site.name}
                 </Link>

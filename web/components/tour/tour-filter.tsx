@@ -43,10 +43,10 @@ interface TourFilterProps {
   readonly copy: TourFilterCopy;
 }
 
-const CHIP = 'rounded-full border px-4 py-2 text-sm transition-colors';
+const CHIP = 'min-h-11 shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-colors';
 const chip = (active: boolean) =>
   `${CHIP} ${active ? 'border-ink bg-ink text-paper' : 'border-line bg-paper hover:border-ink'}`;
-const SELECT = 'rounded-full border border-line bg-paper px-4 py-2 text-sm';
+const SELECT = 'min-h-11 rounded-full border border-line bg-paper px-4 py-2 text-sm';
 
 interface ChipsProps {
   readonly label: string;
@@ -57,7 +57,7 @@ interface ChipsProps {
 
 function ChipRow({ label, options, value, onPick }: ChipsProps) {
   return (
-    <div role="group" aria-label={label} hidden={options.length === 0} className="flex flex-wrap gap-2">
+    <div role="group" aria-label={label} hidden={options.length === 0} className="chip-row">
       {options.map((item) => (
         <button
           key={item.id}

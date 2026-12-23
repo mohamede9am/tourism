@@ -2,7 +2,9 @@ import { SECTIONS, pathFor, type SectionCode, type Translation } from '@siyaha/s
 import { dictionary } from '@/lib/i18n';
 import { BRAND, enabledSections } from '@/lib/site';
 import { SECTION_LABELS, SECTION_SHORT } from '@/lib/section-labels';
-import { HeaderBar, type HeaderLanguage } from './header-bar';
+import { navigation } from '@/lib/navigation';
+import { HeaderBar } from './header-bar';
+import type { HeaderLanguage } from './languages';
 import './header.css';
 
 export const brandName = (section: SectionCode): string =>
@@ -34,19 +36,12 @@ export function SiteHeader({ section, translations, over }: SiteHeaderProps) {
     <HeaderBar
       over={over}
       brand={brandName(section)}
-      home={home}
+      home={{ label: t.home, href: home }}
+      groups={navigation(section)}
       build={{ label: t.navBuild, href: `${home}#build` }}
       search={{ label: t.search, href: pathFor(section, { type: 'search' }) }}
       languages={languagesOf(section, translations)}
       copy={{ menu: t.navMenu, open: t.navOpen, close: t.navClose }}
-      links={[
-        { label: t.tours, href: pathFor(section, { type: 'toursIndex' }) },
-        { label: t.packages, href: pathFor(section, { type: 'packages' }) },
-        { label: t.attractions, href: pathFor(section, { type: 'attractionsIndex' }) },
-        { label: t.map, href: pathFor(section, { type: 'mapIndex' }) },
-        { label: t.history, href: pathFor(section, { type: 'historyIndex' }) },
-        { label: t.guide, href: pathFor(section, { type: 'guideIndex' }) },
-      ]}
     />
   );
 }

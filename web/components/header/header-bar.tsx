@@ -2,25 +2,19 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { NavGroup, NavLink } from '@/lib/navigation';
+import { MenuIcon, SearchIcon } from './icons';
+import { Languages, type HeaderLanguage } from './languages';
 import { Logo } from './logo';
+import { MegaNav } from './mega-nav';
+import { MenuSheet } from './menu-sheet';
 
-interface NavLink {
-  readonly label: string;
-  readonly href: string;
-}
-export interface HeaderLanguage {
-  readonly code: string;
-  readonly hrefLang: string;
-  readonly name: string;
-  readonly short: string;
-  readonly href: string;
-}
 interface HeaderBarProps {
   readonly over: boolean;
   readonly brand: string;
-  readonly home: string;
-  readonly links: readonly NavLink[];
+  readonly home: NavLink;
+  readonly groups: readonly NavGroup[];
   readonly build: NavLink;
   readonly search: NavLink;
   readonly languages: readonly HeaderLanguage[];
@@ -28,126 +22,68 @@ interface HeaderBarProps {
 }
 
 const SOLID_AFTER = 24;
-const HIDE_AFTER = 420;
+/** Within this part of the first window the page's opening is being read, and floating buttons stay out of it. */
+const OPENING_PART = 0.45;
 
-/** Lies over the page's opening, turns solid once the page moves, and steps out of the way on the way down. */
-const useScrollState = () => {
-  const [state, setState] = useState({ solid: false, hidden: false });
+/** The header lies over the page's opening and turns solid once the page moves. It never leaves the window. */
+const useSolid = (over: boolean): boolean => {
+  const [solid, setSolid] = useState(false);
+  const pathname = usePathname();
   useEffect(() => {
-    let last = window.scrollY;
+    const page = document.documentElement;
     const read = (): void => {
-      const now = window.scrollY;
-      if (Math.abs(now - last) < 6 && now > SOLID_AFTER) return;
-      const next = { solid: now > SOLID_AFTER, hidden: now > HIDE_AFTER && now > last };
-      last = now;
-      setState((old) => (old.solid === next.solid && old.hidden === next.hidden ? old : next));
+      setSolid(window.scrollY > SOLID_AFTER);
+      page.toggleAttribute('data-at-opening', over && window.scrollY < window.innerHeight * OPENING_PART);
     };
     read();
     window.addEventListener('scroll', read, { passive: true });
-    return () => window.removeEventListener('scroll', read);
-  }, []);
-  return state;
+    return () => {
+      window.removeEventListener('scroll', read);
+      page.removeAttribute('data-at-opening');
+    };
+  }, [over, pathname]);
+  return solid || !over;
 };
 
-function SearchLink({ search }: Pick<HeaderBarProps, 'search'>) {
-  return (
-    <Link href={search.href} aria-label={search.label} className="header-icon">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="11" cy="11" r="6.5" />
-        <path d="M16 16l4.5 4.5" />
-      </svg>
-    </Link>
-  );
-}
-
-function Languages({ languages, long }: Pick<HeaderBarProps, 'languages'> & { long: boolean }) {
-  return languages.map((item) => (
-    <Link
-      key={item.code}
-      href={item.href}
-      hrefLang={item.hrefLang}
-      lang={item.code}
-      aria-label={item.name}
-      className="header-language"
-    >
-      <span className={long ? undefined : 'header-long'}>{item.name}</span>
-      {!long && <span className="header-short">{item.short}</span>}
-    </Link>
-  ));
-}
-
-const isHere = (pathname: string, href: string): boolean => {
-  const path = decodeURI(pathname).replace(/\/$/, '');
-  return path === href || path.startsWith(`${href}/`);
+const useIsHere = () => {
+  const pathname = decodeURI(usePathname()).replace(/\/$/, '');
+  return (href: string): boolean => pathname === href || pathname.startsWith(`${href}/`);
 };
 
-/**
- * The site's header: the name, the sections, search, the other language and one button. On a phone the sections open
- * as a full page of large links, in the browser's own dialog, so the keyboard and screen readers get it for free.
- */
+/** The site's header: the name, the sections, search, the other language and one button. */
 export function HeaderBar(props: HeaderBarProps) {
-  const { over, brand, home, links, build, search, languages, copy } = props;
+  const { over, brand, home, groups, build, search, languages, copy } = props;
   const pathname = usePathname();
-  const { solid, hidden } = useScrollState();
-  const menu = useRef<HTMLDialogElement>(null);
-  const close = (): void => menu.current?.close();
-  useEffect(close, [pathname]);
-  const list = links.map((link, index) => (
-    <li key={link.href} style={{ '--i': index } as CSSProperties}>
-      <Link href={link.href} onClick={close} aria-current={isHere(pathname, link.href) ? 'true' : undefined}>
-        {link.label}
-      </Link>
-    </li>
-  ));
+  const solid = useSolid(over);
+  const isHere = useIsHere();
+  const sheet = useRef<HTMLDialogElement>(null);
+  useEffect(() => sheet.current?.close(), [pathname]);
   return (
-    <header
-      className="header"
-      data-solid={solid || !over ? '' : undefined}
-      data-hidden={hidden ? '' : undefined}
-      data-over={over ? '' : undefined}
-    >
+    <header className="header" data-solid={solid ? '' : undefined}>
       <div className="header-row">
-        <Link href={home} aria-label={brand}>
+        <Link href={home.href} aria-label={`${brand}, ${home.label}`}>
           <Logo name={brand} />
         </Link>
-        <nav aria-label={copy.menu} className="header-nav">
-          <ul>{list}</ul>
-        </nav>
+        <MegaNav groups={groups} pathname={pathname} label={copy.menu} isHere={isHere} />
         <div className="header-tools">
-          <SearchLink search={search} />
-          <Languages languages={languages} long={false} />
+          <Link href={search.href} aria-label={search.label} className="header-icon">
+            <SearchIcon />
+          </Link>
+          <Languages languages={languages} />
           <Link href={build.href} className="header-build">
             {build.label}
           </Link>
           <button
             type="button"
             aria-label={copy.open}
-            onClick={() => menu.current?.showModal()}
+            onClick={() => sheet.current?.showModal()}
             className="header-icon header-burger"
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 8.5h16M4 15.5h10" />
-            </svg>
+            <MenuIcon />
           </button>
         </div>
       </div>
-      <dialog ref={menu} className="menu" aria-label={copy.menu}>
-        <div className="menu-top">
-          <Logo name={brand} />
-          <button type="button" aria-label={copy.close} onClick={close} className="header-icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M6 6l12 12M18 6L6 18" />
-            </svg>
-          </button>
-        </div>
-        <ul className="menu-links">{list}</ul>
-        <div className="menu-foot">
-          <Link href={build.href} onClick={close} className="header-build">
-            {build.label}
-          </Link>
-          <Languages languages={languages} long />
-        </div>
-      </dialog>
+      <MenuSheet sheet={sheet} isHere={isHere} {...{ brand, home, groups, build, search, languages, copy }} />
     </header>
   );
 }

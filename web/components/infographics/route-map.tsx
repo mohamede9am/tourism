@@ -4,12 +4,12 @@ import { distanceKm as exactKm, roughKm } from '@/lib/geo';
 type MapFigure = Extract<Infographic, { type: 'map' }>;
 type Point = MapFigure['items'][number] & { readonly x: number; readonly y: number };
 
-const WIDTH = 320;
+const WIDTH = 300;
 const PAD = 34;
 /** About how wide one letter of a place's name is drawn, to keep the name inside the sheet. */
-const LETTER = 6.2;
+const LETTER = 7.6;
 /** The same for the smaller letters of a line's length. */
-const LETTER_SMALL = 4.8;
+const LETTER_SMALL = 6;
 const rad = (degrees: number): number => (degrees * Math.PI) / 180;
 
 /** The straight-line distance between two places of the figure, as it may be quoted (see `roughKm`). */
@@ -139,7 +139,7 @@ function RouteLine({ line, drawn }: { line: readonly [Point, Point]; drawn: Draw
         x={spot.x}
         y={spot.y}
         textAnchor={spot.anchor}
-        className="fill-muted text-[9px]"
+        className="fill-muted text-[11px]"
         dominantBaseline="middle"
         direction="ltr"
       >
@@ -181,13 +181,13 @@ export function RouteMap({ figure }: { figure: MapFigure }) {
             <g key={point.label}>
               <circle cx={point.x} cy={point.y} r="5" className="fill-accent" />
               <circle cx={point.x} cy={point.y} r="9" className="fill-accent/20" />
-              <text x={name.x} y={name.y} textAnchor={name.anchor} className="fill-ink text-[11px] font-semibold">
+              <text x={name.x} y={name.y} textAnchor={name.anchor} className="fill-ink text-[13px] font-semibold">
                 {point.label}
               </text>
             </g>
           );
         })}
-        <g className="fill-muted text-[9px]">
+        <g className="fill-muted text-[11px]">
           <path d={`M ${WIDTH - 16} 26 l 4 -12 l 4 12 z`} />
           <text x={WIDTH - 12} y={36} textAnchor="middle" direction="ltr">
             N

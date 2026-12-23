@@ -28,7 +28,7 @@ export function ItineraryDay({ section, tour }: { section: SectionCode; tour: To
       <p className="mt-6">
         <Link
           href={pathFor(section, { type: 'tour', slug: tour.text.slug })}
-          className="font-medium text-accent underline underline-offset-4"
+          className="inline-block py-2.5 font-medium text-accent underline underline-offset-4"
         >
           {t.itineraryDayTour}
         </Link>

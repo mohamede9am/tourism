@@ -1,0 +1,97 @@
+/* The footer: the end of the day the site opens with, the city's skyline, and every page of the site under it. */
+.footer {
+  margin-top: 5rem;
+  overflow: hidden;
+  background: linear-gradient(#1b2546, #4a3a72 16rem, #8d5384 26rem);
+  color: #fff;
+}
+.footer-call {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 3.25rem 1.1rem 2.25rem;
+}
+.footer-title {
+  font-size: clamp(2.5rem, 12vw, 5rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.footer-skyline {
+  display: block;
+  overflow: visible;
+  width: 100%;
+  height: clamp(6.5rem, 15vw, 11rem);
+  margin-bottom: -1px;
+}
+.footer-foot {
+  background: #0c151c;
+}
+.footer-links {
+  display: grid;
+  max-width: 72rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 1.25rem;
+  margin-inline: auto;
+  padding: 2rem 1.1rem;
+}
+.footer-links h2 {
+  margin-bottom: 0.35rem;
+  color: #ffd08a;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.footer-links a {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  line-height: 1.35;
+}
+.footer-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.footer-end {
+  display: grid;
+  max-width: 72rem;
+  align-items: center;
+  gap: 1.1rem;
+  margin-inline: auto;
+  padding: 1.5rem 1.1rem max(1.75rem, env(safe-area-inset-bottom));
+  border-top: 1px solid rgb(255 255 255 / 0.14);
+  color: #b9c6cc;
+  font-size: 0.875rem;
+}
+.footer-end .logo {
+  color: #fff;
+}
+.footer-languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.footer-languages a {
+  display: grid;
+  min-width: 5.5rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 1rem;
+}
+.footer-languages [aria-current] {
+  border-color: #ffd08a;
+  color: #ffd08a;
+}
+@media (min-width: 768px) {
+  .footer-links {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-block: 2.75rem;
+  }
+  .footer-links a {
+    min-height: 2.4rem;
+  }
+  .footer-end {
+    grid-template-columns: auto auto 1fr;
+    gap: 2.5rem;
+  }
+}

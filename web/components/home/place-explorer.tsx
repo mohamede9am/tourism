@@ -86,7 +86,10 @@ export function PlaceExplorer({ themes, onMap }: { themes: readonly ExplorerThem
         >
           <p className="max-w-prose text-muted">
             {theme.intro}{' '}
-            <Link href={theme.mapPath} className="font-medium text-accent underline underline-offset-4">
+            <Link
+              href={theme.mapPath}
+              className="inline-block py-2.5 font-medium text-accent underline underline-offset-4"
+            >
               {onMap}
             </Link>
           </p>

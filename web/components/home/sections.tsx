@@ -13,14 +13,14 @@ interface HomeSectionProps {
 
 export function HomeSection({ id, title, intro, more, children }: HomeSectionProps) {
   return (
-    <section id={id} data-reveal className={`mt-16 first:mt-6 sm:mt-24 ${id ? '' : 'later'}`}>
+    <section id={id} data-reveal className="mt-16 first:mt-6 sm:mt-24">
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
         <div>
           <h2 className="home-title">{title}</h2>
           {intro && <p className="mt-2 max-w-prose text-muted">{intro}</p>}
         </div>
         {more && (
-          <Link href={more.path} className="font-medium text-accent underline underline-offset-4">
+          <Link href={more.path} className="inline-block py-2.5 font-medium text-accent underline underline-offset-4">
             {more.label}
           </Link>
         )}

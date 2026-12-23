@@ -125,7 +125,7 @@
   }
   .story-title {
     position: absolute;
-    inset: 5.25rem 1.25rem auto;
+    inset: 7.6rem 1.25rem auto;
     z-index: 2;
     font-size: clamp(2.25rem, 11.5vw, 3.5rem);
     line-height: 1.25;
@@ -144,7 +144,7 @@
   }
   .story-bars {
     position: absolute;
-    inset: 0.9rem 1.25rem auto;
+    inset: 4.5rem 1.25rem auto;
     z-index: 2;
     display: flex;
     gap: 5px;
@@ -168,7 +168,7 @@
   }
   .story-skip {
     position: absolute;
-    top: 1.5rem;
+    top: 4.9rem;
     inset-inline-end: 1rem;
     z-index: 2;
     display: block;
@@ -206,7 +206,7 @@
       z-index: 1;
       align-content: center;
       align-self: stretch;
-      padding: 4rem clamp(1.25rem, 4vw, 4rem);
+      padding: 6rem clamp(1.25rem, 4vw, 4rem) 1.5rem;
     }
   }
 }
