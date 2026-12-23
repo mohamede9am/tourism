@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { absoluteUrl, pathFor, touristAttraction } from '@siyaha/seo-core';
 import { ArticleSticky, TourCtaCard, TourCtaInline } from '@/components/article/tour-cta';
@@ -10,14 +9,15 @@ import { PageShell } from '@/components/page-shell';
 import { RelatedArticles } from '@/components/related-articles';
 import { Gallery } from '@/components/gallery';
 import { PlaceFamily } from '@/components/place-family';
+import { NearbySites } from '@/components/place/nearby-sites';
 import { PlaceText } from '@/components/place/place-text';
 import { JsonLd } from '@/components/seo';
 import { photoUrl, photosOf } from '@/lib/content/images';
 import { decodeSlug, findAttraction, listAttractions, toursVisiting, translationsOf } from '@/lib/content/repository';
-import { nearest } from '@/lib/geo';
 import { sourceLabel } from '@/lib/content/sources';
 import { dictionary } from '@/lib/i18n';
 import { requireSection } from '@/lib/params';
+import { nearbySites } from '@/lib/place-distances';
 import { pageMetadata } from '@/lib/seo';
 import { enabledSections, siteUrl } from '@/lib/site';
 
@@ -52,7 +52,6 @@ export default async function AttractionPage({ params }: Props) {
   const t = dictionary(section);
   const tours = toursVisiting(section, attraction);
   const [primary, ...others] = tours;
-  const nearby = nearest(attraction, listAttractions(section), 4);
   const sources = attraction.sources[section] ?? [];
   const photos = photosOf(attraction.id);
 
@@ -98,23 +97,7 @@ export default async function AttractionPage({ params }: Props) {
           <PlaceMap section={section} places={[attraction]} list={false} label={attraction.text.name} />
         </section>
 
-        {nearby.length > 0 && (
-          <section className="mt-10">
-            <h2 className="text-2xl font-semibold">{t.nearby}</h2>
-            <ul className="mt-3 space-y-2">
-              {nearby.map((item) => (
-                <li key={item.id}>
-                  <Link
-                    href={pathFor(section, { type: 'attraction', slug: item.text.slug })}
-                    className="underline underline-offset-4"
-                  >
-                    {item.text.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
+        <NearbySites section={section} sites={nearbySites(section, attraction)} />
 
         {sources.length > 0 && (
           <section className="mt-10">

@@ -11,7 +11,7 @@ export const hasPoint = <T extends MaybePoint>(item: T): item is T & GeoPoint =>
 const EARTH_RADIUS_KM = 6371;
 const radians = (degrees: number): number => (degrees * Math.PI) / 180;
 
-/** Great-circle distance in kilometres. Used to order places by closeness, not to quote distances. */
+/** Great-circle distance in kilometres: a straight line on the map, never the length of the road. */
 export const distanceKm = (from: GeoPoint, to: GeoPoint): number => {
   const dLat = radians(to.latitude - from.latitude);
   const dLon = radians(to.longitude - from.longitude);
@@ -26,7 +26,7 @@ export const nearest = <T extends MaybePoint & { readonly id: string }>(
   origin: T,
   candidates: readonly T[],
   count: number,
-): T[] => {
+): (T & GeoPoint)[] => {
   if (!hasPoint(origin)) return [];
   return candidates
     .filter((item) => item.id !== origin.id)
