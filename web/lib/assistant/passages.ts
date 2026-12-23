@@ -72,8 +72,11 @@ const placePassages = (section: SectionCode): Passage[] =>
   listAttractions(section).flatMap((place) => {
     const page = { title: place.text.name, path: pathFor(section, { type: 'attraction', slug: place.text.slug }) };
     const facts = place.text.facts.map((fact) => `${fact.label}: ${fact.value}.`).join(' ');
+    const plain = (paragraphs: readonly string[]): string =>
+      paragraphs.map((paragraph) => plainInline(section, paragraph)).join(' ');
     return [
-      { ...page, heading: place.text.title, text: [place.text.summary, facts, ...place.text.body].join(' ') },
+      { ...page, heading: place.text.title, text: [place.text.summary, facts, plain(place.text.body)].join(' ') },
+      ...(place.text.sections ?? []).map((part) => ({ ...page, heading: part.heading, text: plain(part.paragraphs) })),
       ...answers(page, place.text.faq),
     ];
   });

@@ -117,7 +117,18 @@ describe('assistant answers in the site’s own words', () => {
       '/en/guide/how-many-days-in-cairo',
     );
     expect((await ask('en', 'do you sell flights to Paris')).handoff).toBe(true);
-    expect((await ask('ar', 'ما حالة الطقس في يوليو')).handoff).toBe(true);
+    expect((await ask('ar', 'هل تبيعون تذاكر طيران إلى باريس')).handoff).toBe(true);
+  });
+
+  it('answers from the place pages and the travel guide: hours, tickets, the weather', async () => {
+    const ask = (section: 'en' | 'ar', question: string) =>
+      answerQuestion({ section, question, history: [] }, { model: null });
+    expect((await ask('en', 'are the pyramids open every day')).quotes[0]?.path).toBe('/en/attractions/giza-pyramids');
+    expect((await ask('en', 'where are the royal mummies')).quotes[0]?.path).toBe(
+      '/en/attractions/national-museum-of-egyptian-civilization',
+    );
+    expect((await ask('ar', 'هل يمكن دخول الهرم من الداخل')).quotes[0]?.path).toBe('/ar/attractions/أهرامات-الجيزة');
+    expect((await ask('ar', 'ما حالة الطقس في يوليو')).quotes[0]?.path).toBe('/ar/guide/أفضل-وقت-لزيارة-القاهرة');
   });
 
   it('reads a short question as a follow-up to the one before it, and a full one on its own', async () => {

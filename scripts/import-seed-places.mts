@@ -2,7 +2,7 @@
 // A place whose reference already exists is skipped, so the script can be run again safely.
 //   CATALOG_API_URL=http://localhost:5000 ADMIN_TOKEN=... pnpm import:seed-places [--publish]
 import process from 'node:process';
-import { attractions } from '../web/lib/content/seed/places';
+import { attractions } from '../web/lib/content/seed';
 
 const base = (process.env.CATALOG_API_URL ?? '').replace(/\/+$/, '');
 const token = process.env.ADMIN_TOKEN ?? '';

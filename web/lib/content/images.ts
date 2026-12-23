@@ -157,8 +157,15 @@ const remoteUrl = (item: Photo, width: PhotoWidth): string =>
 export const photoUrl = (item: Photo, width: PhotoWidth): string =>
   HOSTED.has(item.file) ? `/images/places/${hostedName(item.file, width)}` : remoteUrl(item, width);
 
-/** A monument whose only photos are the ones filed under the site it stands on: the Citadel's show its mosque. */
-const SAME_PICTURES: Readonly<Record<string, string>> = { 'muhammad-ali-mosque': 'citadel' };
+/**
+ * A monument whose only photos are the ones filed under the site it stands on: the Citadel's show its mosque, and
+ * the views of the Giza plateau show the Great Pyramid and Menkaure's beside Khafre's.
+ */
+const SAME_PICTURES: Readonly<Record<string, string>> = {
+  'muhammad-ali-mosque': 'citadel',
+  'great-pyramid': 'giza-pyramids',
+  'menkaure-pyramid': 'giza-pyramids',
+};
 
 /** A place's photos: its lead picture first, then the ones added later. The key may also be `tour:` and a tour's id. */
 export const photosOf = (placeId: string): readonly Photo[] => {

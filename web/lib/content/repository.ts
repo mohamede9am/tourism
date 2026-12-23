@@ -48,7 +48,14 @@ const withLongText = (place: Attraction): Attraction => {
   const t = Object.fromEntries(
     Object.entries(place.t).map(([section, text]) => {
       const own = sample.t[section as SectionCode];
-      return [section, own ? { ...text, body: own.body, facts: own.facts, faq: own.faq } : text];
+      if (!own) return [section, text];
+      const long = {
+        body: own.body,
+        facts: own.facts,
+        faq: own.faq,
+        ...(own.sections ? { sections: own.sections } : {}),
+      };
+      return [section, { ...text, ...long }];
     }),
   );
   const extra = {

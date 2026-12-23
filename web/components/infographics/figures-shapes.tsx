@@ -76,10 +76,13 @@ export function Week({ figure }: { figure: Of<'week'> }) {
 }
 
 /** A plain table for facts that have two sides to compare. It scrolls sideways on a narrow screen. */
+/** A two-column table fits a phone as it is; a wider one keeps a readable width and scrolls sideways. */
+const tableWidth = (columns: number): string => (columns <= 2 ? '' : columns === 3 ? 'min-w-[24rem]' : 'min-w-[28rem]');
+
 export function FigureTable({ figure }: { figure: Of<'table'> }) {
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[28rem] border-collapse text-start text-sm">
+      <table className={`w-full border-collapse text-start text-sm ${tableWidth(figure.columns.length)}`}>
         <thead>
           <tr>
             {figure.columns.map((column) => (

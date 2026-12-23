@@ -114,8 +114,8 @@ export interface Attraction {
   readonly themeIds: readonly string[];
   /** Where the description comes from. Shown on the page. */
   readonly sources: PerSection<readonly SourceLink[]>;
-  /** When ticket prices and hours were last checked, and where. Shown on the page. */
-  readonly verified?: { readonly at: string; readonly source: string };
+  /** When opening hours were last read, and who publishes them. Shown on the page. */
+  readonly verified?: { readonly at: string; readonly source: string; readonly sourceAr?: string };
   readonly updatedAt: string;
   readonly t: PerSection<{
     slug: string;
@@ -124,6 +124,8 @@ export interface Attraction {
     summary: string;
     body: readonly string[];
     facts: readonly AttractionFact[];
+    /** What to see, tickets and hours, how to visit: each under its own heading, with figures where they help. */
+    sections?: readonly ArticleSection[];
     faq: readonly FaqEntry[];
   }>;
 }

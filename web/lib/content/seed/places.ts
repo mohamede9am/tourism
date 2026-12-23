@@ -1,4 +1,6 @@
 import type { Attraction, Category, Destination, MapTheme, SourceLink } from '../types';
+import type { PlaceText } from './place-kit';
+import { PLACE_PAGES } from './place-pages';
 import { DRAFT } from './shared';
 
 export const destinations: readonly Destination[] = [
@@ -218,9 +220,6 @@ const GEM_OFFICIAL: readonly SourceLink[] = [
   },
 ];
 
-const HOURS_EN =
-  'Ticket prices and opening hours are added here once checked against the official source, with the date of the check.';
-const HOURS_AR = 'تُضاف أسعار التذاكر والمواعيد هنا بعد مراجعتها من المصدر الرسمي، مع تاريخ المراجعة.';
 const IN_MEMPHIS_EN = 'It is part of the UNESCO World Heritage property “Memphis and its Necropolis”.';
 const IN_MEMPHIS_AR = 'وهي جزء من موقع التراث العالمي لليونسكو «ممفيس ومقبرتها».';
 const IN_HISTORIC_EN = 'It stands in Historic Cairo, a UNESCO World Heritage property since 1979.';
@@ -236,39 +235,38 @@ interface PlaceInput {
   readonly ar: readonly [slug: string, name: string, summary: string];
 }
 
-/** The longer wording where it fits in a search result title, the shorter where the name is already long. */
-const titleEn = (name: string): string =>
-  name.length > 36 ? `${name}: visitor guide` : `${name}: visitor guide and tours`;
-
-const place = (input: PlaceInput): Attraction => ({
-  id: input.id,
-  destinationId: 'cairo',
-  latitude: input.at[0],
-  longitude: input.at[1],
-  themeIds: input.themes,
-  sources: { en: input.sources, ar: input.sources },
-  updatedAt: DRAFT,
-  t: {
-    en: {
-      slug: input.en[0],
-      name: input.en[1],
-      title: titleEn(input.en[1]),
-      summary: input.en[2],
-      body: [HOURS_EN],
-      facts: [],
-      faq: [],
-    },
-    ar: {
-      slug: input.ar[0],
-      name: input.ar[1],
-      title: `${input.ar[1]}: دليل الزيارة والجولات`,
-      summary: input.ar[2],
-      body: [HOURS_AR],
-      facts: [],
-      faq: [],
-    },
-  },
+const longText = (page: PlaceText) => ({
+  title: page.title,
+  body: page.body,
+  facts: page.facts.map(([label, value]) => ({ label, value })),
+  sections: page.sections,
+  faq: page.faq.map(([question, answer]) => ({ question, answer })),
 });
+
+/** The page's own sources first, then the place's, each link once. */
+const allSources = (first: readonly SourceLink[], rest: readonly SourceLink[]): readonly SourceLink[] =>
+  [...first, ...rest].filter((source, index, list) => list.findIndex((item) => item.url === source.url) === index);
+
+/** A site is its point on the map and its short summary here, joined to its long text in `place-pages*.ts`. */
+const place = (input: PlaceInput): Attraction => {
+  const page = PLACE_PAGES[input.id];
+  if (!page) throw new Error(`The place "${input.id}" has no page text in place-pages`);
+  const sources = allSources(page.sources, input.sources);
+  return {
+    id: input.id,
+    destinationId: 'cairo',
+    latitude: input.at[0],
+    longitude: input.at[1],
+    themeIds: input.themes,
+    sources: { en: sources, ar: sources },
+    ...(page.verified ? { verified: page.verified } : {}),
+    updatedAt: DRAFT,
+    t: {
+      en: { slug: input.en[0], name: input.en[1], summary: input.en[2], ...longText(page.en) },
+      ar: { slug: input.ar[0], name: input.ar[1], summary: input.ar[2], ...longText(page.ar) },
+    },
+  };
+};
 
 export const attractions: readonly Attraction[] = [
   place({

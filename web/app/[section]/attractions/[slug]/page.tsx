@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { SECTIONS, absoluteUrl, pathFor, touristAttraction } from '@siyaha/seo-core';
-import { TourCtaCard } from '@/components/article/tour-cta';
+import { absoluteUrl, pathFor, touristAttraction } from '@siyaha/seo-core';
+import { ArticleSticky, TourCtaCard, TourCtaInline } from '@/components/article/tour-cta';
 import { Faq, TourCard } from '@/components/blocks';
 import { PlaceMap } from '@/components/map/place-map';
 import { ThemeLinks } from '@/components/map/theme-links';
@@ -10,6 +10,7 @@ import { PageShell } from '@/components/page-shell';
 import { RelatedArticles } from '@/components/related-articles';
 import { Gallery } from '@/components/gallery';
 import { PlaceFamily } from '@/components/place-family';
+import { PlaceText } from '@/components/place/place-text';
 import { JsonLd } from '@/components/seo';
 import { photoUrl, photosOf } from '@/lib/content/images';
 import { decodeSlug, findAttraction, listAttractions, toursVisiting, translationsOf } from '@/lib/content/repository';
@@ -54,7 +55,6 @@ export default async function AttractionPage({ params }: Props) {
   const nearby = nearest(attraction, listAttractions(section), 4);
   const sources = attraction.sources[section] ?? [];
   const photos = photosOf(attraction.id);
-  const formatDate = new Intl.DateTimeFormat(SECTIONS[section].language, { dateStyle: 'long' });
 
   return (
     <PageShell
@@ -80,27 +80,12 @@ export default async function AttractionPage({ params }: Props) {
           next={t.galleryNext}
         />
 
-        {attraction.text.facts.length > 0 && (
-          <dl className="mt-6 divide-y divide-line rounded-lg border border-line bg-paper">
-            {attraction.text.facts.map((fact) => (
-              <div key={fact.label} className="flex justify-between gap-4 px-4 py-3">
-                <dt className="text-muted">{fact.label}</dt>
-                <dd className="font-medium">{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-        {attraction.verified && (
-          <p className="mt-2 text-sm text-muted">
-            {t.lastChecked}: {formatDate.format(new Date(attraction.verified.at))} · {attraction.verified.source}
-          </p>
-        )}
-
-        {attraction.text.body.map((paragraph) => (
-          <p key={paragraph} className="mt-4 leading-relaxed">
-            {paragraph}
-          </p>
-        ))}
+        <PlaceText
+          section={section}
+          text={attraction.text}
+          verified={attraction.verified}
+          cta={<TourCtaInline section={section} tour={primary} fromPath={path} />}
+        />
 
         <Faq section={section} items={attraction.text.faq} />
 
@@ -157,6 +142,8 @@ export default async function AttractionPage({ params }: Props) {
           </div>
         </section>
       )}
+
+      <ArticleSticky section={section} tour={primary} fromPath={path} />
 
       <JsonLd
         data={touristAttraction({
