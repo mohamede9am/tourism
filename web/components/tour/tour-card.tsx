@@ -33,6 +33,18 @@ export function TourCard({ tour, level: Heading = 'h3', eager = false }: TourCar
           />
         </div>
       )}
+      {!tour.photo && tour.stops.length > 0 && (
+        <div className="flex aspect-[3/2] items-center bg-canvas px-7">
+          <ol className="space-y-2.5 border-s-2 border-accent/40 ps-5 text-sm font-medium">
+            {tour.stops.map((name) => (
+              <li key={name} className="relative">
+                <span className="absolute -start-[1.72rem] top-1 h-3 w-3 rounded-full bg-accent" aria-hidden="true" />
+                {name}
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
       <div className="flex flex-1 flex-col gap-3 p-5">
         <Heading className="text-lg font-semibold leading-snug">
           <Link href={tour.path} className="underline-offset-4 after:absolute after:inset-0 hover:underline">

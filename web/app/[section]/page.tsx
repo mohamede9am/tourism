@@ -1,3 +1,4 @@
+import { TimeExplorer } from '@/components/history/time-explorer';
 import type { Metadata } from 'next';
 import { SECTIONS, absoluteUrl, pathFor, webSite } from '@siyaha/seo-core';
 import { TourCard } from '@/components/blocks';
@@ -131,7 +132,7 @@ export default async function HomePage({ params }: Props) {
           intro={t.historyHomeIntro}
           more={{ label: t.viewAll, path: pathFor(section, { type: 'historyIndex' }) }}
         >
-          <LinkCards items={history} />
+          <TimeExplorer section={section} level="h3" />
         </HomeSection>
       )}
 

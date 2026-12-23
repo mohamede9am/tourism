@@ -24,6 +24,7 @@ import { enabledSections, organizationId, siteUrl } from '@/lib/site';
 import { Faq, TourCta } from './blocks';
 import { brandName } from './site';
 import { ItineraryLinks } from './itinerary/links';
+import { TimeRibbon } from './history/time-explorer';
 import { InfographicFigure } from './infographics';
 import { PlaceMap } from './map/place-map';
 import { PageShell } from './page-shell';
@@ -67,6 +68,11 @@ export const articleMetadata = async (kind: Kind, params: ArticleParams): Promis
   });
 };
 
+/** A history page shows where its dates fall on the line of time. A travel guide has no place on that line. */
+function When({ kind, section, articleId }: { kind: Article['kind']; section: SectionCode; articleId: string }) {
+  return kind === 'history' ? <TimeRibbon section={section} articleId={articleId} /> : null;
+}
+
 /** Guide and history articles share one layout: answer first, the tour it sells, the body, sources, questions. */
 /** The picture of the first place the article is about that has one. */
 function LeadPhoto({ section, placeIds }: { section: SectionCode; placeIds: readonly string[] }) {
@@ -102,10 +108,12 @@ export async function ArticlePage({ kind, params }: { kind: Kind; params: Articl
       ]}
     >
       <article>
+        <div className="read-progress" aria-hidden="true" />
         <h1 className="text-4xl font-semibold leading-tight">{item.text.title}</h1>
         <p className="mt-3 text-sm text-muted">
           {t.by} {author} · {t.updated} {formatDate.format(new Date(item.updatedAt))}
         </p>
+        <When kind={kind} section={section} articleId={item.id} />
         <p className="mt-6 rounded-lg bg-ink/5 p-5 text-lg leading-relaxed">{item.text.answer}</p>
         <LeadPhoto section={section} placeIds={item.attractionIds} />
 
@@ -120,7 +128,7 @@ export async function ArticlePage({ kind, params }: { kind: Kind; params: Articl
               </p>
             ))}
             {part.figures?.map((figure) => (
-              <InfographicFigure key={figure.title} figure={figure} />
+              <InfographicFigure key={figure.title} figure={figure} section={section} />
             ))}
           </section>
         ))}

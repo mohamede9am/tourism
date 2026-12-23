@@ -107,7 +107,7 @@ export function AssistantPanel({ section, whatsappNumber, onClose }: AssistantPa
   return (
     <section
       aria-label={copy.title}
-      className="fixed inset-x-0 bottom-0 z-[1050] flex max-h-[85vh] flex-col rounded-t-2xl border border-line bg-canvas shadow-2xl sm:inset-x-auto sm:bottom-6 sm:end-6 sm:w-[24rem] sm:rounded-2xl"
+      className="panel-in fixed inset-x-0 bottom-0 z-[1050] flex max-h-[85vh] flex-col rounded-t-2xl border border-line bg-canvas shadow-2xl sm:inset-x-auto sm:bottom-6 sm:end-6 sm:w-[24rem] sm:rounded-2xl"
     >
       <header className="flex items-start justify-between gap-3 border-b border-line p-4">
         <div>

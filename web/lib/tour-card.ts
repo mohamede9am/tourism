@@ -35,9 +35,13 @@ export interface TourCardData {
   /** Set only when travellers have reviewed the tour. */
   readonly rating?: { readonly value: string; readonly label: string };
   readonly photo?: CardPhoto;
+  /** The places the day visits, in order: drawn as a small route when the tour has no photo yet. */
+  readonly stops: readonly string[];
 }
 
 type TourView = Tour & { text: TourText };
+
+const MAX_STOPS = 4;
 
 const photoOf = (tour: TourView, section: SectionCode): CardPhoto | undefined => {
   const [first] = leadPhotos(tour.attractionIds);
@@ -84,5 +88,9 @@ export const tourCardData = (section: SectionCode, tour: TourView): TourCardData
     ...(online ? { onlineText: t.cardOnline } : {}),
     ...(rating ? { rating } : {}),
     ...(photo ? { photo } : {}),
+    stops: tour.text.itinerary
+      .filter((stop) => stop.kind === 'visit')
+      .map((stop) => stop.name)
+      .slice(0, MAX_STOPS),
   };
 };

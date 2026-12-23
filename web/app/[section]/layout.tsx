@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { SECTIONS, absoluteUrl, pathFor, travelAgency } from '@siyaha/seo-core';
 import { AssistantLauncher } from '@/components/assistant/launcher';
+import { FigureMotion } from '@/components/motion/figure-motion';
 import { JsonLd } from '@/components/seo';
 import { assistantCopy } from '@/lib/assistant/copy';
 import { requireSection, sectionParams } from '@/lib/params';
@@ -28,6 +29,7 @@ export default async function SectionLayout(props: { children: ReactNode; params
       </head>
       <body>
         {props.children}
+        <FigureMotion />
         <AssistantLauncher section={section} label={assistantCopy(section).open} whatsappNumber={whatsappNumber()} />
         <JsonLd
           data={travelAgency({

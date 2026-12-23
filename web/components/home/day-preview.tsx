@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import { pathFor, type SectionCode } from '@siyaha/seo-core';
 import type { ItineraryStop } from '@/lib/content/types';
@@ -21,8 +22,12 @@ export function DayPreview({ section, tour }: DayPreviewProps) {
       <p className="text-sm text-muted">{t.dayPreview}</p>
       <p className="mt-1 text-lg font-semibold leading-snug">{tour.text.title}</p>
       <ol className="mt-5">
-        {stops.map((stop) => (
-          <li key={`${stop.time}-${stop.name}`} className="grid grid-cols-[3.25rem_1fr] gap-x-3">
+        {stops.map((stop, index) => (
+          <li
+            key={`${stop.time}-${stop.name}`}
+            className="load-seq grid grid-cols-[3.25rem_1fr] gap-x-3"
+            style={{ '--i': index } as CSSProperties}
+          >
             <time className="pt-0.5 text-sm tabular-nums text-muted" dir="ltr">
               {stop.time}
             </time>

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { pathFor, type SectionCode } from '@siyaha/seo-core';
 import { PlaceMap, type MappedPlace } from '@/components/map/place-map';
 import type { ItineraryStop } from '@/lib/content/types';
+import { DayStrip } from './day-strip';
 import { dictionary } from '@/lib/i18n';
 
 interface ItineraryProps {
@@ -84,6 +85,7 @@ export function Itinerary({ section, stops, places }: ItineraryProps) {
     <section className="mt-10">
       <h2 className="text-2xl font-semibold">{t.itinerary}</h2>
       <div className="mt-4 rounded-lg border border-line bg-paper p-5 sm:p-6">
+        <DayStrip section={section} stops={stops} />
         <ol>
           {stops.map((stop) => {
             const place = stop.attractionId ? byId.get(stop.attractionId) : undefined;

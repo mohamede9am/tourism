@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import type { Infographic } from '@/lib/content/types';
 
 type Of<T extends Infographic['type']> = Extract<Infographic, { type: T }>;
@@ -24,7 +25,7 @@ export function Silhouettes({ figure }: { figure: Of<'silhouettes'> }) {
           const half = height * SLOPE * 0.5;
           const top = VIEW_HEIGHT - height;
           return (
-            <g key={item.label}>
+            <g key={item.label} className="anim-rise" style={{ '--i': index } as CSSProperties}>
               <polygon
                 points={`${centre - half},${VIEW_HEIGHT} ${centre},${top} ${centre + half},${VIEW_HEIGHT}`}
                 className={index === 0 ? 'fill-accent' : 'fill-accent/60'}
