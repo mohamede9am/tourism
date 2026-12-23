@@ -1,6 +1,6 @@
 # Siyaha
 
-> Private tours of the pyramids, the Grand Egyptian Museum and the city, and a guide to Egypt worth reading first.
+> The pyramids, the Grand Egyptian Museum and the old city, with your own guide and car. You choose the places and the days.
 
 ## Destinations
 
@@ -99,11 +99,11 @@
 ## Plan your trip
 
 - [Plan your trip to Cairo](https://mohamede9am.github.io/tourism/en/plan-your-trip): Tell us your dates and what you want to see. We reply on WhatsApp with a plan and a price in US dollars.
-- [Cairo itinerary: 1, 2 and 3 days, day by day](https://mohamede9am.github.io/tourism/en/itineraries)
+- [Cairo itinerary ideas, from one day to a week or more](https://mohamede9am.github.io/tourism/en/itineraries)
 - [One day in Cairo: what to see](https://mohamede9am.github.io/tourism/en/itineraries/one-day-in-cairo)
-- [Two days in Cairo: a day-by-day plan](https://mohamede9am.github.io/tourism/en/itineraries/two-days-in-cairo)
-- [Three days in Cairo: a day-by-day plan](https://mohamede9am.github.io/tourism/en/itineraries/three-days-in-cairo)
-- [Four days in Cairo: a day-by-day itinerary](https://mohamede9am.github.io/tourism/en/itineraries/four-days-in-cairo)
-- [Five days in Cairo: a day-by-day itinerary with Alexandria](https://mohamede9am.github.io/tourism/en/itineraries/five-days-in-cairo)
+- [Two days in Cairo: a plan you can change](https://mohamede9am.github.io/tourism/en/itineraries/two-days-in-cairo)
+- [Three days in Cairo: a plan you can change](https://mohamede9am.github.io/tourism/en/itineraries/three-days-in-cairo)
+- [Four days in Cairo: an itinerary you can change](https://mohamede9am.github.io/tourism/en/itineraries/four-days-in-cairo)
+- [Five days in Cairo: an itinerary with Alexandria](https://mohamede9am.github.io/tourism/en/itineraries/five-days-in-cairo)
 - [Questions](https://mohamede9am.github.io/tourism/en/faq)
 - [About us](https://mohamede9am.github.io/tourism/en/about)
