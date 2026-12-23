@@ -1,4 +1,5 @@
 import type { Article } from '../../types';
+import { badr } from './badr';
 import { howBuilt } from './how-built';
 import { threePyramids } from './three-pyramids';
 import { copticCairo } from './coptic-cairo';
@@ -30,4 +31,5 @@ export const history: readonly Article[] = [
   threeKingdoms,
   whoBuilt,
   salahAlDin,
+  badr,
 ];

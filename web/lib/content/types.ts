@@ -170,6 +170,18 @@ export type Infographic =
       readonly items: readonly { label: string; low: number; high: number }[];
     }
   | {
+      /**
+       * A few places drawn where they are, to scale, with lines between them. Each line shows the straight-line
+       * distance, worked out from the coordinates. East is on the right in every language.
+       */
+      readonly type: 'map';
+      readonly title: string;
+      readonly caption?: string;
+      readonly items: readonly { label: string; lat: number; lng: number; note?: string }[];
+      /** Lines between places, by their position in `items`. */
+      readonly routes: readonly { from: number; to: number; label?: string }[];
+    }
+  | {
       readonly type: 'table';
       readonly title: string;
       readonly columns: readonly string[];

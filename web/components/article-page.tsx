@@ -87,6 +87,8 @@ export async function ArticlePage({ kind, params }: { kind: Kind; params: Articl
   const tour = tourById(section, item.primaryTourId);
   const places = attractionsById(section, item.attractionIds);
   const photos = articlePhotos(section, item.attractionIds, item.id);
+  // A story set far from Cairo does not promise that the tour goes there.
+  const lead = item.attractionIds.length === 0 ? t.ctaLeadElsewhere : undefined;
   const formatDate = new Intl.DateTimeFormat(SECTIONS[section].language, { dateStyle: 'long' });
 
   return (
@@ -123,7 +125,7 @@ export async function ArticlePage({ kind, params }: { kind: Kind; params: Articl
           section={section}
           sections={item.text.sections}
           breaks={photos.breaks}
-          cta={<TourCtaInline section={section} tour={tour} fromPath={path} />}
+          cta={<TourCtaInline section={section} tour={tour} fromPath={path} lead={lead} />}
         />
 
         {item.text.sources.length > 0 && (
@@ -157,7 +159,7 @@ export async function ArticlePage({ kind, params }: { kind: Kind; params: Articl
 
         {tour && <ItineraryLinks section={section} tourId={tour.id} />}
         <Faq section={section} items={item.text.faq} />
-        <TourCtaCard section={section} tour={tour} fromPath={path} />
+        <TourCtaCard section={section} tour={tour} fromPath={path} lead={lead} />
       </article>
       <ArticleSticky section={section} tour={tour} fromPath={path} />
 

@@ -15,6 +15,8 @@ interface CtaProps {
   readonly tour: TourView | null | undefined;
   /** The article's own path, so a WhatsApp message says which page it came from. */
   readonly fromPath: string;
+  /** The line above the tour's name, when the page's own would promise a place the tour does not go to. */
+  readonly lead?: string | undefined;
 }
 
 const BUTTON = 'inline-flex items-center justify-center rounded-md px-5 py-3 font-medium';
@@ -34,7 +36,7 @@ const mainAction = (section: SectionCode, tour: TourView) => {
  * One line in the middle of an article: the tour that goes where the article is, how long it is and what it costs.
  * It sits where the reader has seen enough to care and not so much that they have left.
  */
-export function TourCtaInline({ section, tour }: CtaProps) {
+export function TourCtaInline({ section, tour, lead }: CtaProps) {
   if (!tour) return null;
   const t = dictionary(section);
   const { card, href, label } = mainAction(section, tour);
@@ -44,7 +46,7 @@ export function TourCtaInline({ section, tour }: CtaProps) {
       className="my-8 flex flex-wrap items-center gap-x-5 gap-y-3 border-y border-line py-4"
     >
       <p className="min-w-0 flex-1 basis-64">
-        <span className="block text-sm text-muted">{t.ctaInlineLead}</span>
+        <span className="block text-sm text-muted">{lead ?? t.ctaInlineLead}</span>
         <Link href={card.path} className="font-semibold underline-offset-4 hover:underline">
           {card.title}
         </Link>
@@ -63,7 +65,7 @@ export function TourCtaInline({ section, tour }: CtaProps) {
  * The card that closes an article: the tour with its picture, its length, its price and two ways to act. The same
  * facts a tour card shows, from the same place, so the price here is the price on the tour page.
  */
-export function TourCtaCard({ section, tour, fromPath }: CtaProps) {
+export function TourCtaCard({ section, tour, fromPath, lead }: CtaProps) {
   if (!tour) return null;
   const t = dictionary(section);
   const { card, href, label } = mainAction(section, tour);
@@ -87,7 +89,7 @@ export function TourCtaCard({ section, tour, fromPath }: CtaProps) {
         />
       )}
       <div className="p-6">
-        <p className="text-sm font-medium text-accent">{t.seeItYourself}</p>
+        <p className="text-sm font-medium text-accent">{lead ?? t.seeItYourself}</p>
         <p className="mt-1 text-xl font-semibold leading-snug">{card.title}</p>
         <p className="mt-2 line-clamp-2 text-muted">{card.summary}</p>
         <p className="mt-3 text-sm">
