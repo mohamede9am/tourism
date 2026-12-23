@@ -262,6 +262,51 @@ export const topics: readonly Topic[] = [
     ],
   ),
   topic(
+    'history:islamic-figures',
+    [
+      'people-of-islamic-history',
+      'People of Islamic history',
+      'People of Islamic history: their lives and what they left',
+      'The lives of the men and women who shaped Islamic history, told with dates and sources, and tied to the places you can still stand in.',
+    ],
+    [
+      'أعلام-التاريخ-الإسلامي',
+      'أعلام التاريخ الإسلامي',
+      'أعلام التاريخ الإسلامي: سِيَرهم وما تركوه',
+      'سِيَر من صنعوا التاريخ الإسلامي، بالتواريخ والمصادر، مع ربطها بالأماكن التي ما زلت تستطيع أن تقف فيها.',
+    ],
+  ),
+  topic(
+    'history:seerah',
+    [
+      'the-prophets-life-and-battles',
+      'The Prophet’s life and battles',
+      'The life of the Prophet and his battles, one by one',
+      'The battles of the Prophet, peace be upon him, told one by one: what led to each, how the day went and what followed, with dates, maps and sources. No picture shows a person.',
+    ],
+    [
+      'السيرة-والغزوات',
+      'السيرة والغزوات',
+      'السيرة النبوية والغزوات: غزوة غزوة',
+      'غزوات النبي صلى الله عليه وسلم واحدة واحدة: ما سبق كل غزوة، وكيف جرى يومها، وما تلاها، بالتواريخ والخرائط والمصادر. ولا تظهر في الصور أي شخصيات.',
+    ],
+  ),
+  topic(
+    'history:religious-landmarks',
+    [
+      'religious-landmarks',
+      'Religious landmarks',
+      'Religious landmarks of Egypt and the Arab world',
+      'Mosques, churches and synagogues that carry centuries of faith: when each was built, by whom and what to look for, with sources.',
+    ],
+    [
+      'المعالم-الدينية',
+      'المعالم الدينية',
+      'المعالم الدينية في مصر والوطن العربي',
+      'مساجد وكنائس ومعابد تحمل قرونًا من الإيمان: متى بُني كل منها، ومن بناه، وما الذي تبحث عنه فيه، بالمصادر.',
+    ],
+  ),
+  topic(
     'history:coptic-cairo-history',
     [
       'coptic-cairo',

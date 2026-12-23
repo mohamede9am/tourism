@@ -6,6 +6,7 @@ import { historicCairo } from './historic-cairo';
 import { khanAndMuizz } from './khan-and-muizz';
 import { nileAndCairo } from './nile-and-cairo';
 import { pyramidShapes } from './pyramid-shapes';
+import { salahAlDin } from './salah-al-din';
 import { sphinx } from './sphinx';
 import { citadel } from './citadel';
 import { tutankhamun } from './tutankhamun';
@@ -28,4 +29,5 @@ export const history: readonly Article[] = [
   nileAndCairo,
   threeKingdoms,
   whoBuilt,
+  salahAlDin,
 ];

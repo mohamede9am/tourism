@@ -5,7 +5,7 @@ import { ARCHNET_AZHAR, ARCHNET_HASAN, MIT_AZHAR, SMARTHISTORY_HASAN, UNESCO_CAI
 export const threeMosques: Article = {
   id: 'three-mosques-three-ages',
   kind: 'history',
-  topicIds: ['islamic-cairo-history'],
+  topicIds: ['islamic-cairo-history', 'religious-landmarks'],
   attractionIds: ['ibn-tulun', 'al-azhar', 'sultan-hassan'],
   primaryTourId: 'old-city',
   publishedAt: DRAFT,
