@@ -2,7 +2,14 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { handle, parse } from '../../infra/http';
 import { pageQuery } from '../../infra/pagination';
-import { createArticle, readArticle, removeArticle, updateArticle, type ArticleDeps } from './article.service';
+import {
+  createArticle,
+  readArticle,
+  removeArticle,
+  takenDown,
+  updateArticle,
+  type ArticleDeps,
+} from './article.service';
 import {
   ARTICLE_KINDS,
   ARTICLE_STATUSES,
@@ -85,10 +92,9 @@ export const publicArticlesRouter = ({ articles }: Pick<ArticleDeps, 'articles'>
     }),
   );
   router.get(
-    '/archived',
+    '/hidden',
     handle(async (_req, res) => {
-      const found = await articles.list({ status: 'archived' }, { page: 1, limit: 1000 });
-      res.json({ items: found.items.map((article) => article.ref) });
+      res.json({ items: (await takenDown(articles)).map((article) => article.ref) });
     }),
   );
   return router;

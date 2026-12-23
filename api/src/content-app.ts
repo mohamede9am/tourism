@@ -2,7 +2,7 @@ import express, { Router } from 'express';
 import type { AppDeps } from './app';
 import type { FetchLike } from './modules/seo';
 import { TaskRunner } from './infra/tasks';
-import { articlesRouter, publicArticlesRouter } from './modules/content';
+import { articlesRouter, publicArticlesRouter, takenDown } from './modules/content';
 import { packagesRouter, publicPackagesRouter } from './modules/catalog';
 import { mediaRouter, publicMediaRouter } from './modules/media';
 import { publicRedirectsRouter, redirectsRouter } from './modules/redirects';
@@ -35,14 +35,14 @@ const changedSince = (deps: AppDeps) => async (at: string | null) => {
     items.filter((item) => at === null || item.updatedAt > at).length;
   const [articles, taken, tours, places, packages, settings] = await Promise.all([
     deps.articles.list({ status: 'published' }, EVERYTHING),
-    deps.articles.list({ status: 'archived' }, EVERYTHING),
+    takenDown(deps.articles),
     deps.tours.list({ status: 'published' }, EVERYTHING),
     deps.attractions.list({ status: 'published' }, EVERYTHING),
-    deps.packages.list({ status: 'published' }, EVERYTHING),
+    deps.packages.list({}, EVERYTHING),
     deps.settings.get(),
   ]);
   return {
-    articles: newer(articles.items) + newer(taken.items),
+    articles: newer(articles.items) + newer(taken),
     tours: newer(tours.items),
     places: newer(places.items),
     packages: newer(packages.items),

@@ -36,6 +36,7 @@ const schema = z.object({
     .regex(/^[^\s/A-Z]+$/),
   title: z.string().trim().min(1).max(160),
   summary: z.string().trim().max(600),
+  metaDescription: z.string().trim().max(160),
   pickup: z.string().trim().max(300),
   highlights: lines(10),
   included: lines(20),
@@ -77,6 +78,7 @@ const defaults = (tour: CatalogTour | null, text: TourText): FormValues => ({
   slug: text.slug,
   title: text.title,
   summary: text.summary,
+  metaDescription: text.metaDescription ?? '',
   pickup: text.pickup,
   highlights: text.highlights.join('\n'),
   included: text.included.join('\n'),
@@ -113,6 +115,7 @@ const toBody = ({ values, tour, section }: BodyInput): TourBody => {
     slug: values.slug,
     title: values.title,
     summary: values.summary,
+    metaDescription: values.metaDescription || undefined,
     pickup: values.pickup,
     highlights: toLines(values.highlights),
     included: toLines(values.included),
@@ -221,6 +224,9 @@ export function TourForm({ tour, section, busy, onSubmit, onCancel }: TourFormPr
       </Field>
       <Field label={t.tours.summary}>
         <Textarea rows={3} className="min-h-20" {...register('summary')} />
+      </Field>
+      <Field label={t.packages.metaDescription} error={error('metaDescription', '0–160')}>
+        <Textarea rows={2} className="min-h-16" {...register('metaDescription')} />
       </Field>
       <Field label={t.tours.pickup}>
         <Input {...register('pickup')} />

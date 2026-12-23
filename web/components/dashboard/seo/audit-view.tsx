@@ -14,7 +14,7 @@ export function AuditView() {
   const { t } = useDash();
   return (
     <ReportFrame<AuditReport> kind="audit">
-      {({ pages, found }) => {
+      {({ pages, closed, found }) => {
         const bad = found.filter((page) => isBad(page.issues)).length;
         const numbers = [
           { value: pages, label: t.seo.pagesChecked },
@@ -23,6 +23,7 @@ export function AuditView() {
         ];
         return (
           <>
+            {closed && <p className="mb-4 rounded-xl bg-gold/10 px-4 py-3 text-sm">{t.seo.closed}</p>}
             <p className="flex flex-wrap gap-x-6 gap-y-1">
               {numbers.map(({ value, label }) => (
                 <span key={label}>

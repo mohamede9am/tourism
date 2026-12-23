@@ -42,6 +42,8 @@ const tourText = z.object({
   slug,
   title: z.string().trim().min(1).max(160),
   summary: z.string().trim().max(600).default(''),
+  /** The line under the title in search results. Without one, the summary is used. */
+  metaDescription: z.string().trim().max(160).optional(),
   highlights: z.array(line).max(10).default([]),
   itinerary: z.array(stop).max(30).default([]),
   included: z.array(line).max(20).default([]),

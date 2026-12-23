@@ -23,6 +23,8 @@ const attractionText = z.object({
 /** Where a description comes from. Shown on the page, so it must be a real web address. */
 const source = z.object({
   label: z.string().trim().min(1).max(200),
+  /** The source's name as an Arabic page shows it. */
+  labelAr: z.string().trim().min(1).max(200).optional(),
   url: z
     .string()
     .url()

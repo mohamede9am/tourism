@@ -291,6 +291,7 @@ export const contentAr = {
     withErrors: 'فيها أخطاء',
     withWarnings: 'فيها ملاحظات',
     clean: 'لا ملاحظات على أي صفحة.',
+    closed: 'الموقع كله مقفول عن محركات البحث. يُفتح بضبط SITE_INDEXABLE على true يوم الإطلاق على الدومين النهائي.',
     checks: {
       title_missing: 'بلا عنوان',
       title_short: 'العنوان قصير ({value})',
@@ -667,6 +668,8 @@ export const contentEn: Words = {
     withErrors: 'with errors',
     withWarnings: 'with notes',
     clean: 'Nothing to fix on any page.',
+    closed:
+      'The whole site is closed to search engines. Set SITE_INDEXABLE to true on launch day, on the final domain.',
     checks: {
       title_missing: 'No title',
       title_short: 'Short title ({value})',

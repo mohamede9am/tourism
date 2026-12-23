@@ -177,9 +177,15 @@ describe('articles', () => {
     await send('post', '/content/articles', article({ ref: 'n', photos: ['https://x.test/a.jpg'] })).expect(400);
     await send('delete', `/content/articles/${body.article.id}`).expect(409);
     await send('patch', `/content/articles/${body.article.id}`, { status: 'archived' }).expect(200);
-    const gone = await request(app).get('/api/public/articles/archived').expect(200);
+    const gone = await request(app).get('/api/public/articles/hidden').expect(200);
     expect(gone.body.items).toEqual(['citadel-history']);
-    await send('delete', `/content/articles/${body.article.id}`).expect(204);
+    // Its address was public once, so it is kept in the archive.
+    await send('delete', `/content/articles/${body.article.id}`).expect(409);
+    const draft = await send('post', '/content/articles', article({ ref: 'never', texts: { en: text('n') } })).expect(
+      201,
+    );
+    expect((await request(app).get('/api/public/articles/hidden')).body.items).toEqual(['citadel-history']);
+    await send('delete', `/content/articles/${draft.body.article.id}`).expect(204);
   });
 
   it('takes a long article but keeps the small limit for every other route', async () => {
@@ -262,6 +268,9 @@ describe('packages', () => {
     expect(moved.items).toEqual({ '/en/packages/cairo-2-days': '/en/packages/two-days-in-cairo' });
     const { body: shown } = await request(app).get('/api/public/packages').expect(200);
     expect(shown.items[0]).toMatchObject({ ref: 'cairo-2', dayTourIds: ['old-city', null] });
+    await send('patch', `/packages/${body.id}`, { status: 'draft' }).expect(200);
+    const { body: hidden } = await request(app).get('/api/public/packages/hidden').expect(200);
+    expect(hidden.items).toEqual(['cairo-2']);
   });
 });
 

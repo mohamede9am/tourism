@@ -37,6 +37,8 @@ The owner is a marketer and former developer. Reply in Egyptian Arabic. Code, co
     never leaves the window. Content waiting for its scroll animation may move but is never invisible.
 20. Drawings and real photos go together. Photos of people (`images-people.ts`) are of the city, never presented as our
     team, and never stand beside a story of Islamic history.
+21. The dashboard's version of an article, package, tour or place wins over `lib/content/seed` by id. A new field on
+    one of them is added to the API schema, the import and the sync together, or copying the site's content loses it.
 10. `pnpm verify` and `pnpm build` pass before any commit.
 
 ## Open decisions for the owner

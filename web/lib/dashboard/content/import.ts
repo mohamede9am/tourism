@@ -18,8 +18,9 @@ const placeBody = (place: Attraction) => ({
   status: 'published',
   ...(place.latitude === undefined ? {} : { latitude: place.latitude, longitude: place.longitude }),
   themeIds: place.themeIds,
-  sources: (Object.values(place.sources)[0] as readonly SourceLink[] | undefined)?.map(({ label, url }) => ({
+  sources: (Object.values(place.sources)[0] as readonly SourceLink[] | undefined)?.map(({ label, labelAr, url }) => ({
     label,
+    labelAr,
     url,
   })),
   texts: Object.fromEntries(

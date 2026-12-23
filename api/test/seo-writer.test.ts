@@ -246,6 +246,21 @@ describe('SEO reports', () => {
     );
   });
 
+  it('says once that the whole site is closed to search engines, not on every page', async () => {
+    const closed = '<html lang="en"><head><title>A page</title><meta name="robots" content="noindex"></head></html>';
+    const contentHttp: ReturnType<typeof world>['fetch'] = (url) =>
+      Promise.resolve(
+        String(url).endsWith('.xml')
+          ? new Response(`<urlset><url><loc>${SITE}/en/one</loc></url><url><loc>${SITE}/en/two</loc></url></urlset>`)
+          : new Response(closed),
+      );
+    const app = build({ contentHttp });
+    await post(app, '/seo/audit').expect(202);
+    const { report } = await settled(app, '/seo/audit', idle);
+    expect(report.closed).toBe(true);
+    expect(JSON.stringify(report.found)).not.toContain('noindex_in_sitemap');
+  });
+
   it('finds pages that lost their clicks and pages that compete, one language at a time', () => {
     const row = (query: string, path: string, clicks: number) => ({
       keys: [query, `${SITE}${path}`] as const,

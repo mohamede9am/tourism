@@ -23,6 +23,7 @@ const ar = {
     reviews: 'التقييمات',
     questions: 'أسئلة الزوار',
   },
+  navGroups: { daily: 'كل يوم', selling: 'البيع', site: 'الموقع', visitors: 'الزوار' },
   common: {
     add: 'إضافة',
     save: 'حفظ',
@@ -194,7 +195,7 @@ const ar = {
     latitude: 'خط العرض',
     longitude: 'خط الطول',
     themes: 'خرائط الموضوعات (معرّفات بينها فاصلة)',
-    sources: 'المصادر (سطر لكل مصدر: الاسم | الرابط)',
+    sources: 'المصادر (سطر لكل مصدر: الاسم | الاسم بالعربي | الرابط)',
     noPoint: 'بلا موقع على الخريطة',
     noSource: 'بلا مصدر',
     invalid: 'راجع الحقول: الإحداثيان معًا أو لا شيء، وكل مصدر برابط https.',
@@ -385,6 +386,7 @@ const en: Dictionary = {
     reviews: 'Reviews',
     questions: 'Visitor questions',
   },
+  navGroups: { daily: 'Every day', selling: 'Selling', site: 'The site', visitors: 'Visitors' },
   common: {
     add: 'Add',
     save: 'Save',
@@ -556,7 +558,7 @@ const en: Dictionary = {
     latitude: 'Latitude',
     longitude: 'Longitude',
     themes: 'Themed maps (ids, comma between)',
-    sources: 'Sources (one per line: name | link)',
+    sources: 'Sources (one per line: name | Arabic name | link)',
     noPoint: 'No point on the map',
     noSource: 'No source',
     invalid: 'Check the fields: both coordinates or neither, and every source with an https link.',

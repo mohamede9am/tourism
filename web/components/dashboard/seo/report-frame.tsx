@@ -77,7 +77,7 @@ export function PagePath({ url }: { url: string }) {
       rel="noreferrer"
       className="break-all text-primary underline-offset-4 hover:underline"
     >
-      <bdi>{path}</bdi>
+      <bdi dir="ltr">{path}</bdi>
     </a>
   );
 }

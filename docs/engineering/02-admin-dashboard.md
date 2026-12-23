@@ -97,9 +97,8 @@ Site sections (enable `de`, `ru`, `eg`), brand, operator line in the footer, int
 ## Built so far (2026-12-22)
 
 Screens under `/dashboard`: overview, requests, calendar, tours, places, content, notebook, booking platforms,
-assistant, and sign-in. Content is read-only: it lists every article and itinerary the site publishes with its
-languages, source count and linked tour (`web/lib/dashboard/content-rows.ts`), until the article editor exists. Arabic (right to
-left) is the default and English is one click away in the account menu.
+assistant, and sign-in. Articles, photos, packages, SEO, redirects and one-press publishing were added on 2026-12-23
+(`10-content-seo-ai.md`). The side menu is grouped by work in `components/dashboard/nav.ts`. Arabic (right to left) is the default and English is one click away in the account menu.
 
 | Need | Library | Why this one |
 |---|---|---|
@@ -136,9 +135,9 @@ Known gaps, in the order to close them:
 
 1. Publishing is a build step, not instant. `pnpm sync:catalog` (with `CATALOG_API_URL` set) copies the published
    tours from `GET /api/public/tours` into `web/lib/content/generated/tours.json`, and the next `pnpm build` makes the
-   pages from them, so they stay static. With that file empty the site uses the sample content. A deploy hook that
-   runs both after a tour is published is not built yet. `pnpm import:seed-tours` loads the sample tours into the
-   catalogue once (`--publish` to publish them). Packages and articles still come from the sample content only.
+   pages from them, so they stay static. With that file empty the site uses the sample content. "Publish the site"
+   calls the host's deploy hook, which runs both. `pnpm import:seed-tours` loads the sample tours into the
+   catalogue once (`--publish` to publish them).
 2. The tour form does not edit questions, categories or attractions yet; it keeps whatever a tour already has.
    Highlights and the included and excluded lists are edited one item per line.
 3. A price cannot be cleared once set, only changed.
@@ -147,15 +146,14 @@ Known gaps, in the order to close them:
 ### Places (2026-12-22)
 
 `/dashboard/places` edits the attractions: name, page title, slug and description per language, the point on the map,
-the themed maps it appears on, and its sources (`name | https link`, one per line). A row says when a place has no
+the themed maps it appears on, and its sources (`name | Arabic name | https link`, one per line). A row says when a place has no
 point or no source. The API is `api/src/modules/catalog/attractions.*`: both coordinates or neither, https sources
 only, unique reference and slug. Published places are synced to the site by the same `pnpm sync:catalog` as tours. The catalogue holds a place's name,
 summary, point, themes and sources; the long text of a place page (body, facts, questions) stays in the site's content
 and is joined on by id. The sync refuses to run when a published tour visits a place that is not published.
 `pnpm import:seed-places` loads the sample places once.
 
-Not built yet: packages and articles editors, SEO screens, payments, WhatsApp inbox link, accounts and
-roles.
+Not built yet: WhatsApp inbox link, accounts and roles.
 
 ## Settings (added 2026-12-23)
 

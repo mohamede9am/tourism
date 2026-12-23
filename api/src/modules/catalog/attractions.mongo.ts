@@ -24,7 +24,7 @@ const schema = new Schema<AttractionDoc>(
     latitude: { type: Number },
     longitude: { type: Number },
     themeIds: { type: [String], default: [] },
-    sources: { type: [{ _id: false, label: String, url: String }], default: [] },
+    sources: { type: [{ _id: false, label: String, labelAr: String, url: String }], default: [] },
     // Validated by zod before it gets here; stored as written.
     texts: { type: Schema.Types.Mixed, required: true },
     slugKeys: { type: [String], default: [] },
@@ -50,7 +50,7 @@ const toAttraction = (doc: Lean): Attraction => ({
   status: doc.status,
   ...point(doc),
   themeIds: doc.themeIds,
-  sources: doc.sources.map(({ label, url }) => ({ label, url })),
+  sources: doc.sources.map(({ label, labelAr, url }) => ({ label, ...(labelAr ? { labelAr } : {}), url })),
   texts: doc.texts,
   createdAt: doc.createdAt.toISOString(),
   updatedAt: doc.updatedAt.toISOString(),

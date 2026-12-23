@@ -161,6 +161,7 @@ export interface IndexReport {
 export interface AuditReport {
   readonly at: string;
   readonly pages: number;
+  readonly closed: boolean;
   readonly found: readonly { readonly url: string; readonly title: string; readonly issues: readonly Issue[] }[];
 }
 export interface SeoConnection {

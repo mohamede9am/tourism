@@ -102,7 +102,7 @@ const toWebArticle = ({ ref, texts, contentUpdatedAt, ...article }) => ({
 const articles = (await fetchAll('articles')).map(toWebArticle);
 put(
   'articles.json',
-  { items: articles, hidden: (await getJson('/api/public/articles/archived')).items },
+  { items: articles, hidden: (await getJson('/api/public/articles/hidden')).items },
   articles.length,
 );
 
@@ -113,7 +113,11 @@ const toWebPackage = ({ ref, texts, ...item }) => ({
   t: texts,
 });
 const packages = (await fetchAll('packages')).map(toWebPackage);
-put('packages.json', packages, packages.length);
+put(
+  'packages.json',
+  { items: packages, hidden: (await getJson('/api/public/packages/hidden')).items },
+  packages.length,
+);
 
 const { items: redirects } = await getJson('/api/public/redirects');
 put('redirects.json', redirects, Object.keys(redirects).length);

@@ -3,6 +3,7 @@ import { enabledSections } from '../site';
 import generatedPlaces from './generated/attractions.json';
 import generatedTours from './generated/tours.json';
 import { CAIRO_CLIMATE_SOURCE, CAIRO_NORMALS } from './seed/climate';
+import { fromCatalogue } from './dates';
 import { articles, packages } from './merge';
 import {
   attractions as samplePlaces,
@@ -38,7 +39,7 @@ import type {
  * Tours come from the catalogue when `pnpm sync:catalog` has written them, and from the sample content otherwise.
  * The file is checked when it is written, so it is trusted here.
  */
-const tours: readonly Tour[] = generatedTours.length > 0 ? (generatedTours as unknown as readonly Tour[]) : sampleTours;
+const tours = fromCatalogue<Tour>(sampleTours, generatedTours as unknown as readonly Tour[]);
 
 /**
  * Places come from the catalogue when it has published ones. The catalogue holds the name, summary, point and
@@ -67,8 +68,10 @@ const withLongText = (place: Attraction): Attraction => {
   };
   return { ...place, t, ...extra };
 };
-const attractions: readonly Attraction[] =
-  generatedPlaces.length > 0 ? (generatedPlaces as unknown as readonly Attraction[]).map(withLongText) : samplePlaces;
+const attractions = fromCatalogue<Attraction>(
+  samplePlaces,
+  (generatedPlaces as unknown as readonly Attraction[]).map(withLongText),
+);
 
 type WithText<T extends { t: PerSection<unknown> }> = T & { text: NonNullable<T['t'][SectionCode]> };
 

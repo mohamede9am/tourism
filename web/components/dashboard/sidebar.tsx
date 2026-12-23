@@ -5,7 +5,7 @@ import { PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { NAV, isActive, type NavItem } from './nav';
+import { NAV_GROUPS, isActive, type NavItem } from './nav';
 import { BRAND } from '@/lib/site';
 import { useDash } from './providers';
 import { cn } from './ui/button';
@@ -30,7 +30,7 @@ function NavLink({
       {...(onNavigate ? { onClick: onNavigate } : {})}
       {...(active ? { 'aria-current': 'page' as const } : {})}
       className={cn(
-        'relative flex h-11 items-center gap-3 rounded-xl px-3.5 text-sm font-medium transition-colors duration-150',
+        'relative flex h-10 items-center gap-3 rounded-xl px-3.5 text-sm font-medium transition-colors duration-150',
         active ? 'text-primary' : 'text-muted hover:bg-ink/5 hover:text-ink',
       )}
     >
@@ -73,9 +73,20 @@ function NavLink({
 export function NavList({ collapsed, onNavigate }: { collapsed: boolean; onNavigate?: () => void }) {
   const { t } = useDash();
   return (
-    <nav aria-label={t.common.menu} className="flex flex-col gap-1 px-3">
-      {NAV.map((item) => (
-        <NavLink key={item.href} item={item} collapsed={collapsed} onNavigate={onNavigate} />
+    <nav aria-label={t.common.menu} className="space-y-4 px-3 pb-4">
+      {NAV_GROUPS.map(({ key, items }) => (
+        <div key={key} role="group" aria-label={t.navGroups[key]} className="space-y-0.5">
+          {collapsed ? (
+            <hr className="mx-3 mb-2 border-line" />
+          ) : (
+            <p className="px-3.5 pb-1 text-xs text-muted" aria-hidden="true">
+              {t.navGroups[key]}
+            </p>
+          )}
+          {items.map((item) => (
+            <NavLink key={item.href} item={item} collapsed={collapsed} onNavigate={onNavigate} />
+          ))}
+        </div>
       ))}
     </nav>
   );

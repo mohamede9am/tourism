@@ -2,6 +2,7 @@ import generatedArticles from './generated/articles.json';
 import generatedPackages from './generated/packages.json';
 import { articles as ownArticles, packages as ownPackages } from './seed';
 import type { Article, Package } from './types';
+import { keepDates } from './dates';
 
 /** The dashboard's version wins over the site's own, a new id is added, and a hidden one is left out. */
 export const mergeById = <T extends { readonly id: string }>(
@@ -20,4 +21,8 @@ export const articles = mergeById<Article>(
   generatedArticles.items as unknown as readonly Article[],
   generatedArticles.hidden,
 );
-export const packages = mergeById<Package>(ownPackages, generatedPackages as unknown as readonly Package[]);
+export const packages = mergeById<Package>(
+  ownPackages,
+  keepDates(ownPackages, generatedPackages.items as unknown as readonly Package[]),
+  generatedPackages.hidden,
+);

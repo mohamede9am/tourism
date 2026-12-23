@@ -47,6 +47,7 @@ Status on 2026-12-23:
 | `docs/seo/05-page-plan-50.md` | The 50 pages that matter before launch: target searches, method, status |
 | `docs/engineering/01-architecture.md` | Stack, folder tree, what is reused from alkottab and Hena |
 | `docs/engineering/02-admin-dashboard.md` | Every dashboard screen and the build order |
+| `docs/engineering/10-content-seo-ai.md` | Articles, photos, packages, SEO, redirects and AI writing |
 | `docs/engineering/03-hena-integration.md` | WhatsApp through Hena: flows, templates, what to prepare |
 | `docs/engineering/05-ai-assistant.md` | The assistant: what it knows, how modules feed it, what is left |
 | `docs/engineering/04-reuse-from-hena.md` | Payments and engineering base to take from Hena, and how each piece changes |

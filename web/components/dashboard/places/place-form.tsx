@@ -8,15 +8,16 @@ import { useDash } from '../providers';
 import { Button } from '../ui/button';
 import { Field, Input, Select, Textarea } from '../ui/field';
 
-/** `Name | https://link`, one source per line. */
+/** `Name | Arabic name | https://link`, one source per line. The Arabic name may be left out. */
 const parseSources = (text: string) =>
   text
     .split('\n')
     .map((line) => line.trim())
     .filter(Boolean)
     .map((line) => {
-      const cut = line.lastIndexOf('|');
-      return { label: line.slice(0, Math.max(cut, 0)).trim(), url: line.slice(cut + 1).trim() };
+      const parts = line.split('|').map((part) => part.trim());
+      const [label = '', ...names] = parts.slice(0, -1);
+      return { label, ...(names[0] ? { labelAr: names[0] } : {}), url: parts.at(-1) ?? '' };
     });
 const sourcesAreValid = (text: string): boolean =>
   parseSources(text).every((source) => source.label.length > 0 && /^https:\/\/\S+$/.test(source.url));
@@ -57,7 +58,9 @@ const placeFields = (place: CatalogPlace) => ({
   latitude: place.latitude ?? ('' as const),
   longitude: place.longitude ?? ('' as const),
   themes: place.themeIds.join(', '),
-  sources: place.sources.map((source) => `${source.label} | ${source.url}`).join('\n'),
+  sources: place.sources
+    .map(({ label, labelAr, url }) => [label, ...(labelAr ? [labelAr] : []), url].join(' | '))
+    .join('\n'),
 });
 
 export type PlaceBody = Record<string, unknown>;

@@ -71,5 +71,13 @@ export const publicPackagesRouter = (packages: PackagesRepository): Router => {
       res.json({ ...found, items: found.items.map(toPublicPackage) });
     }),
   );
+  /** The ones sent back to draft: the site must stop showing them, even those it ships with. */
+  router.get(
+    '/hidden',
+    handle(async (_req, res) => {
+      const drafts = await packages.list({ status: 'draft' }, { page: 1, limit: 1000 });
+      res.json({ items: drafts.items.map((item) => item.ref) });
+    }),
+  );
   return router;
 };

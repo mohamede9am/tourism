@@ -33,12 +33,15 @@ const readAll = async (deps: AuditDeps, urls: readonly string[]) => {
 /** Reads every page in the sitemap as a search engine would and lists what is wrong with each. */
 export const auditSite = async (deps: AuditDeps): Promise<AuditReport> => {
   const { pages, unreachable } = await readAll(deps, await sitemapUrls(deps.fetch, deps.siteUrl));
+  const closed = pages.size > 0 && [...pages.values()].every((page) => page.noindex);
   const checked = auditFacts(pages).map((facts) => ({
     url: facts.url,
     title: facts.title,
     issues: [
       ...auditPage(facts),
-      ...(pages.get(facts.url)?.noindex ? [{ code: 'noindex_in_sitemap' as const, level: 'error' as const }] : []),
+      ...(!closed && pages.get(facts.url)?.noindex
+        ? [{ code: 'noindex_in_sitemap' as const, level: 'error' as const }]
+        : []),
     ],
   }));
   const missing = unreachable.map((url) => ({
@@ -50,5 +53,5 @@ export const auditSite = async (deps: AuditDeps): Promise<AuditReport> => {
     (a, b) =>
       Number(blocksPublishing(b.issues)) - Number(blocksPublishing(a.issues)) || b.issues.length - a.issues.length,
   );
-  return { at: deps.now().toISOString(), pages: pages.size + unreachable.length, found };
+  return { at: deps.now().toISOString(), pages: pages.size + unreachable.length, closed, found };
 };

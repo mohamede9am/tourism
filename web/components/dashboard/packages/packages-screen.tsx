@@ -31,7 +31,13 @@ function LowestPrice({ item }: { item: SavedPackage }) {
   );
 }
 
-export function PackagesScreen({ options }: { options: EditorOptions }) {
+interface PackagesScreenProps {
+  readonly options: EditorOptions;
+  /** Packages the site ships with. They come back if deleted, so they are sent back to draft instead. */
+  readonly shipped: readonly string[];
+}
+
+export function PackagesScreen({ options, shipped }: PackagesScreenProps) {
   const { t, locale } = useDash();
   const [editing, setEditing] = useState<SavedPackage | 'new' | null>(null);
   const [section, setSection] = useState<SectionCode>(locale);
@@ -75,7 +81,9 @@ export function PackagesScreen({ options }: { options: EditorOptions }) {
               <Badge tone={entry.status === 'published' ? 'primary' : 'muted'}>{t.tours.statuses[entry.status]}</Badge>
               <div className="flex">
                 <IconButton icon={Pencil} label={t.common.edit} onClick={() => setEditing(entry)} />
-                <IconButton icon={Trash2} label={t.common.delete} danger onClick={() => remove.mutate(entry.id)} />
+                {!shipped.includes(entry.ref) && (
+                  <IconButton icon={Trash2} label={t.common.delete} danger onClick={() => remove.mutate(entry.id)} />
+                )}
               </div>
             </li>
           ))}

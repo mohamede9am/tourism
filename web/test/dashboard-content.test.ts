@@ -1,6 +1,7 @@
 import { checkArticle } from '@siyaha/seo-core';
 import { describe, expect, it } from 'vitest';
 import { packageProblem, toPackageBody, toPackageForm } from '../components/dashboard/packages/package-fields';
+import { fromCatalogue, keepDates } from '../lib/content/dates';
 import { mergeById } from '../lib/content/merge';
 import { allContent } from '../lib/content/repository';
 import { fromDraft, moved, toDraft, toParagraphs } from '../lib/dashboard/content/draft';
@@ -100,6 +101,26 @@ describe('the dashboard’s version of a page', () => {
       { id: 'b', v: 2 },
       { id: 'd', v: 2 },
     ]);
+  });
+});
+
+describe('the date of a page', () => {
+  const own = [{ id: 'a', updatedAt: '2026-01-01', t: { en: { title: 'A', faq: [] } } }];
+  const copy = { updatedAt: '2026-12-23', t: { en: { title: 'A' } }, id: 'a' };
+
+  it('stays the same when the page was only copied, and moves when it was changed', () => {
+    expect(keepDates<object & { id: string; updatedAt: string }>(own, [copy])[0]?.updatedAt).toBe('2026-01-01');
+    const edited = { ...copy, t: { en: { title: 'B' } } };
+    expect(keepDates<object & { id: string; updatedAt: string }>(own, [edited])[0]?.updatedAt).toBe('2026-12-23');
+  });
+});
+
+describe('the order of a list', () => {
+  it('stays the site’s own when something is edited, with new items last', () => {
+    const item = (id: string) => ({ id, updatedAt: '2026-01-01' });
+    const order = fromCatalogue(['a', 'b', 'c'].map(item), ['new', 'c', 'a', 'b'].map(item)).map(({ id }) => id);
+    expect(order).toEqual(['a', 'b', 'c', 'new']);
+    expect(fromCatalogue([item('a')], [])).toEqual([item('a')]);
   });
 });
 

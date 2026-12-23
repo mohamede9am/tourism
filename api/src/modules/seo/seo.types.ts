@@ -65,6 +65,8 @@ export interface AuditedPage {
 export interface AuditReport {
   readonly at: string;
   readonly pages: number;
+  /** The whole site is closed to search engines, as a preview copy is. Said once, not on every page. */
+  readonly closed: boolean;
   /** Pages with something to fix, the ones with errors first. */
   readonly found: readonly AuditedPage[];
 }

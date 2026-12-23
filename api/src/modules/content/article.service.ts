@@ -116,10 +116,20 @@ export const updateArticle = async (deps: ArticleDeps, id: string, patch: Articl
   return detailOf(deps, saved);
 };
 
-/** A published article is taken down first (archived), so nobody deletes a live page with one click. */
+/** Articles that were on the site once and are not now, whether archived or sent back to draft. */
+export const takenDown = async (articles: ArticleDeps['articles']): Promise<Article[]> => {
+  const everything = { page: 1, limit: 1000 };
+  const [drafts, archived] = await Promise.all([
+    articles.list({ status: 'draft' }, everything),
+    articles.list({ status: 'archived' }, everything),
+  ]);
+  return [...drafts.items, ...archived.items].filter((article) => article.publishedAt);
+};
+
+/** Only an article that was never on the site can be deleted; one that was is archived, so its address is kept. */
 export const removeArticle = async (deps: ArticleDeps, id: string): Promise<void> => {
   const article = await deps.articles.findById(id);
   if (!article) throw notFound('Article');
-  if (article.status === 'published') throw new HttpError(409, 'article_live', 'Archive the article before deleting');
+  if (article.publishedAt) throw new HttpError(409, 'article_live', 'Archive the article instead of deleting it');
   await deps.articles.remove(id);
 };

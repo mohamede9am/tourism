@@ -121,6 +121,7 @@ export interface TourText {
   readonly slug: string;
   readonly title: string;
   readonly summary: string;
+  readonly metaDescription?: string;
   readonly highlights: readonly string[];
   readonly itinerary: readonly TourStop[];
   readonly included: readonly string[];
@@ -155,7 +156,7 @@ export interface CatalogPlace {
   readonly latitude?: number;
   readonly longitude?: number;
   readonly themeIds: readonly string[];
-  readonly sources: readonly { label: string; url: string }[];
+  readonly sources: readonly { label: string; labelAr?: string; url: string }[];
   readonly texts: Readonly<Partial<Record<string, PlaceText>>>;
 }
 
