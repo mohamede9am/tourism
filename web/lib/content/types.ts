@@ -108,6 +108,8 @@ export interface Attraction {
   readonly destinationId: string;
   /** The larger site this monument stands on, when it is one part of a place the tours visit. */
   readonly partOf?: string;
+  /** Places that stand inside this one or on top of it. A tour that visits any of them passes through this place. */
+  readonly holds?: readonly string[];
   readonly latitude?: number;
   readonly longitude?: number;
   /** Themed maps this place appears on. */

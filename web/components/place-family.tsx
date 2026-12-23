@@ -10,10 +10,12 @@ const LINK = 'underline underline-offset-4';
  * How a place page ties a monument to the site it stands on: a monument names its site, and a site lists the
  * monuments on it that have pages of their own. Nothing is drawn for a place that is neither.
  */
-export function PlaceFamily({ section, place }: { section: SectionCode; place: Pick<Attraction, 'id' | 'partOf'> }) {
+type Family = Pick<Attraction, 'id' | 'partOf' | 'holds'>;
+
+export function PlaceFamily({ section, place }: { section: SectionCode; place: Family }) {
   const t = dictionary(section);
   const parent = place.partOf ? attractionById(section, place.partOf) : null;
-  const parts = partsOf(section, place.id);
+  const parts = partsOf(section, place);
   const href = (slug: string) => pathFor(section, { type: 'attraction', slug });
   return (
     <>

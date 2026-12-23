@@ -63,6 +63,7 @@ const withLongText = (place: Attraction): Attraction => {
   const extra = {
     ...(sample.verified ? { verified: sample.verified } : {}),
     ...(sample.partOf ? { partOf: sample.partOf } : {}),
+    ...(sample.holds ? { holds: sample.holds } : {}),
   };
   return { ...place, t, ...extra };
 };
@@ -163,13 +164,15 @@ export const articlesAbout = (section: SectionCode, attractionIds: readonly stri
     .sort((a, b) => Number(b.kind === 'history') - Number(a.kind === 'history'));
 
 /** These places, in the order given, leaving out any not written in this section. */
-/** The tours that go to a place: those that list it, and those that list the site it stands on. */
-export const toursVisiting = (section: SectionCode, place: Pick<Attraction, 'id' | 'partOf'>) =>
-  listTours(section).filter((tour) => tour.attractionIds.some((id) => id === place.id || id === place.partOf));
+/** The tours that go to a place: those that list it, the site it stands on, or a place that stands inside it. */
+export const toursVisiting = (section: SectionCode, place: Pick<Attraction, 'id' | 'partOf' | 'holds'>) => {
+  const reached = new Set([place.id, ...(place.partOf ? [place.partOf] : []), ...(place.holds ?? [])]);
+  return listTours(section).filter((tour) => tour.attractionIds.some((id) => reached.has(id)));
+};
 
-/** The single monuments that stand on a site. */
-export const partsOf = (section: SectionCode, placeId: string) =>
-  inSection(attractions, section).filter((item) => item.partOf === placeId);
+/** The single monuments that stand on a site, and the places it holds. */
+export const partsOf = (section: SectionCode, place: Pick<Attraction, 'id' | 'holds'>) =>
+  inSection(attractions, section).filter((item) => item.partOf === place.id || place.holds?.includes(item.id));
 
 export const attractionsById = (section: SectionCode, ids: readonly string[]) =>
   ids.flatMap((id) => attractionById(section, id) ?? []);

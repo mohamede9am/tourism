@@ -4,8 +4,10 @@ import {
   EGYMON_COPTIC_MUSEUM,
   EGYMON_COPTIC_OPENING,
   EGYMON_HANGING,
+  IDAHO_CAIRO,
   JNS_BEN_EZRA,
   LP_GEM,
+  MIT_FUSTAT,
   NATGEO_GENIZA,
   PAST_GEM,
 } from './history/sources';
@@ -327,12 +329,160 @@ export const MUSEUM_PAGES: Readonly<Record<string, PlacePage>> = {
     },
   },
 
+  'babylon-fortress': {
+    sources: [CAIRO_GOV_RELIGIONS, MIT_FUSTAT, IDAHO_CAIRO, EGYMON_HANGING, EGYMON_COPTIC_OPENING, NATGEO_GENIZA],
+    en: {
+      title: 'Babylon Fortress in Coptic Cairo: what is left to see',
+      body: [
+        'Babylon is the Roman fortress that Cairo grew from. It stood on the east bank of the Nile and guarded the head of the delta, the point from which both halves of Egypt can be reached.',
+        'After the Arab conquest of 640–641 the new capital, Fustat, was founded beside it. Coptic Cairo, the oldest part of today’s city, is what grew inside and around its walls.',
+      ],
+      facts: [
+        ['Built by', 'The Romans'],
+        ['Where', 'Old Cairo, on the east bank of the Nile'],
+        ['Why here', 'It guarded the head of the delta'],
+        ['Founded beside it', 'Fustat, in 641'],
+        ['On its gatehouse', 'The Hanging Church'],
+        ['Inside its walls', 'The Coptic Museum'],
+      ],
+      sections: [
+        {
+          heading: 'What is left of the Babylon Fortress?',
+          paragraphs: [
+            'Stretches of wall and round towers, built in bands of pale stone and red brick. You meet them as soon as you arrive: the sights of Coptic Cairo stand next to Mar Girgis metro station, and the fortress is what they are built into.',
+            '[[attraction:hanging-church|The Hanging Church]] sits on top of the fortress’s gatehouse, which is why its nave hangs over a passageway. [[attraction:coptic-museum|The Coptic Museum]] stands inside the walls, and [[attraction:ben-ezra|the Ben Ezra Synagogue]] is a few steps further on.',
+          ],
+          figures: [
+            {
+              type: 'steps',
+              title: 'Three places where you meet the fortress',
+              items: [
+                { title: 'The towers', text: 'Round, in bands of stone and brick, beside the churches.' },
+                { title: 'Under the Hanging Church', text: 'The church stands on the fort’s gatehouse.' },
+                { title: 'Around the Coptic Museum', text: 'The museum is inside the Roman walls.' },
+              ],
+            },
+          ],
+        },
+        {
+          heading: 'Why was the fortress built here?',
+          paragraphs: [
+            'Because of the river. This is where the narrow valley of the Nile opens into the delta, so whoever holds it sits between Upper Egypt to the south and Lower Egypt to the north. The Romans held it with this fortress, and every capital since has stayed on the same stretch of the bank: [[article:why-cairo-is-here|why Cairo was built here]].',
+          ],
+          figures: [
+            {
+              type: 'timeline',
+              title: 'From a Roman fortress to the city of Cairo',
+              items: [
+                { label: 'The fortress guards the head of the delta', period: 'Before 641' },
+                { label: 'Fustat founded beside it', period: '641' },
+                { label: 'Cairo founded, a little to the north', period: '969' },
+              ],
+            },
+          ],
+        },
+        {
+          heading: 'How do you visit it?',
+          paragraphs: [
+            'It is the setting of the first part of our old-city day: the church, the synagogue and the museum are all inside it or against it, and you walk from one to the next. The story of the quarter is in [[article:coptic-cairo-history|Coptic Cairo: the oldest part of the city]].',
+          ],
+        },
+      ],
+      faq: [
+        [
+          'What is the Babylon Fortress in Cairo?',
+          'A Roman fortress on the east bank of the Nile. Coptic Cairo, the oldest part of the city, grew inside and around it.',
+        ],
+        [
+          'Is the Babylon Fortress the same as Coptic Cairo?',
+          'Coptic Cairo is the quarter that grew inside and around the fortress: its churches, museum and synagogue stand within or against the Roman walls.',
+        ],
+        [
+          'What was Fustat?',
+          'The first capital of Egypt after the Arab conquest, founded beside the fortress in 641. Cairo was founded a little to the north in 969.',
+        ],
+      ],
+    },
+    ar: {
+      title: 'حصن بابليون في مصر القديمة: ماذا بقي منه',
+      body: [
+        'بابليون هو الحصن الروماني الذي نشأت منه القاهرة. كان قائمًا على الضفة الشرقية للنيل يحرس رأس الدلتا، النقطة التي يمكن منها الوصول إلى شطري مصر.',
+        'وبعد الفتح العربي في 640–641 تأسست العاصمة الجديدة، الفسطاط، بجواره. والقاهرة القبطية، أقدم أجزاء المدينة اليوم، هي ما نشأ داخل أسواره وحولها.',
+      ],
+      facts: [
+        ['بناه', 'الرومان'],
+        ['الموقع', 'مصر القديمة، على الضفة الشرقية للنيل'],
+        ['لماذا هنا', 'كان يحرس رأس الدلتا'],
+        ['تأسست بجواره', 'الفسطاط عام 641'],
+        ['فوق بوابته', 'الكنيسة المعلقة'],
+        ['داخل أسواره', 'المتحف القبطي'],
+      ],
+      sections: [
+        {
+          heading: 'ماذا بقي من حصن بابليون؟',
+          paragraphs: [
+            'أجزاء من السور وأبراج دائرية، مبنية بصفوف متناوبة من الحجر الفاتح والطوب الأحمر. تقابلها فور وصولك: معالم القاهرة القبطية بجوار محطة مترو مار جرجس، والحصن هو ما بُنيت فيه.',
+            '[[attraction:hanging-church|الكنيسة المعلقة]] قائمة فوق بوابة الحصن، ولهذا يعلو صحنها ممرًا. و[[attraction:coptic-museum|المتحف القبطي]] داخل الأسوار، و[[attraction:ben-ezra|معبد بن عزرا]] على بعد خطوات.',
+          ],
+          figures: [
+            {
+              type: 'steps',
+              title: 'ثلاثة مواضع تقابل فيها الحصن',
+              items: [
+                { title: 'الأبراج', text: 'دائرية بصفوف من الحجر والطوب، بجوار الكنائس.' },
+                { title: 'تحت الكنيسة المعلقة', text: 'الكنيسة قائمة فوق بوابة الحصن.' },
+                { title: 'حول المتحف القبطي', text: 'المتحف داخل الأسوار الرومانية.' },
+              ],
+            },
+          ],
+        },
+        {
+          heading: 'لماذا بُني الحصن هنا؟',
+          paragraphs: [
+            'بسبب النهر. هنا ينفتح وادي النيل الضيق على الدلتا، فمن يسيطر على هذه النقطة يقف بين الصعيد جنوبًا والوجه البحري شمالًا. أمسك بها الرومان بهذا الحصن، وكل عاصمة بعده بقيت على الامتداد نفسه من الضفة: [[article:why-cairo-is-here|لماذا بُنيت القاهرة هنا]].',
+          ],
+          figures: [
+            {
+              type: 'timeline',
+              title: 'من حصن روماني إلى مدينة القاهرة',
+              items: [
+                { label: 'الحصن يحرس رأس الدلتا', period: 'قبل 641' },
+                { label: 'تأسيس الفسطاط بجواره', period: '641' },
+                { label: 'تأسيس القاهرة شماله بقليل', period: '969' },
+              ],
+            },
+          ],
+        },
+        {
+          heading: 'كيف تزوره؟',
+          paragraphs: [
+            'هو مسرح الجزء الأول من يوم المدينة القديمة عندنا: الكنيسة والمعبد والمتحف كلها داخله أو ملاصقة له، وتنتقل بينها سيرًا. وحكاية الحي في [[article:coptic-cairo-history|القاهرة القبطية: أقدم أجزاء المدينة]].',
+          ],
+        },
+      ],
+      faq: [
+        [
+          'ما هو حصن بابليون في القاهرة؟',
+          'حصن روماني على الضفة الشرقية للنيل. والقاهرة القبطية، أقدم أجزاء المدينة، نشأت داخله وحوله.',
+        ],
+        [
+          'هل حصن بابليون هو القاهرة القبطية؟',
+          'القاهرة القبطية هي الحي الذي نشأ داخل الحصن وحوله: كنائسه ومتحفه ومعبده قائمة داخل الأسوار الرومانية أو ملاصقة لها.',
+        ],
+        [
+          'ما هي الفسطاط؟',
+          'أول عاصمة لمصر بعد الفتح العربي، تأسست بجوار الحصن عام 641. ثم تأسست القاهرة شمالها بقليل عام 969.',
+        ],
+      ],
+    },
+  },
+
   'hanging-church': {
     sources: [EGYMON_HANGING, CAIRO_GOV_RELIGIONS, EGYMON_COPTIC_OPENING],
     en: {
       title: 'Hanging Church in Coptic Cairo: what to see inside',
       body: [
-        'The Hanging Church is not suspended from anything. It was built over the ruins of the Roman fortress of Babylon, on top of its gatehouse, so the nave sits above a passageway.',
+        'The Hanging Church is not suspended from anything. It was built over the ruins of [[attraction:babylon-fortress|the Roman fortress of Babylon]], on top of its gatehouse, so the nave sits above a passageway.',
         'It is one of the churches of Coptic Cairo, the oldest part of the city, which grew inside and around that fortress.',
       ],
       facts: [
@@ -385,7 +535,7 @@ export const MUSEUM_PAGES: Readonly<Record<string, PlacePage>> = {
     ar: {
       title: 'الكنيسة المعلقة في مصر القديمة: ماذا ترى داخلها',
       body: [
-        'الكنيسة المعلقة ليست معلقة بشيء. بُنيت فوق أطلال حصن بابليون الروماني، على بوابته تحديدًا، فصار صحنها قائمًا فوق ممر.',
+        'الكنيسة المعلقة ليست معلقة بشيء. بُنيت فوق أطلال [[attraction:babylon-fortress|حصن بابليون الروماني]]، على بوابته تحديدًا، فصار صحنها قائمًا فوق ممر.',
         'وهي من كنائس القاهرة القبطية، أقدم أجزاء المدينة، التي نشأت داخل ذلك الحصن وحوله.',
       ],
       facts: [
@@ -440,7 +590,7 @@ export const MUSEUM_PAGES: Readonly<Record<string, PlacePage>> = {
     en: {
       title: 'Coptic Museum in Cairo: what to see, hours, tickets',
       body: [
-        'The Coptic Museum holds the largest collection of Coptic artifacts in the world, about 16,000 pieces. It stands inside the walls of the Roman fortress of Babylon in Old Cairo, among the city’s oldest churches.',
+        'The Coptic Museum holds the largest collection of Coptic artifacts in the world, about 16,000 pieces. It stands inside the walls of [[attraction:babylon-fortress|the Roman fortress of Babylon]] in Old Cairo, among the city’s oldest churches.',
         'Marcus Simaika Pasha began building it in 1908, with the approval of Pope Cyril V, and it opened on 14 March 1910. It belonged to the Coptic Patriarchate until 1931, when it became state property.',
       ],
       facts: [
@@ -497,7 +647,7 @@ export const MUSEUM_PAGES: Readonly<Record<string, PlacePage>> = {
     ar: {
       title: 'المتحف القبطي: ما تراه والمواعيد والتذاكر',
       body: [
-        'يضم المتحف القبطي أكبر مجموعة من الآثار القبطية في العالم، نحو 16 ألف قطعة. ويقع داخل أسوار حصن بابليون الروماني في مصر القديمة، بين أقدم كنائس المدينة.',
+        'يضم المتحف القبطي أكبر مجموعة من الآثار القبطية في العالم، نحو 16 ألف قطعة. ويقع داخل أسوار [[attraction:babylon-fortress|حصن بابليون الروماني]] في مصر القديمة، بين أقدم كنائس المدينة.',
         'بدأ مرقس سميكة باشا بناءه عام 1908 بموافقة البابا كيرلس الخامس، وافتُتح في 14 مارس 1910. وظل تابعًا للبطريركية القبطية حتى عام 1931 حين ضُمّ إلى أملاك الدولة.',
       ],
       facts: [

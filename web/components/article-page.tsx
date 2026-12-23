@@ -86,7 +86,7 @@ export async function ArticlePage({ kind, params }: { kind: Kind; params: Articl
   const author = item.author ?? t.editorialTeam.replace('{brand}', brandName(section));
   const tour = tourById(section, item.primaryTourId);
   const places = attractionsById(section, item.attractionIds);
-  const photos = articlePhotos(section, item.attractionIds);
+  const photos = articlePhotos(section, item.attractionIds, item.id);
   const formatDate = new Intl.DateTimeFormat(SECTIONS[section].language, { dateStyle: 'long' });
 
   return (

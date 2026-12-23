@@ -231,6 +231,8 @@ interface PlaceInput {
   readonly at: readonly [number, number];
   readonly themes: readonly string[];
   readonly sources: readonly SourceLink[];
+  /** Places that stand inside this one: their tours pass through it. */
+  readonly holds?: readonly string[];
   readonly en: readonly [slug: string, name: string, summary: string];
   readonly ar: readonly [slug: string, name: string, summary: string];
 }
@@ -259,6 +261,7 @@ const place = (input: PlaceInput): Attraction => {
     longitude: input.at[1],
     themeIds: input.themes,
     sources: { en: sources, ar: sources },
+    ...(input.holds ? { holds: input.holds } : {}),
     ...(page.verified ? { verified: page.verified } : {}),
     updatedAt: DRAFT,
     t: {
@@ -428,6 +431,23 @@ export const attractions: readonly Attraction[] = [
       `The old bazaar of Cairo, with its lanes of workshops, shops and cafes. ${IN_HISTORIC_EN}`,
     ],
     ar: ['خان-الخليلي', 'خان الخليلي', `سوق القاهرة القديم بأزقته وورشه ومحاله ومقاهيه. ${IN_HISTORIC_AR}`],
+  }),
+  place({
+    id: 'babylon-fortress',
+    at: [30.0061, 31.2301],
+    themes: ['old-cairo'],
+    sources: CAIRO_RELIGIOUS_COMPLEX,
+    holds: ['hanging-church', 'coptic-museum'],
+    en: [
+      'babylon-fortress',
+      'Babylon Fortress',
+      'The Roman fortress that Coptic Cairo grew inside and around, on the east bank of the Nile.',
+    ],
+    ar: [
+      'حصن-بابليون',
+      'حصن بابليون',
+      'الحصن الروماني الذي نشأت القاهرة القبطية داخله وحوله، على الضفة الشرقية للنيل.',
+    ],
   }),
   place({
     id: 'hanging-church',

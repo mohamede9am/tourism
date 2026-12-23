@@ -25,7 +25,7 @@ const RENDITIONS = [
 const PAUSE_MS = { commons: 3000, unsplash: 100 };
 const AGENT = 'SiyahaImageFetch/1.0 (site build; contact via the site)';
 
-const registry = ['images.ts', 'images-more.ts']
+const registry = ['images.ts', 'images-more.ts', 'images-extra.ts']
   .map((name) => readFileSync(join(root, 'lib', 'content', name), 'utf8'))
   .join('\n');
 const photos = [...registry.matchAll(/(unsplash|commons)\(\s*'((?:[^'\\]|\\.)+)'/g)].map((match) => ({
