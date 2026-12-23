@@ -1,0 +1,109 @@
+# Siyaha
+
+> Private tours of the pyramids, the Grand Egyptian Museum and the city, and a guide to Egypt worth reading first.
+
+## Destinations
+
+- [Visit Cairo: tours, places to see and day trips](https://mohamede9am.github.io/tourism/en/cairo)
+
+## Tours
+
+- [Pyramids and Grand Egyptian Museum tour from Cairo](https://mohamede9am.github.io/tourism/en/tours/giza-pyramids-grand-egyptian-museum-private-tour): 8 hours
+- [Saqqara, Memphis and Dahshur day tour from Cairo](https://mohamede9am.github.io/tourism/en/tours/saqqara-memphis-dahshur-private-tour): 7 hours
+- [Islamic and Coptic Cairo private tour](https://mohamede9am.github.io/tourism/en/tours/islamic-and-coptic-cairo-private-tour): 9 hours
+- [Egyptian Museum and Civilization Museum private tour](https://mohamede9am.github.io/tourism/en/tours/egyptian-museum-and-civilization-museum-private-tour): 7 hours
+- [Alexandria day tour from Cairo](https://mohamede9am.github.io/tourism/en/tours/alexandria-day-tour-from-cairo): 12 hours
+
+## Packages
+
+- [Cairo in 4 days: private package](https://mohamede9am.github.io/tourism/en/packages/cairo-4-days): 4 days
+
+## Attractions
+
+- [Pyramids of Giza: tickets, hours and what to see](https://mohamede9am.github.io/tourism/en/attractions/giza-pyramids)
+- [Great Sphinx of Giza: size, age and how to see it](https://mohamede9am.github.io/tourism/en/attractions/great-sphinx-of-giza)
+- [Grand Egyptian Museum: what to see, tickets and hours](https://mohamede9am.github.io/tourism/en/attractions/grand-egyptian-museum)
+- [Saqqara: the Step Pyramid, tombs and how to visit](https://mohamede9am.github.io/tourism/en/attractions/saqqara)
+- [Dahshur: the Bent Pyramid and the Red Pyramid](https://mohamede9am.github.io/tourism/en/attractions/dahshur)
+- [Memphis, Egypt: the open-air museum at Mit Rahina](https://mohamede9am.github.io/tourism/en/attractions/memphis)
+- [Egyptian Museum in Cairo: hours, tickets, what to see](https://mohamede9am.github.io/tourism/en/attractions/egyptian-museum-cairo)
+- [National Museum of Egyptian Civilization (NMEC) guide](https://mohamede9am.github.io/tourism/en/attractions/national-museum-of-egyptian-civilization)
+- [Cairo Citadel: history, what to see and opening hours](https://mohamede9am.github.io/tourism/en/attractions/cairo-citadel)
+- [Sultan Hassan Mosque: history and what to look for](https://mohamede9am.github.io/tourism/en/attractions/sultan-hassan-mosque)
+- [Mosque of Ibn Tulun: history and what to look for](https://mohamede9am.github.io/tourism/en/attractions/ibn-tulun-mosque)
+- [Al-Azhar Mosque in Cairo: history and how to visit](https://mohamede9am.github.io/tourism/en/attractions/al-azhar-mosque)
+- [Khan el-Khalili bazaar: history and how to visit](https://mohamede9am.github.io/tourism/en/attractions/khan-el-khalili)
+- [Babylon Fortress in Coptic Cairo: what is left to see](https://mohamede9am.github.io/tourism/en/attractions/babylon-fortress)
+- [Hanging Church in Coptic Cairo: what to see inside](https://mohamede9am.github.io/tourism/en/attractions/hanging-church)
+- [Coptic Museum in Cairo: what to see, hours, tickets](https://mohamede9am.github.io/tourism/en/attractions/coptic-museum)
+- [Ben Ezra Synagogue in Old Cairo: history and visit](https://mohamede9am.github.io/tourism/en/attractions/ben-ezra-synagogue)
+- [Step Pyramid of Djoser at Saqqara: Egypt’s first pyramid](https://mohamede9am.github.io/tourism/en/attractions/step-pyramid-of-djoser)
+- [Bent Pyramid at Dahshur: the first smooth-sided pyramid](https://mohamede9am.github.io/tourism/en/attractions/bent-pyramid)
+- [Red Pyramid at Dahshur: the first planned true pyramid](https://mohamede9am.github.io/tourism/en/attractions/red-pyramid)
+- [Great Pyramid of Khufu: size, age and how to spot it](https://mohamede9am.github.io/tourism/en/attractions/great-pyramid-of-khufu)
+- [Pyramid of Khafre: the one that still wears its casing](https://mohamede9am.github.io/tourism/en/attractions/pyramid-of-khafre)
+- [Pyramid of Menkaure at Giza: the smallest of the three](https://mohamede9am.github.io/tourism/en/attractions/pyramid-of-menkaure)
+- [Mosque of Muhammad Ali at the Citadel: the Alabaster Mosque](https://mohamede9am.github.io/tourism/en/attractions/mosque-of-muhammad-ali)
+- [Al-Muizz Street in Islamic Cairo: the old city’s main street](https://mohamede9am.github.io/tourism/en/attractions/al-muizz-street)
+
+## Travel guide
+
+- [Planning a trip to Cairo](https://mohamede9am.github.io/tourism/en/guide/topics/planning)
+- [Guides to Cairo’s museums](https://mohamede9am.github.io/tourism/en/guide/topics/museums)
+- [What to see in the Grand Egyptian Museum](https://mohamede9am.github.io/tourism/en/guide/what-to-see-in-the-grand-egyptian-museum)
+- [How many days do you need in Cairo?](https://mohamede9am.github.io/tourism/en/guide/how-many-days-in-cairo)
+- [Islamic and Coptic Cairo in one day: what to see](https://mohamede9am.github.io/tourism/en/guide/islamic-and-coptic-cairo-in-one-day)
+- [Giza in one day: pyramids, Sphinx, then the museum](https://mohamede9am.github.io/tourism/en/guide/giza-pyramids-sphinx-museum-visit-order)
+- [Grand Egyptian Museum tickets and opening hours](https://mohamede9am.github.io/tourism/en/guide/grand-egyptian-museum-tickets-opening-hours)
+- [Best time to visit Cairo: the weather month by month](https://mohamede9am.github.io/tourism/en/guide/best-time-to-visit-cairo)
+- [Things to do in Cairo: the places worth your time](https://mohamede9am.github.io/tourism/en/guide/things-to-do-in-cairo)
+- [Is Cairo safe to visit? What the official advice says](https://mohamede9am.github.io/tourism/en/guide/is-cairo-safe)
+- [Egypt tourist visa: e-visa, visa on arrival and cost](https://mohamede9am.github.io/tourism/en/guide/egypt-tourist-visa)
+- [Grand Egyptian Museum vs Egyptian Museum vs NMEC](https://mohamede9am.github.io/tourism/en/guide/grand-egyptian-museum-vs-egyptian-museum-vs-nmec)
+
+## History
+
+- [History of the pyramids](https://mohamede9am.github.io/tourism/en/history/topics/pyramids)
+- [History of ancient Egypt](https://mohamede9am.github.io/tourism/en/history/topics/ancient-egypt)
+- [History of Islamic Cairo](https://mohamede9am.github.io/tourism/en/history/topics/islamic-cairo)
+- [People of Islamic history: their lives and what they left](https://mohamede9am.github.io/tourism/en/history/topics/people-of-islamic-history)
+- [The life of the Prophet and his battles, one by one](https://mohamede9am.github.io/tourism/en/history/topics/the-prophets-life-and-battles)
+- [Religious landmarks of Egypt and the Arab world](https://mohamede9am.github.io/tourism/en/history/topics/religious-landmarks)
+- [History of Coptic Cairo](https://mohamede9am.github.io/tourism/en/history/topics/coptic-cairo)
+- [How were the pyramids built?](https://mohamede9am.github.io/tourism/en/history/how-were-the-pyramids-built)
+- [What is the difference between the three pyramids of Giza?](https://mohamede9am.github.io/tourism/en/history/difference-between-the-three-pyramids-of-giza)
+- [Historic Cairo: a thousand years in one walk](https://mohamede9am.github.io/tourism/en/history/history-of-historic-cairo)
+- [From Saqqara to Giza: how the pyramid got its shape](https://mohamede9am.github.io/tourism/en/history/from-step-pyramid-to-great-pyramid)
+- [The Great Sphinx: how old it is and what it is](https://mohamede9am.github.io/tourism/en/history/great-sphinx-of-giza-history)
+- [The Citadel of Cairo: seven centuries on one hill](https://mohamede9am.github.io/tourism/en/history/cairo-citadel-history)
+- [Tutankhamun: the tomb, the discovery and the treasure today](https://mohamede9am.github.io/tourism/en/history/tutankhamun-tomb-and-treasure)
+- [Three mosques, three ages of Cairo](https://mohamede9am.github.io/tourism/en/history/ibn-tulun-al-azhar-sultan-hasan-mosques)
+- [Coptic Cairo: the fortress, the churches and the synagogue](https://mohamede9am.github.io/tourism/en/history/coptic-cairo-history)
+- [Khan el-Khalili and al-Muizz Street: a short history](https://mohamede9am.github.io/tourism/en/history/khan-el-khalili-and-al-muizz-street-history)
+- [The Nile and Cairo: why the city was built here](https://mohamede9am.github.io/tourism/en/history/why-cairo-was-built-here)
+- [Ancient Egypt on one page: Old, Middle and New Kingdom](https://mohamede9am.github.io/tourism/en/history/ancient-egypt-old-middle-new-kingdom)
+- [Who built the pyramids of Giza?](https://mohamede9am.github.io/tourism/en/history/who-built-the-pyramids-of-giza)
+- [Salah al-Din (Saladin): his life, Cairo and Jerusalem](https://mohamede9am.github.io/tourism/en/history/salah-al-din-al-ayyubi)
+- [The battles of the Prophet in order: how many, and when](https://mohamede9am.github.io/tourism/en/history/battles-of-the-prophet-in-order)
+- [Battle of Badr: what happened, the numbers, why it matters](https://mohamede9am.github.io/tourism/en/history/battle-of-badr)
+- [Battle of Uhud: what happened and why the day turned](https://mohamede9am.github.io/tourism/en/history/battle-of-uhud)
+
+## Map
+
+- [Map of Cairo attractions](https://mohamede9am.github.io/tourism/en/map)
+- [Pyramids map: Giza, Saqqara, Dahshur and Memphis](https://mohamede9am.github.io/tourism/en/map/pyramids-and-ancient-egypt)
+- [Map of Islamic Cairo: mosques, Citadel and bazaar](https://mohamede9am.github.io/tourism/en/map/islamic-cairo)
+- [Map of Coptic Cairo: church, museum and synagogue](https://mohamede9am.github.io/tourism/en/map/coptic-cairo)
+- [Map of Cairo museums](https://mohamede9am.github.io/tourism/en/map/cairo-museums)
+
+## Plan your trip
+
+- [Plan your trip to Cairo](https://mohamede9am.github.io/tourism/en/plan-your-trip): Tell us your dates and what you want to see. We reply on WhatsApp with a plan and a price in US dollars.
+- [Cairo itinerary: 1, 2 and 3 days, day by day](https://mohamede9am.github.io/tourism/en/itineraries)
+- [One day in Cairo: what to see](https://mohamede9am.github.io/tourism/en/itineraries/one-day-in-cairo)
+- [Two days in Cairo: a day-by-day plan](https://mohamede9am.github.io/tourism/en/itineraries/two-days-in-cairo)
+- [Three days in Cairo: a day-by-day plan](https://mohamede9am.github.io/tourism/en/itineraries/three-days-in-cairo)
+- [Four days in Cairo: a day-by-day itinerary](https://mohamede9am.github.io/tourism/en/itineraries/four-days-in-cairo)
+- [Five days in Cairo: a day-by-day itinerary with Alexandria](https://mohamede9am.github.io/tourism/en/itineraries/five-days-in-cairo)
+- [Questions](https://mohamede9am.github.io/tourism/en/faq)
+- [About us](https://mohamede9am.github.io/tourism/en/about)
