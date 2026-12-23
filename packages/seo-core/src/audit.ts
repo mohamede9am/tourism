@@ -19,7 +19,9 @@ export type IssueCode =
   | 'no_internal_links'
   | 'orphan_page'
   | 'no_call_to_action'
-  | 'keyword_not_in_title';
+  | 'keyword_not_in_title'
+  | 'noindex_in_sitemap'
+  | 'page_unreachable';
 
 export interface Issue {
   readonly code: IssueCode;

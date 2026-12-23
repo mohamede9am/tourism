@@ -1,7 +1,7 @@
 // Copies the published tours and places from the catalogue API into the web app, so the site is built from them
 // and its pages stay static. Run before `pnpm build` when CATALOG_API_URL is set; with no URL the sample content
 // stays in use.
-import { writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import process from 'node:process';
 
@@ -81,6 +81,58 @@ if (!settingsResponse.ok) throw new Error(`The API answered ${settingsResponse.s
 const { updatedAt, ...settings } = await settingsResponse.json();
 writeFileSync(join(generated, 'settings.json'), `${JSON.stringify(updatedAt ? settings : {}, null, 2)}\n`);
 process.stdout.write(updatedAt ? 'Wrote the saved settings.\n' : 'No settings saved yet: the defaults stay.\n');
+
+// Articles, packages, photos and redirects also stand on their own: each replaces or adds to what the site ships.
+const getJson = async (path) => {
+  const response = await fetch(`${base}${path}`);
+  if (!response.ok) throw new Error(`The API answered ${response.status} for ${path}`);
+  return response.json();
+};
+const put = (name, value, count) => {
+  writeFileSync(join(generated, name), `${JSON.stringify(value, null, 2)}\n`);
+  process.stdout.write(`Wrote ${count} item(s) to ${name}\n`);
+};
+
+const toWebArticle = ({ ref, texts, contentUpdatedAt, ...article }) => ({
+  ...article,
+  id: ref,
+  updatedAt: contentUpdatedAt,
+  t: texts,
+});
+const articles = (await fetchAll('articles')).map(toWebArticle);
+put(
+  'articles.json',
+  { items: articles, hidden: (await getJson('/api/public/articles/archived')).items },
+  articles.length,
+);
+
+const toWebPackage = ({ ref, texts, ...item }) => ({
+  ...item,
+  id: ref,
+  tourIds: [...new Set(item.dayTourIds.filter(Boolean))],
+  t: texts,
+});
+const packages = (await fetchAll('packages')).map(toWebPackage);
+put('packages.json', packages, packages.length);
+
+const { items: redirects } = await getJson('/api/public/redirects');
+put('redirects.json', redirects, Object.keys(redirects).length);
+
+// A library photo's files never change, so only the ones not here yet are copied.
+const library = await fetchAll('media');
+const libraryFolder = join(process.cwd(), 'web', 'public', 'images', 'library');
+mkdirSync(libraryFolder, { recursive: true });
+for (const { file } of library) {
+  if (!/^[a-f0-9]{16}$/.test(file)) throw new Error(`Unexpected photo name: ${file}`);
+  for (const width of [480, 768, 1080, 1440]) {
+    const target = join(libraryFolder, `${file}-${width}.webp`);
+    if (existsSync(target)) continue;
+    const response = await fetch(`${base}/api/public/media/files/${file}-${width}.webp`);
+    if (!response.ok) throw new Error(`The photo ${file} could not be copied (${response.status})`);
+    writeFileSync(target, new Uint8Array(await response.arrayBuffer()));
+  }
+}
+put('library.json', library, library.length);
 
 if (tours.length === 0) throw new Error('The catalogue has no published tours; nothing was written.');
 const places = (await fetchAll('attractions')).map(toWebPlace);

@@ -2,7 +2,9 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { HttpError, handle, notFound, parse } from '../../infra/http';
 import { pageQuery } from '../../infra/pagination';
+import type { RedirectsRepository } from '../redirects';
 import { AttractionConflict, attractionInput, attractionPatch, type AttractionsRepository } from './attractions.types';
+import { followSlugs } from './catalog.moves';
 import { TOUR_STATUSES } from './catalog.types';
 
 const listQuery = pageQuery.extend({
@@ -20,7 +22,7 @@ const saving = async <T>(save: () => Promise<T>): Promise<T> => {
 };
 
 /** The places the site writes about and puts on its maps, edited from the dashboard. */
-export const attractionsRouter = (places: AttractionsRepository): Router => {
+export const attractionsRouter = (places: AttractionsRepository, redirects: RedirectsRepository): Router => {
   const router = Router();
 
   router.get(
@@ -52,9 +54,11 @@ export const attractionsRouter = (places: AttractionsRepository): Router => {
     '/:id',
     handle(async (req, res) => {
       const patch = parse(attractionPatch, req.body);
-      const place = await saving(() => places.update(String(req.params.id), patch));
-      if (!place) throw notFound('Place');
-      res.json(place);
+      const before = await places.findById(String(req.params.id));
+      const after = before && (await saving(() => places.update(before.id, patch)));
+      if (!before || !after) throw notFound('Place');
+      await followSlugs(redirects, 'attraction', { before, after });
+      res.json(after);
     }),
   );
 

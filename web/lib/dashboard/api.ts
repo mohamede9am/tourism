@@ -24,6 +24,14 @@ export const api = async <T>(path: string, { method = 'GET', body }: Options = {
     method,
     ...(body === undefined ? {} : { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }),
   });
+  return read<T>(response);
+};
+
+/** Sends a photo as it is, not wrapped in a form. */
+export const upload = async <T>(path: string, file: File): Promise<T> =>
+  read<T>(await fetch(`${PROXY}${path}`, { method: 'POST', headers: { 'Content-Type': file.type }, body: file }));
+
+const read = async <T>(response: Response): Promise<T> => {
   if (response.status === 401) {
     window.location.assign('/dashboard/login');
     throw new ApiError(401, 'unauthorized');

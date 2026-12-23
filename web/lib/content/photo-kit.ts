@@ -6,8 +6,8 @@
  */
 export interface Photo {
   /** Where the file comes from. Kept for our own records; it is not shown on the site. */
-  readonly source: 'unsplash' | 'commons';
-  /** The Unsplash photo id (the part after `photo-`), or the file's name on Wikimedia Commons. */
+  readonly source: 'unsplash' | 'commons' | 'library';
+  /** The Unsplash photo id (the part after `photo-`), the file's name on Wikimedia Commons, or in our library. */
   readonly file: string;
   readonly width: number;
   readonly height: number;

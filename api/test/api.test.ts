@@ -2,6 +2,7 @@ import pino from 'pino';
 import request from 'supertest';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { buildApp, type AppDeps } from '../src/app';
+import { memoryContent } from '../src/entrypoints/memory-content';
 import { loadEnv } from '../src/infra/env';
 import { MemorySchedulesRepository } from '../src/modules/availability';
 import { MemoryBookingsRepository } from '../src/modules/bookings';
@@ -36,6 +37,7 @@ const deps = (overrides: Partial<AppDeps> = {}): AppDeps => ({
   paymentsConfig: readPaymentsConfig({}, { webOrigin: 'http://localhost:3000', apiPublicUrl: 'http://localhost:5000' }),
   providerStatuses: providerStatuses({}),
   assistantModel: null,
+  ...memoryContent('http://localhost:3000'),
   ...overrides,
 });
 

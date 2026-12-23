@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
+  checkArticle,
+  figureNumbersNotInText,
+  sameTopic,
   NOINDEX_ROUTE_TYPES,
   absoluteUrl,
   article,
@@ -439,5 +442,52 @@ describe('organisation and site structured data', () => {
   it('describes the site in its language and points at the organisation', () => {
     const site = webSite({ name: 'Brand', url: 'https://example.com/en', language: 'en', organizationId });
     expect(site).toMatchObject({ '@type': 'WebSite', inLanguage: 'en', publisher: { '@id': organizationId } });
+  });
+});
+
+describe('article checks', () => {
+  const text = (over: object = {}) => ({
+    title: 'How the pyramids of Giza were built',
+    description: 'What we know about how the pyramids of Giza were built, from the quarries to the last casing stone.',
+    answer: Array(45).fill('word').join(' ') + ' pyramids of Giza built',
+    focusKeyword: 'pyramids of Giza built',
+    sections: [{ heading: 'One', paragraphs: [`[[tour:giza|see it]] ${Array(120).fill('word').join(' ')}`] }],
+    sources: [{ url: 'https://example.org/a' }],
+    faq: [{}],
+    ...over,
+  });
+  const codes = (over: object = {}, article: object = {}) =>
+    checkArticle({ kind: 'history', primaryTourId: 't', topicIds: ['x'], texts: { en: text(over) }, ...article })
+      .filter((issue) => issue.level === 'error')
+      .map((issue) => issue.code);
+
+  it('lets a complete article through and blocks one without a tour, sources or an answer', () => {
+    expect(codes()).toEqual([]);
+    expect(codes({ sources: [], answer: '' }, { primaryTourId: '' })).toEqual([
+      'tour_missing',
+      'answer_missing',
+      'sources_missing',
+    ]);
+    expect(codes({ sources: [{ url: 'http://not-secure.org' }] })).toEqual(['source_not_link']);
+  });
+
+  it('points at a number only the figure has', () => {
+    const figures = [
+      {
+        type: 'stats',
+        items: [
+          { value: '146', label: 'metres' },
+          { value: '2560', label: 'BC' },
+        ],
+      },
+    ];
+    const sections = [{ heading: 'One', paragraphs: ['It was 146 metres high.'], figures }];
+    expect(figureNumbersNotInText({ answer: '', sections })).toEqual(['2560']);
+  });
+
+  it('knows when two titles answer the same search', () => {
+    expect(sameTopic('The history of the Cairo Citadel', 'Cairo citadel history')).toBe(true);
+    expect(sameTopic('أفضل وقت لزيارة الأهرامات', 'الوقت الافضل لزيارة الاهرامات')).toBe(true);
+    expect(sameTopic('Cairo in 2 days', 'Cairo in 4 days')).toBe(false);
   });
 });

@@ -3,14 +3,13 @@ import { enabledSections } from '../site';
 import generatedPlaces from './generated/attractions.json';
 import generatedTours from './generated/tours.json';
 import { CAIRO_CLIMATE_SOURCE, CAIRO_NORMALS } from './seed/climate';
+import { articles, packages } from './merge';
 import {
-  articles,
   attractions as samplePlaces,
   categories,
   destinations,
   itineraries,
   mapThemes,
-  packages,
   series,
   staticPages,
   topics,

@@ -1,6 +1,8 @@
 import express, { Router, type Express, type RequestHandler } from 'express';
 import helmet from 'helmet';
 import type { Logger } from 'pino';
+import { contentAdminRoutes, contentPublicRoutes } from './content-app';
+import type { ContentConfig } from './infra/content-config';
 import { errorMiddleware, HttpError, requireAdmin } from './infra/http';
 import { rateLimit } from './infra/rate-limit';
 import {
@@ -22,11 +24,18 @@ import {
   catalogRouter,
   publicCatalogRouter,
   type AttractionsRepository,
+  type PackagesRepository,
   type ToursRepository,
 } from './modules/catalog';
+import type { ArticlesRepository } from './modules/content';
 import { integrationsRouter, type ListingsRepository } from './modules/integrations';
 import { leadsRouter, publicLeadsRouter, type LeadsRepository } from './modules/leads';
 import { publicQuestionsRouter, questionsRouter, type QuestionsRepository } from './modules/questions';
+import type { MediaRepository, MediaStore } from './modules/media';
+import type { PublishingStore } from './modules/publishing';
+import type { RedirectsRepository } from './modules/redirects';
+import type { FetchLike, SeoStore } from './modules/seo';
+import type { AiClient, JobsRepository } from './modules/writer';
 import { publicReviewsRouter, reviewsRouter, type ReviewsRepository } from './modules/reviews';
 import { publicSettingsRouter, settingsRouter, type SettingsRepository } from './modules/settings';
 import { notesRouter, type NotesRepository } from './modules/notes';
@@ -58,6 +67,19 @@ export interface AppDeps {
   readonly payments: PaymentsRepository;
   readonly reviews: ReviewsRepository;
   readonly questions: QuestionsRepository;
+  readonly articles: ArticlesRepository;
+  readonly packages: PackagesRepository;
+  readonly redirects: RedirectsRepository;
+  readonly media: MediaRepository;
+  readonly mediaStore: MediaStore;
+  readonly seo: SeoStore;
+  readonly writingJobs: JobsRepository;
+  readonly publishing: PublishingStore;
+  readonly contentConfig: ContentConfig;
+  /** The model that writes drafts. Null until a key is set. */
+  readonly ai: AiClient | null;
+  /** Replaced in tests, so no test ever calls Google or reads a real page. */
+  readonly contentHttp?: FetchLike;
   readonly paymentsConfig: PaymentsConfig;
   /** What the dashboard shows about each payment provider: ready or not, and which settings are missing. */
   readonly providerStatuses: readonly ProviderStatus[];
@@ -115,8 +137,8 @@ const adminRoutes = (deps: AppDeps): Router => {
   router.use('/payments', paymentsRouter(deps.payments, deps.providerStatuses));
   router.use('/reviews', reviewsRouter(deps.reviews));
   router.use('/questions', questionsRouter(deps.questions));
-  router.use('/catalog/attractions', attractionsRouter(deps.attractions));
-  router.use('/catalog', catalogRouter(deps.tours));
+  router.use('/catalog/attractions', attractionsRouter(deps.attractions, deps.redirects));
+  router.use('/catalog', catalogRouter(deps.tours, deps.redirects));
   router.use(
     '/assistant',
     assistantRouter({
@@ -136,11 +158,14 @@ export const buildApp = (deps: AppDeps): Express => {
   const { availability, checkout } = flows(deps);
   // Before the JSON parser: a webhook's signature is checked on the body exactly as it arrived.
   app.use('/api/webhooks', paymentWebhooksRouter(checkout));
+  // Before the JSON parser too: articles and photos are larger than the limit every other route keeps.
+  app.use('/api/admin', requireAdmin(deps.adminToken), contentAdminRoutes(deps));
   app.use(express.json({ limit: '100kb' }));
 
   app.get('/api/health', (_req, res) => {
     res.json({ status: 'ok' });
   });
+  app.use('/api/public', contentPublicRoutes(deps));
   app.use('/api/public', publicCatalogRouter(deps.tours, deps.attractions));
   app.use('/api/public/settings', publicSettingsRouter(deps.settings));
   app.use('/api/public/leads', publicLeadsRouter(deps.leads, rateLimit(LEAD_LIMIT)));

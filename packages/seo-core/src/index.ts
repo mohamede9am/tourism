@@ -10,3 +10,6 @@ export * from './jsonld';
 export * from './indexnow';
 export * from './opportunity';
 export * from './audit';
+export * from './article-check';
+export * from './topic';
+export * from './html-facts';

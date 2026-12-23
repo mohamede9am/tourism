@@ -2,7 +2,9 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { HttpError, handle, notFound, parse } from '../../infra/http';
 import { pageQuery } from '../../infra/pagination';
+import type { RedirectsRepository } from '../redirects';
 import { toPublicAttraction, type AttractionsRepository } from './attractions.types';
+import { followSlugs } from './catalog.moves';
 import {
   TOUR_SECTIONS,
   TOUR_STATUSES,
@@ -29,7 +31,7 @@ const saving = async <T>(save: () => Promise<T>): Promise<T> => {
 };
 
 /** The tour catalogue: what the public site sells, edited from the dashboard. */
-export const catalogRouter = (tours: ToursRepository): Router => {
+export const catalogRouter = (tours: ToursRepository, redirects: RedirectsRepository): Router => {
   const router = Router();
 
   router.get('/options', (_req, res) => {
@@ -65,9 +67,11 @@ export const catalogRouter = (tours: ToursRepository): Router => {
     '/tours/:id',
     handle(async (req, res) => {
       const patch = parse(tourPatch, req.body);
-      const tour = await saving(() => tours.update(String(req.params.id), patch));
-      if (!tour) throw notFound('Tour');
-      res.json(tour);
+      const before = await tours.findById(String(req.params.id));
+      const after = before && (await saving(() => tours.update(before.id, patch)));
+      if (!before || !after) throw notFound('Tour');
+      await followSlugs(redirects, 'tour', { before, after });
+      res.json(after);
     }),
   );
 

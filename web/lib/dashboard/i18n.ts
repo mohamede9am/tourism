@@ -1,4 +1,7 @@
+import { contentAr, contentEn } from './content/i18n';
+
 const ar = {
+  ...contentAr,
   dashboard: 'لوحة التحكم',
   nav: {
     overview: 'نظرة عامة',
@@ -6,7 +9,11 @@ const ar = {
     calendar: 'التقويم',
     tours: 'الرحلات',
     places: 'المعالم',
-    content: 'المحتوى',
+    content: 'المقالات',
+    media: 'مكتبة الصور',
+    packages: 'الباقات',
+    seo: 'SEO',
+    redirects: 'التحويلات',
     notes: 'الملاحظات',
     platforms: 'منصات الحجز',
     assistant: 'المساعد',
@@ -326,17 +333,6 @@ const ar = {
     language: 'لغة التقييم',
     tripDate: 'تاريخ الرحلة (اختياري)',
   },
-  content: {
-    title: 'المحتوى',
-    hint: 'كل ما ينشره الموقع من مقالات وخطط زيارة، ولغاته ومصادره والجولة المربوط بها. للقراءة فقط حتى يُبنى محرر المقالات.',
-    empty: 'لا يوجد محتوى من هذا النوع',
-    all: 'الكل',
-    kinds: { history: 'تاريخ', guide: 'دليل', itinerary: 'خطة زيارة' },
-    sources: 'المصادر',
-    languages: { ar: 'عربي', en: 'English' },
-    missing: 'غير مترجم',
-    tour: 'الجولة المربوطة',
-  },
   leads: {
     title: 'الطلبات',
     hint: 'ما كتبه الزائر قبل فتح واتساب. ابحث في واتساب عن الرمز لتجد محادثته.',
@@ -367,6 +363,7 @@ const ar = {
 export type Dictionary = typeof ar;
 
 const en: Dictionary = {
+  ...contentEn,
   dashboard: 'Dashboard',
   nav: {
     overview: 'Overview',
@@ -374,7 +371,11 @@ const en: Dictionary = {
     calendar: 'Calendar',
     tours: 'Tours',
     places: 'Places',
-    content: 'Content',
+    content: 'Articles',
+    media: 'Photo library',
+    packages: 'Packages',
+    seo: 'SEO',
+    redirects: 'Redirects',
     notes: 'Notes',
     platforms: 'Booking platforms',
     assistant: 'Assistant',
@@ -696,17 +697,6 @@ const en: Dictionary = {
     sourceUrl: 'Link to the original (optional)',
     language: 'Language of the review',
     tripDate: 'Trip date (optional)',
-  },
-  content: {
-    title: 'Content',
-    hint: 'Every article and itinerary the site publishes, with its languages, its sources and the tour it leads to. Read-only until the article editor is built.',
-    empty: 'Nothing of this kind yet',
-    all: 'All',
-    kinds: { history: 'History', guide: 'Guide', itinerary: 'Itinerary' },
-    sources: 'Sources',
-    languages: { ar: 'عربي', en: 'English' },
-    missing: 'not translated',
-    tour: 'Linked tour',
   },
   leads: {
     title: 'Requests',

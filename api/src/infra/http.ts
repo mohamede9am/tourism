@@ -14,6 +14,16 @@ export class HttpError extends Error {
   }
 }
 
+/** The same, with facts the dashboard shows beside the message, e.g. what an article still needs. */
+export class DetailedError extends HttpError {
+  constructor(
+    { status, code, message }: { status: number; code: string; message: string },
+    readonly details: unknown,
+  ) {
+    super(status, code, message);
+  }
+}
+
 export const notFound = (what: string): HttpError => new HttpError(404, 'not_found', `${what} not found`);
 
 /** Parses input with a schema; a failure becomes a 400 that lists the fields. */
@@ -60,7 +70,15 @@ export const errorMiddleware =
   (error: unknown, _req: Request, res: Response, _next: NextFunction): void => {
     void _next;
     if (error instanceof HttpError) {
-      res.status(error.status).json({ error: { code: error.code, message: error.message } });
+      const details = error instanceof DetailedError ? { details: error.details } : {};
+      res.status(error.status).json({ error: { code: error.code, message: error.message, ...details } });
+      return;
+    }
+    // The body parser's own refusals: a body too large, or one that is not JSON.
+    const { status, type } = error as { status?: number; type?: string };
+    if (type === 'entity.too.large' || type === 'entity.parse.failed') {
+      const code = type === 'entity.too.large' ? 'too_large' : 'invalid_input';
+      res.status(status ?? 400).json({ error: { code, message: 'The request body was refused' } });
       return;
     }
     logger.error({ err: error }, 'Unhandled error');

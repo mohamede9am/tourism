@@ -8,6 +8,7 @@ import {
   orderSections,
   type SectionCode,
 } from '@siyaha/seo-core';
+import redirects from './lib/content/generated/redirects.json';
 
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
@@ -18,6 +19,18 @@ const enabledSections = (): SectionCode[] => {
     .map((value) => value.trim())
     .filter(isSectionCode);
   return orderSections(fromEnv.length ? fromEnv : LAUNCH_SECTIONS);
+};
+
+const MOVED: Readonly<Record<string, string>> = redirects;
+
+/** Where a page that changed its address lives now. The list holds decoded paths; the request may be encoded. */
+const movedTo = (pathname: string): string | undefined => {
+  try {
+    const path = decodeURI(pathname).replace(/\/+$/, '');
+    return Object.hasOwn(MOVED, path) ? MOVED[path] : undefined;
+  } catch {
+    return undefined;
+  }
 };
 
 const canonicalHost = (): string | null => {
@@ -35,6 +48,9 @@ export default function middleware(request: NextRequest): NextResponse {
   const canonical = canonicalHost();
   const hostTarget = canonical ? canonicalHostRedirect(host, canonical, pathname + search) : null;
   if (hostTarget) return NextResponse.redirect(hostTarget, 308);
+
+  const moved = movedTo(pathname);
+  if (moved) return NextResponse.redirect(new URL(moved + search, request.url), 308);
 
   const decision = chooseSection({
     pathname,

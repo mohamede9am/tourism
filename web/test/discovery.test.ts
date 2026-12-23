@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { allContent, listItineraries, tourById } from '../lib/content/repository';
 import type { SourceLink } from '../lib/content/types';
-import { contentRows } from '../lib/dashboard/content-rows';
 import { llmsGroups } from '../lib/llms';
 import { SITEMAP_NAMES, sitemapPages } from '../lib/sitemap-data';
 
@@ -61,21 +60,6 @@ describe('itineraries', () => {
       expect(new Set(itinerary.dayTourIds).size).toBe(itinerary.dayTourIds.length);
       expect(itinerary.dayTourIds.map((id) => tourById(section, id)?.id)).toEqual([...itinerary.dayTourIds]);
     }
-  });
-});
-
-describe('dashboard content list', () => {
-  const rows = contentRows();
-
-  it('lists every article and itinerary once, each with a public page', () => {
-    expect(new Set(rows.map((row) => `${row.kind}:${row.id}`)).size).toBe(rows.length);
-    expect(rows.every((row) => Object.keys(row.paths).length > 0)).toBe(true);
-    expect(rows.some((row) => row.kind === 'itinerary')).toBe(true);
-  });
-
-  it('counts sources for articles only, and no article is without one', () => {
-    expect(rows.filter((row) => row.kind === 'itinerary').every((row) => row.sources === null)).toBe(true);
-    expect(rows.filter((row) => row.kind !== 'itinerary').every((row) => (row.sources ?? 0) > 0)).toBe(true);
   });
 });
 

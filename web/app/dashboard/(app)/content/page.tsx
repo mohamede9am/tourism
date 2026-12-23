@@ -1,6 +1,12 @@
-import { ContentScreen } from '@/components/dashboard/content/content-screen';
-import { contentRows } from '@/lib/dashboard/content-rows';
+import { Suspense } from 'react';
+import { ArticleList } from '@/components/dashboard/articles/article-list';
+import { editorOptions } from '@/lib/dashboard/content/options';
+import { dashLocale } from '@/lib/dashboard/session';
 
-export default function Page() {
-  return <ContentScreen rows={contentRows()} />;
+export default async function Page() {
+  return (
+    <Suspense>
+      <ArticleList options={editorOptions(await dashLocale())} />
+    </Suspense>
+  );
 }

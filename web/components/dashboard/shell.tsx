@@ -5,6 +5,7 @@ import { Languages, LogOut, Menu as MenuIcon, UserRound } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState, type ReactNode } from 'react';
+import { PublishButton } from './publishing/publish-button';
 import { Dialog } from './ui/dialog';
 import { useDash } from './providers';
 import { Brand, NavList, Sidebar } from './sidebar';
@@ -105,7 +106,10 @@ export function Shell({ children }: { children: ReactNode }) {
             <MenuIcon size={20} aria-hidden="true" />
           </button>
           <span className="text-sm text-muted max-lg:hidden">{t.dashboard}</span>
-          <UserMenu />
+          <div className="flex items-center gap-3">
+            <PublishButton />
+            <UserMenu />
+          </div>
         </header>
         <AnimatePresence mode="wait" initial={false}>
           <motion.main

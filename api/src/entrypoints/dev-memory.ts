@@ -1,5 +1,6 @@
 import { buildApp } from '../app';
 import { createLogger } from '../infra/logger';
+import { memoryContent } from './memory-content';
 import { PREVIEW_ENV, previewProviderHttp } from './preview-payments';
 import { MemorySchedulesRepository } from '../modules/availability';
 import { MemoryBookingsRepository } from '../modules/bookings';
@@ -27,6 +28,7 @@ const paymentEnv = preview ? { ...process.env, ...PREVIEW_ENV } : process.env;
 buildApp({
   logger,
   adminToken,
+  ...memoryContent(process.env.WEB_ORIGIN ?? 'http://localhost:3000', process.env),
   webOrigin: process.env.WEB_ORIGIN ?? 'http://localhost:3000',
   notes: new MemoryNotesRepository(),
   listings: new MemoryListingsRepository(),

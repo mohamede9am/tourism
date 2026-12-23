@@ -2,6 +2,7 @@ import pino from 'pino';
 import request from 'supertest';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { buildApp, type AppDeps } from '../src/app';
+import { memoryContent } from '../src/entrypoints/memory-content';
 import { MemorySchedulesRepository } from '../src/modules/availability';
 import { MemoryBookingsRepository } from '../src/modules/bookings';
 import { MemoryAttractionsRepository, MemoryToursRepository } from '../src/modules/catalog';
@@ -105,6 +106,7 @@ const build = (env: Record<string, string> = ENV) => {
     providerHttp: { fetch: providers.fetch },
     now: () => clock.now,
     assistantModel: null,
+    ...memoryContent('http://localhost:3000'),
   };
   app = buildApp(deps);
 };

@@ -6,6 +6,7 @@ import { MORE_PHOTOS } from './images-more';
 import { PEOPLE_PHOTOS } from './images-people';
 import { STORY_PHOTOS } from './images-stories';
 import { commons, unsplash, type Photo } from './photo-kit';
+import { chosenPhotos, libraryPhotosOf } from './photo-library';
 
 export type { Photo } from './photo-kit';
 
@@ -158,8 +159,10 @@ const remoteUrl = (item: Photo, width: PhotoWidth): string =>
     : `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(item.file.replace(/ /g, '_'))}?width=${COMMONS_WIDTH[width]}`;
 
 /** Our own copy when it exists; until then, the file from where it is published. */
-export const photoUrl = (item: Photo, width: PhotoWidth): string =>
-  HOSTED.has(item.file) ? `/images/places/${hostedName(item.file, width)}` : remoteUrl(item, width);
+export const photoUrl = (item: Photo, width: PhotoWidth): string => {
+  if (item.source === 'library') return `/images/library/${item.file}-${width}.webp`;
+  return HOSTED.has(item.file) ? `/images/places/${hostedName(item.file, width)}` : remoteUrl(item, width);
+};
 
 /**
  * A monument whose only photos are the ones filed under the site it stands on: the Citadel's show its mosque, and
@@ -174,10 +177,16 @@ const SAME_PICTURES: Readonly<Record<string, string>> = {
 /** Every list of photos, in the order they were added: a key's photos are read from each in turn. */
 const REGISTRIES = [PHOTOS, MORE_PHOTOS, EXTRA_PHOTOS, BATCH_4_PHOTOS, STORY_PHOTOS, PEOPLE_PHOTOS] as const;
 
+/** A photo that ships with the site, by its file name. */
+export const sitePhoto = (file: string): Photo | undefined => allPhotos().find((photo) => photo.file === file);
+
 /** A place's photos: its lead picture first, then the ones added later. The key may also be `tour:` and a tour's id. */
 export const photosOf = (placeId: string): readonly Photo[] => {
+  const picked = chosenPhotos(placeId, sitePhoto);
+  if (picked.length > 0) return picked;
   const key = SAME_PICTURES[placeId] ?? placeId;
-  return REGISTRIES.flatMap((registry) => registry[key] ?? []);
+  // The team's own uploads come first: a photo somebody took is worth more than a stock one.
+  return [...libraryPhotosOf(key), ...REGISTRIES.flatMap((registry) => registry[key] ?? [])];
 };
 export const leadPhoto = (placeId: string): Photo | undefined => photosOf(placeId)[0];
 
