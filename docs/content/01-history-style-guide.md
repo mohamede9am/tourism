@@ -143,3 +143,18 @@ the Hanging Church, the Coptic Museum and Ben Ezra Synagogue.
 **Figure types** added to the registry (`components/infographics/index.tsx`): `silhouettes` (pyramid outlines drawn to
 scale by height), `week` (seven days with their hours, the different days marked) and `table`. The same rule holds:
 every number in a figure is covered by a source on the page.
+
+## Timelines to scale and the line of time (added 2026-12-23)
+
+- A `timeline` figure is drawn **to scale** when at least two of its lines name a year. The years are read from the
+  `period` text itself (`web/lib/period.ts`), so write a period as a year, a range, a century or a full date:
+  `969`, `1176–1183`, `c. 2551–2528 BC`, `13th–14th century`, `القرن السابع`, `4 November 1922`. A line such as
+  "about 4,700 years ago" names no year: it keeps its words and gets no mark. `web/test/time.test.ts` fails if the
+  English and Arabic versions of a timeline read differently.
+- **The line of time** on the history index, the home page and each history article is made from those same
+  timelines. To put an article on it, give it a timeline; nothing is typed twice and no date exists only in a drawing.
+- **Where the day goes** on a tour page is made from the programme's own times and lengths. A stop without a length
+  is a moment (the pickup); a stop without a time cannot be placed, so that programme gets no strip.
+- **Motion** says what the figure means and nothing else: a bar grows to its value, an outline rises to its height,
+  a mark lands on its year, in order of time. A figure on screen when the page opens does not move. Reduced motion
+  gets none. Do not add a fade to a section because it looks plain.

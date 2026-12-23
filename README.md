@@ -2,20 +2,22 @@
 
 A tourism brand for Cairo: a knowledge site about Egypt's history and how to visit it, where every page leads to a tour we sell and a licensed partner operates.
 
-Status on 2026-12-22:
-- Public site: 157 static pages in English and Arabic. Tours with an hour-by-hour itinerary and a route map, packages
-  day by day, day-by-day itineraries for one, two and three days, 16 attractions grouped by theme, themed maps,
-  thirteen sourced history articles and four guides grouped by topic with links between them, a trip planner, site
-  search that understands Arabic spelling variants, a share image per language, and about, contact, questions and
-  privacy pages. Sources are labelled in both languages. Tour copy, schedules and coordinates are drafts; there are
-  no prices yet.
-- Dashboard (`/dashboard`): overview, visitor requests, calendar, tours, places, content (read-only), notebook, booking platforms and
-  assistant, in Arabic and English.
-- API: admin modules with tests for the notebook, booking-platform listings, bookings with a calendar, the tour
-  and places catalogue, visitor requests and the assistant's knowledge layer. Tests run against in-memory storage; the MongoDB storage classes are
-  written and have not been run against a real database yet.
-- Tours edited in the dashboard reach the site through `pnpm sync:catalog` followed by a build.
-- Not built: admin accounts (the API is guarded by one token for now), payments, the Hena link.
+Status on 2026-12-23:
+- Public site: static pages in English and Arabic. Tours with an hour-by-hour programme, a strip showing where the
+  day goes and a route map; packages; day-by-day itineraries; 16 attractions with photos, grouped by theme; themed
+  maps; sourced history articles with figures drawn to scale and a line of time that places every history page;
+  guides; a trip planner; site search; about, contact, questions and privacy pages.
+- Booking: a tour with a schedule is booked and paid for on the site (Stripe, Kashier), in US dollars, with a
+  calendar of free days, a held place during payment, a voucher and reviews from real bookings. **Not yet run with
+  real keys or a real database**: see `docs/engineering/08-online-booking.md`.
+- Visitor's assistant on every page: answers from the site's own pages, with a model when a key is set.
+- Dashboard (`/dashboard`): overview, requests, calendar, tours, availability and prices, payments, reviews,
+  visitor questions, places, content (read-only), notebook, booking platforms, assistant and settings (brand,
+  colours, contact), in Arabic and English.
+- API: Express modules with tests against in-memory storage. The MongoDB classes are written and have not been run
+  against a real database.
+- Tours, schedules, reviews and settings reach the site through `pnpm sync:catalog` followed by a build.
+- Not built: admin accounts (one token for now), WhatsApp messages through Hena, a cancellation policy.
 
 ## Read first
 
@@ -26,6 +28,7 @@ Status on 2026-12-22:
 | `docs/strategy/03-competitors-and-features.md` | Competitors and the features tourism sites share |
 | `docs/strategy/04-booking-price-check.md` | Tour and hotel prices seen on Booking.com |
 | `docs/strategy/05-distribution-platforms.md` | Publishing on Viator, Booking, GetYourGuide and Expedia |
+| `docs/strategy/06-feature-gap.md` | What booking scripts and operator software offer that we do not yet, by priority |
 | `docs/seo/01-keyword-research.md` | Semrush figures collected so far and the decisions they led to |
 | `docs/seo/02-url-architecture.md` | Every URL pattern, slug rules, hreflang, indexing |
 | `docs/seo/03-content-plan.md` | The knowledge content plan and the call-to-action rule |
@@ -34,6 +37,8 @@ Status on 2026-12-22:
 | `docs/engineering/03-hena-integration.md` | WhatsApp through Hena: flows, templates, what to prepare |
 | `docs/engineering/05-ai-assistant.md` | The assistant: what it knows, how modules feed it, what is left |
 | `docs/engineering/04-reuse-from-hena.md` | Payments and engineering base to take from Hena, and how each piece changes |
+| `docs/engineering/08-online-booking.md` | Availability, checkout, Stripe and Kashier, webhooks, reviews, the sandbox checklist |
+| `docs/engineering/09-visitor-assistant.md` | The assistant on the public site: how it answers, limits, privacy |
 | `docs/decisions/` | Decision records |
 
 ## Code
@@ -53,11 +58,13 @@ The site answers `noindex` and a closed `robots.txt` until `SITE_INDEXABLE=true`
 
 ## Next
 
-1. Owner review of the drafts: tour schedules and copy with the partner, coordinates, the privacy page, article facts
-   flagged in `docs/content/01-history-style-guide.md`.
-2. Run the MongoDB classes against a real database, and rebuild the site automatically when a tour is published.
-3. Admin accounts and roles in place of the single token.
-4. Editors for packages, itineraries and articles (the dashboard lists them read-only today).
-5. Prices from the partner's net rates, payments in US dollars, and the Hena link.
+1. Owner: Stripe and Kashier test keys, a MongoDB instance, and the cancellation policy; then the sandbox checklist
+   in `docs/engineering/08-online-booking.md`.
+2. Owner review of the drafts: tour schedules and prices with the partner, the privacy page, article facts flagged in
+   `docs/content/01-history-style-guide.md`.
+3. Messages through Hena: booking confirmed, reminder, review request (`docs/engineering/03-hena-integration.md`).
+4. The high-priority gaps in `docs/strategy/06-feature-gap.md`: unfinished bookings, promo codes, add-ons, the day
+   sheet for guides, search by date.
+5. Admin accounts and roles in place of the single token; editors for packages, itineraries and articles.
 
 Run `pnpm verify`, `pnpm build`, `pnpm audit:site` and `pnpm check:bundle` before any commit.
