@@ -147,3 +147,101 @@ body {
     }
   }
 }
+
+/*
+ * Sections and rows of cards arrive as they are scrolled to, by the same arming as the figures: what is on screen
+ * when the page opens does not move, and reduced motion gets none of this.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal][data-armed],
+  [data-stagger][data-armed] > * {
+    transition:
+      opacity 600ms ease-out,
+      transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  [data-reveal][data-armed]:not([data-seen]),
+  [data-stagger][data-armed]:not([data-seen]) > * {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  [data-stagger][data-armed] > :nth-child(2) {
+    transition-delay: 70ms;
+  }
+  [data-stagger][data-armed] > :nth-child(3) {
+    transition-delay: 140ms;
+  }
+  [data-stagger][data-armed] > :nth-child(4) {
+    transition-delay: 210ms;
+  }
+  [data-stagger][data-armed] > :nth-child(5) {
+    transition-delay: 280ms;
+  }
+  [data-stagger][data-armed] > :nth-child(n + 6) {
+    transition-delay: 350ms;
+  }
+
+  /* A card lifts a little under the pointer; a button answers a press. */
+  .lift {
+    transition:
+      transform 250ms ease,
+      box-shadow 250ms ease,
+      border-color 250ms ease;
+  }
+  .lift:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 32px -20px rgb(var(--ink) / 0.4);
+  }
+  :where(a, button):is([class*='bg-accent'], [class*='bg-whatsapp'], [class*='bg-ink']) {
+    transition:
+      transform 160ms ease,
+      filter 160ms ease;
+  }
+  :where(a, button):is([class*='bg-accent'], [class*='bg-whatsapp'], [class*='bg-ink']):hover {
+    filter: brightness(1.1);
+  }
+  :where(a, button):is([class*='bg-accent'], [class*='bg-whatsapp'], [class*='bg-ink']):active {
+    transform: scale(0.97);
+  }
+
+  /*
+   * The home page's photos: four slides on a 24-second loop, each on screen for six seconds with a one-second
+   * cross-fade and a slow push-in. The first starts already visible, so the page never opens on an empty frame.
+   */
+  .hero-slide {
+    animation: hero-fade 24s linear infinite;
+    animation-delay: calc(var(--i) * 6s - 1s);
+  }
+  .hero-slide img {
+    animation: hero-push 24s linear infinite;
+    animation-delay: calc(var(--i) * 6s - 1s);
+  }
+  @keyframes hero-fade {
+    0% {
+      opacity: 0;
+    }
+    4.2%,
+    25% {
+      opacity: 1;
+    }
+    29.2%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes hero-push {
+    0% {
+      transform: scale(1);
+    }
+    29.2%,
+    100% {
+      transform: scale(1.07);
+    }
+  }
+}
+/* Without the loop only the first slide is shown: the others stay out of sight behind it. */
+.hero-slide {
+  opacity: 0;
+}
+.hero-slide:first-child {
+  opacity: 1;
+}

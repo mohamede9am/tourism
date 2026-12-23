@@ -70,6 +70,7 @@ export function TourCtaCard({ section, tour, fromPath }: CtaProps) {
   return (
     <aside
       data-cta="article-end"
+      data-reveal
       className="mt-10 overflow-hidden rounded-xl border border-accent/40 bg-paper sm:grid sm:grid-cols-[2fr_3fr]"
     >
       {card.photo && (

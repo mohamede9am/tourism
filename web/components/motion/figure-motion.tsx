@@ -4,10 +4,11 @@ import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 
 /**
- * Lets a figure draw itself when it is scrolled to. A figure that is already on screen when the page opens is left
- * exactly as the server drew it, so nothing jumps; one further down is marked `data-armed`, held at its starting
- * state by the stylesheet, and released with `data-seen` the first time it comes into view. Nothing happens for a
- * visitor who asked for reduced motion, and without this script every figure is simply drawn.
+ * Lets a figure draw itself, and a section or a row of cards arrive, when it is scrolled to. Whatever is already on
+ * screen when the page opens is left exactly as the server drew it, so nothing jumps; what is further down is marked
+ * `data-armed`, held at its starting state by the stylesheet, and released with `data-seen` as soon as any part of
+ * it comes into view, however tall it is. Nothing happens for a visitor who asked for reduced motion, and without
+ * this script everything is simply drawn.
  */
 export function FigureMotion() {
   const pathname = usePathname();
@@ -21,9 +22,11 @@ export function FigureMotion() {
           watcher.unobserve(entry.target);
         }
       },
-      { threshold: 0.15, rootMargin: '0px 0px -8% 0px' },
+      // Any part of it past a line a little above the bottom edge: a section taller than the screen still counts.
+      { threshold: 0, rootMargin: '0px 0px -12% 0px' },
     );
-    for (const figure of document.querySelectorAll('[data-figure]:not([data-armed])')) {
+    const moving = '[data-figure]:not([data-armed]), [data-reveal]:not([data-armed]), [data-stagger]:not([data-armed])';
+    for (const figure of document.querySelectorAll(moving)) {
       if (figure.getBoundingClientRect().top < window.innerHeight * 0.92) continue;
       figure.setAttribute('data-armed', '');
       watcher.observe(figure);

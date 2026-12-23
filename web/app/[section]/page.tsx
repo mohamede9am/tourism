@@ -1,10 +1,10 @@
+import { HeroSlides } from '@/components/home/hero-slides';
 import { TimeExplorer } from '@/components/history/time-explorer';
 import type { Metadata } from 'next';
 import { SECTIONS, absoluteUrl, pathFor, webSite } from '@siyaha/seo-core';
 import { TourCard } from '@/components/blocks';
 import { DayPreview } from '@/components/home/day-preview';
 import { HeroActions, HomeSection, HowItWorks, LinkCards } from '@/components/home/sections';
-import { PlacePhotos } from '@/components/place-photos';
 import { PageShell } from '@/components/page-shell';
 import { JsonLd } from '@/components/seo';
 import { brandName } from '@/components/site';
@@ -68,7 +68,7 @@ export default async function HomePage({ params }: Props) {
 
   return (
     <PageShell section={section} translations={homeTranslations()}>
-      <section className="grid items-center gap-10 py-6 lg:grid-cols-[1.15fr_1fr] lg:py-12">
+      <section className="grid items-center gap-x-10 gap-y-8 py-6 lg:grid-cols-[1.15fr_1fr] lg:py-10">
         <div>
           <h1 className="text-4xl font-semibold leading-[1.15] sm:text-5xl">{t.heroTitle}</h1>
           <p className="mt-5 max-w-prose text-lg leading-relaxed text-muted">{t.heroText}</p>
@@ -81,11 +81,13 @@ export default async function HomePage({ params }: Props) {
             ]}
           />
         </div>
-        {featured && <DayPreview section={section} tour={featured} />}
-      </section>
-
-      <section aria-label={t.placesInPhotos}>
-        <PlacePhotos section={section} placeIds={HOME_PLACES} label={t.placesInPhotos} />
+        {/* On a phone the photos come before the day's programme; on a wide screen they run under both columns. */}
+        <div className="lg:col-span-2 lg:row-start-2">
+          <HeroSlides section={section} placeIds={HOME_PLACES} label={t.placesInPhotos} />
+        </div>
+        <div className="lg:col-start-2 lg:row-start-1">
+          {featured && <DayPreview section={section} tour={featured} />}
+        </div>
       </section>
 
       <HomeSection
@@ -93,7 +95,7 @@ export default async function HomePage({ params }: Props) {
         intro={t.toursIntro}
         more={{ label: t.viewAll, path: pathFor(section, { type: 'toursIndex' }) }}
       >
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div data-stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {tours.slice(0, 6).map((tour) => (
             <TourCard key={tour.id} section={section} tour={tour} />
           ))}

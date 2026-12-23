@@ -12,7 +12,7 @@ interface HomeSectionProps {
 
 export function HomeSection({ title, intro, more, children }: HomeSectionProps) {
   return (
-    <section className="mt-16 sm:mt-20">
+    <section data-reveal className="mt-16 sm:mt-20">
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
         <div>
           <h2 className="text-2xl font-semibold sm:text-3xl">{title}</h2>
@@ -39,12 +39,12 @@ export interface HomeLink {
 /** Linked cards in a grid: map themes, articles. */
 export function LinkCards({ items }: { items: readonly HomeLink[] }) {
   return (
-    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <ul data-stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {items.map((item) => (
         <li key={item.key}>
           <Link
             href={item.path}
-            className="flex h-full flex-col rounded-lg border border-line bg-paper p-5 transition-colors hover:border-accent"
+            className="lift flex h-full flex-col rounded-lg border border-line bg-paper p-5 hover:border-accent"
           >
             <span className="font-semibold">{item.title}</span>
             {item.note && <span className="mt-2 line-clamp-3 text-sm text-muted">{item.note}</span>}

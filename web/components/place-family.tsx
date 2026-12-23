@@ -28,7 +28,7 @@ export function PlaceFamily({ section, place }: { section: SectionCode; place: P
       {parts.length > 0 && (
         <section className="mt-8">
           <h2 className="text-2xl font-semibold">{t.onThisSite}</h2>
-          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+          <ul data-stagger className="mt-3 grid gap-2 sm:grid-cols-2">
             {parts.map((part) => (
               <li key={part.id} className="rounded-lg border border-line bg-paper px-4 py-3">
                 <Link href={href(part.text.slug)} className={`${LINK} font-medium`}>

@@ -27,7 +27,7 @@ export function ArticleBody({ section, sections, breaks, cta }: BodyProps) {
         const shot = index % 2 === 1 ? breaks[(index - 1) / 2] : undefined;
         return (
           <Fragment key={part.heading}>
-            <section className="mt-8">
+            <section data-reveal className="mt-8">
               <h2 className="text-2xl font-semibold">{part.heading}</h2>
               {part.paragraphs.map((paragraph) => (
                 <p key={paragraph} className="mt-3 leading-relaxed">
