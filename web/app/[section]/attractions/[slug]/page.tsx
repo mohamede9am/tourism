@@ -10,6 +10,7 @@ import { RelatedArticles } from '@/components/related-articles';
 import { Gallery } from '@/components/gallery';
 import { PlaceFamily } from '@/components/place-family';
 import { NearbySites } from '@/components/place/nearby-sites';
+import { PlaceActions } from '@/components/place/place-opening';
 import { PlaceText } from '@/components/place/place-text';
 import { JsonLd } from '@/components/seo';
 import { photoUrl, photosOf } from '@/lib/content/images';
@@ -18,6 +19,7 @@ import { sourceLabel } from '@/lib/content/sources';
 import { dictionary } from '@/lib/i18n';
 import { requireSection } from '@/lib/params';
 import { nearbySites } from '@/lib/place-distances';
+import { sceneOfPlaces } from '@/lib/scenes';
 import { pageMetadata } from '@/lib/seo';
 import { enabledSections, siteUrl } from '@/lib/site';
 
@@ -65,14 +67,20 @@ export default async function AttractionPage({ params }: Props) {
         { name: t.attractions, path: pathFor(section, { type: 'attractionsIndex' }) },
         { name: attraction.text.name, path },
       ]}
+      intro={{
+        title: attraction.text.title,
+        text: attraction.text.summary,
+        backdrop: { scene: sceneOfPlaces([attraction.id]), sky: 'gold' },
+        photo: photos[0],
+        after: <PlaceActions section={section} placeId={attraction.id} />,
+      }}
     >
       <article>
-        <h1 className="text-4xl font-semibold leading-tight">{attraction.text.title}</h1>
-        <p className="mt-4 text-lg text-muted">{attraction.text.summary}</p>
         <ThemeLinks section={section} themeIds={attraction.themeIds} />
         <PlaceFamily section={section} place={attraction} />
         <Gallery
-          items={photos.map((photo) => ({ photo }))}
+          items={photos.slice(1).map((photo) => ({ photo }))}
+          eager={false}
           section={section}
           label={t.photos}
           previous={t.galleryPrevious}

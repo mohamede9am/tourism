@@ -16,14 +16,13 @@
   padding: 1.75rem 1.1rem 2.25rem;
   background: #132029;
   color: #fff;
-  scroll-margin-top: 1rem;
 }
 .trip-count {
   min-width: 9.5rem;
   text-align: center;
-  font-family: 'Alexandria', 'IBM Plex Sans Arabic', sans-serif;
-  font-size: 1.6rem;
+  font-size: clamp(1.2rem, 5.2vw, 1.6rem);
   font-weight: 700;
+  white-space: nowrap;
 }
 .trip-step {
   display: grid;
@@ -91,7 +90,7 @@
   position: absolute;
   inset: auto 0.6rem 0.55rem;
   z-index: 1;
-  font-size: 0.8125rem;
+  font-size: clamp(0.6875rem, 2.9vw, 0.8125rem);
   font-weight: 600;
   line-height: 1.35;
 }
@@ -155,7 +154,9 @@
   order: 1;
   justify-content: space-between;
   gap: 1rem;
-  margin: 0 0.75rem 0.75rem;
+  /* The assistant's round button stands at the end of the same row. */
+  margin: 0 0.25rem 0.75rem;
+  margin-inline-end: 4.25rem;
   padding: 0.8rem 1.2rem;
   border-radius: 999px;
   background: #132029;
@@ -169,12 +170,6 @@
   order: 2;
 }
 
-/* The bar above holds the bottom edge on a phone, so the assistant's button waits. */
-@media (max-width: 1023px) {
-  [data-in-trip] [data-floating] {
-    visibility: hidden;
-  }
-}
 @media (min-width: 1024px) {
   .trip {
     grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
@@ -191,7 +186,7 @@
   /* The choices are the taller side: the plan stays in view beside them. */
   .trip-plan-inner {
     position: sticky;
-    top: 2rem;
+    top: 6rem;
   }
   .trip-map {
     max-width: none;

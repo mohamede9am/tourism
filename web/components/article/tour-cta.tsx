@@ -19,7 +19,7 @@ interface CtaProps {
   readonly lead?: string | undefined;
 }
 
-const BUTTON = 'inline-flex items-center justify-center rounded-md px-5 py-3 font-medium';
+const BUTTON = 'inline-flex items-center justify-center rounded-full px-5 py-3 font-medium';
 
 /** Where the main button goes and what it says: straight to the calendar when the tour is booked online. */
 const mainAction = (section: SectionCode, tour: TourView) => {
@@ -73,7 +73,7 @@ export function TourCtaCard({ section, tour, fromPath, lead }: CtaProps) {
     <aside
       data-cta="article-end"
       data-reveal
-      className="mt-10 overflow-hidden rounded-xl border border-accent/40 bg-paper sm:grid sm:grid-cols-[2fr_3fr]"
+      className="mt-12 overflow-hidden rounded-3xl bg-[#1c2746] text-white sm:grid sm:grid-cols-[2fr_3fr]"
     >
       {card.photo && (
         <img
@@ -89,16 +89,16 @@ export function TourCtaCard({ section, tour, fromPath, lead }: CtaProps) {
         />
       )}
       <div className="p-6">
-        <p className="text-sm font-medium text-accent">{lead ?? t.seeItYourself}</p>
+        <p className="text-sm font-medium text-[#ffd08a]">{lead ?? t.seeItYourself}</p>
         <p className="mt-1 text-xl font-semibold leading-snug">{card.title}</p>
-        <p className="mt-2 line-clamp-2 text-muted">{card.summary}</p>
+        <p className="mt-2 line-clamp-2 leading-relaxed text-[#c3cbdc]">{card.summary}</p>
         <p className="mt-3 text-sm">
           <span className="font-medium">{card.durationText}</span>
-          <span className="text-muted"> · </span>
-          <span className={card.priceMinor === undefined ? 'text-muted' : 'font-semibold'}>{card.priceText}</span>
+          <span aria-hidden="true"> · </span>
+          <span className={card.priceMinor === undefined ? 'text-[#c3cbdc]' : 'font-semibold'}>{card.priceText}</span>
         </p>
         <div className="mt-5 flex flex-wrap gap-3">
-          <Link href={href} className={`${BUTTON} bg-accent text-paper`}>
+          <Link href={href} className="gold-button">
             {label}
           </Link>
           <WhatsAppButton section={section} subject={card.title} path={fromPath} />

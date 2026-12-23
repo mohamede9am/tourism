@@ -16,6 +16,8 @@ interface GalleryProps {
   readonly label: string;
   readonly previous: string;
   readonly next: string;
+  /** False when the page's opening already shows its main picture. */
+  readonly eager?: boolean;
 }
 
 /**
@@ -23,7 +25,7 @@ interface GalleryProps {
  * with no script at all; the arrows and the count are a small layer on top. The first picture is the page's main
  * image and loads at once, the rest when they are scrolled to.
  */
-export function Gallery({ items, section, label, previous, next }: GalleryProps) {
+export function Gallery({ items, section, label, previous, next, eager = true }: GalleryProps) {
   if (items.length === 0) return null;
   return (
     <div className="relative mt-6" data-gallery>
@@ -38,7 +40,7 @@ export function Gallery({ items, section, label, previous, next }: GalleryProps)
               <PhotoImage
                 photo={photo}
                 section={section}
-                eager={index === 0}
+                eager={eager && index === 0}
                 sizes="(min-width: 768px) 720px, 100vw"
                 className="aspect-[4/3] w-full bg-line object-cover sm:aspect-[16/10]"
               />

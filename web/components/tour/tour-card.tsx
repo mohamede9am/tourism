@@ -17,7 +17,7 @@ interface TourCardProps {
  */
 export function TourCard({ tour, level: Heading = 'h3', eager = false }: TourCardProps) {
   return (
-    <article className="lift group relative flex flex-col overflow-hidden rounded-lg border border-line bg-paper">
+    <article className="lift group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-paper">
       {tour.photo && (
         <div className="aspect-[3/2] overflow-hidden bg-line">
           <img

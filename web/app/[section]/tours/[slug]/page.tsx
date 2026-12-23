@@ -14,6 +14,7 @@ import { JsonLd } from '@/components/seo';
 import { StickyCta } from '@/components/sticky-cta';
 import { BookingBox } from '@/components/tour/booking-box';
 import { BookingFacts } from '@/components/tour/booking-facts';
+import { MakeItYours } from '@/components/trip/make-it-yours';
 import { Itinerary } from '@/components/tour/itinerary';
 import {
   decodeSlug,
@@ -27,6 +28,7 @@ import { bookableTour } from '@/lib/booking/bookable';
 import { ratingOf, reviewsOf } from '@/lib/content/reviews';
 import { bookingCopy } from '@/lib/booking/copy';
 import { dictionary } from '@/lib/i18n';
+import { photoOfPlaces, sceneOfPlaces } from '@/lib/scenes';
 import { requireSection } from '@/lib/params';
 import { pageMetadata } from '@/lib/seo';
 import { enabledSections, organizationId, siteUrl, whatsappNumber } from '@/lib/site';
@@ -108,58 +110,42 @@ export default async function TourPage({ params }: Props) {
           : []),
         { name: tour.text.title, path },
       ]}
+      intro={{
+        title: tour.text.title,
+        text: tour.text.summary,
+        backdrop: { scene: sceneOfPlaces(tour.attractionIds), sky: 'gold' },
+        photo: photoOfPlaces([...tour.attractionIds, `tour:${tour.id}`]),
+        after: (
+          <ul className="page-opening-facts">
+            <li>
+              {tour.durationHours} {t.hours}
+            </li>
+            <li>
+              <span className="sr-only">{t.guideLanguages}: </span>
+              {tour.guideLanguages.map((code) => languageNames.of(code) ?? code).join(' · ')}
+            </li>
+          </ul>
+        ),
+      }}
     >
-      <div className="grid gap-10 lg:grid-cols-[1fr_20rem]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_21rem]">
         <article>
-          <h1 className="text-4xl font-semibold leading-tight">{tour.text.title}</h1>
-          <p className="mt-4 text-lg text-muted">{tour.text.summary}</p>
           <PlacePhotos section={section} placeIds={tour.attractionIds} label={t.placesInPhotos} />
-
-          <dl className="mt-6 grid gap-4 sm:grid-cols-2">
-            <div>
-              <dt className="text-sm text-muted">{t.duration}</dt>
-              <dd className="font-medium">
-                {tour.durationHours} {t.hours}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-sm text-muted">{t.guideLanguages}</dt>
-              <dd className="font-medium">
-                {tour.guideLanguages.map((code) => languageNames.of(code) ?? code).join(' · ')}
-              </dd>
-            </div>
-          </dl>
 
           <BulletList title={t.highlights} items={tour.text.highlights} />
 
           <Itinerary section={section} stops={tour.text.itinerary} places={visited} />
 
           <BulletList title={t.included} items={tour.text.included} />
-          <BulletList title={t.excluded} items={tour.text.excluded} />
+          <BulletList title={t.excluded} items={tour.text.excluded} without />
 
           <section className="mt-8">
             <h2 className="text-2xl font-semibold">{t.pickup}</h2>
             <p className="mt-3">{tour.text.pickup}</p>
           </section>
 
-          {visited.length > 0 && (
-            <section className="mt-8">
-              <h2 className="text-2xl font-semibold">{t.attractions}</h2>
-              <ul className="mt-3 space-y-2">
-                {visited.map((item) => (
-                  <li key={item.id}>
-                    <Link
-                      href={pathFor(section, { type: 'attraction', slug: item.text.slug })}
-                      className="underline underline-offset-4"
-                    >
-                      {item.text.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              <ThemeLinks section={section} themeIds={visited.flatMap((item) => item.themeIds)} />
-            </section>
-          )}
+          <MakeItYours section={section} placeIds={tour.attractionIds} />
+          <ThemeLinks section={section} themeIds={visited.flatMap((item) => item.themeIds)} />
 
           <ItineraryLinks section={section} tourId={tour.id} />
           <RelatedArticles section={section} attractionIds={tour.attractionIds} title={t.readBefore} />
@@ -169,7 +155,7 @@ export default async function TourPage({ params }: Props) {
           <Faq section={section} items={tour.text.faq} />
         </article>
 
-        <aside className="h-fit rounded-lg border border-line bg-paper p-6 lg:sticky lg:top-6">
+        <aside className="h-fit rounded-2xl border border-line bg-paper p-6 lg:sticky lg:top-24">
           <PriceLine section={section} priceMinor={price} />
           {online && (
             <BookOnline
@@ -207,7 +193,7 @@ export default async function TourPage({ params }: Props) {
       {related.length > 0 && (
         <section className="mt-14">
           <h2 className="text-2xl font-semibold">{t.allTours}</h2>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="swipe-row mt-5 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((item) => (
               <TourCard key={item.id} section={section} tour={item} />
             ))}

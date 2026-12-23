@@ -35,7 +35,7 @@ export default async function ReviewsPage({ params }: { params: SectionParams })
 
   return (
     <ListingPage section={section} route={ROUTE} copy={copy}>
-      <section className="max-w-prose rounded-lg border border-line bg-paper p-5">
+      <section className="max-w-prose rounded-2xl border border-line bg-paper p-5">
         <h2 className="text-xl font-semibold">{t.reviewsHowTitle}</h2>
         <ul className="mt-3 list-disc space-y-2 ps-5">
           {t.reviewsHow.map((line) => (

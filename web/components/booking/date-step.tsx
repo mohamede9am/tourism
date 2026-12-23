@@ -51,7 +51,7 @@ function PartyPicker({ copy, party, groupHref, onParty, data }: PartyPickerProps
         <p className="text-sm text-muted">{copy.childNote.replace('{percent}', String(data.childPercent))}</p>
       )}
       {data?.fits === false && (
-        <div className="rounded-lg border border-line bg-paper p-4 text-sm">
+        <div className="rounded-2xl border border-line bg-paper p-4 text-sm">
           <p>{copy.tooLarge.replace('{max}', String(max))}</p>
           <a
             href={`${groupHref}&adults=${party.adults}`}
@@ -164,7 +164,7 @@ export function DateStep(props: DateStepProps) {
         <p className="mt-3 min-h-6 text-sm text-muted" role="status">
           {statusLine(calendar, copy)}
         </p>
-        <div className="mt-2 rounded-lg border border-line bg-paper p-4">
+        <div className="mt-2 rounded-2xl border border-line bg-paper p-4">
           {selected ? (
             <ChosenDay copy={copy} locale={locale} day={selected} startTime={calendar.data?.startTime} />
           ) : (

@@ -64,7 +64,7 @@ export function BookingBox({ copy, subject, kind, section, whatsappNumber, refer
         {copy.people}
         <input type="number" name="people" min={1} max={50} defaultValue={2} inputMode="numeric" className={FIELD} />
       </label>
-      <button type="submit" className="w-full rounded-md bg-whatsapp px-5 py-3 font-medium text-paper">
+      <button type="submit" className="w-full rounded-full bg-whatsapp px-5 py-3 font-medium text-paper">
         {copy.send}
       </button>
       {blocked && (

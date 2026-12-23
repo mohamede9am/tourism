@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
-import { SECTIONS, pathFor, type SectionCode } from '@siyaha/seo-core';
+import { pathFor, type SectionCode } from '@siyaha/seo-core';
 import { StaticDrawing } from '@/components/motion/static-drawing';
 import { attractionsById } from '@/lib/content/repository';
 import { OPENING, type OpeningStop, type OpeningText } from '@/lib/stories/opening';
@@ -53,14 +53,6 @@ export function Opening({ section, title, text, children }: OpeningProps) {
   if (!words) return null;
   return (
     <>
-      <link
-        rel="preload"
-        href={`/fonts/alexandria-${SECTIONS[section].dir === 'rtl' ? 'arabic' : 'latin'}.woff2`}
-        as="font"
-        type="font/woff2"
-        crossOrigin="anonymous"
-        fetchPriority="high"
-      />
       <Loader label={words.loading} />
       <section data-opening aria-label={words.name} className="story opening">
         <div className="opening-stage">

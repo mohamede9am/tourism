@@ -6,8 +6,8 @@ import type { BookingCopy } from '@/lib/booking/copy';
 import { formatDay, formatUsd } from '@/lib/booking/dates';
 
 const FIELD = 'mt-1 w-full rounded-md border border-line bg-paper px-3 py-2.5';
-export const PRIMARY = 'w-full rounded-md bg-accent px-5 py-3 font-medium text-paper disabled:opacity-50';
-export const QUIET = 'rounded-md border border-line bg-paper px-5 py-3 font-medium';
+export const PRIMARY = 'w-full rounded-full bg-accent px-5 py-3 font-medium text-paper disabled:opacity-50';
+export const QUIET = 'rounded-full border border-line bg-paper px-5 py-3 font-medium';
 
 interface StepperProps {
   readonly label: string;
@@ -82,7 +82,7 @@ interface SummaryProps {
 export function Summary({ copy, locale, title, day, party, startTime }: SummaryProps) {
   const count = party.adults + party.children;
   return (
-    <div className="rounded-lg border border-line bg-paper p-4">
+    <div className="rounded-2xl border border-line bg-paper p-4">
       <p className="text-sm text-muted">{copy.summary}</p>
       <p className="mt-1 font-semibold">{title}</p>
       <p className="mt-1">{formatDay(day.date, locale)}</p>
@@ -213,7 +213,7 @@ interface ProviderPickerProps {
 
 /** The ways of paying that are set up. Each says where the card is typed, which is never on this site. */
 export function ProviderPicker({ copy, providers, chosen, onChoose }: ProviderPickerProps) {
-  if (providers.length === 0) return <p className="rounded-lg border border-line bg-paper p-4">{copy.noProviders}</p>;
+  if (providers.length === 0) return <p className="rounded-2xl border border-line bg-paper p-4">{copy.noProviders}</p>;
   return (
     <fieldset>
       <legend className="font-medium">{copy.payWith}</legend>

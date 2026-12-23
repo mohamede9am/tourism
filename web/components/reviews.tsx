@@ -43,7 +43,7 @@ export function ReviewCard({ section, review }: { section: SectionCode; review: 
   const origin =
     review.source === 'verified' ? t.reviewVerified : t.reviewFrom.replace('{source}', review.sourceName ?? '');
   return (
-    <article className="rounded-lg border border-line bg-paper p-5">
+    <article className="rounded-2xl border border-line bg-paper p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="font-semibold">
           <bdi>{review.authorName}</bdi>

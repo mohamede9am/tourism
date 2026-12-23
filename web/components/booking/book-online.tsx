@@ -18,7 +18,7 @@ export function BookOnline({ label, ...panel }: BookOnlineProps) {
         type="button"
         id="book-online"
         onClick={() => setOpen(true)}
-        className="mt-4 w-full rounded-md bg-accent px-5 py-3 font-medium text-paper"
+        className="mt-4 w-full rounded-full bg-accent px-5 py-3 font-medium text-paper"
       >
         {label}
       </button>

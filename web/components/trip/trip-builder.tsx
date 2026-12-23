@@ -1,10 +1,11 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { clearTheWay } from '@/components/motion/clear-the-way';
+import { useCallback, useMemo, useState } from 'react';
+import { QueryWatch } from '@/components/query-watch';
 import type { TripData } from '@/lib/trip-data';
 import { planTrip, type Pace } from '@/lib/trip';
+import { readTripLink } from '@/lib/trip-link';
 import { daysText, type TripCopy } from '@/lib/trip-copy';
 import { TripPlaces } from './trip-places';
 import { TripPlan } from './trip-plan';
@@ -23,8 +24,18 @@ export function TripBuilder({ data, copy }: { data: TripData; copy: TripCopy }) 
   const [month, setMonth] = useState<number | null>(null);
   const [pace, setPace] = useState<Pace>('balanced');
   const [chosen, setChosen] = useState<ReadonlySet<string>>(() => new Set(FIRST));
-  const self = useRef<HTMLDivElement>(null);
-  useEffect(() => (self.current ? clearTheWay(self.current, 'data-in-trip') : undefined), []);
+  // A link from a tour or a place page brings its places with it, also when this page is already open.
+  const onQuery = useCallback(
+    (query: string) => {
+      const link = readTripLink(
+        query,
+        data.places.map((place) => place.id),
+      );
+      if (link.placeIds.length > 0) setChosen(new Set(link.placeIds));
+      if (link.stay !== null) setStay(link.stay);
+    },
+    [data.places],
+  );
   const days = useMemo(
     () =>
       planTrip(
@@ -37,7 +48,8 @@ export function TripBuilder({ data, copy }: { data: TripData; copy: TripCopy }) 
     setChosen((now) => new Set(on ? [...now, ...ids] : [...now].filter((id) => !ids.includes(id))));
 
   return (
-    <div ref={self} className="trip">
+    <div className="trip">
+      <QueryWatch onQuery={onQuery} />
       <div className="trip-choices">
         <Stay copy={copy} stay={stay} setStay={setStay} />
         <section>

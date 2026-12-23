@@ -1,6 +1,9 @@
 import { ItineraryLinks } from '@/components/itinerary/links';
 import { SECTIONS, pathFor, type Route, type SectionCode } from '@siyaha/seo-core';
 import { ListingPage, listingMetadata, type ListingCopy, type SectionParams } from '@/components/listing-page';
+import { TripBuilder } from '@/components/trip/trip-builder';
+import { tripCopy } from '@/lib/trip-copy';
+import { tripData } from '@/lib/trip-data';
 import { PlanForm } from '@/components/plan-form';
 import { listCategories, listDestinations } from '@/lib/content/repository';
 import { dictionary } from '@/lib/i18n';
@@ -28,7 +31,13 @@ export default async function PlanYourTripPage({ params }: { params: SectionPara
   );
   return (
     <ListingPage section={section} route={ROUTE} copy={copy(section)}>
-      <div className="max-w-prose">
+      <h2 className="home-title mb-6">{tripCopy(section).title}</h2>
+      <TripBuilder data={tripData(section)} copy={tripCopy(section)} />
+      <div
+        id="request"
+        className="mx-auto mt-14 max-w-prose rounded-3xl bg-paper p-5 shadow-[0_1px_2px_rgb(var(--ink)/0.12)] sm:p-9"
+      >
+        <h2 className="home-title mb-6">{t.planFormTitle}</h2>
         <PlanForm
           interests={interests}
           languages={GUIDE_LANGUAGES.map((code) => names.of(code) ?? code)}

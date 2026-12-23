@@ -15,6 +15,7 @@ import {
 } from '@/lib/content/repository';
 import { dictionary } from '@/lib/i18n';
 import { requireSection } from '@/lib/params';
+import { sceneOfPlaces } from '@/lib/scenes';
 import { pageMetadata } from '@/lib/seo';
 import { enabledSections, siteUrl } from '@/lib/site';
 
@@ -54,16 +55,19 @@ export default async function MapThemePage({ params }: Props) {
         { name: t.map, path: pathFor(section, { type: 'mapIndex' }) },
         { name: theme.text.name, path },
       ]}
+      intro={{
+        title: theme.text.title,
+        text: theme.text.intro,
+        backdrop: { scene: sceneOfPlaces(places.map((place) => place.id)), sky: 'day' },
+      }}
     >
-      <h1 className="text-4xl font-semibold leading-tight">{theme.text.title}</h1>
-      <p className="mt-4 max-w-prose text-lg text-muted">{theme.text.intro}</p>
       <div className="mt-8">
         <PlaceMap section={section} places={places} label={theme.text.title} />
       </div>
       {tours.length > 0 && (
         <section className="mt-12">
           <h2 className="text-2xl font-semibold">{t.toursOnMap}</h2>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {tours.map((tour) => (
               <TourCard key={tour.id} section={section} tour={tour} />
             ))}

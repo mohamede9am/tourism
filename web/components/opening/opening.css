@@ -51,8 +51,8 @@
   margin-top: 2.5rem;
 }
 .opening-words :is(h1, h2) {
-  max-width: 13ch;
-  font-size: clamp(2.5rem, 11.5vw, 5.25rem);
+  max-width: 16ch;
+  font-size: clamp(2.4rem, 11vw, 4.6rem);
   font-weight: 700;
   line-height: 1.25;
   text-wrap: balance;
@@ -99,6 +99,11 @@
   font-size: 1.0625rem;
   font-weight: 700;
 }
+/* The first sky is gold where its button stands. */
+.opening-words:first-child .opening-build {
+  background: #131c2e;
+  color: #fff;
+}
 :is(.opening-rail, .opening-hint, .opening-skip, .loader) {
   display: none;
 }
@@ -124,7 +129,7 @@
   .opening-panel {
     display: grid;
     height: 100%;
-    padding: 9.25rem 1.25rem 0;
+    padding: 6.25rem 1.25rem 0;
     align-items: start;
     pointer-events: none;
   }
@@ -139,7 +144,7 @@
     text-shadow: none;
   }
   .opening-words + .opening-words {
-    margin-top: -3.5rem;
+    margin-top: -0.5rem;
     visibility: hidden;
   }
   .opening-rail {
@@ -277,7 +282,11 @@
   }
   @keyframes opening-birds {
     from {
-      transform: translate(-420px, 150px);
+      transform: translate(170px, 150px);
+      opacity: 0;
+    }
+    8% {
+      opacity: 1;
     }
     to {
       transform: translate(820px, 40px);
@@ -314,10 +323,10 @@
   /* A short phone: the title gives way so the buttons stay clear of the drawing. */
   @media (max-height: 640px) and (orientation: portrait) {
     .opening-panel {
-      padding-top: 7rem;
+      padding-top: 5rem;
     }
     .opening-words + .opening-words {
-      margin-top: -2rem;
+      margin-top: 0;
     }
     .opening-words h1 {
       font-size: 1.85rem;
@@ -343,10 +352,10 @@
       min-height: 0;
     }
     .opening-panel {
-      padding-top: 5.5rem;
+      padding-top: 4.5rem;
     }
     .opening-words + .opening-words {
-      margin-top: -2.5rem;
+      margin-top: -1rem;
     }
     .opening-words :is(h1, h2) {
       max-width: none;

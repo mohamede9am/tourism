@@ -114,7 +114,7 @@ export function ReviewForm({ copy, reference, token }: ReviewFormProps) {
       <button
         type="submit"
         disabled={busy}
-        className="mt-5 rounded-md bg-accent px-5 py-3 font-medium text-paper disabled:opacity-50"
+        className="mt-5 rounded-full bg-accent px-5 py-3 font-medium text-paper disabled:opacity-50"
       >
         {busy ? r.sending : r.send}
       </button>

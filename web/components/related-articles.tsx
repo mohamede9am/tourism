@@ -1,5 +1,6 @@
-import Link from 'next/link';
-import { pathFor, type SectionCode } from '@siyaha/seo-core';
+import { type SectionCode } from '@siyaha/seo-core';
+import { LinkCards } from '@/components/link-cards';
+import { articleCard } from '@/lib/article-cards';
 import { articlesAbout } from '@/lib/content/repository';
 
 interface RelatedArticlesProps {
@@ -17,22 +18,9 @@ export function RelatedArticles({ section, attractionIds, title, exceptId }: Rel
   return (
     <section className="mt-10">
       <h2 className="text-2xl font-semibold">{title}</h2>
-      <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-        {items.map((item) => (
-          <li key={item.id}>
-            <Link
-              href={pathFor(section, {
-                type: item.kind === 'history' ? 'historyArticle' : 'guideArticle',
-                slug: item.text.slug,
-              })}
-              className="flex h-full flex-col rounded-lg border border-line bg-paper p-4 transition-colors hover:border-accent"
-            >
-              <span className="font-semibold">{item.text.title}</span>
-              <span className="mt-1 line-clamp-2 text-sm text-muted">{item.text.description}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <div className="mt-4">
+        <LinkCards items={items.map((item) => articleCard(section, item))} compact />
+      </div>
     </section>
   );
 }

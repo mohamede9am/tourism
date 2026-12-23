@@ -9,7 +9,7 @@ const AssistantPanel = dynamic(() => import('./panel').then((module) => module.A
 
 // On a phone it sits above the booking bar where a page has one, and in the corner where it has none.
 const LAUNCHER =
-  'fixed bottom-4 end-4 z-[1040] flex items-center gap-2 rounded-full bg-ink px-4 py-3 text-sm font-medium ' +
+  'fixed bottom-4 end-4 z-[1040] flex items-center gap-2 rounded-full bg-ink p-4 text-sm font-medium ' +
   'text-paper shadow-lg print:hidden max-lg:[body:has([data-sticky-cta])_&]:bottom-24 lg:bottom-6 lg:end-6';
 
 type LauncherProps = Omit<AssistantPanelProps, 'onClose'> & { readonly label: string };
@@ -22,7 +22,7 @@ export function AssistantLauncher({ label, ...panel }: LauncherProps) {
     <button data-floating type="button" onClick={() => setOpen(true)} className={LAUNCHER}>
       <svg
         viewBox="0 0 24 24"
-        className="h-5 w-5"
+        className="h-6 w-6 sm:h-5 sm:w-5"
         fill="none"
         stroke="currentColor"
         strokeWidth="1.8"
@@ -30,7 +30,7 @@ export function AssistantLauncher({ label, ...panel }: LauncherProps) {
       >
         <path d="M4 5h16v11H9l-5 4z" strokeLinejoin="round" />
       </svg>
-      {label}
+      <span className="max-sm:sr-only">{label}</span>
     </button>
   );
 }

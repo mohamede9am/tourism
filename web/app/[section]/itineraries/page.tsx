@@ -1,11 +1,9 @@
-import { pathFor, type Route, type SectionCode } from '@siyaha/seo-core';
-import {
-  LinkList,
-  ListingPage,
-  listingMetadata,
-  type ListingCopy,
-  type SectionParams,
-} from '@/components/listing-page';
+import { type Route, type SectionCode } from '@siyaha/seo-core';
+import { ListingPage, listingMetadata, type ListingCopy, type SectionParams } from '@/components/listing-page';
+import { LinkCards } from '@/components/link-cards';
+import { MakeItYours } from '@/components/trip/make-it-yours';
+import { articleCard } from '@/lib/article-cards';
+import { itineraryCards } from '@/lib/itinerary-cards';
 import { listArticles, listItineraries } from '@/lib/content/repository';
 import { dictionary } from '@/lib/i18n';
 import { requireSection } from '@/lib/params';
@@ -22,28 +20,16 @@ export const generateMetadata = ({ params }: { params: SectionParams }) => listi
 
 export default async function ItinerariesPage({ params }: { params: SectionParams }) {
   const section = requireSection((await params).section);
-  const items = listItineraries(section).map((item) => ({
-    key: item.id,
-    title: item.text.title,
-    path: pathFor(section, { type: 'itinerary', slug: item.text.slug }),
-    note: item.text.intro,
-  }));
-  const guides = listArticles(section, 'guide')
-    .filter((item) => item.topicIds.includes(PLANNING_TOPIC))
-    .map((item) => ({
-      key: item.id,
-      title: item.text.title,
-      path: pathFor(section, { type: 'guideArticle', slug: item.text.slug }),
-      note: item.text.description,
-    }));
+  const guides = listArticles(section, 'guide').filter((item) => item.topicIds.includes(PLANNING_TOPIC));
   return (
     <ListingPage section={section} route={ROUTE} copy={copy(section)}>
-      <LinkList items={items} />
+      <LinkCards items={itineraryCards(section, listItineraries(section))} />
+      <MakeItYours section={section} placeIds={[]} />
       {guides.length > 0 && (
         <section className="mt-12">
-          <h2 className="text-2xl font-semibold">{dictionary(section).planningReading}</h2>
-          <div className="mt-2">
-            <LinkList items={guides} />
+          <h2 className="home-title">{dictionary(section).planningReading}</h2>
+          <div className="mt-5">
+            <LinkCards items={guides.map((item) => articleCard(section, item))} />
           </div>
         </section>
       )}

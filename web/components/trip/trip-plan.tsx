@@ -76,6 +76,7 @@ export function TripPlan({ copy, places, days, stay, askPath, monthName, stretch
     about: copy.subject,
     plan: [planText({ copy, places, days }), monthName].filter(Boolean).join('\n'),
     ...(stay === null ? {} : { days: String(stay) }),
+    places: days.flatMap((day) => day.placeIds).join(','),
   });
   return (
     <div id="trip-plan" className="trip-plan">
@@ -105,7 +106,7 @@ export function TripPlan({ copy, places, days, stay, askPath, monthName, stretch
         </div>
         {days.length > 0 && (
           <div className="mt-7">
-            <Link href={`${askPath}?${query.toString()}`} className="trip-send">
+            <Link href={`${askPath}?${query.toString()}#request`} className="trip-send">
               {copy.send}
             </Link>
             <p className="mt-3 max-w-prose text-sm leading-relaxed text-[#a9b8bf]">{copy.sendNote}</p>

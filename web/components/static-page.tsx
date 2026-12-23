@@ -6,6 +6,7 @@ import { staticPage } from '@/lib/content/repository';
 import type { StaticPage } from '@/lib/content/types';
 import { dictionary } from '@/lib/i18n';
 import { requireSection } from '@/lib/params';
+import { backdropOf } from '@/lib/scenes';
 import { pageMetadata } from '@/lib/seo';
 import { enabledSections } from '@/lib/site';
 import { Faq, WhatsAppButton } from './blocks';
@@ -24,7 +25,7 @@ const load = async (params: Params, id: StaticPage['id']) => {
   const translations = enabledSections()
     .filter((code) => staticPage(code, id))
     .map((code) => ({ section: code, path: pathFor(code, route) }));
-  return { section, page, path: pathFor(section, route), translations };
+  return { section, page, route, path: pathFor(section, route), translations };
 };
 
 export const staticMetadata = async (params: Params, id: StaticPage['id']): Promise<Metadata> => {
@@ -34,7 +35,7 @@ export const staticMetadata = async (params: Params, id: StaticPage['id']): Prom
 
 /** About, contact and questions share one frame: a heading, a few paragraphs, questions if any, and WhatsApp. */
 export async function StaticPageView({ params, id }: { params: Params; id: StaticPage['id'] }) {
-  const { section, page, path, translations } = await load(params, id);
+  const { section, page, route, path, translations } = await load(params, id);
   const t = dictionary(section);
   return (
     <PageShell
@@ -45,8 +46,8 @@ export async function StaticPageView({ params, id }: { params: Params; id: Stati
         { name: t.home, path: pathFor(section, { type: 'home' }) },
         { name: page.text.name, path },
       ]}
+      intro={{ title: page.text.title, backdrop: backdropOf(route.type) }}
     >
-      <h1 className="text-4xl font-semibold leading-tight">{page.text.title}</h1>
       {page.text.paragraphs.map((paragraph) => (
         <p key={paragraph} className="mt-4 text-lg leading-relaxed">
           {paragraph}
@@ -57,7 +58,7 @@ export async function StaticPageView({ params, id }: { params: Params; id: Stati
         <WhatsAppButton section={section} subject={page.text.name} path={path} />
         <Link
           href={pathFor(section, { type: 'planYourTrip' })}
-          className="rounded-md border border-line bg-paper px-5 py-3 font-medium hover:border-ink"
+          className="rounded-full border border-line bg-paper px-5 py-3 font-medium hover:border-ink"
         >
           {t.planTrip}
         </Link>

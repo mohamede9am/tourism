@@ -77,7 +77,7 @@ export function Stats({ figure }: { figure: Of<'stats'> }) {
   return (
     <dl className="grid gap-4 sm:grid-cols-3">
       {figure.items.map((item) => (
-        <div key={item.label} className="rounded-lg border border-line bg-paper p-4">
+        <div key={item.label} className="rounded-2xl border border-line bg-paper p-4">
           <dd className="text-3xl font-semibold tabular-nums text-accent">{item.value}</dd>
           <dt className="mt-1 text-sm text-muted">{item.label}</dt>
         </div>

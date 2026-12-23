@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { SectionCode } from '@siyaha/seo-core';
 import { dictionary } from '@/lib/i18n';
 import { whatsappNumber } from '@/lib/site';
@@ -32,15 +33,15 @@ export function StickyCta({ section, subject, path, priceMinor, action }: Sticky
         <div className="mx-auto flex max-w-page items-center justify-between gap-4 px-4 py-3">
           <PriceLine section={section} priceMinor={priceMinor} />
           {action ? (
-            <a href={action.href} className="shrink-0 rounded-md bg-accent px-5 py-3 font-medium text-paper">
+            <Link href={action.href} className="shrink-0 rounded-full bg-accent px-5 py-3 font-medium text-paper">
               {action.label}
-            </a>
+            </Link>
           ) : (
             <a
               href={href ?? '#'}
               target="_blank"
               rel="noopener nofollow"
-              className="shrink-0 rounded-md bg-whatsapp px-5 py-3 font-medium text-paper"
+              className="shrink-0 rounded-full bg-whatsapp px-5 py-3 font-medium text-paper"
             >
               {t.whatsapp}
             </a>

@@ -14,8 +14,8 @@ export const generateStaticParams = sectionParams;
 
 /** An Arabic page also sets its digits and Latin names in the Latin family, so it preloads that one too. */
 const FONTS = {
-  ltr: ['plex-latin-400.woff2', 'plex-latin-600.woff2'],
-  rtl: ['plex-arabic-400.woff2', 'plex-arabic-600.woff2', 'plex-latin-400.woff2'],
+  ltr: ['alexandria-latin.woff2'],
+  rtl: ['alexandria-arabic.woff2', 'alexandria-latin.woff2'],
 } as const;
 
 export const metadata: Metadata = {

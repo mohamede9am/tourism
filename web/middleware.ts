@@ -40,7 +40,9 @@ export default function middleware(request: NextRequest): NextResponse {
     pathname,
     search,
     cookie: request.cookies.get(SECTION_COOKIE)?.value,
-    acceptLanguage: request.headers.get('accept-language'),
+    // English is the site's main language: `/` opens it for everyone who has not chosen another (owner, 2026-12-23).
+    // Pass the browser's `accept-language` here instead to open the site in the visitor's own language.
+    acceptLanguage: null,
     enabled: enabledSections(),
   });
 

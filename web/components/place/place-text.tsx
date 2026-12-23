@@ -31,7 +31,7 @@ export function PlaceText({ section, text, verified, cta }: PlaceTextProps) {
         </p>
       ))}
       {text.facts.length > 0 && (
-        <dl className="mt-6 divide-y divide-line rounded-lg border border-line bg-paper">
+        <dl className="mt-6 divide-y divide-line rounded-2xl border border-line bg-paper">
           {text.facts.map((fact) => (
             <div key={fact.label} className="flex justify-between gap-4 px-4 py-3">
               <dt className="shrink-0 text-muted">{fact.label}</dt>

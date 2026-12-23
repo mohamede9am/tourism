@@ -1,21 +1,10 @@
 import Link from 'next/link';
 import { pathFor, type SectionCode } from '@siyaha/seo-core';
-import { LinkList } from '@/components/listing-page';
+import { LinkCards } from '@/components/link-cards';
+import { articleCard } from '@/lib/article-cards';
 import { articlesInTopic, listArticles, listTopics } from '@/lib/content/repository';
 
 type Kind = 'guide' | 'history';
-type ArticleView = ReturnType<typeof listArticles>[number];
-
-const toItem = (section: SectionCode, kind: Kind, item: ArticleView) => ({
-  key: item.id,
-  title: item.text.title,
-  note: item.text.description,
-  path: pathFor(section, {
-    type: kind === 'guide' ? 'guideArticle' : 'historyArticle',
-    slug: item.text.slug,
-  }),
-});
-
 /** The articles of one kind under their topics, each topic linked to its own page. Articles with no topic come last. */
 export function ArticleIndex({ section, kind }: { section: SectionCode; kind: Kind }) {
   const topics = listTopics(section, kind).map((topic) => ({ topic, articles: articlesInTopic(section, topic) }));
@@ -24,8 +13,8 @@ export function ArticleIndex({ section, kind }: { section: SectionCode; kind: Ki
   return (
     <>
       {topics.map(({ topic, articles }) => (
-        <section key={topic.id} className="mt-10 first:mt-0">
-          <h2 className="text-2xl font-semibold">
+        <section key={topic.id} className="mt-14 first:mt-0">
+          <h2 className="home-title">
             <Link
               href={pathFor(section, {
                 type: kind === 'guide' ? 'guideTopic' : 'historyTopic',
@@ -37,14 +26,14 @@ export function ArticleIndex({ section, kind }: { section: SectionCode; kind: Ki
             </Link>
           </h2>
           <p className="mt-2 max-w-prose text-muted">{topic.text.intro}</p>
-          <div className="mt-2">
-            <LinkList items={articles.map((item) => toItem(section, kind, item))} />
+          <div className="mt-5">
+            <LinkCards items={articles.map((item) => articleCard(section, item))} />
           </div>
         </section>
       ))}
       {rest.length > 0 && (
         <section className="mt-10">
-          <LinkList items={rest.map((item) => toItem(section, kind, item))} />
+          <LinkCards items={rest.map((item) => articleCard(section, item))} />
         </section>
       )}
     </>

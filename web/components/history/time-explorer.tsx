@@ -23,7 +23,7 @@ export function TimeExplorer({ section, level: Heading = 'h2' }: { section: Sect
   const t = dictionary(section);
   const axis = axisOf(articles.flatMap((article) => article.spans));
   return (
-    <section data-figure className="rounded-xl border border-line bg-paper p-5 sm:p-6">
+    <section data-figure className="rounded-2xl border border-line bg-paper p-5 sm:p-6">
       <Heading className="text-2xl font-semibold">{t.timeLineTitle}</Heading>
       <p className="mt-2 max-w-prose text-muted">{t.timeLineIntro}</p>
       <div className={`${ROW} mt-6`}>
@@ -61,7 +61,7 @@ export function TimeRibbon({ section, articleId }: { section: SectionCode; artic
     .flatMap((article) => article.spans.map((span) => ({ span, tone: 'faint' as const })));
   const marks: TrackMark[] = [...others, ...current.spans.map((span) => ({ span }))];
   return (
-    <aside data-figure className="mt-6 rounded-xl border border-line bg-paper p-4 sm:p-5">
+    <aside data-figure className="mt-6 rounded-2xl border border-line bg-paper p-4 sm:p-5">
       <AxisLabels axis={axis} words={wordsOf(section)} />
       <Track axis={axis} marks={marks} />
       <p className="mt-2 text-sm text-muted">

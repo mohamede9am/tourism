@@ -45,6 +45,11 @@ export interface TripCopy {
   readonly comma: string;
   /** What the request form calls a trip that comes from here. */
   readonly subject: string;
+  readonly addPlace: string;
+  readonly yoursTitle: string;
+  readonly yoursText: string;
+  readonly yoursTextOpen: string;
+  readonly yoursOpen: string;
   readonly send: string;
   readonly sendNote: string;
 }
@@ -105,6 +110,11 @@ const EN: TripCopy = {
   nile: 'The Nile',
   comma: ', ',
   subject: 'A trip I built on the site',
+  addPlace: 'Add it to your trip',
+  yoursTitle: 'A start. The rest is yours.',
+  yoursText: 'Open it in the trip builder with these places already in, then add, drop or stay longer.',
+  yoursTextOpen: 'Say how long you are staying, tap the places you like, and see how they fall into days.',
+  yoursOpen: 'Make it your trip',
   send: 'Get a price for this trip',
   sendNote: 'Nothing is booked. We reply with a plan and a price in US dollars, and you can change anything.',
 };
@@ -164,6 +174,11 @@ const AR: TripCopy = {
   nile: 'النيل',
   comma: '، ',
   subject: 'رحلة صممتها على الموقع',
+  addPlace: 'أضفه إلى رحلتك',
+  yoursTitle: 'هذه بداية، والباقي لك',
+  yoursText: 'افتحها في مصمم الرحلة وهذه الأماكن جاهزة فيها، ثم أضف أو احذف أو أطل إقامتك.',
+  yoursTextOpen: 'حدد مدة إقامتك واختر الأماكن التي تحبها، وشاهد كيف تتوزع على أيامك.',
+  yoursOpen: 'اجعلها رحلتك',
   send: 'اطلب سعر هذه الرحلة',
   sendNote: 'هذا ليس حجزًا. نرد عليك بخطة وسعر بالدولار الأمريكي، ويمكنك تغيير أي شيء.',
 };

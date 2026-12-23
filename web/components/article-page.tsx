@@ -1,13 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import {
-  SECTIONS,
-  absoluteUrl,
-  article as articleJsonLd,
-  pathFor,
-  type Route,
-  type SectionCode,
-} from '@siyaha/seo-core';
+import { SECTIONS, absoluteUrl, article as articleJsonLd, pathFor, type SectionCode } from '@siyaha/seo-core';
 import {
   attractionsById,
   decodeSlug,
@@ -17,8 +10,10 @@ import {
   translationsOf,
 } from '@/lib/content/repository';
 import type { Article } from '@/lib/content/types';
+import { articleRoute } from '@/lib/article-cards';
 import { dictionary } from '@/lib/i18n';
 import { requireSection } from '@/lib/params';
+import { backdropOfArticle } from '@/lib/scenes';
 import { pageMetadata } from '@/lib/seo';
 import { enabledSections, organizationId, siteUrl } from '@/lib/site';
 import { ArticleBody } from './article/body';
@@ -27,7 +22,7 @@ import { SeriesNav } from './article/series-nav';
 import { ArticleSticky, TourCtaCard, TourCtaInline } from './article/tour-cta';
 import { Faq } from './blocks';
 import { Gallery } from './gallery';
-import { brandName } from './site';
+import { brandName } from './header/site-header';
 import { ItineraryLinks } from './itinerary/links';
 import { TimeRibbon } from './history/time-explorer';
 import { PlaceMap } from './map/place-map';
@@ -41,9 +36,6 @@ import { JsonLd } from './seo';
 type Kind = Article['kind'];
 export type ArticleParams = Promise<{ section: string; slug: string }>;
 
-const routeFor = (kind: Kind, slug: string): Route =>
-  kind === 'guide' ? { type: 'guideArticle', slug } : { type: 'historyArticle', slug };
-
 export const articleStaticParams = (kind: Kind) => () =>
   enabledSections().flatMap((section) =>
     listArticles(section, kind).map((item) => ({ section, slug: item.text.slug })),
@@ -54,8 +46,8 @@ const load = async (kind: Kind, params: ArticleParams) => {
   const section = requireSection(raw.section);
   const item = findArticle(section, kind, decodeSlug(raw.slug));
   if (!item) notFound();
-  const path = pathFor(section, routeFor(kind, item.text.slug));
-  const translations = translationsOf(item.t, (text) => routeFor(kind, text.slug));
+  const path = pathFor(section, articleRoute(kind, item.text.slug));
+  const translations = translationsOf(item.t, (text) => articleRoute(kind, text.slug));
   return { section, item, path, translations };
 };
 
@@ -106,15 +98,20 @@ export async function ArticlePage({ kind, params }: { kind: Kind; params: Articl
         },
         { name: item.text.title, path },
       ]}
+      intro={{
+        title: item.text.title,
+        backdrop: backdropOfArticle(item),
+        after: (
+          <p className="mt-3 text-sm">
+            {t.by} {author} · {t.updated} {formatDate.format(new Date(item.updatedAt))}
+          </p>
+        ),
+      }}
     >
       <article>
         <div className="read-progress" aria-hidden="true" />
-        <h1 className="text-4xl font-semibold leading-tight">{item.text.title}</h1>
-        <p className="mt-3 text-sm text-muted">
-          {t.by} {author} · {t.updated} {formatDate.format(new Date(item.updatedAt))}
-        </p>
+        <p className="article-answer">{item.text.answer}</p>
         <When kind={kind} section={section} articleId={item.id} />
-        <p className="mt-6 rounded-lg bg-ink/5 p-5 text-lg leading-relaxed">{item.text.answer}</p>
         <Story section={section} articleId={item.id} />
         <Gallery
           items={photos.gallery}

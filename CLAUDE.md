@@ -29,6 +29,10 @@ The owner is a marketer and former developer. Reply in Egyptian Arabic. Code, co
 16. The home page's opening (`components/opening`) is the one place that fetches GSAP before a scroll: behind its
     loader, once a visit, for at most 3.2 seconds. Links to a part of the same page use `Link`, not `<a href="#…">`,
     or the browser's back button breaks.
+17. Every page opens through `PageShell`'s `intro`: a drawn scene (`lib/scenes.ts`) or a photo of the place, with the
+    page's only `h1`. Links to pages are cards (`components/link-cards.tsx`), and a tour, plan or place leads into the
+    trip builder with its places in it (`lib/trip-link.ts`). One type family, Alexandria, for both languages.
+18. English is the main language (owner, 2026-12-23): it is designed and checked first, and `/` opens it.
 10. `pnpm verify` and `pnpm build` pass before any commit.
 
 ## Open decisions for the owner

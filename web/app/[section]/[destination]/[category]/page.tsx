@@ -15,6 +15,7 @@ import {
 } from '@/lib/content/repository';
 import { dictionary } from '@/lib/i18n';
 import { requireSection } from '@/lib/params';
+import { sceneOfPlaces } from '@/lib/scenes';
 import { pageMetadata } from '@/lib/seo';
 import { enabledSections } from '@/lib/site';
 
@@ -58,6 +59,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CategoryPage({ params }: Props) {
   const { section, destination, category, path, translations } = await load(params);
   const t = dictionary(section);
+  const tours = listTours(section, { categoryId: category.id });
   return (
     <PageShell
       section={section}
@@ -70,12 +72,15 @@ export default async function CategoryPage({ params }: Props) {
         },
         { name: category.text.name, path },
       ]}
+      intro={{
+        title: category.text.title,
+        text: category.text.intro,
+        backdrop: { scene: sceneOfPlaces(tours.flatMap((tour) => tour.attractionIds)), sky: 'gold' },
+      }}
     >
-      <h1 className="text-4xl font-semibold">{category.text.title}</h1>
-      <p className="mt-4 max-w-prose text-lg text-muted">{category.text.intro}</p>
-      <h2 className="mt-10 text-2xl font-semibold">{category.text.name}</h2>
-      <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {listTours(section, { categoryId: category.id }).map((tour) => (
+      <h2 className="text-2xl font-semibold">{category.text.name}</h2>
+      <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {tours.map((tour) => (
           <TourCard key={tour.id} section={section} tour={tour} />
         ))}
       </div>

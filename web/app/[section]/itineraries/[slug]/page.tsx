@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { absoluteUrl, pathFor, touristTrip } from '@siyaha/seo-core';
 import { ItineraryDay } from '@/components/itinerary/day';
-import { LinkList } from '@/components/listing-page';
+import { LinkCards } from '@/components/link-cards';
+import { MakeItYours } from '@/components/trip/make-it-yours';
+import { itineraryCards } from '@/lib/itinerary-cards';
+import { photoOfPlaces, sceneOfPlaces } from '@/lib/scenes';
 import { PageShell } from '@/components/page-shell';
 import { PlacePhotos } from '@/components/place-photos';
 import { JsonLd } from '@/components/seo';
@@ -37,13 +39,8 @@ export default async function ItineraryPage({ params }: Props) {
   const { section, itinerary, path, translations } = await load(params);
   const t = dictionary(section);
   const tours = itinerary.dayTourIds.flatMap((id) => tourById(section, id) ?? []);
-  const others = listItineraries(section)
-    .filter((item) => item.id !== itinerary.id)
-    .map((item) => ({
-      key: item.id,
-      title: item.text.title,
-      path: pathFor(section, { type: 'itinerary', slug: item.text.slug }),
-    }));
+  const placeIds = tours.flatMap((tour) => tour.attractionIds);
+  const others = listItineraries(section).filter((item) => item.id !== itinerary.id);
 
   return (
     <PageShell
@@ -54,33 +51,22 @@ export default async function ItineraryPage({ params }: Props) {
         { name: t.itineraries, path: pathFor(section, { type: 'itinerariesIndex' }) },
         { name: itinerary.text.name, path },
       ]}
+      intro={{
+        title: itinerary.text.title,
+        text: itinerary.text.intro,
+        backdrop: { scene: sceneOfPlaces(placeIds), sky: 'dusk' },
+        photo: photoOfPlaces([...(tours.at(-1)?.attractionIds ?? []), `tour:${tours.at(-1)?.id ?? ''}`]),
+      }}
     >
-      <h1 className="text-4xl font-semibold leading-tight">{itinerary.text.title}</h1>
-      <p className="mt-4 max-w-prose text-lg text-muted">{itinerary.text.intro}</p>
-      <Link
-        href={`${pathFor(section, { type: 'home' })}#build`}
-        className="mt-4 inline-block font-medium text-accent underline underline-offset-4"
-      >
-        {t.itineraryChange}
-      </Link>
-      <PlacePhotos section={section} placeIds={tours.flatMap((tour) => tour.attractionIds)} label={t.placesInPhotos} />
+      <PlacePhotos section={section} placeIds={placeIds} label={t.placesInPhotos} />
       {tours.map((tour) => (
         <ItineraryDay key={tour.id} section={section} tour={tour} />
       ))}
-      <section className="mt-12 rounded-lg border border-line bg-paper p-6">
-        <h2 className="text-xl font-semibold">{t.itineraryAsk}</h2>
-        <p className="mt-2 max-w-prose text-muted">{t.itineraryAskText}</p>
-        <Link
-          href={pathFor(section, { type: 'planYourTrip' })}
-          className="mt-4 inline-block rounded-md bg-accent px-5 py-3 font-medium text-white"
-        >
-          {t.planTrip}
-        </Link>
-      </section>
+      <MakeItYours section={section} placeIds={placeIds} />
       <section className="mt-12">
         <h2 className="text-2xl font-semibold">{t.otherItineraries}</h2>
         <div className="mt-2">
-          <LinkList items={others} />
+          <LinkCards items={itineraryCards(section, others)} />
         </div>
       </section>
       <JsonLd

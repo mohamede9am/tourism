@@ -2,6 +2,10 @@ import type { SectionCode } from '@siyaha/seo-core';
 
 const en = {
   home: 'Home',
+  navBuild: 'Build your trip',
+  navMenu: 'Main menu',
+  navOpen: 'Open the menu',
+  navClose: 'Close the menu',
   tours: 'Tours',
   attractions: 'Attractions',
   guide: 'Travel guide',
@@ -152,6 +156,7 @@ const en = {
   itinerariesWithTour: 'Day-by-day plans that include this tour',
   planTitle: 'Plan your trip to Cairo',
   planIntro: 'Tell us your dates and what you want to see. We reply on WhatsApp with a plan and a price in US dollars.',
+  planFormTitle: 'Ask for your price',
   planArrival: 'Arrival date',
   planDays: 'Days in Cairo',
   planAdults: 'Adults',
@@ -230,6 +235,10 @@ export type Dictionary = typeof en;
 
 const ar: Dictionary = {
   home: 'الرئيسية',
+  navBuild: 'صمّم رحلتك',
+  navMenu: 'القائمة الرئيسية',
+  navOpen: 'افتح القائمة',
+  navClose: 'أغلق القائمة',
   tours: 'الرحلات',
   attractions: 'المعالم',
   guide: 'دليل السفر',
@@ -374,6 +383,7 @@ const ar: Dictionary = {
   itinerariesWithTour: 'خطط يوم بيوم تضم هذه الجولة',
   planTitle: 'خطط رحلتك إلى القاهرة',
   planIntro: 'أخبرنا بتواريخك وما تود زيارته، ونرد عليك عبر واتساب ببرنامج وسعر بالدولار الأمريكي.',
+  planFormTitle: 'اطلب سعرك',
   planArrival: 'تاريخ الوصول',
   planDays: 'عدد الأيام في القاهرة',
   planAdults: 'البالغون',

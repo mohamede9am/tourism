@@ -21,3 +21,9 @@ export const cardPhoto = (pageId: string, section: SectionCode): CardPhoto | und
     height: photo.height,
   };
 };
+
+/** The first photo among several places, for a card about all of them. */
+export const placesCardPhoto = (section: SectionCode, placeIds: readonly string[]): CardPhoto | undefined => {
+  const id = placeIds.find((placeId) => leadPhoto(placeId));
+  return id ? cardPhoto(id, section) : undefined;
+};

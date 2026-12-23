@@ -13,7 +13,7 @@ function Tile({ place, large }: { place: ExplorerPlace; large: boolean }) {
       <li className={span}>
         <Link
           href={place.path}
-          className="lift flex h-full min-h-24 items-end rounded-xl border border-line bg-paper p-4 font-semibold hover:border-accent"
+          className="lift flex h-full min-h-24 items-end rounded-2xl border border-line bg-paper p-4 font-semibold hover:border-accent"
         >
           {place.name}
         </Link>

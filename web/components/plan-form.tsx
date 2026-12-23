@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useState, type FormEvent } from 'react';
+import { QueryWatch } from './query-watch';
 import { newLeadCode, sendLead, wholeNumber, type LeadPayload } from '@/lib/lead';
 
 export interface PlanFormCopy {
@@ -94,8 +95,8 @@ export function PlanForm({ copy, interests, languages, whatsappNumber, reference
   const [adults, setAdults] = useState('2');
   const [days, setDays] = useState('');
   const [notes, setNotes] = useState('');
-  useEffect(() => {
-    const link = readLink(window.location.search);
+  const onQuery = useCallback((query: string) => {
+    const link = readLink(query);
     setAbout(link.about);
     if (link.adults) setAdults(link.adults);
     setDays(link.days);
@@ -113,6 +114,7 @@ export function PlanForm({ copy, interests, languages, whatsappNumber, reference
 
   return (
     <form onSubmit={submit} className="space-y-5">
+      <QueryWatch onQuery={onQuery} />
       {about && (
         <p className="flex flex-wrap items-center gap-3 rounded-md border border-line bg-paper px-3 py-2.5 text-sm">
           <span className="text-muted">{copy.about}</span>
@@ -196,7 +198,7 @@ export function PlanForm({ copy, interests, languages, whatsappNumber, reference
           className={FIELD}
         />
       </label>
-      <button type="submit" className="rounded-md bg-whatsapp px-5 py-3 font-medium text-paper">
+      <button type="submit" className="rounded-full bg-whatsapp px-5 py-3 font-medium text-paper">
         {copy.send}
       </button>
       {blocked && (

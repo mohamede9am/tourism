@@ -5,6 +5,7 @@ import { BulletList, Faq, PriceLine, TourCard } from '@/components/blocks';
 import { DayPlan, type PackageDay } from '@/components/package/day-plan';
 import { PageShell } from '@/components/page-shell';
 import { StickyCta } from '@/components/sticky-cta';
+import { MakeItYours } from '@/components/trip/make-it-yours';
 import { BookingBox } from '@/components/tour/booking-box';
 import {
   decodeSlug,
@@ -79,23 +80,33 @@ export default async function PackagePage({ params }: Props) {
         { name: t.packages, path: pathFor(section, { type: 'packages' }) },
         { name: item.text.title, path },
       ]}
+      intro={{
+        title: item.text.title,
+        text: item.text.summary,
+        backdrop: { scene: 'today', sky: 'dusk' },
+        after: (
+          <ul className="page-opening-facts">
+            <li>
+              {item.days} {t.days}
+            </li>
+            <li>
+              {item.nights} {t.nights}
+            </li>
+          </ul>
+        ),
+      }}
     >
-      <div className="grid gap-10 lg:grid-cols-[1fr_22rem]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <article>
-          <h1 className="text-4xl font-semibold leading-tight">{item.text.title}</h1>
-          <p className="mt-2 text-muted">
-            {item.days} {t.days} · {item.nights} {t.nights}
-          </p>
-          <p className="mt-4 text-lg text-muted">{item.text.summary}</p>
-
           <DayPlan section={section} days={days} />
 
           <BulletList title={t.included} items={item.text.included} />
-          <BulletList title={t.excluded} items={item.text.excluded} />
+          <BulletList title={t.excluded} items={item.text.excluded} without />
           <Faq section={section} items={item.text.faq} />
+          <MakeItYours section={section} placeIds={tours.flatMap((tour) => tour.attractionIds)} />
         </article>
 
-        <aside className="h-fit rounded-lg border border-line bg-paper p-6 lg:sticky lg:top-6">
+        <aside className="h-fit rounded-2xl border border-line bg-paper p-6 lg:sticky lg:top-24">
           <h2 className="text-lg font-semibold">{t.hotelTiers}</h2>
           <ul className="mt-4 divide-y divide-line">
             {item.tiers.map(({ tier, fromPriceMinor }) => (
@@ -125,7 +136,7 @@ export default async function PackagePage({ params }: Props) {
       {tours.length > 0 && (
         <section className="mt-14">
           <h2 className="text-2xl font-semibold">{t.allTours}</h2>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="swipe-row mt-5 sm:grid-cols-2 lg:grid-cols-3">
             {tours.map((tour) => (
               <TourCard key={tour.id} section={section} tour={tour} />
             ))}

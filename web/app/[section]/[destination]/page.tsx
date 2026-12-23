@@ -57,10 +57,12 @@ export default async function DestinationPage({ params }: Props) {
         { name: t.home, path: pathFor(section, { type: 'home' }) },
         { name: destination.text.name, path },
       ]}
+      intro={{
+        title: destination.text.title,
+        text: destination.text.intro,
+        backdrop: { scene: 'today', sky: 'dusk' },
+      }}
     >
-      <h1 className="text-4xl font-semibold">{destination.text.title}</h1>
-      <p className="mt-4 max-w-prose text-lg text-muted">{destination.text.intro}</p>
-
       {categories.length > 0 && (
         <section className="mt-8">
           <h2 className="text-2xl font-semibold">{t.categories}</h2>
@@ -85,7 +87,7 @@ export default async function DestinationPage({ params }: Props) {
 
       <section className="mt-10">
         <h2 className="text-2xl font-semibold">{t.allTours}</h2>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {listTours(section, { destinationId: destination.id }).map((tour) => (
             <TourCard key={tour.id} section={section} tour={tour} />
           ))}

@@ -8,7 +8,7 @@ import { StoryDoors } from '@/components/home/story-doors';
 import { Opening } from '@/components/opening/opening';
 import { PageShell } from '@/components/page-shell';
 import { JsonLd } from '@/components/seo';
-import { brandName } from '@/components/site';
+import { brandName } from '@/components/header/site-header';
 import { TripBuilder } from '@/components/trip/trip-builder';
 import { listTours } from '@/lib/content/repository';
 import { explorerThemes, homeQuestions } from '@/lib/home-data';

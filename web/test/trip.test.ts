@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { listAttractions } from '../lib/content/repository';
 import { daysLeft, planTrip, type TripPlace } from '../lib/trip';
 import { tripData } from '../lib/trip-data';
+import { buildHref, readTripLink } from '../lib/trip-link';
 
 const data = tripData('en');
 const pick = (...ids: string[]): TripPlace[] => data.places.filter((place) => ids.includes(place.id));
@@ -54,5 +55,20 @@ describe('tripData', () => {
       expect(place.minutes).toBeGreaterThan(0);
     }
     expect(tripData('ar').places.map((place) => place.id)).toEqual(data.places.map((place) => place.id));
+  });
+});
+
+describe('a link into the builder', () => {
+  const offered = data.places.map((place) => place.id);
+
+  it('carries its places there', () => {
+    const href = buildHref('/en', ['citadel', 'gem']);
+    expect(href).toBe('/en?places=citadel,gem#build');
+    expect(readTripLink('places=citadel,gem&days=9', offered)).toEqual({ placeIds: ['citadel', 'gem'], stay: 9 });
+  });
+
+  it('ignores what the builder does not offer', () => {
+    expect(readTripLink('places=atlantis,gem&days=400', offered)).toEqual({ placeIds: ['gem'], stay: null });
+    expect(readTripLink('', offered)).toEqual({ placeIds: [], stay: null });
   });
 });

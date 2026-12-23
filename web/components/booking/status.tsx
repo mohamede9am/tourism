@@ -111,7 +111,7 @@ export function BookingStatus({ section, reference, whatsappNumber, tourPaths, t
         <p>{unpaid}</p>
         <a
           href={tourPaths[booking.tourRef] ?? toursPath}
-          className="mt-4 inline-block rounded-md bg-accent px-5 py-3 font-medium text-paper"
+          className="mt-4 inline-block rounded-full bg-accent px-5 py-3 font-medium text-paper"
         >
           {v.bookAgain}
         </a>

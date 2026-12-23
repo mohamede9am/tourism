@@ -42,7 +42,7 @@ export function WhatsAppButton({ section, subject, path }: { section: SectionCod
       href={href}
       target="_blank"
       rel="noopener nofollow"
-      className="inline-flex items-center justify-center rounded-md bg-whatsapp px-5 py-3 font-medium text-paper"
+      className="inline-flex items-center justify-center rounded-full bg-whatsapp px-5 py-3 font-medium text-paper"
     >
       {t.whatsapp}
     </a>
@@ -60,27 +60,55 @@ export function Faq({ section, items }: { section: SectionCode; items: readonly 
   return (
     <section className="mt-10">
       <h2 className="text-2xl font-semibold">{t.faq}</h2>
-      <dl className="mt-4 divide-y divide-line">
-        {items.map((item) => (
-          <div key={item.question} className="py-4">
-            <dt className="font-medium">{item.question}</dt>
-            <dd className="mt-2 text-muted">{item.answer}</dd>
-          </div>
+      <div className="mt-4 divide-y divide-line rounded-2xl bg-paper shadow-[0_1px_2px_rgb(var(--ink)/0.12)]">
+        {items.map((item, index) => (
+          <details key={item.question} className="group" open={index === 0}>
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-semibold [&::-webkit-details-marker]:hidden">
+              {item.question}
+              <span
+                aria-hidden="true"
+                className="text-2xl leading-none text-accent transition-transform duration-200 group-open:rotate-45"
+              >
+                +
+              </span>
+            </summary>
+            <p className="px-5 pb-5 leading-relaxed text-muted">{item.answer}</p>
+          </details>
         ))}
-      </dl>
+      </div>
       <JsonLd data={faqPage(items)} />
     </section>
   );
 }
 
-export function BulletList({ title, items }: { title: string; items: readonly string[] }) {
+interface BulletListProps {
+  readonly title: string;
+  readonly items: readonly string[];
+  /** What the price does not cover: a dash in place of the tick. */
+  readonly without?: boolean;
+}
+
+export function BulletList({ title, items, without = false }: BulletListProps) {
   if (!items.length) return null;
   return (
-    <section className="mt-8">
+    <section className="mt-10">
       <h2 className="text-2xl font-semibold">{title}</h2>
-      <ul className="mt-3 list-disc space-y-1 ps-5">
+      <ul className="mt-4 space-y-2.5">
         {items.map((item) => (
-          <li key={item}>{item}</li>
+          <li key={item} className="flex gap-3">
+            <svg viewBox="0 0 24 24" className="mt-0.5 h-6 w-6 shrink-0" aria-hidden="true">
+              <circle cx="12" cy="12" r="11" fill={without ? '#dbe2e2' : '#ffd08a'} />
+              <path
+                d={without ? 'M8 12h8' : 'M7.5 12.5l3 3 6-7'}
+                fill="none"
+                stroke="#1c2430"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <span>{item}</span>
+          </li>
         ))}
       </ul>
     </section>

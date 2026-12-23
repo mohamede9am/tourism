@@ -1,0 +1,198 @@
+/*
+ * The opening of every page but the home page. On a phone the words come first and the drawing stands under them; on
+ * a wide window they share it. A photo fills it instead, with the words at its foot.
+ */
+.page-opening {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto minmax(13.5rem, 1fr);
+  min-height: min(82svh, 46rem);
+  overflow: hidden;
+  opacity: 1;
+  color: #fff;
+}
+.page-opening-words {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 8.25rem 1.1rem 1rem;
+  text-shadow: 0 1px 16px rgb(12 20 45 / 0.5);
+}
+.page-opening-words nav {
+  color: rgb(255 255 255 / 0.88);
+}
+.page-opening h1 {
+  max-width: 19ch;
+  margin-top: 0.6rem;
+  font-size: clamp(1.9rem, 8.4vw, 3.9rem);
+  font-weight: 700;
+  line-height: 1.32;
+  text-wrap: balance;
+}
+.page-opening-text {
+  max-width: 36rem;
+  margin-top: 0.8rem;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+.page-opening-picture {
+  position: relative;
+  grid-row: 2;
+  min-height: 0;
+}
+.page-opening-words {
+  grid-row: 1;
+}
+.band-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.opening-day .page-opening-words {
+  text-shadow: 0 1px 14px rgb(8 40 62 / 0.75);
+}
+.page-opening-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.1rem;
+  font-size: 0.9375rem;
+}
+.page-opening-facts > li {
+  padding: 0.5rem 0.95rem;
+  border: 1px solid rgb(255 255 255 / 0.45);
+  border-radius: 999px;
+  background: rgb(19 32 41 / 0.45);
+  text-shadow: none;
+}
+.page-opening-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.4rem;
+}
+
+/* A shade behind the words of a drawn page: they are white, and some skies are pale. */
+.page-opening:not(.page-opening-photo) .page-opening-words::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 -50vw -4rem;
+  background: linear-gradient(rgb(14 24 52 / 0.42), rgb(14 24 52 / 0.3) 65%, transparent);
+}
+
+.page-opening-photo {
+  grid-template-rows: 1fr;
+  background: #132029;
+}
+.page-opening-image {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.page-opening-photo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    rgb(11 19 30 / 0.62),
+    rgb(11 19 30 / 0.12) 30%,
+    rgb(11 19 30 / 0.35) 48%,
+    rgb(11 19 30 / 0.92)
+  );
+}
+.page-opening-photo .page-opening-words {
+  align-self: end;
+  padding-top: 13rem;
+  padding-bottom: 2rem;
+}
+
+@media (min-width: 900px) {
+  .page-opening {
+    grid-template-rows: 1fr;
+    min-height: min(78svh, 44rem);
+  }
+  .page-opening-words {
+    grid-row: 1;
+    align-self: start;
+    padding: clamp(7.5rem, 17svh, 9.5rem) 1.1rem 7rem;
+  }
+  .page-opening-picture {
+    position: absolute;
+    inset: 0;
+    grid-area: 1 / 1;
+  }
+  .page-opening-picture .band-svg {
+    top: auto;
+    height: 86%;
+    inset-inline: 24% auto;
+  }
+  .page-opening-photo .page-opening-words {
+    align-self: end;
+    padding-bottom: 3.5rem;
+  }
+  .page-opening:not(.page-opening-photo) .page-opening-words::before {
+    inset-block-end: 0;
+    background: linear-gradient(90deg, rgb(14 24 52 / 0.5), transparent 70%);
+  }
+  [dir='rtl'] .page-opening:not(.page-opening-photo) .page-opening-words::before {
+    background: linear-gradient(-90deg, rgb(14 24 52 / 0.5), transparent 70%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .band-sun {
+    animation: band-sun 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .band-boat {
+    animation: band-boat 46s linear infinite;
+  }
+  .page-opening-image {
+    animation: page-opening-push 16s ease-out both;
+  }
+  .page-opening .opening-bob {
+    animation: opening-bob 4s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: 50% 90%;
+  }
+  @keyframes band-sun {
+    from {
+      transform: translateY(80px);
+    }
+  }
+  @keyframes band-boat {
+    42% {
+      transform: translateX(-900px);
+    }
+    42.01% {
+      transform: translateX(1100px);
+    }
+  }
+  @keyframes page-opening-push {
+    from {
+      transform: scale(1.08);
+    }
+  }
+  /* The scene sinks a little as the page is read, where the browser can tie the two together itself. */
+  @supports (animation-timeline: scroll()) {
+    .page-opening > :is(.page-opening-picture, .page-opening-image) {
+      animation: page-opening-sink linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 80svh;
+    }
+    @keyframes page-opening-sink {
+      to {
+        transform: translateY(12%);
+      }
+    }
+  }
+}

@@ -1,20 +1,28 @@
 import type { ReactNode } from 'react';
 import type { SectionCode, Translation } from '@siyaha/seo-core';
 import { dictionary } from '@/lib/i18n';
-import { Breadcrumbs, type Crumb } from './seo';
-import { SiteFooter, SiteHeader } from './site';
+import { SiteFooter } from './header/site-footer';
+import { SiteHeader } from './header/site-header';
+import { PageOpening, type PageIntro } from './opening/page-opening';
+import type { Crumb } from './seo';
 
-/** Header, breadcrumbs, content and a footer whose section switcher knows this page's translations. */
-export function PageShell(props: {
-  section: SectionCode;
-  translations: readonly Translation[];
-  crumbs?: readonly Crumb[];
-  narrow?: boolean;
-  /** Drawn to both edges of the window, above the page's column and under the header. */
-  opening?: ReactNode;
-  children: ReactNode;
-}) {
-  const { section, translations, crumbs = [], narrow = false, opening, children } = props;
+interface PageShellProps {
+  readonly section: SectionCode;
+  readonly translations: readonly Translation[];
+  readonly crumbs?: readonly Crumb[];
+  readonly narrow?: boolean;
+  /** The page's title and first lines, drawn over the city. The page then has no `h1` of its own. */
+  readonly intro?: PageIntro;
+  /** An opening of the page's own, in place of the shared one: the home page has one. */
+  readonly opening?: ReactNode;
+  readonly children: ReactNode;
+}
+
+/** Header, opening, content and a footer whose section switcher knows this page's translations. */
+export function PageShell(props: PageShellProps) {
+  const { section, translations, crumbs = [], narrow = false, intro, children } = props;
+  const opening = props.opening ?? (intro && <PageOpening section={section} crumbs={crumbs} {...intro} />);
+  const over = Boolean(opening);
   return (
     <div className="relative flex min-h-screen flex-col overflow-x-clip">
       <a
@@ -23,13 +31,10 @@ export function PageShell(props: {
       >
         {dictionary(section).skipToContent}
       </a>
-      <SiteHeader section={section} over={Boolean(opening)} />
-      <main id="content" className="w-full flex-1">
+      <SiteHeader section={section} translations={translations} over={over} />
+      <main id="content" className={`w-full flex-1 ${over ? '' : 'pt-20'}`}>
         {opening}
-        <div className={`mx-auto w-full px-4 py-8 ${narrow ? 'max-w-prose' : 'max-w-page'}`}>
-          <Breadcrumbs crumbs={crumbs} />
-          <div className={crumbs.length > 1 ? 'mt-6' : ''}>{children}</div>
-        </div>
+        <div className={`mx-auto w-full px-4 py-10 ${narrow ? 'max-w-prose' : 'max-w-page'}`}>{children}</div>
       </main>
       <SiteFooter section={section} translations={translations} />
     </div>

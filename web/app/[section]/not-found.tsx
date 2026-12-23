@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { pathFor } from '@siyaha/seo-core';
-import { SiteHeader } from '@/components/site';
+import { SiteHeader } from '@/components/header/site-header';
 import { enabledSections } from '@/lib/site';
 
 /**
@@ -32,20 +32,25 @@ export default function NotFound() {
   const sections = enabledSections().filter((section): section is keyof typeof COPY => section in COPY);
   return (
     <>
-      {sections[0] && <SiteHeader section={sections[0]} />}
-      <main className="mx-auto grid max-w-page gap-6 px-4 py-16 md:grid-cols-2">
+      {sections[0] && <SiteHeader section={sections[0]} translations={[]} over={false} />}
+      <main className="mx-auto grid max-w-page gap-6 px-4 pb-16 pt-28 md:grid-cols-2">
         {sections.map((section, index) => {
           const copy = COPY[section];
           const Heading = index === 0 ? 'h1' : 'h2';
           return (
-            <section key={section} lang={section} dir={copy.dir} className="rounded-lg border border-line bg-paper p-8">
+            <section
+              key={section}
+              lang={section}
+              dir={copy.dir}
+              className="rounded-2xl border border-line bg-paper p-8"
+            >
               <Heading className="text-3xl font-semibold">{copy.title}</Heading>
               <p className="mt-3 text-muted">{copy.text}</p>
               <ul className="mt-6 flex flex-wrap gap-3">
                 <li>
                   <Link
                     href={pathFor(section, { type: 'toursIndex' })}
-                    className="inline-flex rounded-md bg-accent px-5 py-3 font-medium text-paper"
+                    className="inline-flex rounded-full bg-accent px-5 py-3 font-medium text-paper"
                   >
                     {copy.tours}
                   </Link>
@@ -53,7 +58,7 @@ export default function NotFound() {
                 <li>
                   <Link
                     href={pathFor(section, { type: 'mapIndex' })}
-                    className="inline-flex rounded-md border border-line px-5 py-3 font-medium"
+                    className="inline-flex rounded-full border border-line px-5 py-3 font-medium"
                   >
                     {copy.map}
                   </Link>
@@ -61,7 +66,7 @@ export default function NotFound() {
                 <li>
                   <Link
                     href={pathFor(section, { type: 'search' })}
-                    className="inline-flex rounded-md border border-line px-5 py-3 font-medium"
+                    className="inline-flex rounded-full border border-line px-5 py-3 font-medium"
                   >
                     {copy.search}
                   </Link>
@@ -69,7 +74,7 @@ export default function NotFound() {
                 <li>
                   <Link
                     href={pathFor(section, { type: 'home' })}
-                    className="inline-flex rounded-md border border-line px-5 py-3 font-medium"
+                    className="inline-flex rounded-full border border-line px-5 py-3 font-medium"
                   >
                     {copy.home}
                   </Link>

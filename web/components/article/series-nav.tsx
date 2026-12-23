@@ -15,7 +15,7 @@ export function SeriesNav({ section, article }: { section: SectionCode; article:
   if (!found || found.parts.length < 2) return null;
   const t = dictionary(section);
   return (
-    <nav aria-label={found.name} className="mt-10 rounded-xl border border-line bg-paper p-5">
+    <nav aria-label={found.name} className="mt-10 rounded-2xl border border-line bg-paper p-5">
       <p className="text-sm text-muted">{t.seriesLabel}</p>
       <p className="mt-1 text-lg font-semibold">{found.name}</p>
       <ol className="mt-4 space-y-3">

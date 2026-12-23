@@ -131,7 +131,7 @@ export function AssistantPanel({ section, whatsappNumber, onClose }: AssistantPa
               <button
                 type="button"
                 onClick={() => void send(suggestion)}
-                className="w-full rounded-xl border border-line bg-paper px-4 py-2.5 text-start text-sm hover:border-accent"
+                className="w-full rounded-2xl border border-line bg-paper px-4 py-2.5 text-start text-sm hover:border-accent"
               >
                 {suggestion}
               </button>

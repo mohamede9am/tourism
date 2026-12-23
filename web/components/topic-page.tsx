@@ -7,7 +7,9 @@ import { dictionary } from '@/lib/i18n';
 import { requireSection } from '@/lib/params';
 import { pageMetadata } from '@/lib/seo';
 import { enabledSections } from '@/lib/site';
-import { LinkList } from './listing-page';
+import { articleCard } from '@/lib/article-cards';
+import { backdropOf, backdropOfArticle } from '@/lib/scenes';
+import { LinkCards } from './link-cards';
 import { PageShell } from './page-shell';
 
 type Kind = Article['kind'];
@@ -16,9 +18,6 @@ export type TopicParams = Promise<{ section: string; topic: string }>;
 const topicRoute = (kind: Kind, slug: string): Route =>
   kind === 'history' ? { type: 'historyTopic', topic: slug } : { type: 'guideTopic', topic: slug };
 const indexRoute = (kind: Kind): Route => ({ type: kind === 'history' ? 'historyIndex' : 'guideIndex' });
-const articleRoute = (kind: Kind, slug: string): Route =>
-  kind === 'history' ? { type: 'historyArticle', slug } : { type: 'guideArticle', slug };
-
 export const topicStaticParams = (kind: Kind) => () =>
   enabledSections().flatMap((section) =>
     listTopics(section, kind).map((topic) => ({ section, topic: topic.text.slug })),
@@ -53,12 +52,8 @@ export const topicMetadata = async (kind: Kind, params: TopicParams): Promise<Me
 export async function TopicPage({ kind, params }: { kind: Kind; params: TopicParams }) {
   const { section, topic, path } = await load(kind, params);
   const t = dictionary(section);
-  const items = articlesInTopic(section, topic).map((item) => ({
-    key: item.id,
-    title: item.text.title,
-    note: item.text.description,
-    path: pathFor(section, articleRoute(kind, item.text.slug)),
-  }));
+  const articles = articlesInTopic(section, topic);
+  const [first] = articles;
   return (
     <PageShell
       section={section}
@@ -68,12 +63,13 @@ export async function TopicPage({ kind, params }: { kind: Kind; params: TopicPar
         { name: kind === 'history' ? t.history : t.guide, path: pathFor(section, indexRoute(kind)) },
         { name: topic.text.name, path },
       ]}
+      intro={{
+        title: topic.text.title,
+        text: topic.text.intro,
+        backdrop: first ? backdropOfArticle(first) : backdropOf(`${kind}Index`),
+      }}
     >
-      <h1 className="text-4xl font-semibold leading-tight">{topic.text.title}</h1>
-      <p className="mt-4 max-w-prose text-lg text-muted">{topic.text.intro}</p>
-      <div className="mt-8">
-        <LinkList items={items} />
-      </div>
+      <LinkCards items={articles.map((item) => articleCard(section, item))} stack />
     </PageShell>
   );
 }

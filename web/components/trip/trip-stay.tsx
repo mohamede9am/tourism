@@ -97,7 +97,7 @@ export function When({ copy, months, month, sourceUrl, setMonth }: WhenProps) {
         id="trip-month"
         value={month ?? ''}
         onChange={({ target }) => setMonth(target.value === '' ? null : Number(target.value))}
-        className="mt-3 w-full rounded-lg border border-line bg-paper px-3 py-3 sm:max-w-xs"
+        className="mt-3 w-full rounded-2xl border border-line bg-paper px-3 py-3 sm:max-w-xs"
       >
         <option value="">{copy.anyMonth}</option>
         {months.map((item, index) => (

@@ -13,7 +13,7 @@ interface HomeSectionProps {
 
 export function HomeSection({ id, title, intro, more, children }: HomeSectionProps) {
   return (
-    <section id={id} data-reveal className={`mt-16 scroll-mt-6 first:mt-6 sm:mt-24 ${id ? '' : 'later'}`}>
+    <section id={id} data-reveal className={`mt-16 first:mt-6 sm:mt-24 ${id ? '' : 'later'}`}>
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
         <div>
           <h2 className="home-title">{title}</h2>
@@ -42,7 +42,7 @@ export function HowItWorks({ section }: { section: SectionCode }) {
   return (
     <ol className="grid gap-4 md:grid-cols-3">
       {steps.map((step, index) => (
-        <li key={step.title} className="rounded-lg border border-line bg-paper p-6">
+        <li key={step.title} className="rounded-2xl border border-line bg-paper p-6">
           <span className="grid h-9 w-9 place-items-center rounded-full bg-accent/10 font-semibold text-accent">
             {number.format(index + 1)}
           </span>
