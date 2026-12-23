@@ -51,7 +51,11 @@ const withLongText = (place: Attraction): Attraction => {
       return [section, own ? { ...text, body: own.body, facts: own.facts, faq: own.faq } : text];
     }),
   );
-  return { ...place, t, ...(sample.verified ? { verified: sample.verified } : {}) };
+  const extra = {
+    ...(sample.verified ? { verified: sample.verified } : {}),
+    ...(sample.partOf ? { partOf: sample.partOf } : {}),
+  };
+  return { ...place, t, ...extra };
 };
 const attractions: readonly Attraction[] =
   generatedPlaces.length > 0 ? (generatedPlaces as unknown as readonly Attraction[]).map(withLongText) : samplePlaces;
@@ -144,6 +148,14 @@ export const articlesAbout = (section: SectionCode, attractionIds: readonly stri
     .sort((a, b) => Number(b.kind === 'history') - Number(a.kind === 'history'));
 
 /** These places, in the order given, leaving out any not written in this section. */
+/** The tours that go to a place: those that list it, and those that list the site it stands on. */
+export const toursVisiting = (section: SectionCode, place: Pick<Attraction, 'id' | 'partOf'>) =>
+  listTours(section).filter((tour) => tour.attractionIds.some((id) => id === place.id || id === place.partOf));
+
+/** The single monuments that stand on a site. */
+export const partsOf = (section: SectionCode, placeId: string) =>
+  inSection(attractions, section).filter((item) => item.partOf === placeId);
+
 export const attractionsById = (section: SectionCode, ids: readonly string[]) =>
   ids.flatMap((id) => attractionById(section, id) ?? []);
 

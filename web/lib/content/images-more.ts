@@ -5,7 +5,54 @@ import { unsplash, type Photo } from './photo-kit';
  * The same rule as `images.ts`: only photos that may be used with no credit, each one looked at before it was
  * described, and a place shown only when the picture itself shows that place.
  */
+const STEP_PYRAMID = [
+  unsplash(
+    '1636020895075-5e598638375e',
+    [1600, 1067],
+    'The Step Pyramid of Djoser standing alone on the desert plateau',
+    'هرم زوسر المدرج وحده على هضبة الصحراء',
+  ),
+  unsplash(
+    '1644517654182-371b774f4667',
+    [1600, 1067],
+    'The panelled limestone wall and the entrance of the Step Pyramid enclosure',
+    'السور الحجري ذو الدخلات ومدخل مجموعة الهرم المدرج',
+  ),
+  unsplash(
+    '1622962522206-7b7aa3dc5067',
+    [1600, 1067],
+    'The entrance corridor of the Step Pyramid enclosure, lined with ribbed stone columns',
+    'ممر الدخول إلى مجموعة الهرم المدرج وعلى جانبيه أعمدة حجرية مضلعة',
+  ),
+];
+const BENT_PYRAMID = [
+  unsplash(
+    '1634464905162-68ba20cb9a06',
+    [1600, 800],
+    'The Bent Pyramid at Dahshur, its sides changing angle partway up',
+    'الهرم المنحني في دهشور وجوانبه تغيّر زاويتها في أثناء الارتفاع',
+  ),
+];
+const KHAFRE = [
+  unsplash(
+    '1647442041245-a3858d75c135',
+    [1600, 1067],
+    'The pyramid of Khafre, with smooth casing stones still covering its tip',
+    'هرم خفرع وما زالت أحجار الكسوة الملساء تغطي قمته',
+  ),
+  unsplash(
+    '1723992275974-19b07d4f7274',
+    [1600, 759],
+    'The upper part of Khafre’s pyramid seen from its base, the casing stones still in place near the top',
+    'أعلى هرم خفرع من عند قاعدته وأحجار الكسوة باقية قرب القمة',
+  ),
+];
+
 export const MORE_PHOTOS: Readonly<Record<string, readonly Photo[]>> = {
+  // A monument's own page shows the same pictures as the site it stands on.
+  'step-pyramid': STEP_PYRAMID,
+  'bent-pyramid': BENT_PYRAMID,
+  'khafre-pyramid': KHAFRE,
   'hanging-church': [
     unsplash(
       '1709485400031-6094ea4f0bad',
@@ -28,34 +75,8 @@ export const MORE_PHOTOS: Readonly<Record<string, readonly Photo[]>> = {
       'تمثال ضخم لملك وملكة جالسين في البهو الأوسط للمتحف',
     ),
   ],
-  dahshur: [
-    unsplash(
-      '1634464905162-68ba20cb9a06',
-      [1600, 800],
-      'The Bent Pyramid at Dahshur, its sides changing angle partway up',
-      'الهرم المنحني في دهشور وجوانبه تغيّر زاويتها في أثناء الارتفاع',
-    ),
-  ],
-  saqqara: [
-    unsplash(
-      '1636020895075-5e598638375e',
-      [1600, 1067],
-      'The Step Pyramid of Djoser standing alone on the desert plateau',
-      'هرم زوسر المدرج وحده على هضبة الصحراء',
-    ),
-    unsplash(
-      '1644517654182-371b774f4667',
-      [1600, 1067],
-      'The panelled limestone wall and the entrance of the Step Pyramid enclosure',
-      'السور الحجري ذو الدخلات ومدخل مجموعة الهرم المدرج',
-    ),
-    unsplash(
-      '1622962522206-7b7aa3dc5067',
-      [1600, 1067],
-      'The entrance corridor of the Step Pyramid enclosure, lined with ribbed stone columns',
-      'ممر الدخول إلى مجموعة الهرم المدرج وعلى جانبيه أعمدة حجرية مضلعة',
-    ),
-  ],
+  dahshur: BENT_PYRAMID,
+  saqqara: STEP_PYRAMID,
   memphis: [
     unsplash(
       '1723282164805-8d7fa76d38cb',
@@ -70,20 +91,7 @@ export const MORE_PHOTOS: Readonly<Record<string, readonly Photo[]>> = {
       'أبو الهول في المتحف المفتوح بممفيس والنخيل حول الساحة',
     ),
   ],
-  'giza-pyramids': [
-    unsplash(
-      '1647442041245-a3858d75c135',
-      [1600, 1067],
-      'The pyramid of Khafre, with smooth casing stones still covering its tip',
-      'هرم خفرع وما زالت أحجار الكسوة الملساء تغطي قمته',
-    ),
-    unsplash(
-      '1723992275974-19b07d4f7274',
-      [1600, 759],
-      'The upper part of Khafre’s pyramid seen from its base, the casing stones still in place near the top',
-      'أعلى هرم خفرع من عند قاعدته وأحجار الكسوة باقية قرب القمة',
-    ),
-  ],
+  'giza-pyramids': KHAFRE,
   'sultan-hassan': [
     unsplash(
       '1595979904086-471704dc0e81',

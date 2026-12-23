@@ -106,6 +106,8 @@ export interface AttractionFact {
 export interface Attraction {
   readonly id: string;
   readonly destinationId: string;
+  /** The larger site this monument stands on, when it is one part of a place the tours visit. */
+  readonly partOf?: string;
   readonly latitude?: number;
   readonly longitude?: number;
   /** Themed maps this place appears on. */

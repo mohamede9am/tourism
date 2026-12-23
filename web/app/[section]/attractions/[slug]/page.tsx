@@ -8,11 +8,11 @@ import { PlaceMap } from '@/components/map/place-map';
 import { ThemeLinks } from '@/components/map/theme-links';
 import { PageShell } from '@/components/page-shell';
 import { RelatedArticles } from '@/components/related-articles';
-import type { SectionCode } from '@siyaha/seo-core';
-import { PhotoFigure, PhotoStrip } from '@/components/photo';
+import { Gallery } from '@/components/gallery';
+import { PlaceFamily } from '@/components/place-family';
 import { JsonLd } from '@/components/seo';
-import { photoUrl, photosOf, type Photo } from '@/lib/content/images';
-import { decodeSlug, findAttraction, listAttractions, listTours, translationsOf } from '@/lib/content/repository';
+import { photoUrl, photosOf } from '@/lib/content/images';
+import { decodeSlug, findAttraction, listAttractions, toursVisiting, translationsOf } from '@/lib/content/repository';
 import { nearest } from '@/lib/geo';
 import { sourceLabel } from '@/lib/content/sources';
 import { dictionary } from '@/lib/i18n';
@@ -46,26 +46,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-function LeadPhoto({ section, photos }: { section: SectionCode; photos: readonly Photo[] }) {
-  const [lead] = photos;
-  return lead ? <PhotoFigure photo={lead} section={section} eager /> : null;
-}
-
-function MorePhotos({ section, photos }: { section: SectionCode; photos: readonly Photo[] }) {
-  const t = dictionary(section);
-  if (photos.length === 0) return null;
-  return (
-    <section className="mt-10">
-      <h2 className="text-2xl font-semibold">{t.photos}</h2>
-      <PhotoStrip items={photos.map((photo) => ({ photo }))} section={section} label={t.photos} />
-    </section>
-  );
-}
-
 export default async function AttractionPage({ params }: Props) {
   const { section, attraction, path, translations } = await load(params);
   const t = dictionary(section);
-  const tours = listTours(section).filter((tour) => tour.attractionIds.includes(attraction.id));
+  const tours = toursVisiting(section, attraction);
   const [primary, ...others] = tours;
   const nearby = nearest(attraction, listAttractions(section), 4);
   const sources = attraction.sources[section] ?? [];
@@ -87,7 +71,14 @@ export default async function AttractionPage({ params }: Props) {
         <h1 className="text-4xl font-semibold leading-tight">{attraction.text.title}</h1>
         <p className="mt-4 text-lg text-muted">{attraction.text.summary}</p>
         <ThemeLinks section={section} themeIds={attraction.themeIds} />
-        <LeadPhoto section={section} photos={photos} />
+        <PlaceFamily section={section} place={attraction} />
+        <Gallery
+          items={photos.map((photo) => ({ photo }))}
+          section={section}
+          label={t.photos}
+          previous={t.galleryPrevious}
+          next={t.galleryNext}
+        />
 
         {attraction.text.facts.length > 0 && (
           <dl className="mt-6 divide-y divide-line rounded-lg border border-line bg-paper">
@@ -105,17 +96,15 @@ export default async function AttractionPage({ params }: Props) {
           </p>
         )}
 
-        <TourCtaCard section={section} tour={primary} fromPath={path} />
-
         {attraction.text.body.map((paragraph) => (
           <p key={paragraph} className="mt-4 leading-relaxed">
             {paragraph}
           </p>
         ))}
 
-        <MorePhotos section={section} photos={photos.slice(1)} />
-
         <Faq section={section} items={attraction.text.faq} />
+
+        <TourCtaCard section={section} tour={primary} fromPath={path} />
 
         <RelatedArticles section={section} attractionIds={[attraction.id]} title={t.readHistory} />
 

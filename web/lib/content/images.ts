@@ -157,11 +157,14 @@ const remoteUrl = (item: Photo, width: PhotoWidth): string =>
 export const photoUrl = (item: Photo, width: PhotoWidth): string =>
   HOSTED.has(item.file) ? `/images/places/${hostedName(item.file, width)}` : remoteUrl(item, width);
 
+/** A monument whose only photos are the ones filed under the site it stands on: the Citadel's show its mosque. */
+const SAME_PICTURES: Readonly<Record<string, string>> = { 'muhammad-ali-mosque': 'citadel' };
+
 /** A place's photos: its lead picture first, then the ones added later. The key may also be `tour:` and a tour's id. */
-export const photosOf = (placeId: string): readonly Photo[] => [
-  ...(PHOTOS[placeId] ?? []),
-  ...(MORE_PHOTOS[placeId] ?? []),
-];
+export const photosOf = (placeId: string): readonly Photo[] => {
+  const key = SAME_PICTURES[placeId] ?? placeId;
+  return [...(PHOTOS[key] ?? []), ...(MORE_PHOTOS[key] ?? [])];
+};
 export const leadPhoto = (placeId: string): Photo | undefined => photosOf(placeId)[0];
 
 /** The lead photo of each place that has one, in the order given: the pictures of a tour, a day or an article. */
@@ -171,7 +174,10 @@ export const leadPhotos = (placeIds: readonly string[]): readonly { placeId: str
     return lead ? [{ placeId, photo: lead }] : [];
   });
 
-export const allPhotos = (): readonly Photo[] => [...Object.values(PHOTOS), ...Object.values(MORE_PHOTOS)].flat();
+export const allPhotos = (): readonly Photo[] => {
+  const all = [...Object.values(PHOTOS), ...Object.values(MORE_PHOTOS)].flat();
+  return [...new Map(all.map((photo) => [photo.file, photo])).values()];
+};
 
 /** The photo's description in the page's language. */
 export const altOf = (item: Photo, section: SectionCode): string => (section === 'ar' ? item.alt.ar : item.alt.en);

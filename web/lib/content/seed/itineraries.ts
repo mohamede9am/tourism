@@ -69,4 +69,46 @@ export const itineraries: readonly Itinerary[] = [
       },
     },
   },
+  {
+    id: 'cairo-4-days',
+    updatedAt: DRAFT,
+    dayTourIds: ['pyramids-gem', 'old-city', 'pyramid-fields', 'museums-day'],
+    t: {
+      en: {
+        slug: 'four-days-in-cairo',
+        name: '4 days',
+        title: 'Four days in Cairo: a day-by-day itinerary',
+        intro:
+          'Four days leave room for the museums in the city after the three classic days: the Egyptian Museum in Tahrir and the National Museum of Egyptian Civilization. Each day is one private tour, shown with its stops and its route on the map.',
+      },
+      ar: {
+        slug: 'أربعة-أيام-في-القاهرة',
+        name: '4 أيام',
+        title: 'برنامج سياحي في القاهرة 4 أيام: خطة يوم بيوم',
+        intro:
+          'أربعة أيام تتسع لمتاحف المدينة بعد الأيام الثلاثة الأساسية: المتحف المصري بالتحرير والمتحف القومي للحضارة المصرية. كل يوم جولة خاصة واحدة، معروضة بمحطاتها ومسارها على الخريطة.',
+      },
+    },
+  },
+  {
+    id: 'cairo-5-days',
+    updatedAt: DRAFT,
+    dayTourIds: ['pyramids-gem', 'old-city', 'pyramid-fields', 'museums-day', 'alexandria-day'],
+    t: {
+      en: {
+        slug: 'five-days-in-cairo',
+        name: '5 days',
+        title: 'Five days in Cairo: a day-by-day itinerary with Alexandria',
+        intro:
+          'Five days cover Cairo and a day out of it: the pyramids, the old city, the older pyramid fields, the museums and Alexandria. Each day is one private tour, shown with its stops.',
+      },
+      ar: {
+        slug: 'خمسة-أيام-في-القاهرة',
+        name: '5 أيام',
+        title: 'برنامج سياحي في القاهرة 5 أيام مع يوم في الإسكندرية',
+        intro:
+          'خمسة أيام تغطي القاهرة ويومًا خارجها: الأهرامات، والمدينة القديمة، وحقول الأهرامات الأقدم، والمتاحف، والإسكندرية. كل يوم جولة خاصة واحدة معروضة بمحطاتها.',
+      },
+    },
+  },
 ];
