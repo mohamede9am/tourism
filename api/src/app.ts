@@ -26,6 +26,7 @@ import {
 } from './modules/catalog';
 import { integrationsRouter, type ListingsRepository } from './modules/integrations';
 import { leadsRouter, publicLeadsRouter, type LeadsRepository } from './modules/leads';
+import { publicQuestionsRouter, questionsRouter, type QuestionsRepository } from './modules/questions';
 import { publicReviewsRouter, reviewsRouter, type ReviewsRepository } from './modules/reviews';
 import { publicSettingsRouter, settingsRouter, type SettingsRepository } from './modules/settings';
 import { notesRouter, type NotesRepository } from './modules/notes';
@@ -56,6 +57,7 @@ export interface AppDeps {
   readonly schedules: SchedulesRepository;
   readonly payments: PaymentsRepository;
   readonly reviews: ReviewsRepository;
+  readonly questions: QuestionsRepository;
   readonly paymentsConfig: PaymentsConfig;
   /** What the dashboard shows about each payment provider: ready or not, and which settings are missing. */
   readonly providerStatuses: readonly ProviderStatus[];
@@ -112,6 +114,7 @@ const adminRoutes = (deps: AppDeps): Router => {
   router.use('/availability', availabilityRouter(flows(deps).availability));
   router.use('/payments', paymentsRouter(deps.payments, deps.providerStatuses));
   router.use('/reviews', reviewsRouter(deps.reviews));
+  router.use('/questions', questionsRouter(deps.questions));
   router.use('/catalog/attractions', attractionsRouter(deps.attractions));
   router.use('/catalog', catalogRouter(deps.tours));
   router.use(
@@ -151,6 +154,7 @@ export const buildApp = (deps: AppDeps): Express => {
       rateLimit(CHECKOUT_LIMIT),
     ),
   );
+  app.use('/api/public/questions', publicQuestionsRouter(deps.questions, rateLimit(LEAD_LIMIT)));
   app.use('/api/admin', adminRoutes(deps));
   app.use((_req, _res, next) => next(new HttpError(404, 'not_found', 'No such route')));
   app.use(errorMiddleware(deps.logger));

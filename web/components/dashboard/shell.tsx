@@ -82,7 +82,9 @@ export function Shell({ children }: { children: ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
   const [drawer, setDrawer] = useState(false);
 
-  useEffect(() => setCollapsed(readCollapsed()), []);
+  useEffect(() => {
+    setCollapsed(readCollapsed());
+  }, []);
   const toggle = () =>
     setCollapsed((current) => {
       saveCollapsed(!current);

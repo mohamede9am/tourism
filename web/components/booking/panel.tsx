@@ -127,7 +127,9 @@ export function BookingPanel({ section, tourRef, title, languages, groupHref, on
   });
   const day = openDay(calendar.days, date);
 
-  useEffect(() => dialog.current?.showModal(), []);
+  useEffect(() => {
+    dialog.current?.showModal();
+  }, []);
 
   const next = () => {
     if (!day) return;

@@ -265,3 +265,16 @@ export interface AdminReview {
   readonly reply: string;
   readonly createdAt: string;
 }
+
+/** A question a visitor asked the site's assistant, counted across everyone who asked it. */
+export interface VisitorQuestion {
+  readonly id: string;
+  readonly section: string;
+  readonly question: string;
+  readonly answered: boolean;
+  readonly mode: 'model' | 'search';
+  readonly topPath?: string;
+  readonly count: number;
+  readonly firstAskedAt: string;
+  readonly lastAskedAt: string;
+}

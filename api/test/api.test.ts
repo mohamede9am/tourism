@@ -10,6 +10,7 @@ import { MemoryListingsRepository } from '../src/modules/integrations';
 import { MemoryLeadsRepository } from '../src/modules/leads';
 import { MemoryNotesRepository } from '../src/modules/notes';
 import { MemoryPaymentsRepository, providerStatuses, readPaymentsConfig } from '../src/modules/payments';
+import { MemoryQuestionsRepository } from '../src/modules/questions';
 import { MemoryReviewsRepository } from '../src/modules/reviews';
 import { DEFAULT_SETTINGS, MemorySettingsRepository } from '../src/modules/settings';
 import { rateLimit } from '../src/infra/rate-limit';
@@ -31,6 +32,7 @@ const deps = (overrides: Partial<AppDeps> = {}): AppDeps => ({
   schedules: new MemorySchedulesRepository(),
   payments: new MemoryPaymentsRepository(),
   reviews: new MemoryReviewsRepository(),
+  questions: new MemoryQuestionsRepository(),
   paymentsConfig: readPaymentsConfig({}, { webOrigin: 'http://localhost:3000', apiPublicUrl: 'http://localhost:5000' }),
   providerStatuses: providerStatuses({}),
   assistantModel: null,
@@ -459,6 +461,38 @@ describe('site settings', () => {
       .send({ ...next, whatsappNumber: '123' })
       .expect(400);
     await request(app).put('/api/admin/settings').send(next).expect(401);
+  });
+});
+
+describe('visitor questions', () => {
+  const app = buildApp(deps());
+  const ask = (body: Record<string, unknown>) => request(app).post('/api/public/questions').send(body);
+  const asked = { section: 'en', question: 'Is it safe to visit Cairo?', answered: false, mode: 'search' };
+
+  it('counts a question asked again instead of storing it twice, however it is typed', async () => {
+    await ask(asked).expect(204);
+    await ask({ ...asked, question: '  is it safe to visit   cairo ' }).expect(204);
+    await ask({ ...asked, question: 'How long is the Giza tour?', answered: true, topPath: '/en/tours/giza' }).expect(
+      204,
+    );
+    const all = await request(app).get('/api/admin/questions').set(auth).expect(200);
+    expect(all.body.total).toBe(2);
+    expect(all.body.items[0]).toMatchObject({ question: 'is it safe to visit   cairo', count: 2, answered: false });
+  });
+
+  it('lists what the site could not answer on its own, and lets the team clear a line', async () => {
+    const open = await request(app).get('/api/admin/questions?answered=false').set(auth).expect(200);
+    expect(open.body.items).toHaveLength(1);
+    await request(app).delete(`/api/admin/questions/${open.body.items[0].id}`).set(auth).expect(204);
+    await request(app).delete(`/api/admin/questions/${open.body.items[0].id}`).set(auth).expect(404);
+    const left = await request(app).get('/api/admin/questions').set(auth).expect(200);
+    expect(left.body.items.map((item: { answered: boolean }) => item.answered)).toEqual([true]);
+  });
+
+  it('refuses a malformed report and keeps the list behind the token', async () => {
+    await ask({ ...asked, question: 'x' }).expect(400);
+    await ask({ ...asked, mode: 'guess' }).expect(400);
+    await request(app).get('/api/admin/questions').expect(401);
   });
 });
 

@@ -15,6 +15,7 @@ const ALLOWED = new Set([
   'availability',
   'payments',
   'reviews',
+  'questions',
 ]);
 
 /**

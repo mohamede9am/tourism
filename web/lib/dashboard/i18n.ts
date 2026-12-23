@@ -14,6 +14,7 @@ const ar = {
     availability: 'التوافر والأسعار',
     payments: 'المدفوعات',
     reviews: 'التقييمات',
+    questions: 'أسئلة الزوار',
   },
   common: {
     add: 'إضافة',
@@ -290,6 +291,16 @@ const ar = {
       mismatch: 'يحتاج مراجعة',
     },
   },
+  questions: {
+    title: 'أسئلة الزوار',
+    intro:
+      'ما سأله الزوار لمساعد الموقع، والأكثر تكرارًا أولًا. الأسئلة التي لم يجد لها الموقع إجابة هي قائمة ما تكتبه بعد ذلك: مقال، أو سؤال في صفحة جولة. لا يُحفظ مع السؤال اسم ولا عنوان.',
+    open: 'بلا إجابة',
+    answered: 'أُجيب',
+    asked: 'عدد المرات:',
+    empty: 'لا أسئلة هنا',
+    emptyHint: 'تظهر الأسئلة هنا عندما يستخدم الزوار المساعد في الموقع.',
+  },
   reviews: {
     title: 'التقييمات',
     intro:
@@ -371,6 +382,7 @@ const en: Dictionary = {
     availability: 'Availability and prices',
     payments: 'Payments',
     reviews: 'Reviews',
+    questions: 'Visitor questions',
   },
   common: {
     add: 'Add',
@@ -649,6 +661,16 @@ const en: Dictionary = {
       refunded: 'Refunded',
       mismatch: 'Needs a look',
     },
+  },
+  questions: {
+    title: 'Visitor questions',
+    intro:
+      'What visitors asked the site’s assistant, most asked first. The questions the site could not answer are the list of what to write next: an article, or a question on a tour page. No name or address is kept with a question.',
+    open: 'Not answered',
+    answered: 'Answered',
+    asked: 'Times asked:',
+    empty: 'No questions here',
+    emptyHint: 'Questions appear here once visitors use the assistant on the site.',
   },
   reviews: {
     title: 'Reviews',

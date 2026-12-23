@@ -18,6 +18,7 @@ import {
 import { parseRate, usdToEgpMinor } from '../src/modules/payments/fx';
 import { formEncode } from '../src/modules/payments/stripe.client';
 import { verifyStripeSignature } from '../src/modules/payments/stripe.signature';
+import { MemoryQuestionsRepository } from '../src/modules/questions';
 import { MemoryReviewsRepository } from '../src/modules/reviews';
 import { MemorySettingsRepository } from '../src/modules/settings';
 
@@ -98,6 +99,7 @@ const build = (env: Record<string, string> = ENV) => {
     schedules: new MemorySchedulesRepository(),
     payments,
     reviews,
+    questions: new MemoryQuestionsRepository(),
     paymentsConfig: readPaymentsConfig(env, URLS),
     providerStatuses: providerStatuses(env),
     providerHttp: { fetch: providers.fetch },

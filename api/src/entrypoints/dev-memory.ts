@@ -7,6 +7,7 @@ import { MemoryAttractionsRepository, MemoryToursRepository } from '../modules/c
 import { MemoryListingsRepository } from '../modules/integrations';
 import { MemoryLeadsRepository } from '../modules/leads';
 import { MemoryPaymentsRepository, providerStatuses, readPaymentsConfig } from '../modules/payments';
+import { MemoryQuestionsRepository } from '../modules/questions';
 import { MemoryReviewsRepository } from '../modules/reviews';
 import { MemorySettingsRepository } from '../modules/settings';
 import { MemoryNotesRepository } from '../modules/notes';
@@ -37,6 +38,7 @@ buildApp({
   schedules: new MemorySchedulesRepository(),
   payments: new MemoryPaymentsRepository(),
   reviews: new MemoryReviewsRepository(),
+  questions: new MemoryQuestionsRepository(),
   paymentsConfig: readPaymentsConfig(paymentEnv, {
     webOrigin: process.env.WEB_ORIGIN ?? 'http://localhost:3000',
     apiPublicUrl: process.env.API_PUBLIC_URL ?? `http://localhost:${port}`,

@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { SECTIONS, absoluteUrl, pathFor, travelAgency } from '@siyaha/seo-core';
+import { AssistantLauncher } from '@/components/assistant/launcher';
 import { JsonLd } from '@/components/seo';
+import { assistantCopy } from '@/lib/assistant/copy';
 import { requireSection, sectionParams } from '@/lib/params';
 import { themeCss } from '@/lib/settings';
-import { BRAND, siteUrl, organizationId } from '@/lib/site';
+import { BRAND, siteUrl, organizationId, whatsappNumber } from '@/lib/site';
 import '../globals.css';
 
 export const generateStaticParams = sectionParams;
@@ -26,6 +28,7 @@ export default async function SectionLayout(props: { children: ReactNode; params
       </head>
       <body>
         {props.children}
+        <AssistantLauncher section={section} label={assistantCopy(section).open} whatsappNumber={whatsappNumber()} />
         <JsonLd
           data={travelAgency({
             id: organizationId(),

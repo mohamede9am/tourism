@@ -24,7 +24,10 @@ export function StickyCta({ section, subject, path, priceMinor, bookLabel }: Sti
   return (
     <>
       <div className="h-20 lg:hidden" aria-hidden="true" />
-      <div className="fixed inset-x-0 bottom-0 z-[1000] border-t border-line bg-paper/95 backdrop-blur lg:hidden">
+      <div
+        data-sticky-cta
+        className="fixed inset-x-0 bottom-0 z-[1000] border-t border-line bg-paper/95 backdrop-blur lg:hidden"
+      >
         <div className="mx-auto flex max-w-page items-center justify-between gap-4 px-4 py-3">
           <PriceLine section={section} priceMinor={priceMinor} />
           {bookLabel ? (

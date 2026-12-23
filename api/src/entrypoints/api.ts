@@ -11,6 +11,7 @@ import { MongoLeadsRepository } from '../modules/leads/leads.mongo';
 import { MongoNotesRepository } from '../modules/notes/notes.mongo';
 import { providerStatuses, readPaymentsConfig } from '../modules/payments';
 import { MongoPaymentsRepository } from '../modules/payments/payments.mongo';
+import { MongoQuestionsRepository } from '../modules/questions/questions.mongo';
 import { MongoReviewsRepository } from '../modules/reviews/reviews.mongo';
 import { MongoSettingsRepository } from '../modules/settings/settings.mongo';
 
@@ -33,6 +34,7 @@ const app = buildApp({
   schedules: new MongoSchedulesRepository(),
   payments: new MongoPaymentsRepository(),
   reviews: new MongoReviewsRepository(),
+  questions: new MongoQuestionsRepository(),
   // Payment keys are read from the environment here and nowhere else; none is ever logged or sent to the dashboard.
   paymentsConfig: readPaymentsConfig(process.env, {
     webOrigin: env.WEB_ORIGIN,

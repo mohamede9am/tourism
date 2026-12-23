@@ -33,6 +33,8 @@ const en = {
   readMore: 'Read',
   sources: 'Sources',
   lastChecked: 'Last checked',
+  assistantBookable: 'This tour can be booked and paid for on its page, from',
+  assistantAskPrice: 'The price of this tour is confirmed with the team on WhatsApp.',
   reviewsTitle: 'Reviews',
   reviewsEmpty:
     'No reviews yet. Reviews here are written only by travellers who took a tour with us: each one is asked after their trip, through the link of their own booking.',
@@ -204,6 +206,8 @@ const ar: Dictionary = {
   readMore: 'اقرأ',
   sources: 'المصادر',
   lastChecked: 'آخر مراجعة',
+  assistantBookable: 'يمكن حجز هذه الجولة ودفعها من صفحتها، ابتداءً من',
+  assistantAskPrice: 'سعر هذه الجولة يؤكده الفريق على واتساب.',
   reviewsTitle: 'التقييمات',
   reviewsEmpty:
     'لا توجد تقييمات بعد. التقييمات هنا يكتبها فقط مسافرون أخذوا جولة معنا: نطلبها من كل واحد بعد رحلته عن طريق رابط حجزه.',

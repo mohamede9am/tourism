@@ -83,7 +83,12 @@ export const staticPages: readonly StaticPage[] = [
           {
             question: 'How do I book?',
             answer:
-              'Send us a WhatsApp message from the tour page. We confirm the date, the pickup time and the price, then send you the booking details.',
+              'A tour page with the “Check dates and book” button takes the booking on the site: pick a day on the calendar, enter your details and pay. On the other tours, send us a WhatsApp message from the tour page; we confirm the date, the pickup time and the price, then send you the booking details.',
+          },
+          {
+            question: 'How do I pay?',
+            answer:
+              'When you book online you pay by card on the page of the payment company, and the site shows your booking voucher once the payment goes through. Your card details go to that company and never reach us. A tour booked on WhatsApp is paid as agreed in the chat.',
           },
           {
             question: 'Are the times in the tour programme fixed?',
@@ -107,7 +112,7 @@ export const staticPages: readonly StaticPage[] = [
           {
             question: 'What do you do with my details?',
             answer:
-              'The site does not ask for your name or phone number. When you send a request we record what you filled in, such as dates and group size, and WhatsApp opens with your message. The privacy page has the details.',
+              'A request or a trip plan does not ask for your name or phone number: we record what you filled in, such as dates and group size, and WhatsApp opens with your message. An online booking asks for your name, email and phone number so we can confirm it and reach you on the day. The privacy page has the details.',
           },
         ],
       },
@@ -130,7 +135,12 @@ export const staticPages: readonly StaticPage[] = [
           {
             question: 'كيف أحجز؟',
             answer:
-              'أرسل لنا رسالة واتساب من صفحة الجولة. نؤكد لك التاريخ وموعد الاستقبال والسعر، ثم نرسل تفاصيل الحجز.',
+              'صفحة الجولة التي فيها زر «اعرض الأيام المتاحة واحجز» تُتم الحجز من الموقع: اختر اليوم من التقويم، واكتب بياناتك، وادفع. وفي باقي الجولات أرسل لنا رسالة واتساب من صفحة الجولة؛ نؤكد لك التاريخ وموعد الاستقبال والسعر، ثم نرسل تفاصيل الحجز.',
+          },
+          {
+            question: 'كيف أدفع؟',
+            answer:
+              'عند الحجز أونلاين تدفع بالبطاقة في صفحة شركة الدفع، ويعرض لك الموقع قسيمة الحجز فور إتمام الدفع. بيانات بطاقتك تذهب إلى شركة الدفع ولا تصل إلينا. أما الجولة المحجوزة عبر واتساب فتُدفع بحسب ما نتفق عليه في المحادثة.',
           },
           {
             question: 'هل مواعيد برنامج الجولة ثابتة؟',
@@ -154,7 +164,7 @@ export const staticPages: readonly StaticPage[] = [
           {
             question: 'ماذا تفعلون ببياناتي؟',
             answer:
-              'الموقع لا يطلب اسمك ولا رقم هاتفك. عند إرسال الطلب نسجل ما كتبته، مثل التواريخ وعدد الأفراد، ويُفتح واتساب برسالتك. التفاصيل في صفحة الخصوصية.',
+              'الطلب وخطة الرحلة لا يطلبان اسمك ولا رقم هاتفك: نسجل ما كتبته، مثل التواريخ وعدد الأفراد، ويُفتح واتساب برسالتك. أما الحجز أونلاين فيطلب اسمك وبريدك الإلكتروني ورقم هاتفك لنؤكد الحجز ونصل إليك يوم الجولة. التفاصيل في صفحة الخصوصية.',
           },
         ],
       },
@@ -172,7 +182,12 @@ export const staticPages: readonly StaticPage[] = [
         description: 'What we record when you use this site, what we do not, and which other services are involved.',
         paragraphs: [
           'Draft for review. This page describes what the site does today, in plain words.',
-          'When you send a request from a tour page or from “Plan your trip”, we record what you filled in: the tour or plan, your dates, how many people, your interests, the guide language and your note. We do not ask for your name or phone number on the site, and we do not record them.',
+          'When you send a request from a tour page or from “Plan your trip”, we record what you filled in: the tour or plan, your dates, how many people, your interests, the guide language and your note. A request does not ask for your name or phone number, and we do not record them.',
+          'When you book and pay online we ask for your name, email address and phone number, and keep them with the booking: the tour, the day, how many people and what was paid. We use them to confirm the booking and to reach you on the day of the tour.',
+          'Online payment is taken on the page of a payment company, Stripe or Kashier. Your card details go to that company and never reach this site; the company tells us whether the payment went through.',
+          'A review you write after a tour is shown with your first name and the first letter of your family name, after we have read it.',
+          'The trip assistant answers from the pages of this site. We keep the questions typed into it, without your name or address, to see what the site fails to answer; an email address or phone number typed into a question is removed first. When the assistant is connected to a language model, the question and the matching parts of our pages are sent to Anthropic, the company that runs the model, to word the answer.',
+          'Photos that are not yet stored on our own server are loaded from Unsplash, whose servers see your address as any website you visit does.',
           'Your request also opens WhatsApp with a message you can read and change before you send it. The message carries a short code so we can match your chat to your request. Once you send it, the conversation happens in WhatsApp, which is run by Meta under its own terms.',
           'The maps on this site are drawn with map images from OpenStreetMap. Your browser asks its servers for those images, so they see your address as any website you visit does.',
           'The site sets one cookie, which remembers the language you were shown. It runs no advertising or tracking scripts.',
@@ -186,7 +201,12 @@ export const staticPages: readonly StaticPage[] = [
         description: 'ما نسجله عند استخدامك لهذا الموقع، وما لا نسجله، والخدمات الأخرى المشاركة.',
         paragraphs: [
           'مسودة للمراجعة. تصف هذه الصفحة ما يفعله الموقع اليوم بكلمات بسيطة.',
-          'عندما ترسل طلبًا من صفحة جولة أو من «خطط رحلتك»، نسجل ما كتبته: الجولة أو الخطة، وتواريخك، وعدد الأفراد، واهتماماتك، ولغة المرشد، وملاحظتك. لا نطلب اسمك ولا رقم هاتفك في الموقع، ولا نسجلهما.',
+          'عندما ترسل طلبًا من صفحة جولة أو من «خطط رحلتك»، نسجل ما كتبته: الجولة أو الخطة، وتواريخك، وعدد الأفراد، واهتماماتك، ولغة المرشد، وملاحظتك. الطلب لا يسأل عن اسمك ولا رقم هاتفك، ولا نسجلهما.',
+          'عندما تحجز وتدفع أونلاين نطلب اسمك وبريدك الإلكتروني ورقم هاتفك، ونحتفظ بها مع الحجز: الجولة، واليوم، وعدد الأفراد، وما دُفع. نستخدمها لتأكيد الحجز وللوصول إليك يوم الجولة.',
+          'الدفع أونلاين يتم في صفحة شركة الدفع، Stripe أو Kashier. بيانات بطاقتك تذهب إلى الشركة ولا تصل إلى هذا الموقع؛ والشركة تخبرنا فقط هل تم الدفع.',
+          'التقييم الذي تكتبه بعد الجولة يظهر باسمك الأول والحرف الأول من اسم العائلة، بعد أن نقرأه.',
+          'مساعد الرحلة يجيب من صفحات هذا الموقع. نحتفظ بالأسئلة التي تُكتب له، بلا اسمك ولا عنوانك، لنعرف ما لا يجيب عنه الموقع؛ وأي بريد إلكتروني أو رقم هاتف يُكتب في السؤال يُحذف أولًا. وعند ربط المساعد بنموذج لغوي يُرسل السؤال والأجزاء المطابقة من صفحاتنا إلى Anthropic، الشركة المشغّلة للنموذج، لصياغة الإجابة.',
+          'الصور التي لم تُحفظ بعد على خادمنا تُحمَّل من Unsplash، فترى خوادمه عنوانك كما يراه أي موقع تزوره.',
           'يفتح طلبك كذلك واتساب برسالة يمكنك قراءتها وتعديلها قبل إرسالها. تحمل الرسالة رمزًا قصيرًا لنربط محادثتك بطلبك. بعد الإرسال تجري المحادثة في واتساب، وهو خدمة تديرها شركة ميتا بشروطها.',
           'الخرائط في هذا الموقع تُرسم بصور خرائط من OpenStreetMap. يطلب متصفحك هذه الصور من خوادمها، فترى عنوانك كما يراه أي موقع تزوره.',
           'يضع الموقع ملف تعريف ارتباط واحدًا يتذكر اللغة التي عُرضت لك. ولا يشغّل إعلانات أو أدوات تتبع.',
