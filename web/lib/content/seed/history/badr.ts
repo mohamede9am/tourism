@@ -29,6 +29,7 @@ export const badr: Article = {
   topicIds: ['seerah'],
   attractionIds: [],
   primaryTourId: 'old-city',
+  series: { id: 'prophets-battles', part: 1 },
   publishedAt: DRAFT,
   updatedAt: DRAFT,
   t: {
@@ -108,7 +109,7 @@ export const badr: Article = {
           paragraphs: [
             'It was the first large-scale battle between the Muslims and Quraysh, and a decisive victory. It raised the Prophet’s standing in Medina and drew tribes outside the city to ally with him. Six years later Mecca itself surrendered peacefully.',
             'Muslims call it Yawm al-Furqan, the Day of the Criterion. The Qur’an speaks of it in the Surah of al-Anfal and in Al Imran (3:123–125), and Muslims remember it as a day when a small, poorly equipped force was given victory by God.',
-            'In this series, [[article:salah-al-din|the life of Salah al-Din]] takes up the story five and a half centuries later, and [[article:three-mosques-three-ages|three mosques of Cairo]] show what that history left in stone.',
+            'A year later Quraysh came back: the next story is [[article:battle-of-uhud|the Battle of Uhud]]. Every battle in order is on [[article:prophets-battles-in-order|the battles of the Prophet in order]].',
           ],
           figures: [
             {
@@ -222,7 +223,7 @@ export const badr: Article = {
           paragraphs: [
             'كانت أول معركة كبيرة بين المسلمين وقريش، وانتهت بنصر حاسم. رفعت مكانة النبي صلى الله عليه وسلم في المدينة، ودفعت قبائل من خارجها إلى محالفته. وبعدها بست سنوات فُتحت مكة نفسها سلمًا.',
             'ويسميها المسلمون «يوم الفرقان». وقد ذكرها القرآن في سورة الأنفال وفي سورة آل عمران (الآيات 123–125)، ويذكرها المسلمون يومًا نصر الله فيه فئة قليلة ضعيفة العدّة.',
-            'وفي هذه السلسلة تكمل [[article:salah-al-din|سيرة صلاح الدين الأيوبي]] الحكاية بعد خمسة قرون ونصف، وتريك [[article:three-mosques-three-ages|ثلاثة مساجد في القاهرة]] ما تركه ذلك التاريخ في الحجر.',
+            'وبعد عام عادت قريش: القصة التالية هي [[article:battle-of-uhud|غزوة أحد]]. وكل الغزوات مرتبة في صفحة [[article:prophets-battles-in-order|غزوات الرسول بالترتيب]].',
           ],
           figures: [
             {

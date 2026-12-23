@@ -7,7 +7,7 @@ const NATGEO_BADR: SourceLink = {
   labelAr: 'ناشيونال جيوغرافيك التعليمية: غزوة بدر (13 مارس 624؛ أول مواجهة كبيرة؛ مكة بعد ست سنوات)',
   url: 'https://education.nationalgeographic.org/resource/battle-badr',
 };
-const WIKIPEDIA_BADR: SourceLink = {
+export const WIKIPEDIA_BADR: SourceLink = {
   label:
     'Wikipedia: Battle of Badr (the two forces and how the accounts differ, the council, the duels, the losses, the Qur’an references, the coordinates of Badr)',
   labelAr:

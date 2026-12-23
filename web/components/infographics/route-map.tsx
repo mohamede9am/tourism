@@ -8,6 +8,8 @@ const WIDTH = 320;
 const PAD = 34;
 /** About how wide one letter of a place's name is drawn, to keep the name inside the sheet. */
 const LETTER = 6.2;
+/** The same for the smaller letters of a line's length. */
+const LETTER_SMALL = 4.8;
 const rad = (degrees: number): number => (degrees * Math.PI) / 180;
 
 /** The straight-line distance between two places of the figure, as it may be quoted (see `roughKm`). */
@@ -68,9 +70,46 @@ const nameSpot = (point: Point, lines: readonly number[]): { x: number; y: numbe
   return { x: x + spot.dx, y: point.y + spot.dy, anchor: spot.anchor };
 };
 
-/** A line's length is written beside its middle: under a line that runs across, to the right of one that climbs. */
-function RouteLine({ a, b }: { a: Point; b: Point }) {
-  const across = Math.abs(b.x - a.x) > Math.abs(b.y - a.y);
+/** How far a point is from a line between two places. */
+const farFrom = (point: { x: number; y: number }, a: Point, b: Point): number => {
+  const span = (b.x - a.x) ** 2 + (b.y - a.y) ** 2 || 1;
+  const along = Math.min(1, Math.max(0, ((point.x - a.x) * (b.x - a.x) + (point.y - a.y) * (b.y - a.y)) / span));
+  return Math.hypot(point.x - (a.x + along * (b.x - a.x)), point.y - (a.y + along * (b.y - a.y)));
+};
+
+/** Where a line's length may be written around its middle: under it, over it, to its right or to its left. */
+const LENGTH_SPOTS = [
+  { dx: 0, dy: 15, anchor: 'middle', side: 0 },
+  { dx: 0, dy: -10, anchor: 'middle', side: 0 },
+  { dx: 8, dy: 0, anchor: 'start', side: 1 },
+  { dx: -8, dy: 0, anchor: 'end', side: -1 },
+] as const;
+
+interface Drawn {
+  readonly lines: readonly (readonly [Point, Point])[];
+  readonly points: readonly Point[];
+}
+
+/** The length goes where its middle is furthest from every line and every dot, so it is never written across one. */
+const lengthSpot = (text: string, [a, b]: readonly [Point, Point], drawn: Drawn) => {
+  const half = (text.length * LETTER_SMALL) / 2;
+  const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+  const placed = LENGTH_SPOTS.map((spot) => {
+    const centre = { x: mid.x + spot.dx + spot.side * half, y: mid.y + spot.dy };
+    const clear = Math.min(
+      ...drawn.lines.map(([from, to]) => farFrom(centre, from, to)),
+      ...drawn.points.map((point) => Math.hypot(centre.x - point.x, centre.y - point.y)),
+    );
+    return { x: mid.x + spot.dx, y: mid.y + spot.dy, anchor: spot.anchor, clear };
+  });
+  return placed.reduce((best, next) => (next.clear > best.clear ? next : best));
+};
+
+/** One route: a dashed line and, beside its middle, its straight-line length. */
+function RouteLine({ line, drawn }: { line: readonly [Point, Point]; drawn: Drawn }) {
+  const [a, b] = line;
+  const text = `≈ ${distanceKm(a, b)} km`;
+  const spot = lengthSpot(text, line, drawn);
   return (
     <g>
       <line
@@ -84,14 +123,14 @@ function RouteLine({ a, b }: { a: Point; b: Point }) {
         strokeLinecap="round"
       />
       <text
-        x={(a.x + b.x) / 2 + (across ? 0 : 8)}
-        y={(a.y + b.y) / 2 + (across ? 15 : 0)}
-        textAnchor={across ? 'middle' : 'start'}
+        x={spot.x}
+        y={spot.y}
+        textAnchor={spot.anchor}
         className="fill-muted text-[9px]"
         dominantBaseline="middle"
         direction="ltr"
       >
-        ≈ {distanceKm(a, b)} km
+        {text}
       </text>
     </g>
   );
@@ -103,6 +142,11 @@ function RouteLine({ a, b }: { a: Point; b: Point }) {
  */
 export function RouteMap({ figure }: { figure: MapFigure }) {
   const { points, height } = project(figure);
+  const lines = figure.routes.flatMap((route) => {
+    const a = points[route.from];
+    const b = points[route.to];
+    return a && b ? [[a, b] as const] : [];
+  });
   return (
     <div>
       {/* Left to right inside the drawing in every language, so "start" and "end" mean the same side of a dot. */}
@@ -112,11 +156,9 @@ export function RouteMap({ figure }: { figure: MapFigure }) {
         aria-label={figure.title}
         className="mx-auto w-full max-w-sm [direction:ltr]"
       >
-        {figure.routes.map((route) => {
-          const a = points[route.from];
-          const b = points[route.to];
-          return a && b ? <RouteLine key={`${route.from}-${route.to}`} a={a} b={b} /> : null;
-        })}
+        {lines.map((line) => (
+          <RouteLine key={`${line[0].label}-${line[1].label}`} line={line} drawn={{ lines, points }} />
+        ))}
         {points.map((point, index) => {
           const name = nameSpot(point, linesFrom(index, points, figure.routes));
           return (

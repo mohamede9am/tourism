@@ -23,6 +23,7 @@ import { pageMetadata } from '@/lib/seo';
 import { enabledSections, organizationId, siteUrl } from '@/lib/site';
 import { ArticleBody } from './article/body';
 import { articlePhotos } from './article/photos';
+import { SeriesNav } from './article/series-nav';
 import { ArticleSticky, TourCtaCard, TourCtaInline } from './article/tour-cta';
 import { Faq } from './blocks';
 import { Gallery } from './gallery';
@@ -127,6 +128,8 @@ export async function ArticlePage({ kind, params }: { kind: Kind; params: Articl
           breaks={photos.breaks}
           cta={<TourCtaInline section={section} tour={tour} fromPath={path} lead={lead} />}
         />
+
+        <SeriesNav section={section} article={item} />
 
         {item.text.sources.length > 0 && (
           <section className="mt-10">

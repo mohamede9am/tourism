@@ -11,6 +11,7 @@ import {
   itineraries,
   mapThemes,
   packages,
+  series,
   staticPages,
   topics,
   tours as sampleTours,
@@ -155,6 +156,20 @@ export const listArticles = (section: SectionCode, kind: Article['kind']) =>
 export const findArticle = (section: SectionCode, kind: Article['kind'], slug: string) => {
   const match = bySlug(articles, section, slug);
   return match && match.kind === kind ? match : null;
+};
+
+/**
+ * The series an article is part of, with its parts in order: the page that introduces the series, then each story.
+ * Nothing is returned for an article outside a series, or in a language the series has no name in.
+ */
+export const seriesOf = (section: SectionCode, article: Pick<Article, 'series'>) => {
+  const id = article.series?.id;
+  const name = series.find((item) => item.id === id)?.t[section]?.name;
+  if (!id || !name) return undefined;
+  const parts = inSection(articles, section)
+    .filter((item) => item.series?.id === id)
+    .sort((a, b) => (a.series?.part ?? 0) - (b.series?.part ?? 0));
+  return { name, parts };
 };
 
 /** Articles of either kind about any of these places, history first. One article appears once. */

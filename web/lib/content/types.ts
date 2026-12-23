@@ -233,6 +233,8 @@ export interface Article {
   readonly primaryTourId: string;
   /** A named writer. Left out when the editorial team wrote the article, which is then credited to the brand. */
   readonly author?: string;
+  /** The series this article is part of and its place in it. Part 0 is the page that introduces the series. */
+  readonly series?: { readonly id: string; readonly part: number };
   readonly publishedAt: string;
   readonly updatedAt: string;
   readonly t: PerSection<{
@@ -245,6 +247,12 @@ export interface Article {
     sources: readonly { label: string; url: string }[];
     faq: readonly FaqEntry[];
   }>;
+}
+
+/** Articles meant to be read in order, such as the battles of the Prophet one by one. */
+export interface Series {
+  readonly id: string;
+  readonly t: PerSection<{ name: string }>;
 }
 
 /** A subject that groups articles of one kind, with its own page. */

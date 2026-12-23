@@ -1,5 +1,6 @@
 import type { Article } from '../../types';
 import { badr } from './badr';
+import { ghazawat } from './ghazawat';
 import { howBuilt } from './how-built';
 import { threePyramids } from './three-pyramids';
 import { copticCairo } from './coptic-cairo';
@@ -11,6 +12,7 @@ import { salahAlDin } from './salah-al-din';
 import { sphinx } from './sphinx';
 import { citadel } from './citadel';
 import { tutankhamun } from './tutankhamun';
+import { uhud } from './uhud';
 import { threeKingdoms } from './three-kingdoms';
 import { threeMosques } from './three-mosques';
 import { whoBuilt } from './who-built';
@@ -31,5 +33,7 @@ export const history: readonly Article[] = [
   threeKingdoms,
   whoBuilt,
   salahAlDin,
+  ghazawat,
   badr,
+  uhud,
 ];

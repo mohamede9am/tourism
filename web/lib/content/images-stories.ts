@@ -23,6 +23,26 @@ const DOMES_AT_SUNSET = unsplash(
   'قبتان تظهران ظلًّا تحت سماء برتقالية ومن بعيد برج القاهرة',
 );
 
+// The Prophet's Mosque in Medina, for the stories of the series on his battles: the city they set out from.
+const GREEN_DOME = unsplash(
+  '1646424857576-2a66db82a65c',
+  [1600, 2240],
+  'The green dome and minarets of the Prophet’s Mosque in Medina',
+  'القبة الخضراء ومآذن المسجد النبوي في المدينة المنورة',
+);
+const DOME_AND_MINARETS = unsplash(
+  '1765892272462-bad4a8ba0fb9',
+  [1600, 1067],
+  'The green dome of the Prophet’s Mosque in Medina between its white minarets, under a clear sky',
+  'القبة الخضراء في المسجد النبوي بالمدينة المنورة بين مآذنه البيضاء تحت سماء صافية',
+);
+const MOSQUE_AND_COURT = unsplash(
+  '1605976528013-638e49b6599f',
+  [1600, 2133],
+  'The Prophet’s Mosque in Medina, its minarets and green dome seen across the courtyard',
+  'المسجد النبوي في المدينة المنورة ومآذنه وقبته الخضراء من ساحته',
+);
+
 export const STORY_PHOTOS: Readonly<Record<string, readonly Photo[]>> = {
   'article:why-cairo-is-here': [FELUCCA],
   'article:things-to-do-in-cairo': [TOWER_AT_SUNSET],
@@ -55,18 +75,7 @@ export const STORY_PHOTOS: Readonly<Record<string, readonly Photo[]>> = {
       'أروقة صحن الجامع الأموي في دمشق وقبة صغيرة مرفوعة على أعمدة ومئذنة',
     ),
   ],
-  'article:battle-of-badr': [
-    unsplash(
-      '1646424857576-2a66db82a65c',
-      [1600, 2240],
-      'The green dome and minarets of the Prophet’s Mosque in Medina',
-      'القبة الخضراء ومآذن المسجد النبوي في المدينة المنورة',
-    ),
-    unsplash(
-      '1765892272462-bad4a8ba0fb9',
-      [1600, 1067],
-      'The green dome of the Prophet’s Mosque in Medina between its white minarets, under a clear sky',
-      'القبة الخضراء في المسجد النبوي بالمدينة المنورة بين مآذنه البيضاء تحت سماء صافية',
-    ),
-  ],
+  'article:battle-of-badr': [GREEN_DOME, DOME_AND_MINARETS],
+  'article:battle-of-uhud': [DOME_AND_MINARETS, MOSQUE_AND_COURT],
+  'article:prophets-battles-in-order': [MOSQUE_AND_COURT, GREEN_DOME],
 };

@@ -2,6 +2,7 @@ export { articles, topics } from './articles';
 export { itineraries } from './itineraries';
 export { packages } from './packages';
 export { staticPages } from './pages';
+export { series } from './series';
 export { categories, destinations, mapThemes } from './places';
 import { monuments } from './monuments';
 import { attractions as sites } from './places';

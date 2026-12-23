@@ -15,9 +15,11 @@ Status on 2026-12-23:
   matter before launch, with their target searches and status, are in `docs/seo/05-page-plan-50.md`.
 - Home page: a day planner (1 to 5 days and the month, with Cairo's average temperatures), places by theme and the
   first questions of a trip, each answering the visitor's choice. Place pages say what to see, how tickets work and
-  when they open, with the day the hours were read. 206 static pages, 74 photos served by the site.
-- A series on Islamic history and religious landmarks has begun (`docs/content/02-...`): Salah al-Din and the Battle
-  of Badr are written, with a map drawn to scale. No picture in the series shows a person.
+  when they open, with the day the hours were read. 210 static pages, 103 photos served by the site.
+- A series on Islamic history and religious landmarks has begun (`docs/content/02-...`): Salah al-Din, the battles of
+  the Prophet in order (the page that lists the series), Badr and Uhud are written, with maps drawn to scale. The
+  battles are a numbered series: each story shows the whole series and where it stands in it. No picture in the
+  series shows a person.
 - Performance (Lighthouse, mobile emulation, local build, 2026-12-23): home 92, article 95, tour 94, Arabic home 93;
   layout shift 0 on all four. Photos and fonts are served by the site itself with a one-year cache.
 - Visitor's assistant on every page: answers from the site's own pages, with a model when a key is set.
