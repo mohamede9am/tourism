@@ -91,7 +91,63 @@ export const MORE_PHOTOS: Readonly<Record<string, readonly Photo[]>> = {
       'أبو الهول في المتحف المفتوح بممفيس والنخيل حول الساحة',
     ),
   ],
-  'giza-pyramids': KHAFRE,
+  'giza-pyramids': [
+    ...KHAFRE,
+    unsplash(
+      '1761561044700-4262beec7d63',
+      [1600, 1067],
+      'The three pyramids of Giza far off across the open desert',
+      'أهرامات الجيزة الثلاثة من بعيد عبر الصحراء المفتوحة',
+    ),
+    unsplash(
+      '1643667996984-fcc69743449d',
+      [1600, 1200],
+      'The pyramids of Giza in a row, with visitors small on the sand in front of them',
+      'أهرامات الجيزة مصطفة والزوار صغار على الرمال أمامها',
+    ),
+    unsplash(
+      '1570026517541-258404ea3bfc',
+      [1600, 1067],
+      'The three pyramids of Giza in warm, low light',
+      'أهرامات الجيزة الثلاثة في ضوء دافئ منخفض',
+    ),
+  ],
+  sphinx: [
+    unsplash(
+      '1628503218283-6ddeac69dfea',
+      [1600, 1067],
+      'The Great Sphinx seen from the front, with Khafre’s pyramid rising behind it',
+      'أبو الهول من الأمام وخلفه هرم خفرع',
+    ),
+  ],
+  'ibn-tulun': [
+    unsplash(
+      '1616509754173-f3c54706127d',
+      [1600, 1067],
+      'The spiral minaret and the domed fountain of the Mosque of Ibn Tulun, seen from its courtyard',
+      'المئذنة الملوية وقبة الميضأة في جامع ابن طولون من الصحن',
+    ),
+    unsplash(
+      '1600790258862-5ed166ad35a2',
+      [1600, 1067],
+      'The courtyard of the Mosque of Ibn Tulun, with its arcades and the domed fountain at one side',
+      'صحن جامع ابن طولون بأروقته وقبة الميضأة في جانبه',
+    ),
+    unsplash(
+      '1761421879470-c64e00d70b5c',
+      [1600, 1067],
+      'The domed fountain of the Mosque of Ibn Tulun under a blue sky, the minaret behind it',
+      'قبة الميضأة في جامع ابن طولون تحت سماء زرقاء وخلفها المئذنة',
+    ),
+  ],
+  'khan-el-khalili': [
+    unsplash(
+      '1729956816147-92d4d2ef48ac',
+      [1600, 2133],
+      'Two men walking through an arched stone lane in Khan el-Khalili, lined with lantern shops',
+      'رجلان يسيران في ممر حجري مقوّس في خان الخليلي تصطف على جانبيه محال الفوانيس',
+    ),
+  ],
   'sultan-hassan': [
     unsplash(
       '1595979904086-471704dc0e81',
