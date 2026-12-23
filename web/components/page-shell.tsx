@@ -14,7 +14,7 @@ export function PageShell(props: {
 }) {
   const { section, translations, crumbs = [], narrow = false, children } = props;
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col overflow-x-clip">
       <a
         href="#content"
         className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-[1100] focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"

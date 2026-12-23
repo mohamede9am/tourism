@@ -21,6 +21,8 @@ The owner is a marketer and former developer. Reply in Egyptian Arabic. Code, co
 11. SOLID in practice: one job per file; new page types, sections and figure types are added to a registry (`routes.ts`, `sections.ts`, `components/infographics/index.tsx`) without editing the pages that use them; pages depend on `lib/content/repository.ts`, never on where content is stored.
 12. Performance: public pages are server components; a client component needs a reason. A heavy library is loaded on demand and only on pages that use it. First-load JavaScript of a public page stays under 130 kB.
 13. History and guide articles carry figures (`Infographic` blocks). Every number in a figure is covered by a source listed on the page. The full rules are in `docs/content/01-history-style-guide.md`.
+14. A story (`components/story`) fills the screen and moves with the scroll: phones first, GSAP fetched on the first
+    scroll, the reader's scroll never taken over, a still version for reduced motion, and only facts its article sources.
 10. `pnpm verify` and `pnpm build` pass before any commit.
 
 ## Open decisions for the owner

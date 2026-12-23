@@ -1,0 +1,74 @@
+import type { CSSProperties } from 'react';
+import type { SectionCode } from '@siyaha/seo-core';
+import { pyramidStory } from '@/lib/stories/pyramids';
+import type { StoryStep, StoryTexts } from '@/lib/stories/types';
+import { PyramidScene } from './pyramid-scene';
+import { StoryPlayer } from './player';
+import './story.css';
+
+/** The articles told as a story first. A new story adds its words, its scene and its timeline, and a line here. */
+const STORIES: Readonly<Record<string, StoryTexts>> = { 'how-pyramids-built': pyramidStory };
+
+function Caption({ step }: { step: StoryStep }) {
+  return (
+    <li data-s="caption" className="story-caption">
+      <h2 className="story-title">{step.title}</h2>
+      <p className="story-text">{step.text}</p>
+      {step.chips && (
+        <ul className="story-chips">
+          {step.chips.map((chip) => (
+            <li key={chip.label}>
+              <i style={{ background: chip.colour }} aria-hidden="true" />
+              <b>{chip.label}</b>
+              <span>{chip.note}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </li>
+  );
+}
+
+/**
+ * A story that fills the screen and moves with the scroll. Its words are ordinary text in the page; for a visitor
+ * who asked for reduced motion, or has no script, they are a list under a still picture.
+ */
+export function Story({ section, articleId }: { section: SectionCode; articleId: string }) {
+  const text = STORIES[articleId]?.[section];
+  if (!text) return null;
+  return (
+    <section
+      data-story
+      data-metre={text.metre}
+      aria-label={text.name}
+      className="story"
+      style={{ '--steps': text.steps.length } as CSSProperties}
+    >
+      <div className="story-stage">
+        {['night', 'morning', 'noon', 'dusk'].map((time) => (
+          <div key={time} data-s={`sky-${time}`} className={`story-sky story-sky-${time}`} aria-hidden="true" />
+        ))}
+        <div className="story-bars" aria-hidden="true">
+          {text.steps.map((step) => (
+            <i key={step.title}>
+              <b data-bar />
+            </i>
+          ))}
+        </div>
+        <a href="#after-story" className="story-skip">
+          {text.skip}
+        </a>
+        <div className="story-picture">
+          <PyramidScene text={text} />
+        </div>
+        <ol className="story-panel">
+          {text.steps.map((step) => (
+            <Caption key={step.title} step={step} />
+          ))}
+        </ol>
+      </div>
+      <StoryPlayer />
+      <span id="after-story" className="story-end" />
+    </section>
+  );
+}

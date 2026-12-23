@@ -33,6 +33,7 @@ import { TimeRibbon } from './history/time-explorer';
 import { PlaceMap } from './map/place-map';
 import { PageShell } from './page-shell';
 import { RelatedArticles } from './related-articles';
+import { Story } from './story';
 import { leadPhotos, photoUrl } from '@/lib/content/images';
 import { sourceLabel } from '@/lib/content/sources';
 import { JsonLd } from './seo';
@@ -114,6 +115,7 @@ export async function ArticlePage({ kind, params }: { kind: Kind; params: Articl
         </p>
         <When kind={kind} section={section} articleId={item.id} />
         <p className="mt-6 rounded-lg bg-ink/5 p-5 text-lg leading-relaxed">{item.text.answer}</p>
+        <Story section={section} articleId={item.id} />
         <Gallery
           items={photos.gallery}
           section={section}

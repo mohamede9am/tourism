@@ -19,7 +19,7 @@ export function AssistantLauncher({ label, ...panel }: LauncherProps) {
   const [open, setOpen] = useState(false);
   if (open) return <AssistantPanel {...panel} onClose={() => setOpen(false)} />;
   return (
-    <button type="button" onClick={() => setOpen(true)} className={LAUNCHER}>
+    <button data-floating type="button" onClick={() => setOpen(true)} className={LAUNCHER}>
       <svg
         viewBox="0 0 24 24"
         className="h-5 w-5"
