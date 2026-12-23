@@ -62,6 +62,12 @@ const write = (name, items) => {
 
 const tours = (await fetchAll('tours')).map(toWebTour);
 // An empty catalogue is almost always a mistake (wrong URL, nothing published yet): refuse to blank the site.
+// Which tours can be booked online, and from what price. An API without the booking module answers 404: none.
+const bookableResponse = await fetch(`${base}/api/public/availability`);
+const bookable = bookableResponse.ok ? (await bookableResponse.json()).items : [];
+writeFileSync(join(generated, 'bookable.json'), `${JSON.stringify(bookable, null, 2)}\n`);
+process.stdout.write(`${bookable.length} tour(s) can be booked online.\n`);
+
 // Settings do not wait for the catalogue: a new name or colour can go live before any tour is published.
 // The identity and contact settings, once the owner has saved them. Until then the site keeps its defaults.
 const settingsResponse = await fetch(`${base}/api/public/settings`);

@@ -1,5 +1,7 @@
 import {
+  CalendarCheck,
   CalendarDays,
+  CreditCard,
   FileText,
   Inbox,
   LayoutDashboard,
@@ -25,6 +27,8 @@ export const NAV: readonly NavItem[] = [
   { href: '/dashboard/leads', key: 'leads', icon: Inbox },
   { href: '/dashboard/calendar', key: 'calendar', icon: CalendarDays },
   { href: '/dashboard/tours', key: 'tours', icon: Map },
+  { href: '/dashboard/availability', key: 'availability', icon: CalendarCheck },
+  { href: '/dashboard/payments', key: 'payments', icon: CreditCard },
   { href: '/dashboard/places', key: 'places', icon: MapPin },
   { href: '/dashboard/content', key: 'content', icon: FileText },
   { href: '/dashboard/notes', key: 'notes', icon: NotebookPen },

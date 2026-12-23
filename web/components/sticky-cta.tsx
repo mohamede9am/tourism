@@ -9,30 +9,38 @@ interface StickyCtaProps {
   readonly subject: string;
   readonly path: string;
   readonly priceMinor: number | undefined;
+  /** When the tour is booked online: the label of the button that jumps to the booking button. */
+  readonly bookLabel?: string | undefined;
 }
 
 /**
  * On a phone the booking box is far down the page, so the price and WhatsApp stay in reach at the bottom of the
  * screen. Plain HTML and CSS: no script. The spacer keeps the bar from covering the footer.
  */
-export function StickyCta({ section, subject, path, priceMinor }: StickyCtaProps) {
+export function StickyCta({ section, subject, path, priceMinor, bookLabel }: StickyCtaProps) {
   const t = dictionary(section);
   const href = whatsappLink(whatsappNumber(), { greeting: t.whatsappHello, subject, path });
-  if (!href) return null;
+  if (!href && !bookLabel) return null;
   return (
     <>
       <div className="h-20 lg:hidden" aria-hidden="true" />
       <div className="fixed inset-x-0 bottom-0 z-[1000] border-t border-line bg-paper/95 backdrop-blur lg:hidden">
         <div className="mx-auto flex max-w-page items-center justify-between gap-4 px-4 py-3">
           <PriceLine section={section} priceMinor={priceMinor} />
-          <a
-            href={href}
-            target="_blank"
-            rel="noopener nofollow"
-            className="shrink-0 rounded-md bg-whatsapp px-5 py-3 font-medium text-paper"
-          >
-            {t.whatsapp}
-          </a>
+          {bookLabel ? (
+            <a href="#book-online" className="shrink-0 rounded-md bg-accent px-5 py-3 font-medium text-paper">
+              {bookLabel}
+            </a>
+          ) : (
+            <a
+              href={href ?? '#'}
+              target="_blank"
+              rel="noopener nofollow"
+              className="shrink-0 rounded-md bg-whatsapp px-5 py-3 font-medium text-paper"
+            >
+              {t.whatsapp}
+            </a>
+          )}
         </div>
       </div>
     </>

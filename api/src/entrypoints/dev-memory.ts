@@ -1,5 +1,6 @@
 import { buildApp } from '../app';
 import { createLogger } from '../infra/logger';
+import { PREVIEW_ENV, previewProviderHttp } from './preview-payments';
 import { MemorySchedulesRepository } from '../modules/availability';
 import { MemoryBookingsRepository } from '../modules/bookings';
 import { MemoryAttractionsRepository, MemoryToursRepository } from '../modules/catalog';
@@ -17,6 +18,9 @@ const adminToken = process.env.ADMIN_TOKEN ?? '';
 if (adminToken.length < 32) throw new Error('Set ADMIN_TOKEN to at least 32 characters');
 const port = Number(process.env.PORT ?? 5000);
 const logger = createLogger('info');
+// With PREVIEW_PAYMENTS=1 a pretend Stripe stands in, so booking can be tried end to end without any key.
+const preview = process.env.PREVIEW_PAYMENTS === '1';
+const paymentEnv = preview ? { ...process.env, ...PREVIEW_ENV } : process.env;
 
 buildApp({
   logger,
@@ -31,10 +35,11 @@ buildApp({
   settings: new MemorySettingsRepository(),
   schedules: new MemorySchedulesRepository(),
   payments: new MemoryPaymentsRepository(),
-  paymentsConfig: readPaymentsConfig(process.env, {
+  paymentsConfig: readPaymentsConfig(paymentEnv, {
     webOrigin: process.env.WEB_ORIGIN ?? 'http://localhost:3000',
     apiPublicUrl: process.env.API_PUBLIC_URL ?? `http://localhost:${port}`,
   }),
-  providerStatuses: providerStatuses(process.env),
+  providerStatuses: providerStatuses(paymentEnv),
+  ...(preview ? { providerHttp: previewProviderHttp() } : {}),
   assistantModel: null,
 }).listen(port, () => logger.info({ port }, 'Preview API listening (in-memory storage)'));

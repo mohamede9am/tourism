@@ -4,7 +4,18 @@ import { apiBase, sessionToken } from '@/lib/dashboard/session';
 type Context = { params: Promise<{ path: string[] }> };
 
 // Only the admin areas the dashboard uses may be reached through the proxy.
-const ALLOWED = new Set(['notes', 'integrations', 'bookings', 'assistant', 'catalog', 'leads', 'settings']);
+const ALLOWED = new Set([
+  'notes',
+  'integrations',
+  'bookings',
+  'assistant',
+  'catalog',
+  'leads',
+  'settings',
+  'availability',
+  'payments',
+  'reviews',
+]);
 
 /**
  * Forwards a dashboard request to the API with the session's token. The token stays on the server: the browser

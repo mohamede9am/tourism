@@ -181,3 +181,67 @@ export interface Lead {
   readonly staffNote: string;
   readonly createdAt: string;
 }
+
+/** One step of a tour's price list: a party of up to this many people pays this much per adult, in US cents. */
+export interface PriceTier {
+  readonly upTo: number;
+  readonly perPersonMinor: number;
+}
+
+export interface ScheduleException {
+  readonly date: string;
+  readonly closed: boolean;
+  readonly parties?: number;
+  readonly pricePercent?: number;
+}
+
+export interface DayTag {
+  readonly weekdays: readonly number[];
+  readonly en: string;
+  readonly ar: string;
+}
+
+/** When a tour runs and what it costs. The same shape the API saves. */
+export interface TourSchedule {
+  readonly enabled: boolean;
+  readonly weekdays: readonly number[];
+  readonly partiesPerDay: number;
+  readonly maxPartySize: number;
+  readonly cutoffHours: number;
+  readonly horizonDays: number;
+  readonly startTime: string;
+  readonly priceTiers: readonly PriceTier[];
+  readonly childPercent: number;
+  readonly dayTags: readonly DayTag[];
+  readonly exceptions: readonly ScheduleException[];
+}
+
+export interface ScheduleDay {
+  readonly date: string;
+  readonly state: string;
+  readonly parties: number;
+  readonly taken: number;
+}
+
+export const PAYMENT_STATUSES = ['created', 'paid', 'expired', 'failed', 'refunded', 'mismatch'] as const;
+export type PaymentStatus = (typeof PAYMENT_STATUSES)[number];
+
+export interface Payment {
+  readonly id: string;
+  readonly bookingReference: string;
+  readonly provider: 'stripe' | 'kashier';
+  readonly status: PaymentStatus;
+  readonly amountMinor: number;
+  readonly chargeMinor: number;
+  readonly chargeCurrency: 'USD' | 'EGP';
+  readonly note?: string;
+  readonly createdAt: string;
+}
+
+export interface ProviderStatus {
+  readonly provider: 'stripe' | 'kashier';
+  readonly usable: boolean;
+  readonly missing: readonly string[];
+  readonly mode: 'sandbox' | 'live' | null;
+  readonly chargeCurrency: 'USD' | 'EGP';
+}

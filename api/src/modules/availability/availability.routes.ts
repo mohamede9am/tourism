@@ -101,6 +101,22 @@ export const availabilityRouter = (deps: AvailabilityDeps): Router => {
  */
 export const publicAvailabilityRouter = (deps: AvailabilityDeps, limiter: RequestHandler): Router => {
   const router = Router();
+
+  // The tours that can be booked online, with their lowest price per adult: read when the site is built.
+  router.get(
+    '/',
+    handle(async (_req, res) => {
+      const open = (await deps.schedules.list()).filter((item) => item.enabled && item.priceTiers.length > 0);
+      res.set('Cache-Control', 'public, max-age=60').json({
+        items: open.map((item) => ({
+          tourRef: item.tourRef,
+          fromMinor: Math.min(...item.priceTiers.map((tier) => tier.perPersonMinor)),
+          maxPartySize: item.maxPartySize,
+        })),
+      });
+    }),
+  );
+
   router.get(
     '/:tourRef',
     limiter,

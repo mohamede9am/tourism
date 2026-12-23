@@ -21,6 +21,8 @@
   --accent: 15 118 122;
   --gold: 161 122 34;
   --whatsapp: 21 128 61;
+  /* Errors and full days. Not an identity colour: it stays the same whatever the brand's palette. */
+  --danger: 176 42 48;
 }
 
 body {

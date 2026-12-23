@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { SECTIONS, absoluteUrl, pathFor, tourGraph } from '@siyaha/seo-core';
 import { BulletList, Faq, PriceLine, TourCard } from '@/components/blocks';
+import { BookOnline } from '@/components/booking/book-online';
 import { PageShell } from '@/components/page-shell';
 import { ItineraryLinks } from '@/components/itinerary/links';
 import { ThemeLinks } from '@/components/map/theme-links';
@@ -20,6 +21,8 @@ import {
   listTours,
   translationsOf,
 } from '@/lib/content/repository';
+import { bookableTour } from '@/lib/booking/bookable';
+import { bookingCopy } from '@/lib/booking/copy';
 import { dictionary } from '@/lib/i18n';
 import { requireSection } from '@/lib/params';
 import { pageMetadata } from '@/lib/seo';
@@ -60,7 +63,9 @@ export default async function TourPage({ params }: Props) {
   const related = listTours(section, { destinationId: tour.destinationId })
     .filter((item) => item.id !== tour.id)
     .slice(0, 3);
-  const price = tour.fromPriceMinor;
+  const online = bookableTour(tour.id);
+  // A tour booked online shows the price of its own price list; the catalogue's figure is the fallback.
+  const price = online?.fromMinor ?? tour.fromPriceMinor;
   const languageNames = new Intl.DisplayNames([SECTIONS[section].language], { type: 'language' });
 
   return (
@@ -135,6 +140,16 @@ export default async function TourPage({ params }: Props) {
 
         <aside className="h-fit rounded-lg border border-line bg-paper p-6 lg:sticky lg:top-6">
           <PriceLine section={section} priceMinor={price} />
+          {online && (
+            <BookOnline
+              label={bookingCopy(section).bookOnline}
+              section={section}
+              tourRef={tour.id}
+              title={tour.text.title}
+              languages={tour.guideLanguages.map((code) => ({ code, name: languageNames.of(code) ?? code }))}
+              groupHref={pathFor(section, { type: 'planYourTrip' })}
+            />
+          )}
           <BookingBox
             subject={tour.text.title}
             kind="tour"
@@ -163,7 +178,13 @@ export default async function TourPage({ params }: Props) {
         </section>
       )}
 
-      <StickyCta section={section} subject={tour.text.title} path={path} priceMinor={price} />
+      <StickyCta
+        section={section}
+        subject={tour.text.title}
+        path={path}
+        priceMinor={price}
+        bookLabel={online ? bookingCopy(section).bookShort : undefined}
+      />
 
       <JsonLd
         data={tourGraph({
