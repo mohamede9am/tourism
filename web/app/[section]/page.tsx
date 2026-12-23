@@ -4,11 +4,15 @@ import type { Metadata } from 'next';
 import { SECTIONS, absoluteUrl, pathFor, webSite } from '@siyaha/seo-core';
 import { TourCard } from '@/components/blocks';
 import { DayPreview } from '@/components/home/day-preview';
-import { HeroActions, HomeSection, HowItWorks, LinkCards } from '@/components/home/sections';
+import { PlaceExplorer } from '@/components/home/place-explorer';
+import { HomeQuestions } from '@/components/home/questions';
+import { HeroActions, HomeSection, HowItWorks } from '@/components/home/sections';
+import { TripPlanner, type PlannerCopy } from '@/components/home/trip-planner';
 import { PageShell } from '@/components/page-shell';
 import { JsonLd } from '@/components/seo';
 import { brandName } from '@/components/site';
-import { listArticles, listItineraries, listMapThemes, listTours } from '@/lib/content/repository';
+import { listTours } from '@/lib/content/repository';
+import { explorerThemes, homeQuestions, plannerData } from '@/lib/home-data';
 import { dictionary } from '@/lib/i18n';
 import { requireSection } from '@/lib/params';
 import { pageMetadata } from '@/lib/seo';
@@ -34,37 +38,41 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-/** The home page shows a few articles of each kind; the index pages hold the rest. */
-const HOME_ARTICLES = 4;
+/** The guides whose opening answers the home page shows, in the order people ask them. */
+const HOME_QUESTIONS = [
+  'is-cairo-safe',
+  'egypt-tourist-visa',
+  'best-time-to-visit-cairo',
+  'how-many-days-in-cairo',
+  'cairo-museums-compared',
+  'things-to-do-in-cairo',
+];
+
+const plannerCopy = (t: ReturnType<typeof dictionary>): PlannerCopy => ({
+  days: t.plannerDays,
+  month: t.plannerMonth,
+  anyMonth: t.plannerAnyMonth,
+  day: t.plannerDay,
+  add: t.plannerAdd,
+  open: t.plannerOpen,
+  ask: t.plannerAsk,
+  about: t.plannerAbout,
+  aboutMonth: t.plannerAboutMonth,
+  weather: t.plannerWeather,
+  cool: t.plannerCool,
+  warm: t.plannerWarm,
+  hot: t.plannerHot,
+  source: t.plannerSource,
+});
 
 export default async function HomePage({ params }: Props) {
   const section = requireSection((await params).section);
   const t = dictionary(section);
   const tours = listTours(section);
   const featured = tours.find((tour) => tour.text.itinerary.some((stop) => stop.time));
-  const maps = listMapThemes(section).map((theme) => ({
-    key: theme.id,
-    title: theme.text.name,
-    note: theme.text.intro,
-    path: pathFor(section, { type: 'mapTheme', slug: theme.text.slug }),
-  }));
-  const plans = listItineraries(section).map((item) => ({
-    key: item.id,
-    title: item.text.title,
-    note: item.text.intro,
-    path: pathFor(section, { type: 'itinerary', slug: item.text.slug }),
-  }));
-  const cards = (kind: 'history' | 'guide') =>
-    listArticles(section, kind)
-      .slice(0, HOME_ARTICLES)
-      .map((item) => ({
-        key: item.id,
-        title: item.text.title,
-        note: item.text.description,
-        path: pathFor(section, { type: kind === 'guide' ? 'guideArticle' : 'historyArticle', slug: item.text.slug }),
-      }));
-  const history = cards('history');
-  const guides = cards('guide');
+  const planner = plannerData(section);
+  const themes = explorerThemes(section);
+  const questions = homeQuestions(section, HOME_QUESTIONS);
 
   return (
     <PageShell section={section} translations={homeTranslations()}>
@@ -90,6 +98,16 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
 
+      {planner && (
+        <HomeSection
+          title={t.plannerTitle}
+          intro={t.plannerIntro}
+          more={{ label: t.itineraries, path: pathFor(section, { type: 'itinerariesIndex' }) }}
+        >
+          <TripPlanner data={planner} copy={plannerCopy(t)} />
+        </HomeSection>
+      )}
+
       <HomeSection
         title={t.toursTitle}
         intro={t.toursIntro}
@@ -103,40 +121,30 @@ export default async function HomePage({ params }: Props) {
       </HomeSection>
 
       <HomeSection
-        title={t.itinerariesTitle}
-        intro={t.itinerariesIntro}
-        more={{ label: t.viewAll, path: pathFor(section, { type: 'itinerariesIndex' }) }}
-      >
-        <LinkCards items={plans} />
-      </HomeSection>
-
-      <HomeSection
-        title={t.mapHomeTitle}
-        intro={t.mapIntro}
+        title={t.explorerTitle}
+        intro={t.explorerIntro}
         more={{ label: t.mapTitle, path: pathFor(section, { type: 'mapIndex' }) }}
       >
-        <LinkCards items={maps} />
+        <PlaceExplorer themes={themes} onMap={t.explorerOnMap} />
       </HomeSection>
 
-      {guides.length > 0 && (
+      {questions.length > 0 && (
         <HomeSection
-          title={t.guide}
-          intro={t.guideIntro}
+          title={t.questionsTitle}
+          intro={t.questionsIntro}
           more={{ label: t.viewAll, path: pathFor(section, { type: 'guideIndex' }) }}
         >
-          <LinkCards items={guides} />
+          <HomeQuestions items={questions} more={t.questionsMore} />
         </HomeSection>
       )}
 
-      {history.length > 0 && (
-        <HomeSection
-          title={t.history}
-          intro={t.historyHomeIntro}
-          more={{ label: t.viewAll, path: pathFor(section, { type: 'historyIndex' }) }}
-        >
-          <TimeExplorer section={section} level="h3" />
-        </HomeSection>
-      )}
+      <HomeSection
+        title={t.history}
+        intro={t.historyHomeIntro}
+        more={{ label: t.viewAll, path: pathFor(section, { type: 'historyIndex' }) }}
+      >
+        <TimeExplorer section={section} level="h3" />
+      </HomeSection>
 
       <HomeSection title={t.howItWorks}>
         <HowItWorks section={section} />

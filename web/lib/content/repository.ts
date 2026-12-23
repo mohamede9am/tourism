@@ -2,6 +2,7 @@ import { pathFor, type Route, type SectionCode, type Translation } from '@siyaha
 import { enabledSections } from '../site';
 import generatedPlaces from './generated/attractions.json';
 import generatedTours from './generated/tours.json';
+import { CAIRO_CLIMATE_SOURCE, CAIRO_NORMALS } from './seed/climate';
 import {
   articles,
   attractions as samplePlaces,
@@ -15,6 +16,7 @@ import {
   tours as sampleTours,
 } from './seed';
 import type {
+  SourceLink,
   Article,
   Attraction,
   Category,
@@ -135,6 +137,12 @@ export const listMapThemes = (section: SectionCode) => inSection(mapThemes, sect
 export const findMapTheme = (section: SectionCode, slug: string) => bySlug(mapThemes, section, slug);
 
 export const listItineraries = (section: SectionCode) => inSection(itineraries, section);
+
+/** Cairo's average low and high for each month, January first, with the source they come from. */
+export const cairoClimate = (): { normals: typeof CAIRO_NORMALS; source: SourceLink } => ({
+  normals: CAIRO_NORMALS,
+  source: CAIRO_CLIMATE_SOURCE,
+});
 export const findItinerary = (section: SectionCode, slug: string) => bySlug(itineraries, section, slug);
 
 export const staticPage = (section: SectionCode, id: StaticPage['id']) =>
