@@ -13,6 +13,7 @@ import { PlacePhotos, placeImageUrls } from '@/components/place-photos';
 import { JsonLd } from '@/components/seo';
 import { StickyCta } from '@/components/sticky-cta';
 import { BookingBox } from '@/components/tour/booking-box';
+import { BookingFacts } from '@/components/tour/booking-facts';
 import { Itinerary } from '@/components/tour/itinerary';
 import {
   decodeSlug,
@@ -93,6 +94,8 @@ export default async function TourPage({ params }: Props) {
   // A tour booked online shows the price of its own price list; the catalogue's figure is the fallback.
   const price = online?.fromMinor ?? tour.fromPriceMinor;
   const languageNames = new Intl.DisplayNames([SECTIONS[section].language], { type: 'language' });
+  // The planner opens knowing which tour the question is about.
+  const quoteHref = `${pathFor(section, { type: 'planYourTrip' })}?about=${encodeURIComponent(tour.text.title)}`;
 
   return (
     <PageShell
@@ -175,7 +178,7 @@ export default async function TourPage({ params }: Props) {
               tourRef={tour.id}
               title={tour.text.title}
               languages={tour.guideLanguages.map((code) => ({ code, name: languageNames.of(code) ?? code }))}
-              groupHref={pathFor(section, { type: 'planYourTrip' })}
+              groupHref={quoteHref}
             />
           )}
           <BookingBox
@@ -192,6 +195,12 @@ export default async function TourPage({ params }: Props) {
               noNumber: t.planNoNumber,
             }}
           />
+          <p className="mt-4 text-sm">
+            <Link href={quoteHref} className="underline underline-offset-4">
+              {t.quoteLink}
+            </Link>
+          </p>
+          <BookingFacts section={section} online={Boolean(online)} />
         </aside>
       </div>
 

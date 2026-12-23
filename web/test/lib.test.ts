@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { distanceKm, hasPoint, nearest } from '../lib/geo';
 import { clampDescription, titleFor } from '../lib/seo';
-import { fits } from '../lib/tour-filter';
+import { NO_CHOICE, fits, fromQuery, matches, sorted, toQuery } from '../lib/tour-filter';
 import { pageReference, whatsappLink } from '../lib/whatsapp';
 
 const giza = { id: 'giza', latitude: 29.9773, longitude: 31.1325 };
@@ -50,6 +50,36 @@ describe('tour filter', () => {
   it('counts exactly five hours as a half day', () => {
     expect(fits({ hours: 5, categoryIds: [] }, 'all', 'half')).toBe(true);
     expect(fits({ hours: 6, categoryIds: [] }, 'all', 'half')).toBe(false);
+  });
+  describe('tour choice: guide language, order and shared links', () => {
+    const giza = { hours: 8, categoryIds: ['pyramids'], guideLanguages: ['en', 'ar', 'de'], priceMinor: 9500 };
+    const museum = { hours: 4, categoryIds: ['museums'], guideLanguages: ['en'], priceMinor: 6000 };
+    const alexandria = { hours: 11, categoryIds: ['day-trips'], guideLanguages: ['en', 'ar'] };
+    const all = [giza, museum, alexandria];
+
+    it('keeps only the tours guided in the language picked', () => {
+      expect(all.filter((tour) => matches(tour, { ...NO_CHOICE, language: 'ar' }))).toEqual([giza, alexandria]);
+      expect(all.filter((tour) => matches(tour, { ...NO_CHOICE, language: 'de', length: 'half' }))).toEqual([]);
+      expect(all.filter((tour) => matches(tour, NO_CHOICE))).toEqual(all);
+    });
+
+    it('orders by length or price, and puts a tour with no price last instead of first', () => {
+      expect(sorted(all, 'ours')).toEqual(all);
+      expect(sorted(all, 'short')).toEqual([museum, giza, alexandria]);
+      expect(sorted(all, 'long')).toEqual([alexandria, giza, museum]);
+      expect(sorted(all, 'price')).toEqual([museum, giza, alexandria]);
+      expect(all).toEqual([giza, museum, alexandria]);
+    });
+
+    it('writes a choice into a link and reads it back, ignoring what the page does not offer', () => {
+      const allowed = { categories: ['pyramids', 'museums'], languages: ['en', 'ar'] };
+      const choice = { category: 'museums', length: 'half', language: 'ar', sort: 'price' } as const;
+      expect(toQuery(NO_CHOICE)).toBe('');
+      expect(toQuery(choice)).toBe('?type=museums&length=half&guide=ar&sort=price');
+      expect(fromQuery(toQuery(choice), allowed)).toEqual(choice);
+      expect(fromQuery('?type=<script>&length=week&guide=xx&sort=best', allowed)).toEqual(NO_CHOICE);
+      expect(fromQuery('', allowed)).toEqual(NO_CHOICE);
+    });
   });
 });
 

@@ -46,6 +46,8 @@ export default async function PlanYourTripPage({ params }: { params: SectionPara
             send: t.planSend,
             noNumber: t.planNoNumber,
             hello: t.planHello,
+            about: t.planAbout,
+            aboutRemove: t.planAboutRemove,
           }}
         />
       </div>

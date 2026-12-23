@@ -25,7 +25,7 @@ export interface BookingPanelProps {
   readonly title: string;
   /** The guide languages of the tour, with their names in the page's language. */
   readonly languages: readonly { code: string; name: string }[];
-  /** Where a group too large for online booking is sent: the plan-your-trip page. */
+  /** Where a group too large for online booking is sent: the planner, with the tour already named in its query. */
   readonly groupHref: string;
   readonly onClose: () => void;
 }

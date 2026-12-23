@@ -1,5 +1,4 @@
-import { absoluteUrl, itemList, pathFor, type Route } from '@siyaha/seo-core';
-import { formatPrice } from '@/components/blocks';
+import { SECTIONS, absoluteUrl, itemList, pathFor, type Route } from '@siyaha/seo-core';
 import { ListingPage, listingMetadata, type ListingCopy, type SectionParams } from '@/components/listing-page';
 import { TourFilter } from '@/components/tour/tour-filter';
 import { listCategories, listDestinations, listTours } from '@/lib/content/repository';
@@ -7,6 +6,7 @@ import { JsonLd } from '@/components/seo';
 import { dictionary } from '@/lib/i18n';
 import { requireSection } from '@/lib/params';
 import { siteUrl } from '@/lib/site';
+import { tourCardData } from '@/lib/tour-card';
 
 const ROUTE: Route = { type: 'toursIndex' };
 const copy = (section: Parameters<typeof dictionary>[0]): ListingCopy => {
@@ -19,18 +19,12 @@ export const generateMetadata = ({ params }: { params: SectionParams }) => listi
 export default async function ToursIndexPage({ params }: { params: SectionParams }) {
   const section = requireSection((await params).section);
   const t = dictionary(section);
-  const tours = listTours(section).map((tour) => ({
-    id: tour.id,
-    title: tour.text.title,
-    path: pathFor(section, { type: 'tour', slug: tour.text.slug }),
-    hours: tour.durationHours,
-    categoryIds: tour.categoryIds,
-    summary: tour.text.summary,
-    durationText: `${t.duration}: ${tour.durationHours} ${t.hours}`,
-    priceText:
-      tour.fromPriceMinor === undefined
-        ? t.askPrice
-        : `${t.priceFrom} ${formatPrice(tour.fromPriceMinor)} ${t.perPerson}`,
+  const tours = listTours(section).map((tour) => tourCardData(section, tour));
+  // Only the languages a tour is really guided in are offered, in the order the first tours list them.
+  const names = new Intl.DisplayNames([SECTIONS[section].language], { type: 'language' });
+  const languages = [...new Set(tours.flatMap((tour) => tour.guideLanguages))].map((code) => ({
+    id: code,
+    name: names.of(code) ?? code,
   }));
   const categories = listDestinations(section).flatMap((destination) =>
     listCategories(section, destination.id).map((category) => ({ id: category.id, name: category.text.name })),
@@ -40,6 +34,7 @@ export default async function ToursIndexPage({ params }: { params: SectionParams
       <TourFilter
         tours={tours}
         categories={categories}
+        languages={languages}
         copy={{
           all: t.filterAll,
           type: t.categories,
@@ -47,6 +42,12 @@ export default async function ToursIndexPage({ params }: { params: SectionParams
           halfDay: t.halfDay,
           fullDay: t.fullDay,
           none: t.filterNone,
+          guide: t.guideLanguages,
+          anyLanguage: t.filterAnyLanguage,
+          sortBy: t.sortBy,
+          sorts: { ours: t.sortOurs, short: t.sortShort, long: t.sortLong, price: t.sortPrice },
+          clear: t.filterClear,
+          count: t.toursCount,
         }}
       />
       <JsonLd

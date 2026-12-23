@@ -2,9 +2,11 @@ import Link from 'next/link';
 import { SECTIONS, faqPage, pathFor, type SectionCode } from '@siyaha/seo-core';
 import type { FaqEntry, Tour, TourText } from '@/lib/content/types';
 import { dictionary } from '@/lib/i18n';
+import { tourCardData } from '@/lib/tour-card';
 import { whatsappNumber } from '@/lib/site';
 import { whatsappLink } from '@/lib/whatsapp';
 import { JsonLd } from './seo';
+import { TourCard as TourCardView } from './tour/tour-card';
 
 type TourView = Tour & { text: TourText };
 
@@ -48,25 +50,9 @@ export function WhatsAppButton({ section, subject, path }: { section: SectionCod
   );
 }
 
+/** A tour as a card, from the catalogue's own record. The listing page builds the same card from the same data. */
 export function TourCard({ section, tour }: { section: SectionCode; tour: TourView }) {
-  const t = dictionary(section);
-  return (
-    <article className="flex flex-col gap-3 rounded-lg border border-line bg-paper p-5">
-      <h3 className="text-lg font-semibold">
-        <Link
-          href={pathFor(section, { type: 'tour', slug: tour.text.slug })}
-          className="underline-offset-4 hover:underline"
-        >
-          {tour.text.title}
-        </Link>
-      </h3>
-      <p className="line-clamp-3 text-sm leading-relaxed text-muted">{tour.text.summary}</p>
-      <p className="mt-auto text-sm font-medium">
-        {t.duration}: {tour.durationHours} {t.hours}
-      </p>
-      <PriceLine section={section} priceMinor={tour.fromPriceMinor} />
-    </article>
-  );
+  return <TourCardView tour={tourCardData(section, tour)} />;
 }
 
 /** The call to action every article carries: the tour the article sells, and WhatsApp. */

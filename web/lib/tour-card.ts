@@ -1,0 +1,88 @@
+import { SECTIONS, pathFor, type SectionCode } from '@siyaha/seo-core';
+import { bookableTour } from './booking/bookable';
+import { formatUsd } from './booking/dates';
+import { PHOTO_WIDTHS, altOf, leadPhotos, photoUrl } from './content/images';
+import { ratingOf, reviewsOf } from './content/reviews';
+import type { Tour, TourText } from './content/types';
+import { dictionary } from './i18n';
+
+export interface CardPhoto {
+  readonly src: string;
+  readonly srcSet: string;
+  readonly alt: string;
+  readonly width: number;
+  readonly height: number;
+}
+
+/**
+ * Everything a tour card shows, already in the page's language. Built on the server, so the card itself is plain
+ * markup that a server page and the filter in the browser can both draw.
+ */
+export interface TourCardData {
+  readonly id: string;
+  readonly title: string;
+  readonly path: string;
+  readonly summary: string;
+  readonly hours: number;
+  readonly categoryIds: readonly string[];
+  readonly guideLanguages: readonly string[];
+  readonly durationText: string;
+  /** Undefined until the tour has a real price. */
+  readonly priceMinor?: number | undefined;
+  readonly priceText: string;
+  /** Set when the tour is booked and paid for on the site. */
+  readonly onlineText?: string;
+  /** Set only when travellers have reviewed the tour. */
+  readonly rating?: { readonly value: string; readonly label: string };
+  readonly photo?: CardPhoto;
+}
+
+type TourView = Tour & { text: TourText };
+
+const photoOf = (tour: TourView, section: SectionCode): CardPhoto | undefined => {
+  const [first] = leadPhotos(tour.attractionIds);
+  if (!first) return undefined;
+  const { photo } = first;
+  return {
+    src: photoUrl(photo, 500),
+    srcSet: PHOTO_WIDTHS.map((width) => `${photoUrl(photo, width)} ${width}w`).join(', '),
+    alt: altOf(photo, section),
+    width: photo.width,
+    height: photo.height,
+  };
+};
+
+const ratingText = (tour: TourView, section: SectionCode): TourCardData['rating'] => {
+  const rating = ratingOf(reviewsOf(tour.id));
+  if (!rating) return undefined;
+  const t = dictionary(section);
+  const value = new Intl.NumberFormat(SECTIONS[section].language, { maximumFractionDigits: 1 }).format(rating.value);
+  return {
+    value,
+    label: `${t.outOfFive.replace('{value}', value)} · ${t.reviewsCount.replace('{count}', String(rating.count))}`,
+  };
+};
+
+export const tourCardData = (section: SectionCode, tour: TourView): TourCardData => {
+  const t = dictionary(section);
+  const online = bookableTour(tour.id);
+  // A tour booked online shows the price its schedule charges; any other shows the price the catalogue gives it.
+  const priceMinor = online?.fromMinor ?? tour.fromPriceMinor;
+  const photo = photoOf(tour, section);
+  const rating = ratingText(tour, section);
+  return {
+    id: tour.id,
+    title: tour.text.title,
+    path: pathFor(section, { type: 'tour', slug: tour.text.slug }),
+    summary: tour.text.summary,
+    hours: tour.durationHours,
+    categoryIds: tour.categoryIds,
+    guideLanguages: tour.guideLanguages,
+    durationText: `${tour.durationHours} ${t.hours}`,
+    priceMinor,
+    priceText: priceMinor === undefined ? t.askPrice : `${t.priceFrom} ${formatUsd(priceMinor)} ${t.perPerson}`,
+    ...(online ? { onlineText: t.cardOnline } : {}),
+    ...(rating ? { rating } : {}),
+    ...(photo ? { photo } : {}),
+  };
+};

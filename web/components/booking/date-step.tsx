@@ -53,7 +53,10 @@ function PartyPicker({ copy, party, groupHref, onParty, data }: PartyPickerProps
       {data?.fits === false && (
         <div className="rounded-lg border border-line bg-paper p-4 text-sm">
           <p>{copy.tooLarge.replace('{max}', String(max))}</p>
-          <a href={groupHref} className="mt-2 inline-block font-medium text-accent underline underline-offset-4">
+          <a
+            href={`${groupHref}&adults=${party.adults}`}
+            className="mt-2 inline-block font-medium text-accent underline underline-offset-4"
+          >
             {copy.askGroup}
           </a>
         </div>
