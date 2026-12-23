@@ -1,6 +1,7 @@
 import type { Article } from '../../types';
 import { DRAFT } from '../shared';
 import { EGYMON_HISTORIC_CAIRO, IDAHO_CAIRO, MIT_FUSTAT, NATGEO_GENIZA, UNESCO_CAIRO } from './sources';
+import { MAP_NOTE, mapOfPlaces } from '../place-map';
 
 const SOURCES = [MIT_FUSTAT, IDAHO_CAIRO, NATGEO_GENIZA, EGYMON_HISTORIC_CAIRO, UNESCO_CAIRO];
 
@@ -53,11 +54,38 @@ export const nileAndCairo: Article = {
             'Four, one after another. Cairo, founded as the capital of the Fatimid caliphate, was the fourth capital of Egypt’s Islamic period, after Fustat, al-Askar and al-Qatai. Each was laid out close to the one before it.',
             'In time they grew into one city. That is the story told in [[article:historic-cairo-thousand-years|Historic Cairo: a thousand years in one walk]].',
           ],
+          figures: [
+            {
+              type: 'stats',
+              title: 'Four capitals, one after another',
+              items: [
+                { value: '641', label: 'Fustat, beside the fortress of Babylon' },
+                { value: '750', label: 'Al-Askar' },
+                { value: '879', label: 'Al-Qatai' },
+                { value: '969', label: 'Cairo, capital of the Fatimid caliphate' },
+              ],
+            },
+          ],
         },
         {
           heading: 'What can I still see of this story?',
           paragraphs: [
             'The beginning and the later chapters. The Roman fortress survives in Coptic Cairo. The Mosque of Ibn Tulun, built in 876–879, is older than Cairo itself. And the Fatimid city is the old walled city around al-Azhar.',
+          ],
+          figures: [
+            mapOfPlaces({
+              title: 'What is left of three of the capitals, from south to north',
+              stops: [
+                { id: 'babylon-fortress', label: 'Fortress of Babylon', note: 'Fustat was founded beside it in 641' },
+                { id: 'ibn-tulun', label: 'Mosque of Ibn Tulun', note: 'It stands in al-Qatai, the third capital' },
+                { id: 'al-azhar', label: 'Al-Azhar', note: 'The old walled city of the Fatimids lies around it' },
+              ],
+              routes: [
+                [0, 1],
+                [1, 2],
+              ],
+              caption: MAP_NOTE.en,
+            }),
           ],
         },
       ],
@@ -114,11 +142,38 @@ export const nileAndCairo: Article = {
             'أربع، واحدة بعد الأخرى. القاهرة، التي تأسست عاصمة للخلافة الفاطمية، كانت رابع عواصم مصر في العصر الإسلامي بعد الفسطاط والعسكر والقطائع. وكل واحدة أقيمت قريبًا من سابقتها.',
             'ومع الوقت صارت مدينة واحدة. وهذه هي الحكاية في مقال [[article:historic-cairo-thousand-years|القاهرة التاريخية: ألف سنة في جولة واحدة]].',
           ],
+          figures: [
+            {
+              type: 'stats',
+              title: 'أربع عواصم، واحدة بعد الأخرى',
+              items: [
+                { value: '641', label: 'الفسطاط، بجوار حصن بابليون' },
+                { value: '750', label: 'العسكر' },
+                { value: '879', label: 'القطائع' },
+                { value: '969', label: 'القاهرة، عاصمة الخلافة الفاطمية' },
+              ],
+            },
+          ],
         },
         {
           heading: 'ماذا بقي من هذه الحكاية لأراه؟',
           paragraphs: [
             'البداية والفصول التالية. الحصن الروماني باقٍ في القاهرة القبطية. وجامع ابن طولون، المبني في 876–879، أقدم من القاهرة نفسها. والمدينة الفاطمية هي المدينة القديمة المسوّرة حول الأزهر.',
+          ],
+          figures: [
+            mapOfPlaces({
+              title: 'ما بقي من ثلاث من العواصم، من الجنوب إلى الشمال',
+              stops: [
+                { id: 'babylon-fortress', label: 'حصن بابليون', note: 'تأسست الفسطاط بجواره عام 641' },
+                { id: 'ibn-tulun', label: 'جامع ابن طولون', note: 'يقع في القطائع، العاصمة الثالثة' },
+                { id: 'al-azhar', label: 'الأزهر', note: 'حوله المدينة الفاطمية القديمة المسوّرة' },
+              ],
+              routes: [
+                [0, 1],
+                [1, 2],
+              ],
+              caption: MAP_NOTE.ar,
+            }),
           ],
         },
       ],

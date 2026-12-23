@@ -53,12 +53,41 @@ export const threeKingdoms: Article = {
           paragraphs: [
             'In the New Kingdom, the last of the three ages. He reigned from about 1333 to 1323 BC, more than a thousand years after the Great Pyramid was built. His story is in [[article:tutankhamun-tomb-and-treasure|Tutankhamun: the tomb, the discovery and the treasure today]].',
           ],
+          figures: [
+            {
+              type: 'table',
+              title: 'The three kingdoms at a glance',
+              columns: ['Age', 'Dates (about)', 'Known for', 'A king to remember'],
+              rows: [
+                ['Old Kingdom', '2649–2130 BC', 'The pyramids', 'Khufu, builder of the Great Pyramid'],
+                [
+                  'Middle Kingdom',
+                  '2030–1650 BC',
+                  'Egypt reunited, with its capital first at Thebes',
+                  'Mentuhotep II, who reunited the country',
+                ],
+                ['New Kingdom', '1550–1070 BC', 'The age of Tutankhamun', 'Tutankhamun'],
+              ],
+            },
+          ],
         },
         {
           heading: 'Why does every book give slightly different dates?',
           paragraphs: [
             'Because the dates are reconstructed, not recorded. Egyptologists build the chronology from dated monuments, lists of kings and archaeological evidence. Most of it is firmly established, but scholars disagree on some details.',
             'One example: the Metropolitan Museum of Art starts the Middle Kingdom at about 2030 BC, while the chronology used by the Art Institute of Chicago starts it at about 2055 BC. That is why we write “about” before every date here.',
+          ],
+          figures: [
+            {
+              type: 'bars',
+              title: 'How long each age lasted, by the dates on this page',
+              unit: 'years (about)',
+              items: [
+                { label: 'Old Kingdom', value: 520 },
+                { label: 'Middle Kingdom', value: 380 },
+                { label: 'New Kingdom', value: 480 },
+              ],
+            },
           ],
         },
       ],
@@ -116,12 +145,41 @@ export const threeKingdoms: Article = {
           paragraphs: [
             'في الدولة الحديثة، آخر العصور الثلاثة. حكم من نحو 1333 إلى 1323 ق.م، أي بعد بناء الهرم الأكبر بأكثر من ألف سنة. وحكايته في مقال [[article:tutankhamun-tomb-and-treasure|توت عنخ آمون: المقبرة والاكتشاف وأين الكنز اليوم]].',
           ],
+          figures: [
+            {
+              type: 'table',
+              title: 'الدول الثلاث في نظرة واحدة',
+              columns: ['العصر', 'التاريخ (نحو)', 'تُعرف بـ', 'ملك تتذكره'],
+              rows: [
+                ['الدولة القديمة', '2649–2130 ق.م', 'الأهرامات', 'خوفو، باني الهرم الأكبر'],
+                [
+                  'الدولة الوسطى',
+                  '2030–1650 ق.م',
+                  'إعادة توحيد مصر، وعاصمتها أولًا طيبة',
+                  'منتوحتب الثاني، الذي أعاد توحيد البلاد',
+                ],
+                ['الدولة الحديثة', '1550–1070 ق.م', 'عصر توت عنخ آمون', 'توت عنخ آمون'],
+              ],
+            },
+          ],
         },
         {
           heading: 'لماذا تختلف التواريخ قليلًا من كتاب إلى آخر؟',
           paragraphs: [
             'لأن التواريخ مُستنتَجة وليست مدوَّنة. يبني علماء المصريات التسلسل الزمني من الآثار المؤرخة وقوائم الملوك والأدلة الأثرية. أغلبه ثابت، لكن العلماء يختلفون في بعض التفاصيل.',
             'مثال: متحف المتروبوليتان يبدأ الدولة الوسطى نحو 2030 ق.م، بينما التسلسل الذي يعتمده معهد شيكاغو للفنون يبدؤها نحو 2055 ق.م. ولهذا نكتب «نحو» قبل كل تاريخ هنا.',
+          ],
+          figures: [
+            {
+              type: 'bars',
+              title: 'كم دام كل عصر، بحسب التواريخ في هذه الصفحة',
+              unit: 'سنة تقريبًا',
+              items: [
+                { label: 'الدولة القديمة', value: 520 },
+                { label: 'الدولة الوسطى', value: 380 },
+                { label: 'الدولة الحديثة', value: 480 },
+              ],
+            },
           ],
         },
       ],

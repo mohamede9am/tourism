@@ -45,12 +45,41 @@ export const khanAndMuizz: Article = {
           paragraphs: [
             'Not as it was built. In 1511 Sultan al-Ghuri put up a new trading building on the site of the original khan. What you walk through today is a district that kept the name while its buildings changed.',
           ],
+          figures: [
+            {
+              type: 'steps',
+              title: 'How the name of one building became the name of a district',
+              items: [
+                {
+                  title: '1382–1389',
+                  text: 'Jaharkas al-Khalili builds a khan, an inn for merchants and their goods.',
+                },
+                { title: 'The name spreads', text: 'It comes to mean the whole trading district around the khan.' },
+                {
+                  title: '1511',
+                  text: 'Sultan al-Ghuri puts up a new trading building on the site of the first khan.',
+                },
+                { title: 'Today', text: 'The district keeps the name; its buildings have changed.' },
+              ],
+            },
+          ],
         },
         {
           heading: 'What is al-Muizz Street?',
           paragraphs: [
             'The spine of the old walled city. It is named after the Fatimid caliph al-Muizz li-Din Allah, who reigned from 953 to 975 and first laid it out.',
             'It runs for about one kilometre between two gates of the old city walls: Bab al-Futuh in the north and Bab Zuwayla in the south. On the way it passes Khan el-Khalili and al-Ghuriyya.',
+          ],
+          figures: [
+            {
+              type: 'stats',
+              title: 'Al-Muizz Street in three numbers',
+              items: [
+                { value: 'About 1 km', label: 'From Bab al-Futuh in the north to Bab Zuwayla in the south' },
+                { value: '953–975', label: 'The reign of the caliph it is named after' },
+                { value: '1997', label: 'The year its restoration began' },
+              ],
+            },
           ],
         },
         {
@@ -104,12 +133,35 @@ export const khanAndMuizz: Article = {
           paragraphs: [
             'ليس كما بُني. في عام 1511 أقام السلطان الغوري مبنى تجاريًا جديدًا في موقع الخان الأصلي. وما تمشي فيه اليوم حي احتفظ بالاسم وتغيرت مبانيه.',
           ],
+          figures: [
+            {
+              type: 'steps',
+              title: 'كيف صار اسم مبنى واحد اسمًا لحيّ كامل',
+              items: [
+                { title: '1382–1389', text: 'يبني جهاركس الخليلي خانًا، أي نُزُلًا للتجار وبضائعهم.' },
+                { title: 'الاسم ينتشر', text: 'يصير اسمًا للحي التجاري كله حول الخان.' },
+                { title: '1511', text: 'يقيم السلطان الغوري مبنى تجاريًّا جديدًا في موقع الخان الأول.' },
+                { title: 'اليوم', text: 'بقي الاسم للحي وتغيّرت مبانيه.' },
+              ],
+            },
+          ],
         },
         {
           heading: 'ما هو شارع المعز؟',
           paragraphs: [
             'هو عمود المدينة القديمة المسوّرة. سُمي باسم الخليفة الفاطمي المعز لدين الله، الذي حكم من 953 إلى 975 وكان أول من أنشأه.',
             'يمتد نحو كيلومتر واحد بين بابين من أبواب سور المدينة القديمة: باب الفتوح شمالًا وباب زويلة جنوبًا. ويمر في طريقه بخان الخليلي والغورية.',
+          ],
+          figures: [
+            {
+              type: 'stats',
+              title: 'شارع المعز في ثلاثة أرقام',
+              items: [
+                { value: 'نحو 1 كم', label: 'من باب الفتوح شمالًا إلى باب زويلة جنوبًا' },
+                { value: '953–975', label: 'حكم الخليفة الذي سُمي باسمه' },
+                { value: '1997', label: 'عام بدء ترميمه' },
+              ],
+            },
           ],
         },
         {

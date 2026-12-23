@@ -1,6 +1,7 @@
 import type { Article } from '../../types';
 import { DRAFT } from '../shared';
 import { ARCHNET_AZHAR, ARCHNET_HASAN, MIT_AZHAR, SMARTHISTORY_HASAN, UNESCO_CAIRO } from './sources';
+import { MAP_NOTE, mapOfPlaces } from '../place-map';
 
 export const threeMosques: Article = {
   id: 'three-mosques-three-ages',
@@ -52,11 +53,53 @@ export const threeMosques: Article = {
             'Its scale, and what it combines. The complex was built between 1356 and 1363 and held a madrasa, a congregational mosque and a mausoleum in one building. It stands across from the Citadel.',
             'Inside, four great vaulted halls open onto the central courtyard, and the madrasa housed four separate schools of Sunni law, each in its own corner of the building.',
           ],
+          figures: [
+            {
+              type: 'table',
+              title: 'The three mosques side by side',
+              columns: ['Mosque', 'Built', 'Age', 'What to look for'],
+              rows: [
+                [
+                  'Ibn Tulun',
+                  '876–879',
+                  'Before Cairo was founded',
+                  'The spiral minaret and the arcades around a large square court',
+                ],
+                [
+                  'Al-Azhar',
+                  'Founded 970',
+                  'Fatimid',
+                  'The mosque of the new city, where organised teaching began in 988',
+                ],
+                [
+                  'Sultan Hasan',
+                  '1356–1363',
+                  'Mamluk',
+                  'A madrasa, a mosque and a mausoleum in one building, around four vaulted halls',
+                ],
+              ],
+            },
+          ],
         },
         {
           heading: 'Can I see all three in one day?',
           paragraphs: [
             'Yes. Ibn Tulun and Sultan Hasan are close to [[article:cairo-citadel-history|the Citadel]], and al-Azhar stands beside [[article:khan-el-khalili-and-al-muizz|Khan el-Khalili]]. Seen in the order they were built, they take you from the city before Cairo to the height of Mamluk rule.',
+          ],
+          figures: [
+            mapOfPlaces({
+              title: 'Where the three mosques stand',
+              stops: [
+                { id: 'ibn-tulun', label: 'Ibn Tulun', note: 'Built 876–879' },
+                { id: 'sultan-hassan', label: 'Sultan Hasan', note: 'Built 1356–1363' },
+                { id: 'al-azhar', label: 'Al-Azhar', note: 'Founded 970' },
+              ],
+              routes: [
+                [0, 1],
+                [1, 2],
+              ],
+              caption: MAP_NOTE.en,
+            }),
           ],
         },
       ],
@@ -113,11 +156,38 @@ export const threeMosques: Article = {
             'حجمه، وما يجمعه. بُنيت المجموعة بين عامي 1356 و1363، وضمت مدرسة وجامعًا وضريحًا في مبنى واحد. وهي تقوم في مواجهة القلعة.',
             'في الداخل أربعة إيوانات كبيرة تنفتح على الصحن الأوسط، وكانت المدرسة تضم أربع مدارس مستقلة للمذاهب السنية، كل واحدة في ركن من المبنى.',
           ],
+          figures: [
+            {
+              type: 'table',
+              title: 'المساجد الثلاثة جنبًا إلى جنب',
+              columns: ['المسجد', 'البناء', 'العصر', 'ابحث فيه عن'],
+              rows: [
+                ['ابن طولون', '876–879', 'قبل تأسيس القاهرة', 'المئذنة الحلزونية والأروقة حول صحن مربع واسع'],
+                ['الأزهر', 'تأسس عام 970', 'الفاطمي', 'جامع المدينة الجديدة، وبدأ فيه التدريس المنتظم عام 988'],
+                ['السلطان حسن', '1356–1363', 'المملوكي', 'مدرسة وجامع وضريح في مبنى واحد حول أربعة إيوانات'],
+              ],
+            },
+          ],
         },
         {
           heading: 'هل يمكن أن أرى الثلاثة في يوم واحد؟',
           paragraphs: [
             'نعم. ابن طولون والسلطان حسن قريبان من [[article:cairo-citadel-history|القلعة]]، والأزهر بجوار [[article:khan-el-khalili-and-al-muizz|خان الخليلي]]. وإذا رأيتها بترتيب بنائها انتقلت من المدينة التي سبقت القاهرة إلى أوج حكم المماليك.',
+          ],
+          figures: [
+            mapOfPlaces({
+              title: 'مواقع المساجد الثلاثة',
+              stops: [
+                { id: 'ibn-tulun', label: 'ابن طولون', note: 'بُني 876–879' },
+                { id: 'sultan-hassan', label: 'السلطان حسن', note: 'بُني 1356–1363' },
+                { id: 'al-azhar', label: 'الأزهر', note: 'تأسس عام 970' },
+              ],
+              routes: [
+                [0, 1],
+                [1, 2],
+              ],
+              caption: MAP_NOTE.ar,
+            }),
           ],
         },
       ],

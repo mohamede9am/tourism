@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { distanceKm, hasPoint, nearest } from '../lib/geo';
+import { distanceKm, hasPoint, nearest, roughKm } from '../lib/geo';
 import { clampDescription, titleFor } from '../lib/seo';
 import { NO_CHOICE, fits, fromQuery, matches, sorted, toQuery } from '../lib/tour-filter';
 import { pageReference, whatsappLink } from '../lib/whatsapp';
@@ -15,6 +15,14 @@ describe('geo', () => {
     expect(distanceKm(giza, citadel)).toBeCloseTo(distanceKm(citadel, giza), 9);
     expect(distanceKm(giza, sphinx)).toBeLessThan(1);
     expect(distanceKm(giza, citadel)).toBeGreaterThan(10);
+  });
+
+  it('quotes a distance no finer than a straight line allows', () => {
+    expect(roughKm(0.02)).toBe(0.1);
+    expect(roughKm(2.34)).toBe(2.3);
+    expect(roughKm(13.6)).toBe(14);
+    expect(roughKm(123)).toBe(120);
+    expect(roughKm(284)).toBe(280);
   });
 
   it('orders the nearest places first, skipping the place itself and places without a point', () => {

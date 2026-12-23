@@ -48,6 +48,20 @@ export const tutankhamun: Article = {
           paragraphs: [
             'Because of what was in it and the state it was in. Many of the objects were very fragile, and it took Carter many years to clear the tomb. Its last room, the annex, alone held more than 2,000 items.',
           ],
+          figures: [
+            {
+              type: 'stats',
+              title: 'Three numbers from the story of the tomb',
+              items: [
+                { value: '9', label: 'His age when he became king' },
+                {
+                  value: '22 days',
+                  label: 'From the first step uncovered to Carter’s first look inside, in November 1922',
+                },
+                { value: '2,000+', label: 'Items in the last room alone, the annex' },
+              ],
+            },
+          ],
         },
         {
           heading: 'Where is the treasure now?',
@@ -117,6 +131,17 @@ export const tutankhamun: Article = {
           heading: 'لماذا استغرق إخلاؤها وقتًا طويلًا؟',
           paragraphs: [
             'بسبب ما كان فيها وحالته. كان كثير من القطع هشًّا جدًا، واحتاج كارتر سنوات طويلة لإخلاء المقبرة. وغرفتها الأخيرة وحدها، الملحق، كان فيها أكثر من 2000 قطعة.',
+          ],
+          figures: [
+            {
+              type: 'stats',
+              title: 'ثلاثة أرقام من حكاية المقبرة',
+              items: [
+                { value: '9', label: 'عمره حين صار ملكًا' },
+                { value: '22 يومًا', label: 'بين كشف أول درجة ونظرة كارتر الأولى إلى الداخل، في نوفمبر 1922' },
+                { value: '+2000', label: 'قطعة في الغرفة الأخيرة وحدها، الملحق' },
+              ],
+            },
           ],
         },
         {

@@ -67,6 +67,18 @@ export const citadel: Article = {
           paragraphs: [
             'Two older mosques, which most visitors walk past: the mosque of the Mamluk sultan al-Nasir Muhammad, and the 16th-century mosque of Suleyman Pasha. There is also the Military Museum, opened in 1949 in what had been a residence of Muhammad Ali and his family.',
           ],
+          figures: [
+            {
+              type: 'table',
+              title: 'Three mosques inside the walls, one from each age',
+              columns: ['Mosque', 'Age', 'When'],
+              rows: [
+                ['Al-Nasir Muhammad', 'Mamluk', '13th–14th century'],
+                ['Suleyman Pasha', 'Ottoman', '16th century'],
+                ['Muhammad Ali', 'The age of Muhammad Ali', '1830–1849'],
+              ],
+            },
+          ],
         },
       ],
       sources: [CAIRO_GOV_CITADEL, CAIRO_GOV_CITADEL_VISIT, ARCHNET_CITADEL, UNESCO_CAIRO],
@@ -132,6 +144,18 @@ export const citadel: Article = {
           heading: 'ماذا يوجد أيضًا داخل الأسوار؟',
           paragraphs: [
             'مسجدان أقدم يمر بهما أغلب الزوار دون توقف: جامع السلطان المملوكي الناصر محمد، وجامع سليمان باشا من القرن السادس عشر. وهناك المتحف الحربي، الذي افتُتح عام 1949 في مبنى كان مقرًا لإقامة محمد علي وأسرته.',
+          ],
+          figures: [
+            {
+              type: 'table',
+              title: 'ثلاثة مساجد داخل الأسوار، واحد من كل عصر',
+              columns: ['المسجد', 'العصر', 'متى'],
+              rows: [
+                ['الناصر محمد', 'المملوكي', 'القرن 13–14'],
+                ['سليمان باشا', 'العثماني', 'القرن 16'],
+                ['محمد علي', 'عصر محمد علي', '1830–1849'],
+              ],
+            },
           ],
         },
       ],

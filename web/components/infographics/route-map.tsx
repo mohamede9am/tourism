@@ -1,19 +1,18 @@
 import type { Infographic } from '@/lib/content/types';
+import { distanceKm as exactKm, roughKm } from '@/lib/geo';
 
 type MapFigure = Extract<Infographic, { type: 'map' }>;
+type Point = MapFigure['items'][number] & { readonly x: number; readonly y: number };
 
 const WIDTH = 320;
 const PAD = 34;
-const EARTH_KM = 6371;
+/** About how wide one letter of a place's name is drawn, to keep the name inside the sheet. */
+const LETTER = 6.2;
 const rad = (degrees: number): number => (degrees * Math.PI) / 180;
 
-/** The distance between two points on the globe, in kilometres, rounded to the nearest ten. */
-export const distanceKm = (a: { lat: number; lng: number }, b: { lat: number; lng: number }): number => {
-  const dLat = rad(b.lat - a.lat);
-  const dLng = rad(b.lng - a.lng);
-  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
-  return Math.round((2 * EARTH_KM * Math.asin(Math.sqrt(h))) / 10) * 10;
-};
+/** The straight-line distance between two places of the figure, as it may be quoted (see `roughKm`). */
+export const distanceKm = (a: { lat: number; lng: number }, b: { lat: number; lng: number }): number =>
+  roughKm(exactKm({ latitude: a.lat, longitude: a.lng }, { latitude: b.lat, longitude: b.lng }));
 
 /** Places on a flat sheet: longitude shrunk by the latitude, so a kilometre is the same length in both directions. */
 const project = (figure: MapFigure) => {
@@ -25,7 +24,7 @@ const project = (figure: MapFigure) => {
   const spanY = Math.max(...lats) - Math.min(...lats) || 1;
   const scale = (WIDTH - PAD * 2) / Math.max(spanX, spanY * 0.8);
   const height = Math.round(spanY * scale + PAD * 2 + 10);
-  const points = figure.items.map((item, index) => ({
+  const points: Point[] = figure.items.map((item, index) => ({
     ...item,
     x: PAD + ((xs[index] ?? 0) - Math.min(...xs)) * scale + (WIDTH - PAD * 2 - spanX * scale) / 2,
     y: PAD + (Math.max(...lats) - item.lat) * scale,
@@ -33,59 +32,103 @@ const project = (figure: MapFigure) => {
   return { points, height };
 };
 
+/** Where a name may sit around its dot. `angle` is the direction from the dot, in degrees, east being zero. */
+const SPOTS = [
+  { dx: 0, dy: -14, anchor: 'middle', angle: -90 },
+  { dx: 0, dy: 22, anchor: 'middle', angle: 90 },
+  { dx: 13, dy: 4, anchor: 'start', angle: 0 },
+  { dx: -13, dy: 4, anchor: 'end', angle: 180 },
+] as const;
+type Spot = (typeof SPOTS)[number];
+
+const apart = (a: number, b: number): number => {
+  const turn = Math.abs(a - b) % 360;
+  return turn > 180 ? 360 - turn : turn;
+};
+
+/** The directions of the lines that leave a place. */
+const linesFrom = (index: number, points: readonly Point[], routes: MapFigure['routes']): number[] => {
+  const here = points[index];
+  return routes.flatMap((route) => {
+    const other = route.from === index ? points[route.to] : route.to === index ? points[route.from] : undefined;
+    return here && other ? [(Math.atan2(other.y - here.y, other.x - here.x) * 180) / Math.PI] : [];
+  });
+};
+
+/** The name goes where it is furthest from every line that leaves its dot, and where it still fits on the sheet. */
+const nameSpot = (point: Point, lines: readonly number[]): { x: number; y: number; anchor: Spot['anchor'] } => {
+  const wide = point.label.length * LETTER;
+  const fits = (spot: Spot): boolean =>
+    spot.anchor === 'middle' ||
+    (spot.anchor === 'start' ? point.x + spot.dx + wide <= WIDTH : point.x + spot.dx - wide >= 0);
+  const clear = (spot: Spot): number => Math.min(180, ...lines.map((line) => apart(line, spot.angle)));
+  const spot = SPOTS.filter(fits).reduce<Spot>((best, next) => (clear(next) > clear(best) ? next : best), SPOTS[0]);
+  // A name above or below its dot is kept inside the sheet when the dot is near an edge.
+  const x = spot.anchor === 'middle' ? Math.min(Math.max(point.x, wide / 2 + 2), WIDTH - wide / 2 - 2) : point.x;
+  return { x: x + spot.dx, y: point.y + spot.dy, anchor: spot.anchor };
+};
+
+/** A line's length is written beside its middle: under a line that runs across, to the right of one that climbs. */
+function RouteLine({ a, b }: { a: Point; b: Point }) {
+  const across = Math.abs(b.x - a.x) > Math.abs(b.y - a.y);
+  return (
+    <g>
+      <line
+        x1={a.x}
+        y1={a.y}
+        x2={b.x}
+        y2={b.y}
+        className="stroke-accent"
+        strokeWidth="1.5"
+        strokeDasharray="5 4"
+        strokeLinecap="round"
+      />
+      <text
+        x={(a.x + b.x) / 2 + (across ? 0 : 8)}
+        y={(a.y + b.y) / 2 + (across ? 15 : 0)}
+        textAnchor={across ? 'middle' : 'start'}
+        className="fill-muted text-[9px]"
+        dominantBaseline="middle"
+        direction="ltr"
+      >
+        ≈ {distanceKm(a, b)} km
+      </text>
+    </g>
+  );
+}
+
 /**
  * A small map drawn by us: the places as dots, the routes as dashed lines with their length. It shows where things
- * were in relation to each other and how far apart, which is what a reader of a battle or a journey needs first.
+ * are in relation to each other and how far apart, which is what a reader of a battle, a journey or a day out needs.
  */
 export function RouteMap({ figure }: { figure: MapFigure }) {
   const { points, height } = project(figure);
-  // The southernmost place is named under its dot, so its name does not sit on the line that reaches it.
-  const lowest = Math.max(...points.map((point) => point.y));
   return (
     <div>
-      <svg viewBox={`0 0 ${WIDTH} ${height}`} role="img" aria-label={figure.title} className="mx-auto w-full max-w-md">
+      {/* Left to right inside the drawing in every language, so "start" and "end" mean the same side of a dot. */}
+      <svg
+        viewBox={`0 0 ${WIDTH} ${height}`}
+        role="img"
+        aria-label={figure.title}
+        className="mx-auto w-full max-w-sm [direction:ltr]"
+      >
         {figure.routes.map((route) => {
           const a = points[route.from];
           const b = points[route.to];
-          if (!a || !b) return null;
+          return a && b ? <RouteLine key={`${route.from}-${route.to}`} a={a} b={b} /> : null;
+        })}
+        {points.map((point, index) => {
+          const name = nameSpot(point, linesFrom(index, points, figure.routes));
           return (
-            <g key={`${route.from}-${route.to}`}>
-              <line
-                x1={a.x}
-                y1={a.y}
-                x2={b.x}
-                y2={b.y}
-                className="stroke-accent"
-                strokeWidth="1.5"
-                strokeDasharray="5 4"
-                strokeLinecap="round"
-              />
-              <text
-                x={(a.x + b.x) / 2 + 8}
-                y={(a.y + b.y) / 2}
-                className="fill-muted text-[9px]"
-                dominantBaseline="middle"
-                direction="ltr"
-              >
-                ≈ {distanceKm(a, b)} km
+            <g key={point.label}>
+              <circle cx={point.x} cy={point.y} r="5" className="fill-accent" />
+              <circle cx={point.x} cy={point.y} r="9" className="fill-accent/20" />
+              <text x={name.x} y={name.y} textAnchor={name.anchor} className="fill-ink text-[11px] font-semibold">
+                {point.label}
               </text>
             </g>
           );
         })}
-        {points.map((point) => (
-          <g key={point.label}>
-            <circle cx={point.x} cy={point.y} r="5" className="fill-accent" />
-            <circle cx={point.x} cy={point.y} r="9" className="fill-accent/20" />
-            <text
-              x={point.x}
-              y={point.y === lowest ? point.y + 22 : point.y - 14}
-              textAnchor="middle"
-              className="fill-ink text-[11px] font-semibold"
-            >
-              {point.label}
-            </text>
-          </g>
-        ))}
         <g className="fill-muted text-[9px]">
           <path d={`M ${WIDTH - 16} 26 l 4 -12 l 4 12 z`} />
           <text x={WIDTH - 12} y={36} textAnchor="middle" direction="ltr">

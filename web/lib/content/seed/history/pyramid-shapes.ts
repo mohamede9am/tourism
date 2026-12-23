@@ -1,6 +1,7 @@
 import type { Article } from '../../types';
 import { DRAFT } from '../shared';
 import { LS_AGE, LS_GIZA, LS_STEP, NATGEO_EDU, WHE_DJOSER } from './sources';
+import { MAP_NOTE, mapOfPlaces } from '../place-map';
 
 export const pyramidShapes: Article = {
   id: 'from-saqqara-to-giza',
@@ -67,6 +68,21 @@ export const pyramidShapes: Article = {
           heading: 'Can I see all of them in one day?',
           paragraphs: [
             'Yes. Dahshur and Saqqara lie south of Giza along the same edge of the desert, and they are visited together. Seeing them in the order they were built makes the Great Pyramid easier to understand when you reach it.',
+          ],
+          figures: [
+            mapOfPlaces({
+              title: 'Three pyramid fields along one edge of the desert',
+              stops: [
+                { id: 'dahshur', label: 'Dahshur', note: 'The Bent and Red pyramids' },
+                { id: 'saqqara', label: 'Saqqara', note: 'The Step Pyramid' },
+                { id: 'giza-pyramids', label: 'Giza', note: 'The Great Pyramid' },
+              ],
+              routes: [
+                [0, 1],
+                [1, 2],
+              ],
+              caption: MAP_NOTE.en,
+            }),
           ],
         },
       ],
@@ -139,6 +155,21 @@ export const pyramidShapes: Article = {
           heading: 'هل يمكن أن أراها كلها في يوم واحد؟',
           paragraphs: [
             'نعم. تقع دهشور وسقارة جنوب الجيزة على حافة الصحراء نفسها، وتُزاران معًا. ورؤيتها بترتيب بنائها تجعل الهرم الأكبر أسهل فهمًا حين تصل إليه.',
+          ],
+          figures: [
+            mapOfPlaces({
+              title: 'ثلاث مناطق أهرامات على حافة واحدة من الصحراء',
+              stops: [
+                { id: 'dahshur', label: 'دهشور', note: 'الهرم المنحني والهرم الأحمر' },
+                { id: 'saqqara', label: 'سقارة', note: 'الهرم المدرج' },
+                { id: 'giza-pyramids', label: 'الجيزة', note: 'الهرم الأكبر' },
+              ],
+              routes: [
+                [0, 1],
+                [1, 2],
+              ],
+              caption: MAP_NOTE.ar,
+            }),
           ],
         },
       ],

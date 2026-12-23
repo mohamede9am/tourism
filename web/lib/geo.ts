@@ -21,6 +21,15 @@ export const distanceKm = (from: GeoPoint, to: GeoPoint): number => {
   return 2 * EARTH_RADIUS_KM * Math.asin(Math.sqrt(a));
 };
 
+/**
+ * A distance as it may be quoted: tens of kilometres above a hundred, whole kilometres above ten, one decimal
+ * below. Finer would claim more than a straight line between two points on a map can.
+ */
+export const roughKm = (km: number): number => {
+  if (km >= 100) return Math.round(km / 10) * 10;
+  return km >= 10 ? Math.round(km) : Math.max(0.1, Math.round(km * 10) / 10);
+};
+
 /** The closest other places to one place, nearest first. */
 export const nearest = <T extends MaybePoint & { readonly id: string }>(
   origin: T,

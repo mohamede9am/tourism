@@ -62,6 +62,24 @@ export const threePyramids: Article = {
             'Look at the top. Khafre’s pyramid still carries a cap of its smooth outer casing near the summit; the other two do not. The largest pyramid without that cap is Khufu’s, and the small one is Menkaure’s.',
             'Khufu’s pyramid is also the most precisely built: the greatest difference in length between its four sides is 4.4 centimetres.',
           ],
+          figures: [
+            {
+              type: 'table',
+              title: 'The three pyramids side by side',
+              columns: ['Pyramid', 'Reign (about)', 'Height', 'Ground covered', 'How to spot it'],
+              rows: [
+                ['Khufu', '2551–2528 BC', '481 ft', '13.1 acres', 'The largest, with no casing left at the top'],
+                [
+                  'Khafre',
+                  '2520–2494 BC',
+                  '471 ft',
+                  '11.5 acres',
+                  'Smooth casing still near the summit, on higher ground',
+                ],
+                ['Menkaure', '2490–2472 BC', '218 ft', '2.9 acres', 'The small one'],
+              ],
+            },
+          ],
         },
         {
           heading: 'Who were the three kings?',
@@ -134,6 +152,18 @@ export const threePyramids: Article = {
           paragraphs: [
             'انظر إلى القمة. ما زال هرم خفرع يحتفظ بجزء من كسوته الملساء قرب قمته، وليس للهرمين الآخرين مثله. الهرم الأكبر الذي لا يحمل هذه الكسوة هو هرم خوفو، والصغير هو هرم منكاورع.',
             'وهرم خوفو أدقها بناءً: أكبر فرق في الطول بين أضلاعه الأربعة 4.4 سنتيمتر.',
+          ],
+          figures: [
+            {
+              type: 'table',
+              title: 'الأهرامات الثلاثة جنبًا إلى جنب',
+              columns: ['الهرم', 'الحكم (نحو)', 'الارتفاع', 'المساحة', 'كيف تعرفه'],
+              rows: [
+                ['خوفو', '2551–2528 ق.م', '481 قدمًا', '13.1 أكر', 'الأكبر، ولا كسوة عند قمته'],
+                ['خفرع', '2520–2494 ق.م', '471 قدمًا', '11.5 أكر', 'كسوة ملساء باقية قرب القمة، وأرضه أعلى'],
+                ['منكاورع', '2490–2472 ق.م', '218 قدمًا', '2.9 أكر', 'الهرم الصغير'],
+              ],
+            },
           ],
         },
         {

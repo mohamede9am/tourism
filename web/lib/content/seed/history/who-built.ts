@@ -67,6 +67,18 @@ export const whoBuilt: Article = {
           paragraphs: [
             'No. The archaeologist Mark Lehner excavated a town beside the plateau where the workers lived and were fed. What he found is a settlement of organised, provisioned crews, not a slave camp.',
           ],
+          figures: [
+            {
+              type: 'stats',
+              title: 'An organised workforce, in four numbers',
+              items: [
+                { value: '3', label: 'Kings in three generations of one family' },
+                { value: 'About 200', label: 'Men in the boat crew led by Merer' },
+                { value: 'About 500 miles', label: 'From the granite quarry at Aswan to Giza' },
+                { value: '2013', label: 'The year Merer’s journal was found' },
+              ],
+            },
+          ],
         },
         {
           heading: 'How do we know? The diary of Merer',
@@ -147,6 +159,18 @@ export const whoBuilt: Article = {
           heading: 'هل بنى العبيد الأهرامات؟',
           paragraphs: [
             'لا. نقّب عالم الآثار مارك لينر عن مدينة بجوار الهضبة كان العمال يعيشون فيها ويُطعَمون. وما وجده مستوطنة لفرق منظمة تُصرف لها المؤن، لا معسكر عبيد.',
+          ],
+          figures: [
+            {
+              type: 'stats',
+              title: 'عمل منظَّم في أربعة أرقام',
+              items: [
+                { value: '3', label: 'ملوك من ثلاثة أجيال في أسرة واحدة' },
+                { value: 'نحو 200', label: 'رجل في فرقة المراكب التي قادها مرر' },
+                { value: 'نحو 500 ميل', label: 'من محجر الجرانيت في أسوان إلى الجيزة' },
+                { value: '2013', label: 'عام العثور على يوميات مرر' },
+              ],
+            },
           ],
         },
         {

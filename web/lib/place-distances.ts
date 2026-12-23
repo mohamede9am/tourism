@@ -1,6 +1,6 @@
 import type { SectionCode } from '@siyaha/seo-core';
 import { listAttractions } from './content/repository';
-import { distanceKm, hasPoint, nearest } from './geo';
+import { distanceKm, hasPoint, nearest, roughKm } from './geo';
 
 type Place = ReturnType<typeof listAttractions>[number];
 
@@ -11,9 +11,6 @@ export interface NearbySite {
   /** In a straight line: one decimal below ten kilometres, whole kilometres above. */
   readonly km: number;
 }
-
-/** Finer than this would claim more than a straight line between two points on a map can. */
-const rounded = (km: number): number => (km < 10 ? Math.max(0.1, Math.round(km * 10) / 10) : Math.round(km));
 
 /** The site a monument stands on, or a place inside this one: the same visit, so not "nearby". */
 const sameVisit = (place: Place, other: Place): boolean =>
@@ -32,6 +29,6 @@ export const nearbySites = (section: SectionCode, place: Place, count = 5): read
     id: other.id,
     name: other.text.name,
     slug: other.text.slug,
-    km: rounded(distanceKm(place, other)),
+    km: roughKm(distanceKm(place, other)),
   }));
 };

@@ -38,6 +38,27 @@ export const sphinx: Article = {
           paragraphs: [
             'It was not built: it was carved. Much of the Sphinx was cut directly out of the limestone bedrock of Giza, and then completed with limestone blocks. Archaeologists think the rock was exposed while workers were quarrying stone for the temples nearby.',
           ],
+          figures: [
+            {
+              type: 'steps',
+              title: 'How the Sphinx came to be, step by step',
+              items: [
+                {
+                  title: 'The rock is exposed',
+                  text: 'Archaeologists think it was uncovered while workers quarried stone for the temples nearby.',
+                },
+                {
+                  title: 'It is carved',
+                  text: 'Much of the Sphinx is cut directly out of the limestone bedrock: a lion with a king’s head.',
+                },
+                { title: 'It is completed', text: 'The figure is finished with limestone blocks.' },
+                {
+                  title: 'Sand covers it',
+                  text: 'More than a thousand years later it is largely buried, and Thutmose IV sets up the Dream Stela between its paws.',
+                },
+              ],
+            },
+          ],
         },
         {
           heading: 'Who is it?',
@@ -103,6 +124,24 @@ export const sphinx: Article = {
           heading: 'مم صُنع؟',
           paragraphs: [
             'لم يُبنَ، بل نُحت. قُطع جزء كبير من أبو الهول مباشرة من صخر الجيزة الجيري، ثم استُكمل بكتل من الحجر الجيري. ويرى علماء الآثار أن الصخرة انكشفت حين كان العمال يقطعون الحجر للمعابد المجاورة.',
+          ],
+          figures: [
+            {
+              type: 'steps',
+              title: 'كيف صار أبو الهول ما هو عليه، خطوة بخطوة',
+              items: [
+                {
+                  title: 'انكشاف الصخرة',
+                  text: 'يرى علماء الآثار أنها انكشفت حين كان العمال يقطعون الحجر للمعابد المجاورة.',
+                },
+                { title: 'النحت', text: 'قُطع جزء كبير منه مباشرة من صخر الجيزة الجيري: أسد برأس ملك.' },
+                { title: 'الاستكمال', text: 'استُكمل التمثال بكتل من الحجر الجيري.' },
+                {
+                  title: 'الرمال تغطيه',
+                  text: 'بعد أكثر من ألف سنة كان أغلبه مدفونًا، وأقام تحتمس الرابع لوحة الحلم بين قدميه.',
+                },
+              ],
+            },
           ],
         },
         {

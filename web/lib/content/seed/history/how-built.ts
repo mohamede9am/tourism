@@ -42,6 +42,19 @@ export const howBuilt: Article = {
             'Most of the stone is limestone cut close to the site. The granite came from a quarry at Aswan, about 500 miles to the south. Cutting stone needed copper tools, and the copper was mined in Sinai and carried across the Red Sea to the port of Wadi al-Jarf.',
             'The fine white limestone of the outer casing came from Tura, across the Nile. We know how it travelled because one of the men who carried it wrote it down.',
           ],
+          figures: [
+            {
+              type: 'table',
+              title: 'Where each material came from',
+              columns: ['Material', 'Where it came from'],
+              rows: [
+                ['Limestone, most of the stone', 'Cut close to the site'],
+                ['Fine white limestone for the casing', 'Tura, across the Nile'],
+                ['Granite', 'A quarry at Aswan, about 500 miles to the south'],
+                ['Copper for the tools', 'Mined in Sinai and carried across the Red Sea to the port of Wadi al-Jarf'],
+              ],
+            },
+          ],
         },
         {
           heading: 'What is the diary of Merer?',
@@ -119,6 +132,19 @@ export const howBuilt: Article = {
           paragraphs: [
             'أغلب الحجر جيري قُطع قرب الموقع. أما الجرانيت فجاء من محجر في أسوان، على بعد نحو 500 ميل جنوبًا. وكان قطع الحجر يحتاج إلى أدوات من النحاس، والنحاس استُخرج من سيناء ونُقل عبر البحر الأحمر إلى ميناء وادي الجرف.',
             'أما الحجر الجيري الأبيض الناعم للكسوة الخارجية فجاء من طرة على الضفة الأخرى للنيل. ونعرف كيف نُقل لأن أحد من حملوه دوّن ذلك.',
+          ],
+          figures: [
+            {
+              type: 'table',
+              title: 'من أين جاءت كل مادة',
+              columns: ['المادة', 'من أين جاءت'],
+              rows: [
+                ['الحجر الجيري، وهو أغلب البناء', 'قُطع قرب الموقع'],
+                ['الحجر الجيري الأبيض الناعم للكسوة', 'من طرة على الضفة الأخرى للنيل'],
+                ['الجرانيت', 'من محجر في أسوان، على بعد نحو 500 ميل جنوبًا'],
+                ['النحاس للأدوات', 'استُخرج من سيناء ونُقل عبر البحر الأحمر إلى ميناء وادي الجرف'],
+              ],
+            },
           ],
         },
         {

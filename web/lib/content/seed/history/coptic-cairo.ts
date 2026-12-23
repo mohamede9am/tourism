@@ -85,6 +85,31 @@ export const copticCairo: Article = {
           paragraphs: [
             'Yes. The fortress, the Hanging Church, the Coptic Museum and the synagogue stand close together, next to Mar Girgis metro station, and you walk from one to the next.',
           ],
+          figures: [
+            {
+              type: 'table',
+              title: 'Four places in one short walk',
+              columns: ['Place', 'What it is', 'A date to know'],
+              rows: [
+                [
+                  'Babylon Fortress',
+                  'The Roman fortress the district grew around',
+                  'Fustat grew up around it in the 7th century',
+                ],
+                [
+                  'Hanging Church',
+                  'A church built over the gatehouse of the fort',
+                  'Its oldest icon is from the 15th century',
+                ],
+                ['Coptic Museum', 'The largest collection of Coptic artifacts in the world', 'Opened on 14 March 1910'],
+                [
+                  'Ben Ezra Synagogue',
+                  'A synagogue known for its store room, the genizah',
+                  'Rebuilt in 1889, reopened in 2023',
+                ],
+              ],
+            },
+          ],
         },
       ],
       sources: SOURCES,
@@ -154,6 +179,19 @@ export const copticCairo: Article = {
           heading: 'هل يمكن أن أراها كلها في زيارة واحدة؟',
           paragraphs: [
             'نعم. الحصن والكنيسة المعلقة والمتحف القبطي والمعبد متجاورة، بجوار محطة مترو مار جرجس، وتنتقل بينها مشيًا.',
+          ],
+          figures: [
+            {
+              type: 'table',
+              title: 'أربعة أماكن في جولة قصيرة واحدة',
+              columns: ['المكان', 'ما هو', 'تاريخ تعرفه'],
+              rows: [
+                ['حصن بابليون', 'الحصن الروماني الذي نشأ الحي حوله', 'نشأت الفسطاط حوله في القرن السابع'],
+                ['الكنيسة المعلقة', 'كنيسة بُنيت فوق بوابة الحصن', 'أقدم أيقوناتها من القرن الخامس عشر'],
+                ['المتحف القبطي', 'أكبر مجموعة من الآثار القبطية في العالم', 'افتُتح في 14 مارس 1910'],
+                ['معبد بن عزرا', 'معبد يهودي يشتهر بمخزنه، الجنيزة', 'أُعيد بناؤه عام 1889 وافتتاحه عام 2023'],
+              ],
+            },
           ],
         },
       ],
