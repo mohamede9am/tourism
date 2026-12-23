@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { SECTIONS, absoluteUrl, pathFor, tourGraph } from '@siyaha/seo-core';
+import { SECTIONS, absoluteUrl, pathFor, tourGraph, type SectionCode, type TourInput } from '@siyaha/seo-core';
 import { BulletList, Faq, PriceLine, TourCard } from '@/components/blocks';
 import { BookOnline } from '@/components/booking/book-online';
 import { PageShell } from '@/components/page-shell';
 import { ItineraryLinks } from '@/components/itinerary/links';
 import { ThemeLinks } from '@/components/map/theme-links';
 import { RelatedArticles } from '@/components/related-articles';
+import { TourReviews } from '@/components/reviews';
 import { PlacePhotos, placeImageUrls } from '@/components/place-photos';
 import { JsonLd } from '@/components/seo';
 import { StickyCta } from '@/components/sticky-cta';
@@ -22,6 +23,7 @@ import {
   translationsOf,
 } from '@/lib/content/repository';
 import { bookableTour } from '@/lib/booking/bookable';
+import { ratingOf, reviewsOf } from '@/lib/content/reviews';
 import { bookingCopy } from '@/lib/booking/copy';
 import { dictionary } from '@/lib/i18n';
 import { requireSection } from '@/lib/params';
@@ -55,6 +57,28 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
+interface GraphFacts {
+  readonly tour: Awaited<ReturnType<typeof load>>['tour'];
+  readonly section: SectionCode;
+  readonly path: string;
+  readonly price: number | undefined;
+  readonly rating: ReturnType<typeof ratingOf>;
+}
+
+/** What the tour's structured data is built from. A price and a rating go in only when they are real. */
+const graphInput = ({ tour, section, path, price, rating }: GraphFacts): TourInput => ({
+  name: tour.text.title,
+  description: tour.text.summary,
+  url: absoluteUrl(siteUrl(), path),
+  images: placeImageUrls(tour.attractionIds),
+  currency: SECTIONS[section].currency,
+  organizationId: organizationId(),
+  itinerary: tour.text.itinerary.map((stop) => ({ name: stop.name, description: stop.description })),
+  availableLanguages: tour.guideLanguages,
+  ...(price !== undefined ? { fromPriceMinor: price } : {}),
+  ...(rating ? { rating } : {}),
+});
+
 export default async function TourPage({ params }: Props) {
   const { section, tour, path, translations } = await load(params);
   const t = dictionary(section);
@@ -64,6 +88,8 @@ export default async function TourPage({ params }: Props) {
     .filter((item) => item.id !== tour.id)
     .slice(0, 3);
   const online = bookableTour(tour.id);
+  const reviews = reviewsOf(tour.id);
+  const rating = ratingOf(reviews);
   // A tour booked online shows the price of its own price list; the catalogue's figure is the fallback.
   const price = online?.fromMinor ?? tour.fromPriceMinor;
   const languageNames = new Intl.DisplayNames([SECTIONS[section].language], { type: 'language' });
@@ -135,6 +161,8 @@ export default async function TourPage({ params }: Props) {
           <ItineraryLinks section={section} tourId={tour.id} />
           <RelatedArticles section={section} attractionIds={tour.attractionIds} title={t.readBefore} />
 
+          <TourReviews section={section} reviews={reviews} />
+
           <Faq section={section} items={tour.text.faq} />
         </article>
 
@@ -186,19 +214,7 @@ export default async function TourPage({ params }: Props) {
         bookLabel={online ? bookingCopy(section).bookShort : undefined}
       />
 
-      <JsonLd
-        data={tourGraph({
-          name: tour.text.title,
-          description: tour.text.summary,
-          url: absoluteUrl(siteUrl(), path),
-          images: placeImageUrls(tour.attractionIds),
-          currency: SECTIONS[section].currency,
-          organizationId: organizationId(),
-          itinerary: tour.text.itinerary.map((stop) => ({ name: stop.name, description: stop.description })),
-          availableLanguages: tour.guideLanguages,
-          ...(price !== undefined ? { fromPriceMinor: price } : {}),
-        })}
-      />
+      <JsonLd data={tourGraph(graphInput({ tour, section, path, price, rating }))} />
     </PageShell>
   );
 }

@@ -26,9 +26,11 @@ import {
 } from './modules/catalog';
 import { integrationsRouter, type ListingsRepository } from './modules/integrations';
 import { leadsRouter, publicLeadsRouter, type LeadsRepository } from './modules/leads';
+import { publicReviewsRouter, reviewsRouter, type ReviewsRepository } from './modules/reviews';
 import { publicSettingsRouter, settingsRouter, type SettingsRepository } from './modules/settings';
 import { notesRouter, type NotesRepository } from './modules/notes';
 import {
+  findOwnBooking,
   paymentWebhooksRouter,
   paymentsRouter,
   publicCheckoutRouter,
@@ -53,6 +55,7 @@ export interface AppDeps {
   readonly settings: SettingsRepository;
   readonly schedules: SchedulesRepository;
   readonly payments: PaymentsRepository;
+  readonly reviews: ReviewsRepository;
   readonly paymentsConfig: PaymentsConfig;
   /** What the dashboard shows about each payment provider: ready or not, and which settings are missing. */
   readonly providerStatuses: readonly ProviderStatus[];
@@ -108,6 +111,7 @@ const adminRoutes = (deps: AppDeps): Router => {
   router.use('/settings', settingsRouter(deps.settings));
   router.use('/availability', availabilityRouter(flows(deps).availability));
   router.use('/payments', paymentsRouter(deps.payments, deps.providerStatuses));
+  router.use('/reviews', reviewsRouter(deps.reviews));
   router.use('/catalog/attractions', attractionsRouter(deps.attractions));
   router.use('/catalog', catalogRouter(deps.tours));
   router.use(
@@ -139,6 +143,14 @@ export const buildApp = (deps: AppDeps): Express => {
   app.use('/api/public/leads', publicLeadsRouter(deps.leads, rateLimit(LEAD_LIMIT)));
   app.use('/api/public/availability', publicAvailabilityRouter(availability, rateLimit(BROWSE_LIMIT)));
   app.use('/api/public', publicCheckoutRouter(checkout, rateLimit(CHECKOUT_LIMIT)));
+  const ownBooking = (reference: string, token: string) => findOwnBooking(checkout, reference, token);
+  app.use(
+    '/api/public/reviews',
+    publicReviewsRouter(
+      { reviews: deps.reviews, findOwnBooking: ownBooking, now: checkout.now },
+      rateLimit(CHECKOUT_LIMIT),
+    ),
+  );
   app.use('/api/admin', adminRoutes(deps));
   app.use((_req, _res, next) => next(new HttpError(404, 'not_found', 'No such route')));
   app.use(errorMiddleware(deps.logger));

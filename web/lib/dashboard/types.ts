@@ -245,3 +245,23 @@ export interface ProviderStatus {
   readonly mode: 'sandbox' | 'live' | null;
   readonly chargeCurrency: 'USD' | 'EGP';
 }
+
+export const REVIEW_STATUSES = ['pending', 'published', 'hidden'] as const;
+export type ReviewStatus = (typeof REVIEW_STATUSES)[number];
+
+export interface AdminReview {
+  readonly id: string;
+  readonly tourRef: string;
+  readonly rating: number;
+  readonly text: string;
+  readonly authorName: string;
+  readonly language: string;
+  readonly tripDate?: string;
+  readonly source: 'verified' | 'imported';
+  readonly sourceName?: string;
+  readonly sourceUrl?: string;
+  readonly bookingReference?: string;
+  readonly status: ReviewStatus;
+  readonly reply: string;
+  readonly createdAt: string;
+}

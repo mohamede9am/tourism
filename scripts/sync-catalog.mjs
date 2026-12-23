@@ -68,6 +68,12 @@ const bookable = bookableResponse.ok ? (await bookableResponse.json()).items : [
 writeFileSync(join(generated, 'bookable.json'), `${JSON.stringify(bookable, null, 2)}\n`);
 process.stdout.write(`${bookable.length} tour(s) can be booked online.\n`);
 
+// The reviews travellers wrote and the team published. The site shows no rating until this list has something in it.
+const reviewsResponse = await fetch(`${base}/api/public/reviews`);
+const reviews = reviewsResponse.ok ? (await reviewsResponse.json()).items : [];
+writeFileSync(join(generated, 'reviews.json'), `${JSON.stringify(reviews, null, 2)}\n`);
+process.stdout.write(`${reviews.length} published review(s).\n`);
+
 // Settings do not wait for the catalogue: a new name or colour can go live before any tour is published.
 // The identity and contact settings, once the owner has saved them. Until then the site keeps its defaults.
 const settingsResponse = await fetch(`${base}/api/public/settings`);

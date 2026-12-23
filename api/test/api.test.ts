@@ -10,6 +10,7 @@ import { MemoryListingsRepository } from '../src/modules/integrations';
 import { MemoryLeadsRepository } from '../src/modules/leads';
 import { MemoryNotesRepository } from '../src/modules/notes';
 import { MemoryPaymentsRepository, providerStatuses, readPaymentsConfig } from '../src/modules/payments';
+import { MemoryReviewsRepository } from '../src/modules/reviews';
 import { DEFAULT_SETTINGS, MemorySettingsRepository } from '../src/modules/settings';
 import { rateLimit } from '../src/infra/rate-limit';
 
@@ -29,6 +30,7 @@ const deps = (overrides: Partial<AppDeps> = {}): AppDeps => ({
   settings: new MemorySettingsRepository(),
   schedules: new MemorySchedulesRepository(),
   payments: new MemoryPaymentsRepository(),
+  reviews: new MemoryReviewsRepository(),
   paymentsConfig: readPaymentsConfig({}, { webOrigin: 'http://localhost:3000', apiPublicUrl: 'http://localhost:5000' }),
   providerStatuses: providerStatuses({}),
   assistantModel: null,

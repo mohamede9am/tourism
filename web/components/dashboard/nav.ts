@@ -11,6 +11,7 @@ import {
   Settings,
   Share2,
   Sparkles,
+  Star,
   type LucideIcon,
 } from 'lucide-react';
 import type { Dictionary } from '@/lib/dashboard/i18n';
@@ -29,6 +30,7 @@ export const NAV: readonly NavItem[] = [
   { href: '/dashboard/tours', key: 'tours', icon: Map },
   { href: '/dashboard/availability', key: 'availability', icon: CalendarCheck },
   { href: '/dashboard/payments', key: 'payments', icon: CreditCard },
+  { href: '/dashboard/reviews', key: 'reviews', icon: Star },
   { href: '/dashboard/places', key: 'places', icon: MapPin },
   { href: '/dashboard/content', key: 'content', icon: FileText },
   { href: '/dashboard/notes', key: 'notes', icon: NotebookPen },

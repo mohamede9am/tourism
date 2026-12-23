@@ -1,5 +1,6 @@
 import { pathFor, type Route, type SitemapPage } from '@siyaha/seo-core';
 import { allContent, destinationSlug, listTopics, translationsOf } from './content/repository';
+import { allReviews } from './content/reviews';
 import { enabledSections } from './site';
 
 export const SITEMAP_NAMES = ['pages', 'tours', 'packages', 'attractions', 'guide', 'history'] as const;
@@ -28,7 +29,8 @@ const EVERYWHERE: readonly Route[] = [
 /** Home, indexes, destinations, categories and maps. */
 const generalPages = (content: ReturnType<typeof allContent>): SitemapPage[] => {
   return [
-    ...EVERYWHERE.map((route) => ({
+    // The reviews page is listed once it has a review to show.
+    ...[...EVERYWHERE, ...(allReviews().length > 0 ? [{ type: 'reviews' } as const] : [])].map((route) => ({
       translations: enabledSections().map((section) => ({ section, path: pathFor(section, route) })),
     })),
     ...content.destinations.map((item) => ({

@@ -18,6 +18,7 @@ import {
 import { parseRate, usdToEgpMinor } from '../src/modules/payments/fx';
 import { formEncode } from '../src/modules/payments/stripe.client';
 import { verifyStripeSignature } from '../src/modules/payments/stripe.signature';
+import { MemoryReviewsRepository } from '../src/modules/reviews';
 import { MemorySettingsRepository } from '../src/modules/settings';
 
 const TOKEN = 'test-token-that-is-long-enough-000000';
@@ -75,12 +76,14 @@ const clock = { now: new Date('2027-01-01T08:00:00Z') };
 let providers: ReturnType<typeof pretendProviders>;
 let bookings: MemoryBookingsRepository;
 let payments: MemoryPaymentsRepository;
+let reviews: MemoryReviewsRepository;
 let app: ReturnType<typeof buildApp>;
 
 const build = (env: Record<string, string> = ENV) => {
   providers = pretendProviders();
   bookings = new MemoryBookingsRepository();
   payments = new MemoryPaymentsRepository();
+  reviews = new MemoryReviewsRepository();
   const deps: AppDeps = {
     logger: pino({ level: 'silent' }),
     adminToken: TOKEN,
@@ -94,6 +97,7 @@ const build = (env: Record<string, string> = ENV) => {
     settings: new MemorySettingsRepository(),
     schedules: new MemorySchedulesRepository(),
     payments,
+    reviews,
     paymentsConfig: readPaymentsConfig(env, URLS),
     providerStatuses: providerStatuses(env),
     providerHttp: { fetch: providers.fetch },
@@ -438,6 +442,56 @@ describe('booking and paying with Kashier', () => {
     });
     expect(stripe).toMatchObject({ usable: false, missing: ['STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET'] });
     expect(kashier?.missing).toEqual(['KASHIER_API_KEY', 'KASHIER_SECRET_KEY', 'KASHIER_MODE', 'KASHIER_EGP_PER_USD']);
+  });
+});
+
+describe('reviews', () => {
+  beforeEach(() => setUp());
+
+  const bookAndPay = async () => {
+    const started = (await checkout().expect(201)).body as { reference: string; token: string };
+    const [session] = [...providers.sessions.values()];
+    providers.pay(String(session?.['id']));
+    await stripeEvent('checkout.session.completed', { id: session?.['id'] }).expect(200);
+    return started;
+  };
+  const rate = (body: Record<string, unknown>) => request(app).post('/api/public/reviews').send(body);
+  const words = 'The guide knew every stone and the day never felt rushed.';
+
+  it('takes one review from a booking that went ahead, after its day', async () => {
+    const started = await bookAndPay();
+    const review = { ...started, rating: 5, text: words };
+    expect((await rate(review).expect(409)).body.error.code).toBe('not_reviewable');
+
+    clock.now = new Date('2027-01-11T09:00:00Z');
+    await rate({ ...review, token: 'not-the-right-token' }).expect(404);
+    expect((await rate(review).expect(201)).body).toEqual({ status: 'pending' });
+    expect((await rate(review).expect(409)).body.error.code).toBe('already_reviewed');
+  });
+
+  it('shows a review to visitors only once the team has published it', async () => {
+    const started = await bookAndPay();
+    clock.now = new Date('2027-01-11T09:00:00Z');
+    await rate({ ...started, rating: 4, text: words }).expect(201);
+    expect((await request(app).get('/api/public/reviews').expect(200)).body.items).toEqual([]);
+
+    const waiting = await request(app).get('/api/admin/reviews?status=pending').set(auth).expect(200);
+    expect(waiting.body.items[0]).toMatchObject({ authorName: 'Sara A.', source: 'verified', tripDate: '2027-01-10' });
+    const id = waiting.body.items[0].id as string;
+    await request(app).patch(`/api/admin/reviews/${id}`).set(auth).send({ status: 'published', reply: 'Thank you!' });
+
+    const [shown] = (await request(app).get('/api/public/reviews').expect(200)).body.items;
+    expect(shown).toMatchObject({ rating: 4, authorName: 'Sara A.', reply: 'Thank you!', tourRef: 'pyramids-gem' });
+    expect(shown).not.toHaveProperty('bookingReference');
+  });
+
+  it('lets the team copy in a review only with where it was published', async () => {
+    const add = (body: Record<string, unknown>) => request(app).post('/api/admin/reviews').set(auth).send(body);
+    const review = { tourRef: 'pyramids-gem', rating: 5, text: words, authorName: 'Omar K.' };
+    await add(review).expect(400);
+    const saved = await add({ ...review, sourceName: 'Google', sourceUrl: 'https://maps.google.com/x' }).expect(201);
+    expect(saved.body).toMatchObject({ source: 'imported', status: 'published', sourceName: 'Google' });
+    await request(app).post('/api/admin/reviews').send(review).expect(401);
   });
 });
 
