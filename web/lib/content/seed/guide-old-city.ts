@@ -9,6 +9,7 @@ import {
   WIKIPEDIA_KHAN,
 } from './history/sources';
 import { DRAFT } from './shared';
+import { MAP_NOTE, mapOfPlaces } from './place-map';
 
 const SOURCES = [
   EGYMON_HANGING,
@@ -63,6 +64,25 @@ export const oldCityDay: Article = {
           heading: 'What if I only have half a day?',
           paragraphs: [
             'Then choose one side. Coptic Cairo is compact: the church, the synagogue and the museum are a short walk from each other. Islamic Cairo is spread wider, from the Citadel to the bazaar. Tell us which one interests you and we shape the tour around it.',
+          ],
+          figures: [
+            mapOfPlaces({
+              title: 'The old city day on a map, from south to north',
+              stops: [
+                {
+                  id: 'hanging-church',
+                  label: 'Coptic Cairo',
+                  note: 'The church, the synagogue and the museum, a short walk apart',
+                },
+                { id: 'citadel', label: 'Citadel', note: 'The mosque of Sultan Hasan stands across from it' },
+                { id: 'al-azhar', label: 'Al-Azhar', note: 'Khan el-Khalili is beside it' },
+              ],
+              routes: [
+                [0, 1],
+                [1, 2],
+              ],
+              caption: MAP_NOTE.en,
+            }),
           ],
         },
         {
@@ -124,6 +144,21 @@ export const oldCityDay: Article = {
           heading: 'وماذا لو كان لدي نصف يوم فقط؟',
           paragraphs: [
             'اختر جانبًا واحدًا. القاهرة القبطية متقاربة: الكنيسة والمعبد والمتحف على مسافة مشي قصيرة. والقاهرة الإسلامية أوسع، من القلعة إلى السوق. أخبرنا بما يهمك ونبني الجولة عليه.',
+          ],
+          figures: [
+            mapOfPlaces({
+              title: 'يوم المدينة القديمة على الخريطة، من الجنوب إلى الشمال',
+              stops: [
+                { id: 'hanging-church', label: 'القاهرة القبطية', note: 'الكنيسة والمعبد والمتحف على مسافة مشي قصيرة' },
+                { id: 'citadel', label: 'القلعة', note: 'وفي مواجهتها مسجد السلطان حسن' },
+                { id: 'al-azhar', label: 'الأزهر', note: 'وبجواره خان الخليلي' },
+              ],
+              routes: [
+                [0, 1],
+                [1, 2],
+              ],
+              caption: MAP_NOTE.ar,
+            }),
           ],
         },
         {

@@ -1,5 +1,6 @@
 import type { Article, SourceLink } from '../types';
 import { DRAFT } from './shared';
+import { MAP_NOTE, mapOfPlaces } from './place-map';
 
 const SOURCES: readonly SourceLink[] = [
   {
@@ -61,6 +62,23 @@ export const howManyDays: Article = {
           paragraphs: [
             'It is enough for the pyramids and the Grand Egyptian Museum, which stand close to each other at Giza. It is not enough for the old city as well: that is on the other side of the river and is a day of its own.',
           ],
+          figures: [
+            mapOfPlaces({
+              title: 'Where each day goes: the west bank and the east bank',
+              stops: [
+                { id: 'giza-pyramids', label: 'Giza', note: 'Day one, with the Grand Egyptian Museum beside it' },
+                { id: 'citadel', label: 'The old city', note: 'Day two, on the other side of the Nile' },
+                { id: 'saqqara', label: 'Saqqara', note: 'Day three' },
+                { id: 'dahshur', label: 'Dahshur', note: 'Day three' },
+              ],
+              routes: [
+                [0, 1],
+                [0, 2],
+                [2, 3],
+              ],
+              caption: MAP_NOTE.en,
+            }),
+          ],
         },
         {
           heading: 'What if I have more than three days?',
@@ -118,6 +136,23 @@ export const howManyDays: Article = {
           heading: 'هل يكفي يوم واحد في القاهرة؟',
           paragraphs: [
             'يكفي للأهرامات والمتحف المصري الكبير، وهما متجاوران في الجيزة. ولا يكفي للمدينة القديمة معهما: فهي على الضفة الأخرى من النهر، ولها يوم وحدها.',
+          ],
+          figures: [
+            mapOfPlaces({
+              title: 'أين يذهب كل يوم: الضفة الغربية والضفة الشرقية',
+              stops: [
+                { id: 'giza-pyramids', label: 'الجيزة', note: 'اليوم الأول، وبجوارها المتحف المصري الكبير' },
+                { id: 'citadel', label: 'المدينة القديمة', note: 'اليوم الثاني، على الضفة الأخرى من النيل' },
+                { id: 'saqqara', label: 'سقارة', note: 'اليوم الثالث' },
+                { id: 'dahshur', label: 'دهشور', note: 'اليوم الثالث' },
+              ],
+              routes: [
+                [0, 1],
+                [0, 2],
+                [2, 3],
+              ],
+              caption: MAP_NOTE.ar,
+            }),
           ],
         },
         {

@@ -1,6 +1,7 @@
 import type { Article } from '../types';
 import { CALVERT, EBSCO_SPHINX, LP_GEM, MEMPHIS_EDU, NATGEO_SPHINX, PAST_GEM } from './history/sources';
 import { DRAFT } from './shared';
+import { MAP_NOTE, mapOfPlaces } from './place-map';
 
 const SOURCES = [CALVERT, MEMPHIS_EDU, NATGEO_SPHINX, EBSCO_SPHINX, PAST_GEM, LP_GEM];
 
@@ -61,6 +62,21 @@ export const gizaDay: Article = {
           paragraphs: [
             'Because it answers the questions the plateau raises. The Grand Egyptian Museum stands beside the pyramids, and its Tutankhamun Galleries show the objects from his tomb together. Our guide to [[article:gem-what-to-see|what to see in the museum]] gives the parts in the order you meet them.',
           ],
+          figures: [
+            mapOfPlaces({
+              title: 'The Giza day on a map: the plateau first, then the museum',
+              stops: [
+                { id: 'giza-pyramids', label: 'The pyramids', note: 'The start of the day' },
+                { id: 'sphinx', label: 'The Sphinx', note: 'Below the pyramids' },
+                { id: 'gem', label: 'Grand Egyptian Museum', note: 'The afternoon, indoors' },
+              ],
+              routes: [
+                [0, 1],
+                [1, 2],
+              ],
+              caption: MAP_NOTE.en,
+            }),
+          ],
         },
       ],
       sources: SOURCES,
@@ -118,6 +134,21 @@ export const gizaDay: Article = {
           heading: 'لماذا أترك المتحف للآخر؟',
           paragraphs: [
             'لأنه يجيب عن الأسئلة التي تثيرها الهضبة. المتحف المصري الكبير بجوار الأهرامات، وقاعات توت عنخ آمون فيه تعرض قطع مقبرته مجتمعة. ودليلنا [[article:gem-what-to-see|ماذا ترى في المتحف المصري الكبير]] يرتب أقسامه كما تمر بها.',
+          ],
+          figures: [
+            mapOfPlaces({
+              title: 'يوم الجيزة على الخريطة: الهضبة أولًا ثم المتحف',
+              stops: [
+                { id: 'giza-pyramids', label: 'الأهرامات', note: 'بداية اليوم' },
+                { id: 'sphinx', label: 'أبو الهول', note: 'أسفل الأهرامات' },
+                { id: 'gem', label: 'المتحف المصري الكبير', note: 'بعد الظهر، في الداخل' },
+              ],
+              routes: [
+                [0, 1],
+                [1, 2],
+              ],
+              caption: MAP_NOTE.ar,
+            }),
           ],
         },
       ],

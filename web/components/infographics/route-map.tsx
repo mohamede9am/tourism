@@ -57,8 +57,16 @@ const linesFrom = (index: number, points: readonly Point[], routes: MapFigure['r
   });
 };
 
+interface Name {
+  readonly x: number;
+  readonly y: number;
+  readonly anchor: Spot['anchor'];
+  /** Three points along the written name, so a line's length is kept clear of it. */
+  readonly across: readonly { x: number; y: number }[];
+}
+
 /** The name goes where it is furthest from every line that leaves its dot, and where it still fits on the sheet. */
-const nameSpot = (point: Point, lines: readonly number[]): { x: number; y: number; anchor: Spot['anchor'] } => {
+const nameSpot = (point: Point, lines: readonly number[]): Name => {
   const wide = point.label.length * LETTER;
   const fits = (spot: Spot): boolean =>
     spot.anchor === 'middle' ||
@@ -67,7 +75,11 @@ const nameSpot = (point: Point, lines: readonly number[]): { x: number; y: numbe
   const spot = SPOTS.filter(fits).reduce<Spot>((best, next) => (clear(next) > clear(best) ? next : best), SPOTS[0]);
   // A name above or below its dot is kept inside the sheet when the dot is near an edge.
   const x = spot.anchor === 'middle' ? Math.min(Math.max(point.x, wide / 2 + 2), WIDTH - wide / 2 - 2) : point.x;
-  return { x: x + spot.dx, y: point.y + spot.dy, anchor: spot.anchor };
+  const at = { x: x + spot.dx, y: point.y + spot.dy };
+  const side = { start: 1, middle: 0, end: -1 }[spot.anchor];
+  const centre = at.x + (side * wide) / 2;
+  const across = [-wide / 4, 0, wide / 4].map((shift) => ({ x: centre + shift, y: at.y - 4 }));
+  return { ...at, anchor: spot.anchor, across };
 };
 
 /** How far a point is from a line between two places. */
@@ -87,7 +99,8 @@ const LENGTH_SPOTS = [
 
 interface Drawn {
   readonly lines: readonly (readonly [Point, Point])[];
-  readonly points: readonly Point[];
+  /** What is already on the sheet besides the lines: the dots and the written names. */
+  readonly points: readonly { x: number; y: number }[];
 }
 
 /** The length goes where its middle is furthest from every line and every dot, so it is never written across one. */
@@ -147,6 +160,8 @@ export function RouteMap({ figure }: { figure: MapFigure }) {
     const b = points[route.to];
     return a && b ? [[a, b] as const] : [];
   });
+  const names = points.map((point, index) => nameSpot(point, linesFrom(index, points, figure.routes)));
+  const taken = [...points, ...names.flatMap((name) => name.across)];
   return (
     <div>
       {/* Left to right inside the drawing in every language, so "start" and "end" mean the same side of a dot. */}
@@ -157,10 +172,11 @@ export function RouteMap({ figure }: { figure: MapFigure }) {
         className="mx-auto w-full max-w-sm [direction:ltr]"
       >
         {lines.map((line) => (
-          <RouteLine key={`${line[0].label}-${line[1].label}`} line={line} drawn={{ lines, points }} />
+          <RouteLine key={`${line[0].label}-${line[1].label}`} line={line} drawn={{ lines, points: taken }} />
         ))}
         {points.map((point, index) => {
-          const name = nameSpot(point, linesFrom(index, points, figure.routes));
+          const name = names[index];
+          if (!name) return null;
           return (
             <g key={point.label}>
               <circle cx={point.x} cy={point.y} r="5" className="fill-accent" />
