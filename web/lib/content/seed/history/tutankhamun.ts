@@ -5,7 +5,7 @@ import { LP_GEM, NATGEO_KIDS_TUT, NATGEO_TUT, PAST_GEM, PAST_KV62 } from './sour
 export const tutankhamun: Article = {
   id: 'tutankhamun-tomb-and-treasure',
   kind: 'history',
-  topicIds: [],
+  topicIds: ['ancient-egypt-history'],
   attractionIds: ['gem'],
   primaryTourId: 'pyramids-gem',
   publishedAt: DRAFT,

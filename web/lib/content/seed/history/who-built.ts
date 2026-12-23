@@ -26,7 +26,7 @@ const reigns = (
 export const whoBuilt: Article = {
   id: 'who-built-the-pyramids',
   kind: 'history',
-  topicIds: ['pyramids'],
+  topicIds: ['pyramids-age'],
   attractionIds: ['giza-pyramids', 'sphinx', 'gem'],
   primaryTourId: 'pyramids-gem',
   publishedAt: DRAFT,

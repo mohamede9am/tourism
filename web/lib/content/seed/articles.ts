@@ -3,7 +3,11 @@ import { bestTime } from './guide-best-time';
 import { howManyDays } from './guide-days';
 import { gemTickets } from './guide-gem-tickets';
 import { gizaDay } from './guide-giza';
+import { museumsCompared } from './guide-museums';
 import { oldCityDay } from './guide-old-city';
+import { safetyGuide } from './guide-safety';
+import { thingsToDo } from './guide-things-to-do';
+import { visaGuide } from './guide-visa';
 import { history } from './history';
 import { DRAFT } from './shared';
 
@@ -194,6 +198,10 @@ export const articles: readonly Article[] = [
   gizaDay,
   gemTickets,
   bestTime,
+  thingsToDo,
+  safetyGuide,
+  visaGuide,
+  museumsCompared,
 ];
 
 const topic = (key: `${Topic['kind']}:${string}`, en: TopicWords, ar: TopicWords): Topic => ({

@@ -76,40 +76,59 @@ export function Week({ figure }: { figure: Of<'week'> }) {
 }
 
 /** A plain table for facts that have two sides to compare. It scrolls sideways on a narrow screen. */
-/** A two-column table fits a phone as it is; a wider one keeps a readable width and scrolls sideways. */
-const tableWidth = (columns: number): string => (columns <= 2 ? '' : columns === 3 ? 'min-w-[24rem]' : 'min-w-[28rem]');
+/**
+ * A table with three columns or more does not fit a phone, and a table that scrolls sideways hides its last column.
+ * So on a small screen each row becomes a short list: the row's name, then every value beside its column's name.
+ * A two-column table fits as it is and stays a table.
+ */
+const STACK = {
+  table: 'max-sm:block',
+  head: 'max-sm:hidden',
+  body: 'max-sm:block',
+  row: 'max-sm:block max-sm:py-3',
+  name: 'max-sm:block max-sm:px-0 max-sm:pb-1 max-sm:pt-0 max-sm:text-base',
+  cell: 'max-sm:flex max-sm:justify-between max-sm:gap-4 max-sm:px-0 max-sm:py-1 max-sm:text-end max-sm:before:shrink-0 max-sm:before:text-start max-sm:before:font-medium max-sm:before:text-ink max-sm:before:content-[attr(data-label)]',
+} as const;
+const NONE = { table: '', head: '', body: '', row: '', name: '', cell: '' } as const;
 
 export function FigureTable({ figure }: { figure: Of<'table'> }) {
+  const stack = figure.columns.length >= 3 ? STACK : NONE;
   return (
-    <div className="overflow-x-auto">
-      <table className={`w-full border-collapse text-start text-sm ${tableWidth(figure.columns.length)}`}>
-        <thead>
-          <tr>
-            {figure.columns.map((column) => (
-              <th key={column} scope="col" className="border-b-2 border-line px-3 py-2 text-start font-semibold">
-                {column}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {figure.rows.map((row) => (
-            <tr key={row[0]} className="border-b border-line last:border-0">
-              {row.map((cell, index) =>
-                index === 0 ? (
-                  <th key={cell} scope="row" className="px-3 py-2.5 text-start font-medium">
-                    {cell}
-                  </th>
-                ) : (
-                  <td key={`${index}-${cell}`} className="px-3 py-2.5 text-muted">
-                    {cell}
-                  </td>
-                ),
-              )}
-            </tr>
+    <table className={`w-full border-collapse text-start text-sm ${stack.table}`}>
+      <thead className={stack.head}>
+        <tr>
+          {figure.columns.map((column, index) => (
+            <th
+              key={`${index}-${column}`}
+              scope="col"
+              className="border-b-2 border-line px-3 py-2 text-start font-semibold"
+            >
+              {column}
+            </th>
           ))}
-        </tbody>
-      </table>
-    </div>
+        </tr>
+      </thead>
+      <tbody className={stack.body}>
+        {figure.rows.map((row) => (
+          <tr key={row[0]} className={`border-b border-line last:border-0 ${stack.row}`}>
+            {row.map((cell, index) =>
+              index === 0 ? (
+                <th key={cell} scope="row" className={`px-3 py-2.5 text-start font-medium ${stack.name}`}>
+                  {cell}
+                </th>
+              ) : (
+                <td
+                  key={`${index}-${cell}`}
+                  data-label={figure.columns[index]}
+                  className={`px-3 py-2.5 text-muted ${stack.cell}`}
+                >
+                  {cell}
+                </td>
+              ),
+            )}
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 }

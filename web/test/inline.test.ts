@@ -114,6 +114,14 @@ describe('place pages', () => {
 describe('article rules from the style guide', () => {
   const content = allContent();
 
+  it('every article is filed under topics that exist', () => {
+    const topicIds = new Set(content.topics.map((topic) => topic.id));
+    const lost = content.articles.flatMap((item) =>
+      item.topicIds.filter((id) => !topicIds.has(id)).map((id) => `${item.id}: ${id}`),
+    );
+    expect(lost).toEqual([]);
+  });
+
   it('every article sells a tour that exists', () => {
     const tourIds = new Set(content.tours.map((tour) => tour.id));
     expect(content.articles.filter((item) => !tourIds.has(item.primaryTourId)).map((item) => item.id)).toEqual([]);
