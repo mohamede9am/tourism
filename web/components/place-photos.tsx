@@ -25,4 +25,4 @@ export function PlacePhotos({
 
 /** The same photos as addresses, for structured data. */
 export const placeImageUrls = (placeIds: readonly string[]): string[] =>
-  leadPhotos([...new Set(placeIds)]).map(({ photo }) => photoUrl(photo, 1920));
+  leadPhotos([...new Set(placeIds)]).map(({ photo }) => photoUrl(photo, 1440));

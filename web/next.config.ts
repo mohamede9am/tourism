@@ -6,6 +6,13 @@ const config: NextConfig = {
   trailingSlash: false,
   // Section choice happens in middleware; Next must not add its own slash or locale redirects.
   skipTrailingSlashRedirect: false,
+  // A hosted photo's name holds its id and its width, so the file behind a name never changes: cache it for a year.
+  headers: async () => [
+    {
+      source: '/images/places/:file*',
+      headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+    },
+  ],
 };
 
 export default config;

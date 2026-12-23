@@ -1,5 +1,4 @@
-import Link from 'next/link';
-import { SECTIONS, faqPage, pathFor, type SectionCode } from '@siyaha/seo-core';
+import { SECTIONS, faqPage, type SectionCode } from '@siyaha/seo-core';
 import type { FaqEntry, Tour, TourText } from '@/lib/content/types';
 import { dictionary } from '@/lib/i18n';
 import { tourCardData } from '@/lib/tour-card';
@@ -53,29 +52,6 @@ export function WhatsAppButton({ section, subject, path }: { section: SectionCod
 /** A tour as a card, from the catalogue's own record. The listing page builds the same card from the same data. */
 export function TourCard({ section, tour }: { section: SectionCode; tour: TourView }) {
   return <TourCardView tour={tourCardData(section, tour)} />;
-}
-
-/** The call to action every article carries: the tour the article sells, and WhatsApp. */
-export function TourCta({ section, tour, fromPath }: { section: SectionCode; tour: TourView; fromPath: string }) {
-  const t = dictionary(section);
-  return (
-    <aside className="my-8 rounded-lg border border-accent/40 bg-accent/5 p-6">
-      <p className="text-sm font-medium text-accent">{t.seeItYourself}</p>
-      <p className="mt-2 text-xl font-semibold">{tour.text.title}</p>
-      <div className="mt-2">
-        <PriceLine section={section} priceMinor={tour.fromPriceMinor} />
-      </div>
-      <div className="mt-4 flex flex-wrap gap-3">
-        <Link
-          href={pathFor(section, { type: 'tour', slug: tour.text.slug })}
-          className="inline-flex items-center justify-center rounded-md bg-ink px-5 py-3 font-medium text-paper"
-        >
-          {t.viewTour}
-        </Link>
-        <WhatsAppButton section={section} subject={tour.text.title} path={fromPath} />
-      </div>
-    </aside>
-  );
 }
 
 export function Faq({ section, items }: { section: SectionCode; items: readonly FaqEntry[] }) {

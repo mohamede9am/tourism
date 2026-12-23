@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { SECTIONS, absoluteUrl, pathFor, touristAttraction } from '@siyaha/seo-core';
-import { Faq, TourCard, TourCta } from '@/components/blocks';
+import { TourCtaCard } from '@/components/article/tour-cta';
+import { Faq, TourCard } from '@/components/blocks';
 import { PlaceMap } from '@/components/map/place-map';
 import { ThemeLinks } from '@/components/map/theme-links';
 import { PageShell } from '@/components/page-shell';
@@ -104,7 +105,7 @@ export default async function AttractionPage({ params }: Props) {
           </p>
         )}
 
-        {primary && <TourCta section={section} tour={primary} fromPath={path} />}
+        <TourCtaCard section={section} tour={primary} fromPath={path} />
 
         {attraction.text.body.map((paragraph) => (
           <p key={paragraph} className="mt-4 leading-relaxed">
@@ -173,7 +174,7 @@ export default async function AttractionPage({ params }: Props) {
           name: attraction.text.name,
           description: attraction.text.summary,
           url: absoluteUrl(siteUrl(), path),
-          images: photos.map((photo) => photoUrl(photo, 1920)),
+          images: photos.map((photo) => photoUrl(photo, 1440)),
           ...(attraction.latitude !== undefined && attraction.longitude !== undefined
             ? { latitude: attraction.latitude, longitude: attraction.longitude }
             : {}),

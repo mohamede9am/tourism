@@ -1,7 +1,7 @@
 import { SECTIONS, pathFor, type SectionCode } from '@siyaha/seo-core';
 import { bookableTour } from './booking/bookable';
 import { formatUsd } from './booking/dates';
-import { PHOTO_WIDTHS, altOf, leadPhotos, photoUrl } from './content/images';
+import { PHOTO_WIDTHS, altOf, leadPhoto, leadPhotos, photoUrl } from './content/images';
 import { ratingOf, reviewsOf } from './content/reviews';
 import type { Tour, TourText } from './content/types';
 import { dictionary } from './i18n';
@@ -44,11 +44,11 @@ type TourView = Tour & { text: TourText };
 const MAX_STOPS = 4;
 
 const photoOf = (tour: TourView, section: SectionCode): CardPhoto | undefined => {
-  const [first] = leadPhotos(tour.attractionIds);
-  if (!first) return undefined;
-  const { photo } = first;
+  // The first place it visits that has a photo; a tour with no place pages yet may have photos of its own.
+  const photo = leadPhotos(tour.attractionIds)[0]?.photo ?? leadPhoto(`tour:${tour.id}`);
+  if (!photo) return undefined;
   return {
-    src: photoUrl(photo, 500),
+    src: photoUrl(photo, 480),
     srcSet: PHOTO_WIDTHS.map((width) => `${photoUrl(photo, width)} ${width}w`).join(', '),
     alt: altOf(photo, section),
     width: photo.width,

@@ -21,16 +21,17 @@ import { dictionary } from '@/lib/i18n';
 import { requireSection } from '@/lib/params';
 import { pageMetadata } from '@/lib/seo';
 import { enabledSections, organizationId, siteUrl } from '@/lib/site';
-import { Faq, TourCta } from './blocks';
+import { ArticleBody } from './article/body';
+import { articlePhotos } from './article/photos';
+import { ArticleSticky, TourCtaCard, TourCtaInline } from './article/tour-cta';
+import { Faq } from './blocks';
+import { Gallery } from './gallery';
 import { brandName } from './site';
 import { ItineraryLinks } from './itinerary/links';
 import { TimeRibbon } from './history/time-explorer';
-import { InfographicFigure } from './infographics';
 import { PlaceMap } from './map/place-map';
 import { PageShell } from './page-shell';
-import { PhotoFigure } from './photo';
 import { RelatedArticles } from './related-articles';
-import { RichText } from './rich-text';
 import { leadPhotos, photoUrl } from '@/lib/content/images';
 import { sourceLabel } from '@/lib/content/sources';
 import { JsonLd } from './seo';
@@ -74,15 +75,9 @@ function When({ kind, section, articleId }: { kind: Article['kind']; section: Se
 }
 
 /** Guide and history articles share one layout: answer first, the tour it sells, the body, sources, questions. */
-/** The picture of the first place the article is about that has one. */
-function LeadPhoto({ section, placeIds }: { section: SectionCode; placeIds: readonly string[] }) {
-  const [lead] = leadPhotos(placeIds);
-  return lead ? <PhotoFigure photo={lead.photo} section={section} /> : null;
-}
-
 const articleImage = (placeIds: readonly string[]): { image?: string } => {
   const [lead] = leadPhotos(placeIds);
-  return lead ? { image: photoUrl(lead.photo, 1920) } : {};
+  return lead ? { image: photoUrl(lead.photo, 1440) } : {};
 };
 
 export async function ArticlePage({ kind, params }: { kind: Kind; params: ArticleParams }) {
@@ -91,6 +86,7 @@ export async function ArticlePage({ kind, params }: { kind: Kind; params: Articl
   const author = item.author ?? t.editorialTeam.replace('{brand}', brandName(section));
   const tour = tourById(section, item.primaryTourId);
   const places = attractionsById(section, item.attractionIds);
+  const photos = articlePhotos(section, item.attractionIds);
   const formatDate = new Intl.DateTimeFormat(SECTIONS[section].language, { dateStyle: 'long' });
 
   return (
@@ -115,23 +111,20 @@ export async function ArticlePage({ kind, params }: { kind: Kind; params: Articl
         </p>
         <When kind={kind} section={section} articleId={item.id} />
         <p className="mt-6 rounded-lg bg-ink/5 p-5 text-lg leading-relaxed">{item.text.answer}</p>
-        <LeadPhoto section={section} placeIds={item.attractionIds} />
+        <Gallery
+          items={photos.gallery}
+          section={section}
+          label={t.photos}
+          previous={t.galleryPrevious}
+          next={t.galleryNext}
+        />
 
-        {tour && <TourCta section={section} tour={tour} fromPath={path} />}
-
-        {item.text.sections.map((part) => (
-          <section key={part.heading} className="mt-8">
-            <h2 className="text-2xl font-semibold">{part.heading}</h2>
-            {part.paragraphs.map((paragraph) => (
-              <p key={paragraph} className="mt-3 leading-relaxed">
-                <RichText section={section} text={paragraph} />
-              </p>
-            ))}
-            {part.figures?.map((figure) => (
-              <InfographicFigure key={figure.title} figure={figure} section={section} />
-            ))}
-          </section>
-        ))}
+        <ArticleBody
+          section={section}
+          sections={item.text.sections}
+          breaks={photos.breaks}
+          cta={<TourCtaInline section={section} tour={tour} fromPath={path} />}
+        />
 
         {item.text.sources.length > 0 && (
           <section className="mt-10">
@@ -164,8 +157,9 @@ export async function ArticlePage({ kind, params }: { kind: Kind; params: Articl
 
         {tour && <ItineraryLinks section={section} tourId={tour.id} />}
         <Faq section={section} items={item.text.faq} />
-        {tour && <TourCta section={section} tour={tour} fromPath={path} />}
+        <TourCtaCard section={section} tour={tour} fromPath={path} />
       </article>
+      <ArticleSticky section={section} tour={tour} fromPath={path} />
 
       <JsonLd
         data={articleJsonLd({

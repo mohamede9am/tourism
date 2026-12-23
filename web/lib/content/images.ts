@@ -1,38 +1,9 @@
 import type { SectionCode } from '@siyaha/seo-core';
 import selfHosted from './generated/images.json';
+import { MORE_PHOTOS } from './images-more';
+import { commons, unsplash, type Photo } from './photo-kit';
 
-/**
- * A photograph of a place. Every photo here may be used without naming its author or its source: it is either under
- * the Unsplash licence or in the public domain. A photo whose licence asks for credit (CC BY and the like) does not
- * belong in this file, because the pages print no credit. `alt` says what is in the picture and nothing the picture
- * does not show: each one was looked at before it was described.
- */
-export interface Photo {
-  /** Where the file comes from. Kept for our own records; it is not shown on the site. */
-  readonly source: 'unsplash' | 'commons';
-  /** The Unsplash photo id (the part after `photo-`), or the file's name on Wikimedia Commons. */
-  readonly file: string;
-  readonly width: number;
-  readonly height: number;
-  /** Written in English and Arabic; another section shows the English until its own is written. */
-  readonly alt: { readonly en: string; readonly ar: string };
-}
-
-type Size = readonly [width: number, height: number];
-
-const from =
-  (source: Photo['source']) =>
-  (file: string, size: Size, ...[en, ar]: readonly [en: string, ar: string]): Photo => ({
-    source,
-    file,
-    width: size[0],
-    height: size[1],
-    alt: { en, ar },
-  });
-
-const unsplash = from('unsplash');
-/** Public-domain files only. */
-const commons = from('commons');
+export type { Photo } from './photo-kit';
 
 /** Photos by place id, the first one being the place's lead picture. A place with no checked photo has no entry. */
 const PHOTOS: Readonly<Record<string, readonly Photo[]>> = {
@@ -160,29 +131,37 @@ const PHOTOS: Readonly<Record<string, readonly Photo[]>> = {
 
 const HOSTED = new Set(selfHosted as readonly string[]);
 
-/** The widths the pages ask for. Wikimedia Commons serves exactly these as ready thumbnails. */
-export const PHOTO_WIDTHS = [500, 960, 1920] as const;
+/** The widths the pages ask for. `pnpm fetch:images` stores every photo at exactly these, as WebP. */
+export const PHOTO_WIDTHS = [480, 960, 1440] as const;
 export type PhotoWidth = (typeof PHOTO_WIDTHS)[number];
 
-/** A stable local name for a photo once `pnpm fetch:images` has copied it into `public/images/places`. */
+/** A stable local name for a photo once it is in `public/images/places`. The same rule is in the fetch script. */
 export const hostedName = (file: string, width: PhotoWidth): string =>
   `${file
     .toLowerCase()
     .replace(/\.[a-z]+$/, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '')
-    .slice(0, 60)}-${width}.jpg`;
+    .slice(0, 60)}-${width}.webp`;
 
+/** Wikimedia Commons hands out thumbnails at fixed widths only: the nearest one at or above ours. */
+const COMMONS_WIDTH: Readonly<Record<PhotoWidth, number>> = { 480: 500, 960: 960, 1440: 1920 };
+
+/** Where a photo not yet copied to the site is read from. */
 const remoteUrl = (item: Photo, width: PhotoWidth): string =>
   item.source === 'unsplash'
-    ? `https://images.unsplash.com/photo-${item.file}?w=${width}&q=75&auto=format&fit=crop`
-    : `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(item.file.replace(/ /g, '_'))}?width=${width}`;
+    ? `https://images.unsplash.com/photo-${item.file}?w=${width}&q=70&auto=format&fit=crop`
+    : `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(item.file.replace(/ /g, '_'))}?width=${COMMONS_WIDTH[width]}`;
 
 /** Our own copy when it exists; until then, the file from where it is published. */
 export const photoUrl = (item: Photo, width: PhotoWidth): string =>
   HOSTED.has(item.file) ? `/images/places/${hostedName(item.file, width)}` : remoteUrl(item, width);
 
-export const photosOf = (placeId: string): readonly Photo[] => PHOTOS[placeId] ?? [];
+/** A place's photos: its lead picture first, then the ones added later. The key may also be `tour:` and a tour's id. */
+export const photosOf = (placeId: string): readonly Photo[] => [
+  ...(PHOTOS[placeId] ?? []),
+  ...(MORE_PHOTOS[placeId] ?? []),
+];
 export const leadPhoto = (placeId: string): Photo | undefined => photosOf(placeId)[0];
 
 /** The lead photo of each place that has one, in the order given: the pictures of a tour, a day or an article. */
@@ -192,7 +171,7 @@ export const leadPhotos = (placeIds: readonly string[]): readonly { placeId: str
     return lead ? [{ placeId, photo: lead }] : [];
   });
 
-export const allPhotos = (): readonly Photo[] => Object.values(PHOTOS).flat();
+export const allPhotos = (): readonly Photo[] => [...Object.values(PHOTOS), ...Object.values(MORE_PHOTOS)].flat();
 
 /** The photo's description in the page's language. */
 export const altOf = (item: Photo, section: SectionCode): string => (section === 'ar' ? item.alt.ar : item.alt.en);

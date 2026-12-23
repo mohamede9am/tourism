@@ -220,7 +220,7 @@ export default async function TourPage({ params }: Props) {
         subject={tour.text.title}
         path={path}
         priceMinor={price}
-        bookLabel={online ? bookingCopy(section).bookShort : undefined}
+        action={online ? { href: '#book-online', label: bookingCopy(section).bookShort } : undefined}
       />
 
       <JsonLd data={tourGraph(graphInput({ tour, section, path, price, rating }))} />
