@@ -15,7 +15,8 @@ const SECTION_LABELS: Readonly<Record<SectionCode, string>> = {
 export const brandName = (section: SectionCode): string =>
   SECTIONS[section].dir === 'rtl' ? BRAND.nameAr : BRAND.name;
 
-export function SiteHeader({ section }: { section: SectionCode }) {
+/** `over` lays the header on the home page's opening: no band of its own, and words in white. */
+export function SiteHeader({ section, over = false }: { section: SectionCode; over?: boolean }) {
   const t = dictionary(section);
   const searchPath = pathFor(section, { type: 'search' });
   const links = [
@@ -28,7 +29,13 @@ export function SiteHeader({ section }: { section: SectionCode }) {
     { label: t.search, path: searchPath },
   ];
   return (
-    <header className="border-b border-line bg-paper">
+    <header
+      className={
+        over
+          ? 'absolute inset-x-0 top-0 z-30 text-white [text-shadow:0_1px_10px_rgb(12_20_45/0.6)]'
+          : 'border-b border-line bg-paper'
+      }
+    >
       {!siteIndexable() && <p className="bg-ink px-4 py-1 text-center text-xs text-paper">{t.draftNotice}</p>}
       <div className="mx-auto flex max-w-page flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
         <div className="flex items-center justify-between gap-4">

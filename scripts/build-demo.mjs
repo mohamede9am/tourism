@@ -39,6 +39,7 @@ change(
 // built pages carry data whose length is counted, so changing text in them afterwards breaks them.
 change('lib/content/images.ts', '/images/places/', `${BASE}/images/places/`);
 change('app/[section]/layout.tsx', '`/fonts/', `\`${BASE}/fonts/`);
+change('components/opening/opening.tsx', '`/fonts/', `\`${BASE}/fonts/`);
 
 run('pnpm install --frozen-lockfile --prefer-offline', copy);
 run('pnpm --filter @siyaha/web build', copy, { NEXT_PUBLIC_SITE_URL: ORIGIN + BASE, SITE_INDEXABLE: 'false' });

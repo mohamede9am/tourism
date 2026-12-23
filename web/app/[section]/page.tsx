@@ -1,26 +1,23 @@
-import { HeroSlides } from '@/components/home/hero-slides';
-import { TimeExplorer } from '@/components/history/time-explorer';
 import type { Metadata } from 'next';
 import { SECTIONS, absoluteUrl, pathFor, webSite } from '@siyaha/seo-core';
 import { TourCard } from '@/components/blocks';
-import { DayPreview } from '@/components/home/day-preview';
 import { PlaceExplorer } from '@/components/home/place-explorer';
-import { HeroScene } from '@/components/home/hero-scene';
 import { HomeQuestions } from '@/components/home/questions';
-import { HeroActions, HomeSection, HowItWorks } from '@/components/home/sections';
-import { TripPlanner, type PlannerCopy } from '@/components/home/trip-planner';
+import { HomeSection, HowItWorks, OpeningActions } from '@/components/home/sections';
+import { StoryDoors } from '@/components/home/story-doors';
+import { Opening } from '@/components/opening/opening';
 import { PageShell } from '@/components/page-shell';
 import { JsonLd } from '@/components/seo';
 import { brandName } from '@/components/site';
+import { TripBuilder } from '@/components/trip/trip-builder';
 import { listTours } from '@/lib/content/repository';
-import { explorerThemes, homeQuestions, plannerData } from '@/lib/home-data';
+import { explorerThemes, homeQuestions } from '@/lib/home-data';
 import { dictionary } from '@/lib/i18n';
 import { requireSection } from '@/lib/params';
 import { pageMetadata } from '@/lib/seo';
 import { enabledSections, organizationId, siteUrl } from '@/lib/site';
-
-/** The places a first-time visitor comes for, shown in pictures under the opening. */
-const HOME_PLACES = ['giza-pyramids', 'sphinx', 'gem', 'citadel', 'ibn-tulun', 'saqqara'];
+import { tripCopy } from '@/lib/trip-copy';
+import { tripData } from '@/lib/trip-data';
 
 type Props = { params: Promise<{ section: string }> };
 
@@ -49,69 +46,37 @@ const HOME_QUESTIONS = [
   'things-to-do-in-cairo',
 ];
 
-const plannerCopy = (t: ReturnType<typeof dictionary>): PlannerCopy => ({
-  days: t.plannerDays,
-  month: t.plannerMonth,
-  anyMonth: t.plannerAnyMonth,
-  day: t.plannerDay,
-  add: t.plannerAdd,
-  open: t.plannerOpen,
-  ask: t.plannerAsk,
-  about: t.plannerAbout,
-  aboutMonth: t.plannerAboutMonth,
-  weather: t.plannerWeather,
-  cool: t.plannerCool,
-  warm: t.plannerWarm,
-  hot: t.plannerHot,
-  source: t.plannerSource,
-});
-
 export default async function HomePage({ params }: Props) {
   const section = requireSection((await params).section);
   const t = dictionary(section);
+  const trip = tripCopy(section);
   const tours = listTours(section);
-  const featured = tours.find((tour) => tour.text.itinerary.some((stop) => stop.time));
-  const planner = plannerData(section);
   const themes = explorerThemes(section);
   const questions = homeQuestions(section, HOME_QUESTIONS);
 
   return (
-    <PageShell section={section} translations={homeTranslations()}>
-      <HeroScene title={t.heroTitle} text={t.heroText}>
-        <HeroActions
-          section={section}
-          actions={[
-            { label: t.seeTours, route: { type: 'toursIndex' } },
-            { label: t.planTrip, route: { type: 'planYourTrip' } },
-          ]}
-        />
-      </HeroScene>
-
-      {planner && (
-        <HomeSection
-          title={t.plannerTitle}
-          intro={t.plannerIntro}
-          more={{ label: t.itineraries, path: pathFor(section, { type: 'itinerariesIndex' }) }}
-        >
-          <TripPlanner data={planner} copy={plannerCopy(t)} />
-        </HomeSection>
-      )}
-
-      <section className="mt-12 grid items-center gap-8 lg:grid-cols-[1.6fr_1fr]">
-        <HeroSlides section={section} placeIds={HOME_PLACES} label={t.placesInPhotos} />
-        {featured && <DayPreview section={section} tour={featured} />}
-      </section>
+    <PageShell
+      section={section}
+      translations={homeTranslations()}
+      opening={
+        <Opening section={section} title={t.heroTitle} text={t.heroText}>
+          <OpeningActions
+            build={{ label: trip.title, href: '#build' }}
+            tours={{ label: t.seeTours, href: pathFor(section, { type: 'toursIndex' }) }}
+          />
+        </Opening>
+      }
+    >
+      <HomeSection id="build" title={trip.title} intro={trip.intro}>
+        <TripBuilder data={tripData(section)} copy={trip} />
+      </HomeSection>
 
       <HomeSection
-        title={t.toursTitle}
-        intro={t.toursIntro}
-        more={{ label: t.viewAll, path: pathFor(section, { type: 'toursIndex' }) }}
+        title={t.storiesTitle}
+        intro={t.storiesIntro}
+        more={{ label: t.history, path: pathFor(section, { type: 'historyIndex' }) }}
       >
-        <div data-stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {tours.slice(0, 6).map((tour) => (
-            <TourCard key={tour.id} section={section} tour={tour} />
-          ))}
-        </div>
+        <StoryDoors section={section} />
       </HomeSection>
 
       <HomeSection
@@ -120,6 +85,18 @@ export default async function HomePage({ params }: Props) {
         more={{ label: t.mapTitle, path: pathFor(section, { type: 'mapIndex' }) }}
       >
         <PlaceExplorer themes={themes} onMap={t.explorerOnMap} />
+      </HomeSection>
+
+      <HomeSection
+        title={t.toursTitle}
+        intro={t.toursIntro}
+        more={{ label: t.viewAll, path: pathFor(section, { type: 'toursIndex' }) }}
+      >
+        <div data-stagger className="swipe-row sm:grid-cols-2 lg:grid-cols-3">
+          {tours.slice(0, 6).map((tour) => (
+            <TourCard key={tour.id} section={section} tour={tour} />
+          ))}
+        </div>
       </HomeSection>
 
       {questions.length > 0 && (
@@ -131,14 +108,6 @@ export default async function HomePage({ params }: Props) {
           <HomeQuestions items={questions} more={t.questionsMore} />
         </HomeSection>
       )}
-
-      <HomeSection
-        title={t.history}
-        intro={t.historyHomeIntro}
-        more={{ label: t.viewAll, path: pathFor(section, { type: 'historyIndex' }) }}
-      >
-        <TimeExplorer section={section} level="h3" />
-      </HomeSection>
 
       <HomeSection title={t.howItWorks}>
         <HowItWorks section={section} />

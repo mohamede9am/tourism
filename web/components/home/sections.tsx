@@ -1,21 +1,22 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { pathFor, type Route, type SectionCode } from '@siyaha/seo-core';
+import { type SectionCode } from '@siyaha/seo-core';
 import { dictionary } from '@/lib/i18n';
 
 interface HomeSectionProps {
+  readonly id?: string;
   readonly title: string;
   readonly intro?: string;
   readonly more?: { readonly label: string; readonly path: string };
   readonly children: ReactNode;
 }
 
-export function HomeSection({ title, intro, more, children }: HomeSectionProps) {
+export function HomeSection({ id, title, intro, more, children }: HomeSectionProps) {
   return (
-    <section data-reveal className="mt-16 sm:mt-20">
+    <section id={id} data-reveal className={`mt-16 scroll-mt-6 first:mt-6 sm:mt-24 ${id ? '' : 'later'}`}>
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
         <div>
-          <h2 className="text-2xl font-semibold sm:text-3xl">{title}</h2>
+          <h2 className="home-title">{title}</h2>
           {intro && <p className="mt-2 max-w-prose text-muted">{intro}</p>}
         </div>
         {more && (
@@ -26,32 +27,6 @@ export function HomeSection({ title, intro, more, children }: HomeSectionProps) 
       </div>
       <div className="mt-6">{children}</div>
     </section>
-  );
-}
-
-export interface HomeLink {
-  readonly key: string;
-  readonly title: string;
-  readonly note?: string;
-  readonly path: string;
-}
-
-/** Linked cards in a grid: map themes, articles. */
-export function LinkCards({ items }: { items: readonly HomeLink[] }) {
-  return (
-    <ul data-stagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {items.map((item) => (
-        <li key={item.key}>
-          <Link
-            href={item.path}
-            className="lift flex h-full flex-col rounded-lg border border-line bg-paper p-5 hover:border-accent"
-          >
-            <span className="font-semibold">{item.title}</span>
-            {item.note && <span className="mt-2 line-clamp-3 text-sm text-muted">{item.note}</span>}
-          </Link>
-        </li>
-      ))}
-    </ul>
   );
 }
 
@@ -79,27 +54,21 @@ export function HowItWorks({ section }: { section: SectionCode }) {
   );
 }
 
-export function HeroActions({
-  section,
-  actions,
-}: {
-  section: SectionCode;
-  actions: readonly { label: string; route: Route }[];
-}) {
+interface Action {
+  readonly label: string;
+  readonly href: string;
+}
+
+/** The two ways on from the title: make a trip, or look at the ones we run. */
+export function OpeningActions({ build, tours }: { build: Action; tours: Action }) {
   return (
-    <ul className="mt-8 flex flex-wrap gap-3">
-      {actions.map((action, index) => (
-        <li key={action.label}>
-          <Link
-            href={pathFor(section, action.route)}
-            className={`inline-flex rounded-md px-5 py-3 font-medium ${
-              index === 0 ? 'bg-accent text-paper' : 'border border-ink/25 bg-paper text-ink hover:border-ink'
-            }`}
-          >
-            {action.label}
-          </Link>
-        </li>
-      ))}
-    </ul>
+    <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+      <Link href={build.href} className="opening-build !mt-0">
+        {build.label}
+      </Link>
+      <Link href={tours.href} className="py-2 font-medium underline decoration-2 underline-offset-8">
+        {tours.label}
+      </Link>
+    </div>
   );
 }

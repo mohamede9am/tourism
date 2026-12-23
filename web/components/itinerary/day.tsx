@@ -6,16 +6,16 @@ import { dictionary } from '@/lib/i18n';
 
 type TourView = NonNullable<ReturnType<typeof tourById>>;
 
-/** One day of an itinerary: the tour that fills it, its stops on a map, and the way to the tour's own page. */
-export function ItineraryDay({ section, tour, day }: { section: SectionCode; tour: TourView; day: number }) {
+/**
+ * One day of an itinerary: the tour that fills it, its stops on a map, and the way to the tour's own page. It has no
+ * number, because the visitor takes the days in any order.
+ */
+export function ItineraryDay({ section, tour }: { section: SectionCode; tour: TourView }) {
   const t = dictionary(section);
   const places = attractionsById(section, tour.attractionIds);
   return (
     <section className="mt-12 border-t border-line pt-8">
-      <p className="text-sm font-medium text-accent">
-        {t.day} {day}
-      </p>
-      <h2 className="mt-1 text-2xl font-semibold">{tour.text.title}</h2>
+      <h2 className="text-2xl font-semibold">{tour.text.title}</h2>
       <p className="mt-3 max-w-prose text-muted">{tour.text.summary}</p>
       <p className="mt-2 text-sm text-muted">
         {tour.durationHours} {t.hours}

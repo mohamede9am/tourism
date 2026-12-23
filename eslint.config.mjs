@@ -23,7 +23,16 @@ const LIMITS = {
 const SIBLING_DEEP_IMPORT = '^\\.\\./[^./][^/]*/.+';
 
 export default tseslint.config(
-  { ignores: ['**/node_modules/**', '**/.next/**', '**/dist/**', '**/next-env.d.ts', '**/*.config.{mjs,ts}'] },
+  {
+    ignores: [
+      'demo-out/**',
+      '**/node_modules/**',
+      '**/.next/**',
+      '**/dist/**',
+      '**/next-env.d.ts',
+      '**/*.config.{mjs,ts}',
+    ],
+  },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

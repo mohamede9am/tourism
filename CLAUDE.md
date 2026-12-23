@@ -23,6 +23,12 @@ The owner is a marketer and former developer. Reply in Egyptian Arabic. Code, co
 13. History and guide articles carry figures (`Infographic` blocks). Every number in a figure is covered by a source listed on the page. The full rules are in `docs/content/01-history-style-guide.md`.
 14. A story (`components/story`) fills the screen and moves with the scroll: phones first, GSAP fetched on the first
     scroll, the reader's scroll never taken over, a still version for reduced motion, and only facts its article sources.
+15. The visitor's trip is theirs: no page numbers their days, fixes an order or offers only ready-made lengths. The
+    trip builder (`components/trip`, rules in `lib/trip.ts`) takes any stay and any places; a tour's hours are an
+    example and say so.
+16. The home page's opening (`components/opening`) is the one place that fetches GSAP before a scroll: behind its
+    loader, once a visit, for at most 3.2 seconds. Links to a part of the same page use `Link`, not `<a href="#…">`,
+    or the browser's back button breaks.
 10. `pnpm verify` and `pnpm build` pass before any commit.
 
 ## Open decisions for the owner

@@ -66,10 +66,10 @@ export const howManyDays: Article = {
             mapOfPlaces({
               title: 'Where each day goes: the west bank and the east bank',
               stops: [
-                { id: 'giza-pyramids', label: 'Giza', note: 'Day one, with the Grand Egyptian Museum beside it' },
-                { id: 'citadel', label: 'The old city', note: 'Day two, on the other side of the Nile' },
-                { id: 'saqqara', label: 'Saqqara', note: 'Day three' },
-                { id: 'dahshur', label: 'Dahshur', note: 'Day three' },
+                { id: 'giza-pyramids', label: 'Giza', note: 'A day, with the Grand Egyptian Museum beside it' },
+                { id: 'citadel', label: 'The old city', note: 'A day of its own, on the other side of the Nile' },
+                { id: 'saqqara', label: 'Saqqara', note: 'Shares a day with Dahshur' },
+                { id: 'dahshur', label: 'Dahshur', note: 'Shares a day with Saqqara' },
               ],
               routes: [
                 [0, 1],
@@ -141,10 +141,10 @@ export const howManyDays: Article = {
             mapOfPlaces({
               title: 'أين يذهب كل يوم: الضفة الغربية والضفة الشرقية',
               stops: [
-                { id: 'giza-pyramids', label: 'الجيزة', note: 'اليوم الأول، وبجوارها المتحف المصري الكبير' },
-                { id: 'citadel', label: 'المدينة القديمة', note: 'اليوم الثاني، على الضفة الأخرى من النيل' },
-                { id: 'saqqara', label: 'سقارة', note: 'اليوم الثالث' },
-                { id: 'dahshur', label: 'دهشور', note: 'اليوم الثالث' },
+                { id: 'giza-pyramids', label: 'الجيزة', note: 'يوم، وبجوارها المتحف المصري الكبير' },
+                { id: 'citadel', label: 'المدينة القديمة', note: 'يوم وحدها، على الضفة الأخرى من النيل' },
+                { id: 'saqqara', label: 'سقارة', note: 'مع دهشور في يوم واحد' },
+                { id: 'dahshur', label: 'دهشور', note: 'مع سقارة في يوم واحد' },
               ],
               routes: [
                 [0, 1],

@@ -57,9 +57,15 @@ export default async function ItineraryPage({ params }: Props) {
     >
       <h1 className="text-4xl font-semibold leading-tight">{itinerary.text.title}</h1>
       <p className="mt-4 max-w-prose text-lg text-muted">{itinerary.text.intro}</p>
+      <Link
+        href={`${pathFor(section, { type: 'home' })}#build`}
+        className="mt-4 inline-block font-medium text-accent underline underline-offset-4"
+      >
+        {t.itineraryChange}
+      </Link>
       <PlacePhotos section={section} placeIds={tours.flatMap((tour) => tour.attractionIds)} label={t.placesInPhotos} />
-      {tours.map((tour, index) => (
-        <ItineraryDay key={tour.id} section={section} tour={tour} day={index + 1} />
+      {tours.map((tour) => (
+        <ItineraryDay key={tour.id} section={section} tour={tour} />
       ))}
       <section className="mt-12 rounded-lg border border-line bg-paper p-6">
         <h2 className="text-xl font-semibold">{t.itineraryAsk}</h2>

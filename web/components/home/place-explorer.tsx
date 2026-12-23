@@ -7,7 +7,7 @@ import type { ExplorerPlace, ExplorerTheme } from '@/lib/home-data';
 const CHIP = 'shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-colors';
 
 function Tile({ place, large }: { place: ExplorerPlace; large: boolean }) {
-  const span = large ? 'col-span-2 row-span-2' : '';
+  const span = large ? 'sm:col-span-2 sm:row-span-2' : '';
   if (!place.photo) {
     return (
       <li className={span}>
@@ -90,7 +90,7 @@ export function PlaceExplorer({ themes, onMap }: { themes: readonly ExplorerThem
               {onMap}
             </Link>
           </p>
-          <ul className="mt-4 grid auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          <ul className="swipe-row mt-4 sm:auto-rows-fr sm:grid-cols-3 lg:grid-cols-4">
             {theme.places.map((place, index) => (
               <Tile key={place.id} place={place} large={index === 0 && Boolean(place.photo)} />
             ))}

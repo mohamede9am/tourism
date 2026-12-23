@@ -16,7 +16,7 @@ describe('inline links', () => {
   it('builds the path in the reader’s section and uses the page title when no words are given', () => {
     const [link] = resolveInline('en', '[[itinerary:cairo-2-days]]');
     expect(link?.href).toBe('/en/itineraries/two-days-in-cairo');
-    expect(link?.text).toBe('Two days in Cairo: a day-by-day plan');
+    expect(link?.text).toBe('Two days in Cairo: a plan you can change');
     expect(resolveInline('ar', '[[itinerary:cairo-2-days|يومان]]')[0]?.href).toBe('/ar/itineraries/يومان-في-القاهرة');
   });
 

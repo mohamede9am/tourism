@@ -1,18 +1,13 @@
 import { SECTIONS, pathFor, type SectionCode } from '@siyaha/seo-core';
 import { bookableTour } from './booking/bookable';
 import { formatUsd } from './booking/dates';
-import { PHOTO_WIDTHS, altOf, leadPhoto, leadPhotos, photoUrl } from './content/images';
+import { cardPhoto, type CardPhoto } from './card-photo';
+import { leadPhoto } from './content/images';
 import { ratingOf, reviewsOf } from './content/reviews';
 import type { Tour, TourText } from './content/types';
 import { dictionary } from './i18n';
 
-export interface CardPhoto {
-  readonly src: string;
-  readonly srcSet: string;
-  readonly alt: string;
-  readonly width: number;
-  readonly height: number;
-}
+export type { CardPhoto } from './card-photo';
 
 /**
  * Everything a tour card shows, already in the page's language. Built on the server, so the card itself is plain
@@ -43,17 +38,10 @@ type TourView = Tour & { text: TourText };
 
 const MAX_STOPS = 4;
 
+/** The first place it visits that has a photo; a tour with no place pages yet may have photos of its own. */
 const photoOf = (tour: TourView, section: SectionCode): CardPhoto | undefined => {
-  // The first place it visits that has a photo; a tour with no place pages yet may have photos of its own.
-  const photo = leadPhotos(tour.attractionIds)[0]?.photo ?? leadPhoto(`tour:${tour.id}`);
-  if (!photo) return undefined;
-  return {
-    src: photoUrl(photo, 480),
-    srcSet: PHOTO_WIDTHS.map((width) => `${photoUrl(photo, width)} ${width}w`).join(', '),
-    alt: altOf(photo, section),
-    width: photo.width,
-    height: photo.height,
-  };
+  const place = tour.attractionIds.find((id) => leadPhoto(id));
+  return cardPhoto(place ?? `tour:${tour.id}`, section);
 };
 
 const ratingText = (tour: TourView, section: SectionCode): TourCardData['rating'] => {

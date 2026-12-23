@@ -71,13 +71,16 @@ const toLead = (form: FormData, base: LeadBase): LeadPayload => {
   };
 };
 
-/** What a link from a tour page carries: the tour's name and, from the booking calendar, the size of the group. */
-const readLink = (search: string): { about: string; adults: string } => {
+/** What a link carries: a tour's name, the size of the group from the calendar, or a trip from the trip builder. */
+const readLink = (search: string) => {
   const params = new URLSearchParams(search);
   const adults = Number(params.get('adults'));
+  const days = Number(params.get('days'));
   return {
     about: (params.get('about') ?? '').trim().slice(0, 120),
     adults: Number.isInteger(adults) && adults >= 1 && adults <= 50 ? String(adults) : '',
+    days: Number.isInteger(days) && days >= 1 && days <= 30 ? String(days) : '',
+    plan: (params.get('plan') ?? '').trim().slice(0, 1000),
   };
 };
 
@@ -89,10 +92,14 @@ export function PlanForm({ copy, interests, languages, whatsappNumber, reference
   const [blocked, setBlocked] = useState(false);
   const [about, setAbout] = useState('');
   const [adults, setAdults] = useState('2');
+  const [days, setDays] = useState('');
+  const [notes, setNotes] = useState('');
   useEffect(() => {
     const link = readLink(window.location.search);
     setAbout(link.about);
     if (link.adults) setAdults(link.adults);
+    setDays(link.days);
+    setNotes(link.plan);
   }, []);
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -122,7 +129,16 @@ export function PlanForm({ copy, interests, languages, whatsappNumber, reference
         </label>
         <label className="block text-sm font-medium">
           {copy.days}
-          <input type="number" name="days" min={1} max={30} defaultValue={3} inputMode="numeric" className={FIELD} />
+          <input
+            type="number"
+            name="days"
+            min={1}
+            max={30}
+            value={days}
+            onChange={(event) => setDays(event.target.value)}
+            inputMode="numeric"
+            className={FIELD}
+          />
         </label>
         <label className="block text-sm font-medium">
           {copy.adults}
@@ -171,7 +187,14 @@ export function PlanForm({ copy, interests, languages, whatsappNumber, reference
       </label>
       <label className="block text-sm font-medium">
         {copy.notes}
-        <textarea name="notes" rows={4} maxLength={1000} className={FIELD} />
+        <textarea
+          name="notes"
+          rows={notes ? 7 : 4}
+          maxLength={1000}
+          value={notes}
+          onChange={(event) => setNotes(event.target.value)}
+          className={FIELD}
+        />
       </label>
       <button type="submit" className="rounded-md bg-whatsapp px-5 py-3 font-medium text-paper">
         {copy.send}

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { ComponentType, CSSProperties } from 'react';
 import type { SectionCode } from '@siyaha/seo-core';
 import { pyramidStory } from '@/lib/stories/pyramids';
@@ -52,6 +53,9 @@ function Caption({ step }: { step: StoryStep }) {
   );
 }
 
+/** The articles that open as a story, for the pages that point to them. */
+export const STORY_ARTICLES = Object.keys(STORIES);
+
 /**
  * A story that fills the screen and moves with the scroll. Its words are ordinary text in the page; for a visitor
  * who asked for reduced motion, or has no script, they are a list under a still picture.
@@ -81,9 +85,9 @@ export function Story({ section, articleId }: { section: SectionCode; articleId:
             </i>
           ))}
         </div>
-        <a href="#after-story" className="story-skip">
+        <Link href="#after-story" className="story-skip">
           {text.skip}
-        </a>
+        </Link>
         <div className="story-picture">
           <Scene text={text} />
         </div>

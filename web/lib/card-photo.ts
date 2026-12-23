@@ -1,0 +1,23 @@
+import type { SectionCode } from '@siyaha/seo-core';
+import { PHOTO_WIDTHS, altOf, leadPhoto, photoUrl } from './content/images';
+
+export interface CardPhoto {
+  readonly src: string;
+  readonly srcSet: string;
+  readonly alt: string;
+  readonly width: number;
+  readonly height: number;
+}
+
+/** A page's first photo as plain data, for blocks that are drawn in the browser. */
+export const cardPhoto = (pageId: string, section: SectionCode): CardPhoto | undefined => {
+  const photo = leadPhoto(pageId);
+  if (!photo) return undefined;
+  return {
+    src: photoUrl(photo, 480),
+    srcSet: PHOTO_WIDTHS.map((width) => `${photoUrl(photo, width)} ${width}w`).join(', '),
+    alt: altOf(photo, section),
+    width: photo.width,
+    height: photo.height,
+  };
+};

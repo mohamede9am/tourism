@@ -132,18 +132,6 @@ body {
     opacity: 0;
   }
 
-  /* The day on the home page unfolds in the order of its hours, once, as the page opens. */
-  .load-seq {
-    animation: load-seq 420ms ease-out both;
-    animation-delay: calc(120ms + var(--i, 0) * 70ms);
-  }
-  @keyframes load-seq {
-    from {
-      opacity: 0;
-      transform: translateY(6px);
-    }
-  }
-
   /* The assistant and other panels arrive from where they will sit, quickly. */
   .panel-in {
     animation: panel-in 180ms ease-out both;
@@ -235,52 +223,9 @@ body {
   :where(a, button):is([class*='bg-accent'], [class*='bg-whatsapp'], [class*='bg-ink']):active {
     transform: scale(0.97);
   }
-
-  /*
-   * The home page's photos: four slides on a 24-second loop, each on screen for six seconds with a one-second
-   * cross-fade and a slow push-in. The first starts already visible, so the page never opens on an empty frame.
-   * The loop starts only when `data-ready` is set, after the page has loaded and the other three photos may load.
-   */
-  .hero-slides[data-ready] .hero-slide {
-    animation: hero-fade 24s linear infinite;
-    animation-delay: calc(var(--i) * 6s - 1s);
-  }
-  .hero-slides[data-ready] .hero-slide img {
-    animation: hero-push 24s linear infinite;
-    animation-delay: calc(var(--i) * 6s - 1s);
-  }
-  @keyframes hero-fade {
-    0% {
-      opacity: 0;
-    }
-    4.2%,
-    25% {
-      opacity: 1;
-    }
-    29.2%,
-    100% {
-      opacity: 0;
-    }
-  }
-  @keyframes hero-push {
-    0% {
-      transform: scale(1);
-    }
-    29.2%,
-    100% {
-      transform: scale(1.07);
-    }
-  }
-}
-/* Without the loop only the first slide is shown: the others stay out of sight behind it. */
-.hero-slide {
-  opacity: 0;
-}
-.hero-slide:first-child {
-  opacity: 1;
 }
 
-/* The home page's planner and place explorer: what the visitor just chose moves into place, briefly, once. */
+/* The home page's trip builder and place explorer: what the visitor just chose moves into place, briefly, once. */
 @keyframes choice-in {
   from {
     opacity: 0;
@@ -292,8 +237,44 @@ body {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .planner-day,
   .explorer-panel[data-fresh]:not([hidden]) {
     animation: choice-in 280ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
+}
+
+/* The home page's headings are set in the face of its opening, so the page reads as one piece. */
+.home-title {
+  font-family: 'Alexandria', 'IBM Plex Sans Arabic', sans-serif;
+  font-size: clamp(1.75rem, 7vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+/* Cards in a grid; on a phone, one row to swipe, with the edge of the next card showing. */
+.swipe-row {
+  display: grid;
+  gap: 0.85rem;
+}
+@media (max-width: 639px) {
+  .swipe-row {
+    grid-auto-columns: 76%;
+    grid-auto-flow: column;
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+    padding-bottom: 0.5rem;
+    overflow-x: auto;
+    scroll-padding-inline: 1rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .swipe-row > * {
+    scroll-snap-align: start;
+  }
+}
+
+/* A part of the home page that is far from the window is not laid out until it is near. */
+.later {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 46rem;
 }
