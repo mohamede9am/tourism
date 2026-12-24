@@ -7,6 +7,7 @@ import { MongoAttractionsRepository } from '../modules/catalog/attractions.mongo
 import { MongoToursRepository } from '../modules/catalog/catalog.mongo';
 import { MongoPackagesRepository } from '../modules/catalog/packages.mongo';
 import { MongoArticlesRepository } from '../modules/content/article.mongo';
+import { MongoCouponsRepository } from '../modules/coupons/coupons.mongo';
 import { MongoListingsRepository } from '../modules/integrations/integrations.mongo';
 import { MongoLeadsRepository } from '../modules/leads/leads.mongo';
 import { MongoMeasureStore } from '../modules/measure/measure.mongo';
@@ -34,6 +35,7 @@ export const mongoStores = (): Stores => ({
   measure: new MongoMeasureStore(),
   settings: new MongoSettingsRepository(),
   schedules: new MongoSchedulesRepository(),
+  coupons: new MongoCouponsRepository(),
   payments: new MongoPaymentsRepository(),
   reviews: new MongoReviewsRepository(),
   questions: new MongoQuestionsRepository(),

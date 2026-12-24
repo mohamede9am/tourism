@@ -1,61 +1,15 @@
 import { randomBytes } from 'node:crypto';
-import {
-  contextFor,
-  isOpen,
-  partiesOn,
-  partySize,
-  stateOf,
-  totalFor,
-  type DayState,
-  type TourSchedule,
-} from '../availability';
+import { partiesOn, partySize } from '../availability';
 import { holdsPlace, newReference, type Booking } from '../bookings';
-import type { Tour } from '../catalog';
 import { HttpError } from '../../infra/http';
 import { chargeFor, openPage, titleOf } from './checkout.pages';
 import { HOLD_MINUTES, type CheckoutDeps, type CheckoutRequest, type CheckoutStarted } from './checkout.types';
 import { usableProviders } from './payments.config';
 import { PaymentProviderError } from './provider-http';
-
-/** Why a day cannot be booked, as a code the site translates. Null for a day that can. */
-const refusalOf = (state: DayState): HttpError | null => {
-  if (isOpen(state)) return null;
-  if (state === 'full') return new HttpError(409, 'sold_out', 'That day is fully booked');
-  if (state === 'too_late') return new HttpError(409, 'too_late', 'That day can no longer be booked online');
-  return new HttpError(409, 'day_closed', 'The tour does not run on that day');
-};
-
-interface Offer {
-  readonly tour: Tour;
-  readonly schedule: TourSchedule;
-  readonly totalMinor: number;
-}
-
-const notBookable = (): HttpError => new HttpError(409, 'not_bookable', 'This tour is not booked online');
-
-/** Checks the request against the tour, its schedule, the day and the price, and answers what it would cost. */
-const quote = async (deps: CheckoutDeps, request: CheckoutRequest): Promise<Offer> => {
-  const [tour, schedule] = await Promise.all([
-    deps.tours.findPublishedByRef(request.tourRef),
-    deps.schedules.get(request.tourRef),
-  ]);
-  if (!tour || !schedule?.enabled) throw notBookable();
-  if (partySize(request) > schedule.maxPartySize) {
-    throw new HttpError(409, 'party_too_large', `Online booking takes up to ${schedule.maxPartySize} people`);
-  }
-  const state = stateOf(await contextFor(deps, schedule, [request.date]), request.date);
-  const refusal = refusalOf(state);
-  if (refusal) throw refusal;
-  const totalMinor = totalFor(schedule, request, request.date);
-  if (totalMinor === null) throw notBookable();
-  if (totalMinor !== request.expectedTotalMinor) {
-    throw new HttpError(409, 'price_changed', 'The price changed. Check the new total and try again.');
-  }
-  return { tour, schedule, totalMinor };
-};
+import { quote, type Offer } from './quote';
 
 /** The booking as it is stored while the visitor pays. */
-const write = (deps: CheckoutDeps, request: CheckoutRequest, offer: Offer): Promise<Booking> =>
+const write = (deps: CheckoutDeps, request: CheckoutRequest, { tour, price }: Offer): Promise<Booking> =>
   deps.bookings.create(
     {
       customerName: request.name,
@@ -63,12 +17,12 @@ const write = (deps: CheckoutDeps, request: CheckoutRequest, offer: Offer): Prom
       customerEmail: request.email,
       itemKind: 'tour',
       itemRef: request.tourRef,
-      itemTitle: titleOf(offer.tour, request.section),
+      itemTitle: titleOf(tour, request.section),
       date: request.date,
       partySize: partySize(request),
       source: 'website',
       status: 'pending',
-      totalMinor: offer.totalMinor,
+      totalMinor: price.totalMinor,
       ...(request.pickup ? { pickup: request.pickup } : {}),
       notes: request.notes,
     },
@@ -78,11 +32,20 @@ const write = (deps: CheckoutDeps, request: CheckoutRequest, offer: Offer): Prom
       adults: request.adults,
       children: request.children,
       ...(request.guideLanguage ? { guideLanguage: request.guideLanguage } : {}),
+      ...(price.extras.length > 0 ? { extras: price.extras } : {}),
+      ...(price.code ? { code: price.code, discountMinor: price.discountMinor } : {}),
       holdExpiresAt: new Date(deps.now().getTime() + HOLD_MINUTES * 60_000).toISOString(),
       accessToken: randomBytes(18).toString('base64url'),
       paymentStatus: 'unpaid',
     },
   );
+
+/** The offer checked once more now that nobody else can use the code: its last use may just have gone. */
+const quoteAgain = async (deps: CheckoutDeps, request: CheckoutRequest, offer: Offer): Promise<Offer> => {
+  const { price } = await quote(deps, request);
+  if (price.totalMinor === offer.price.totalMinor) return { ...offer, price };
+  throw new HttpError(409, 'price_changed', 'The price changed. Check the new total and try again.');
+};
 
 /**
  * Holds a place for the party. Two visitors can ask for the last place at the same moment, so the places of a day are
@@ -93,8 +56,15 @@ const reserve = (deps: CheckoutDeps, request: CheckoutRequest, offer: Offer): Pr
     const taken = (await deps.bookings.forItem(request.tourRef, request.date, request.date)).filter((item) =>
       holdsPlace(item, deps.now()),
     );
-    if (taken.length < partiesOn(offer.schedule, request.date)) return write(deps, request, offer);
-    throw new HttpError(409, 'sold_out', 'That day is fully booked');
+    if (taken.length >= partiesOn(offer.schedule, request.date)) {
+      throw new HttpError(409, 'sold_out', 'That day is fully booked');
+    }
+    const { code } = offer.price;
+    if (!code) return write(deps, request, offer);
+    // The last use of a code is taken in turn too, across every day and tour it is good for.
+    return deps.bookings.inTurn(`code|${code}`, async () =>
+      write(deps, request, await quoteAgain(deps, request, offer)),
+    );
   });
 
 /** Books the day, opens the provider's payment page and answers where to send the customer. */
@@ -103,11 +73,14 @@ export const startCheckout = async (deps: CheckoutDeps, request: CheckoutRequest
     throw new HttpError(409, 'provider_unavailable', 'That way of paying is not available');
   }
   const offer = await quote(deps, request);
+  if (offer.price.totalMinor !== request.expectedTotalMinor) {
+    throw new HttpError(409, 'price_changed', 'The price changed. Check the new total and try again.');
+  }
   const booking = await reserve(deps, request, offer);
   const payment = await deps.payments.create({
     bookingId: booking.id,
     bookingReference: booking.reference,
-    ...chargeFor(deps, request, offer.totalMinor),
+    ...chargeFor(deps, request, offer.price.totalMinor),
   });
   try {
     const title = titleOf(offer.tour, request.section);

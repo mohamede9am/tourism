@@ -21,6 +21,21 @@ const exception = z.object({
   pricePercent: z.number().int().min(10).max(500).optional(),
 });
 
+/** Something a visitor can add while booking: entry tickets, lunch, a photographer. */
+const extra = z.object({
+  /** Kept on bookings, so it stays the same when the name is reworded. */
+  id: z
+    .string()
+    .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+    .max(40),
+  en: z.string().trim().min(2).max(80),
+  ar: z.string().trim().max(80).default(''),
+  /** US cents, for each person or for the whole party. */
+  priceMinor: z.number().int().min(100).max(1_000_000),
+  per: z.enum(['person', 'party']),
+});
+export type Extra = z.infer<typeof extra>;
+
 /** A line the calendar shows on certain weekdays, e.g. "The museum stays open until 9 PM". */
 const dayTag = z.object({
   weekdays: z.array(weekday).min(1).max(7).refine(unique, 'A weekday is listed twice'),
@@ -51,6 +66,7 @@ export const scheduleInput = z
     childPercent: z.number().int().min(0).max(100).default(50),
     dayTags: z.array(dayTag).max(6).default([]),
     exceptions: z.array(exception).max(400).default([]),
+    extras: z.array(extra).max(8).default([]),
   })
   .superRefine((schedule, context) => {
     const sizes = schedule.priceTiers.map((item) => item.upTo);
@@ -59,6 +75,9 @@ export const scheduleInput = z
     }
     if (schedule.enabled && schedule.priceTiers.length === 0) {
       context.addIssue({ code: 'custom', path: ['priceTiers'], message: 'Add a price before switching booking on' });
+    }
+    if (!unique(schedule.extras.map((item) => item.id))) {
+      context.addIssue({ code: 'custom', path: ['extras'], message: 'An extra is listed twice' });
     }
     if (!unique(schedule.exceptions.map((item) => item.date))) {
       context.addIssue({ code: 'custom', path: ['exceptions'], message: 'A date is listed twice' });

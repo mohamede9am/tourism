@@ -1,9 +1,8 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import type { DayView, Party, ProviderId, ProviderOption } from '@/lib/booking/api';
+import type { ProviderId, ProviderOption } from '@/lib/booking/api';
 import type { BookingCopy } from '@/lib/booking/copy';
-import { formatDay, formatUsd } from '@/lib/booking/dates';
 
 const FIELD = 'mt-1 w-full rounded-md border border-line bg-paper px-3 py-2.5';
 export const PRIMARY = 'w-full rounded-full bg-accent px-5 py-3 font-medium text-paper disabled:opacity-50';
@@ -66,39 +65,6 @@ export function Progress({ steps, current }: { steps: readonly string[]; current
         </li>
       ))}
     </ol>
-  );
-}
-
-interface SummaryProps {
-  readonly copy: BookingCopy;
-  readonly locale: string;
-  readonly title: string;
-  readonly day: DayView;
-  readonly party: Party;
-  readonly startTime: string | undefined;
-}
-
-/** What is being booked, kept in view through the last two steps. */
-export function Summary({ copy, locale, title, day, party, startTime }: SummaryProps) {
-  const count = party.adults + party.children;
-  return (
-    <div className="rounded-2xl border border-line bg-paper p-4">
-      <p className="text-sm text-muted">{copy.summary}</p>
-      <p className="mt-1 font-semibold">{title}</p>
-      <p className="mt-1">{formatDay(day.date, locale)}</p>
-      {startTime && <p className="text-sm text-muted">{copy.startsAt.replace('{time}', startTime)}</p>}
-      <p className="mt-3 flex items-baseline justify-between gap-4 border-t border-line pt-3">
-        <span>
-          {copy.total}{' '}
-          <span className="text-sm text-muted">
-            {count === 1 ? copy.forOne : copy.forParty.replace('{count}', String(count))}
-          </span>
-        </span>
-        <span className="text-2xl font-semibold" dir="ltr">
-          {formatUsd(day.totalMinor ?? 0)}
-        </span>
-      </p>
-    </div>
   );
 }
 

@@ -1,9 +1,10 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import type { DayView, Party } from '@/lib/booking/api';
+import type { DayView, ExtraOffer, Party } from '@/lib/booking/api';
 import { bookingCopy, errorText, localeOf, type BookingCopy } from '@/lib/booking/copy';
 import { formatUsd } from '@/lib/booking/dates';
+import { CodeField, ExtrasPicker } from './add-ons';
 import { DateStep } from './date-step';
 import {
   DetailsForm,
@@ -12,12 +13,13 @@ import {
   Progress,
   ProviderPicker,
   QUIET,
-  Summary,
   detailErrors,
   type Details,
 } from './steps';
+import { Summary } from './summary';
 import { useAvailability } from './use-availability';
 import { useCheckout } from './use-checkout';
+import { useQuote, type QuoteState } from './use-quote';
 
 export interface BookingPanelProps {
   readonly section: string;
@@ -35,7 +37,10 @@ type Step = 0 | 1 | 2;
 interface LaterStepsProps {
   readonly copy: BookingCopy;
   readonly step: 1 | 2;
-  readonly day: DayView;
+  readonly locale: string;
+  readonly party: Party;
+  readonly offers: readonly ExtraOffer[];
+  readonly price: QuoteState;
   readonly details: Details;
   readonly checked: boolean;
   readonly languages: BookingPanelProps['languages'];
@@ -47,18 +52,29 @@ interface LaterStepsProps {
 
 /** The details form, then the choice of how to pay. The same two buttons sit under both. */
 function LaterSteps(props: LaterStepsProps) {
-  const { copy, step, day, checkout } = props;
-  const total = formatUsd(day.totalMinor ?? 0);
+  const { copy, step, price, checkout } = props;
+  const total = formatUsd(price.quote.totalMinor);
+  const words = checkout.paying ? copy.opening : copy.pay.replace('{total}', total);
   return (
     <div>
       {step === 1 ? (
-        <DetailsForm
-          copy={copy}
-          details={props.details}
-          errors={props.checked ? detailErrors(props.details, copy) : {}}
-          languages={props.languages}
-          onChange={props.onDetails}
-        />
+        <>
+          <ExtrasPicker
+            copy={copy}
+            locale={props.locale}
+            offers={props.offers}
+            party={props.party}
+            chosen={price.extras}
+            onToggle={price.toggleExtra}
+          />
+          <DetailsForm
+            copy={copy}
+            details={props.details}
+            errors={props.checked ? detailErrors(props.details, copy) : {}}
+            languages={props.languages}
+            onChange={props.onDetails}
+          />
+        </>
       ) : (
         <div className="space-y-4">
           <ProviderPicker
@@ -79,9 +95,9 @@ function LaterSteps(props: LaterStepsProps) {
           type="button"
           className={PRIMARY}
           onClick={props.onNext}
-          disabled={step === 2 && (checkout.paying || !checkout.provider)}
+          disabled={!price.ready || (step === 2 && (checkout.paying || !checkout.provider))}
         >
-          {step === 1 ? copy.continue : checkout.paying ? copy.opening : copy.pay.replace('{total}', total)}
+          {step === 1 ? copy.continue : words}
         </button>
       </div>
     </div>
@@ -126,6 +142,8 @@ export function BookingPanel({ section, tourRef, title, languages, groupHref, on
     setParty((current) => ({ ...current }));
   });
   const day = openDay(calendar.days, date);
+  const price = useQuote(tourRef, party, day);
+  const problem = checkout.problem ?? price.problem;
 
   useEffect(() => {
     dialog.current?.showModal();
@@ -136,14 +154,15 @@ export function BookingPanel({ section, tourRef, title, languages, groupHref, on
     setChecked(true);
     if (Object.keys(detailErrors(details, copy)).length > 0) return;
     if (step === 1) return setStep(2);
-    const total = day.totalMinor ?? 0;
     void checkout.pay({
       tourRef,
       section,
       date: day.date,
       ...party,
       ...travellerOf(details),
-      expectedTotalMinor: total,
+      extras: price.extras,
+      ...(price.quote.code ? { code: price.quote.code } : {}),
+      expectedTotalMinor: price.quote.totalMinor,
     });
   };
 
@@ -169,9 +188,9 @@ export function BookingPanel({ section, tourRef, title, languages, groupHref, on
         <div className="mt-5">
           <Progress steps={copy.steps} current={step} />
         </div>
-        {checkout.problem && (
+        {problem && (
           <p role="alert" className="mt-4 rounded-lg border border-gold bg-paper p-4">
-            {errorText(copy, checkout.problem)}
+            {errorText(copy, problem)}
           </p>
         )}
         <div className="mt-6">
@@ -194,8 +213,11 @@ export function BookingPanel({ section, tourRef, title, languages, groupHref, on
             <div className="grid gap-6 md:grid-cols-[1fr_18rem]">
               <LaterSteps
                 copy={copy}
+                locale={locale}
                 step={step}
-                day={day}
+                party={party}
+                offers={calendar.data?.extras ?? []}
+                price={price}
                 details={details}
                 checked={checked}
                 languages={languages}
@@ -210,8 +232,11 @@ export function BookingPanel({ section, tourRef, title, languages, groupHref, on
                 title={title}
                 day={day}
                 party={party}
+                quote={price.quote}
                 startTime={calendar.data?.startTime}
-              />
+              >
+                <CodeField copy={copy} state={price} />
+              </Summary>
             </div>
           )}
         </div>

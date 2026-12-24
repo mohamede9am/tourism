@@ -9,6 +9,7 @@ import {
   bookingInput,
   bookingPatch,
   isoDay,
+  leftHalfway,
   withoutToken,
   type BookingsRepository,
 } from './bookings.types';
@@ -17,6 +18,9 @@ const listQuery = pageQuery.extend({
   status: z.enum(BOOKING_STATUSES).optional(),
   source: z.enum(BOOKING_SOURCES).optional(),
 });
+
+/** Later than this, a reminder is a surprise. */
+const UNFINISHED_DAYS = 14;
 
 const calendarQuery = z.object({ from: isoDay, to: isoDay });
 
@@ -31,8 +35,18 @@ const checkedRange = (query: unknown): { from: string; to: string } => {
 };
 
 /** Bookings from every source in one place, and the calendar the team works from. */
-export const bookingsRouter = (bookings: BookingsRepository): Router => {
+export const bookingsRouter = (bookings: BookingsRepository, now: () => Date): Router => {
   const router = Router();
+
+  // People who began to pay and stopped: a list for a person to follow up, never an automatic message.
+  router.get(
+    '/unfinished',
+    handle(async (_req, res) => {
+      const at = now();
+      const found = await bookings.startedOnline(new Date(at.getTime() - UNFINISHED_DAYS * 86_400_000));
+      res.json({ days: UNFINISHED_DAYS, items: leftHalfway(found, at).map(withoutToken) });
+    }),
+  );
 
   router.get(
     '/calendar',

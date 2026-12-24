@@ -12,7 +12,7 @@ describe('the menu', () => {
       read: ['notes', 'leads', 'bookings', 'catalog', 'packages'],
       write: ['notes', 'leads', 'bookings'],
     };
-    expect(screens(sales)).toEqual(['overview', 'leads', 'calendar', 'notes']);
+    expect(screens(sales)).toEqual(['overview', 'leads', 'calendar', 'day', 'notes']);
     expect(navFor({ access: { read: [], write: [] } }).map(({ key }) => key)).toEqual(['daily']);
   });
   it('asks for a right on every screen but the first', () => {

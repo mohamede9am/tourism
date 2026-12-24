@@ -48,6 +48,7 @@ export default async function ToursIndexPage({ params }: { params: SectionParams
           sorts: { ours: t.sortOurs, short: t.sortShort, long: t.sortLong, price: t.sortPrice },
           clear: t.filterClear,
           count: t.toursCount,
+          day: { label: t.dayLabel, people: t.dayPeople, open: t.dayOpen, ask: t.dayAsk, failed: t.dayFailed },
         }}
       />
       <JsonLd

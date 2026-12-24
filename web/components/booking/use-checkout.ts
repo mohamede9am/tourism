@@ -11,7 +11,7 @@ import {
 } from '@/lib/booking/api';
 
 /** Refusals that mean the day or its price is no longer what the visitor saw: back to the calendar. */
-const STALE = ['sold_out', 'day_closed', 'too_late', 'price_changed'];
+const STALE = ['sold_out', 'day_closed', 'too_late', 'price_changed', 'extra_gone', 'code_refused'];
 
 /**
  * The ways of paying and the act of paying. Paying books the day, opens the provider's page and sends the browser

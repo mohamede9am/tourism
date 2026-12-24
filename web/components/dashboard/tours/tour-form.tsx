@@ -108,6 +108,12 @@ interface BodyInput {
   readonly section: TourSection;
 }
 
+/** An emptied price is taken off a tour that had one; a new tour simply has none. */
+const priceOf = ({ priceDollars }: FormValues, tour: CatalogTour | null): TourBody => {
+  if (priceDollars !== '') return { fromPriceMinor: Math.round(priceDollars * 100) };
+  return tour?.fromPriceMinor === undefined ? {} : { fromPriceMinor: null };
+};
+
 const toBody = ({ values, tour, section }: BodyInput): TourBody => {
   const before = tour?.texts[section] ?? EMPTY_TEXT;
   const text = {
@@ -127,7 +133,7 @@ const toBody = ({ values, tour, section }: BodyInput): TourBody => {
     status: values.status,
     durationHours: values.durationHours,
     guideLanguages: values.languages.split(',').map((code) => code.trim()),
-    ...(values.priceDollars === '' ? {} : { fromPriceMinor: Math.round(values.priceDollars * 100) }),
+    ...priceOf(values, tour),
     texts: { ...tour?.texts, [section]: text },
   };
 };

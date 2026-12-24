@@ -6,7 +6,9 @@ import { NextResponse } from 'next/server';
  */
 const ALLOWED = [
   /^availability\/[a-z0-9-]{1,80}$/,
+  /^availability\/on\/\d{4}-\d{2}-\d{2}$/,
   /^checkout$/,
+  /^checkout\/quote$/,
   /^checkout\/providers$/,
   /^bookings\/[A-Z0-9-]{4,32}$/,
   /^reviews$/,

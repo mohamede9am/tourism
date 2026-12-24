@@ -16,9 +16,44 @@ export interface Availability {
   readonly maxPartySize?: number;
   readonly startTime?: string;
   readonly childPercent?: number;
+  readonly extras?: readonly ExtraOffer[];
   readonly lastDay?: string;
   readonly days?: readonly DayView[];
   readonly suggestions?: { readonly earliest?: string; readonly cheapest?: string };
+}
+
+/** Something a visitor can add while booking, as the team priced it. */
+export interface ExtraOffer {
+  readonly id: string;
+  readonly en: string;
+  readonly ar: string;
+  readonly priceMinor: number;
+  readonly per: 'person' | 'party';
+}
+
+/** An extra as it is charged to this party. */
+export interface ChargedExtra {
+  readonly id: string;
+  readonly en: string;
+  readonly ar: string;
+  readonly totalMinor: number;
+}
+
+/** A price in its parts, in US cents. `totalMinor` is what is paid. */
+export interface Quote {
+  readonly tourMinor: number;
+  readonly extras: readonly ChargedExtra[];
+  readonly discountMinor: number;
+  readonly code?: string;
+  readonly totalMinor: number;
+}
+
+/** A tour that can be booked, judged for one date. */
+export interface TourOnDay {
+  readonly tourRef: string;
+  readonly startTime: string;
+  readonly state: DayState;
+  readonly totalMinor?: number;
 }
 
 export type ProviderId = 'stripe' | 'kashier';
@@ -43,6 +78,8 @@ export interface CheckoutOrder extends Party {
   readonly guideLanguage?: string;
   readonly pickup?: string;
   readonly notes?: string;
+  readonly extras?: readonly string[];
+  readonly code?: string;
   readonly expectedTotalMinor: number;
 }
 
@@ -55,6 +92,8 @@ export interface BookingView extends Party {
   readonly date: string;
   readonly startTime: string | null;
   readonly totalMinor: number | null;
+  readonly extras: readonly ChargedExtra[];
+  readonly discountMinor: number;
   readonly name: string;
   readonly section: string;
   readonly guideLanguage: string | null;
@@ -90,6 +129,13 @@ export const getAvailability = (
   call(
     `availability/${tourRef}?${new URLSearchParams(Object.entries(query).map(([key, value]) => [key, String(value)]))}`,
   );
+
+export const getQuote = (
+  order: Pick<CheckoutOrder, 'tourRef' | 'date' | 'adults' | 'children' | 'extras' | 'code'>,
+): Promise<Quote> => call('checkout/quote', post(order));
+
+export const getToursOn = async (date: string, adults: number): Promise<readonly TourOnDay[]> =>
+  (await call<{ items: TourOnDay[] }>(`availability/on/${date}?adults=${adults}`)).items;
 
 export const getProviders = async (): Promise<readonly ProviderOption[]> =>
   (await call<{ providers: ProviderOption[] }>('checkout/providers')).providers;

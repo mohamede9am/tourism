@@ -30,6 +30,7 @@ import {
   type ToursRepository,
 } from './modules/catalog';
 import type { ArticlesRepository } from './modules/content';
+import { couponsRouter, type CouponsRepository } from './modules/coupons';
 import { integrationsRouter, type ListingsRepository } from './modules/integrations';
 import { measureRouter, publicMeasureRouter, type MeasureStore } from './modules/measure';
 import { leadsRouter, publicLeadsRouter, type LeadsRepository } from './modules/leads';
@@ -68,6 +69,7 @@ export interface Stores {
   readonly settings: SettingsRepository;
   readonly schedules: SchedulesRepository;
   readonly payments: PaymentsRepository;
+  readonly coupons: CouponsRepository;
   readonly reviews: ReviewsRepository;
   readonly questions: QuestionsRepository;
   readonly articles: ArticlesRepository;
@@ -109,6 +111,7 @@ const flows = (deps: AppDeps): { availability: AvailabilityDeps; checkout: Check
     ...availability,
     tours: deps.tours,
     payments: deps.payments,
+    coupons: deps.coupons,
     config: deps.paymentsConfig,
     http: deps.providerHttp ?? {},
     logger: deps.logger,
@@ -148,7 +151,8 @@ const adminRoutes = (deps: AppDeps, accounts: Accounts): Router => {
   router.use('/audit', auditRouter(deps.audit));
   router.use('/notes', notesRouter(deps.notes));
   router.use('/integrations', integrationsRouter(deps.listings));
-  router.use('/bookings', bookingsRouter(deps.bookings));
+  router.use('/bookings', bookingsRouter(deps.bookings, deps.now ?? (() => new Date())));
+  router.use('/coupons', couponsRouter(deps.coupons, deps.bookings));
   router.use('/leads', leadsRouter(deps.leads));
   router.use('/measure', measureRouter(deps.measure));
   router.use('/settings', settingsRouter(deps.settings));

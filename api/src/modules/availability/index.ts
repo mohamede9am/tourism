@@ -1,6 +1,6 @@
 export { availabilityRouter, contextFor, publicAvailabilityRouter, type AvailabilityDeps } from './availability.routes';
 export { MemorySchedulesRepository } from './availability.memory';
-export { isOpen, partiesOn, partySize, stateOf, totalFor } from './availability.rules';
+export { extrasFor, isOpen, partiesOn, partySize, stateOf, totalFor } from './availability.rules';
 export {
   scheduleInput,
   type DayState,

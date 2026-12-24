@@ -62,6 +62,14 @@ export type BookingPatch = z.infer<typeof bookingPatch>;
 export const PAYMENT_STATES = ['unpaid', 'paid', 'refunded'] as const;
 export type PaymentState = (typeof PAYMENT_STATES)[number];
 
+/** An extra as it was sold: its words and price stay what the customer paid, whatever the tour offers later. */
+export interface BookedExtra {
+  readonly id: string;
+  readonly en: string;
+  readonly ar: string;
+  readonly totalMinor: number;
+}
+
 /** What a booking made on the website carries on top of the booking itself. One typed in by the team has none. */
 export interface OnlineDetails {
   /** The section the visitor booked in: the language of the messages they get. */
@@ -69,6 +77,10 @@ export interface OnlineDetails {
   readonly adults: number;
   readonly children: number;
   readonly guideLanguage?: string;
+  readonly extras?: readonly BookedExtra[];
+  /** The discount code used, and what it took off in US cents. */
+  readonly code?: string;
+  readonly discountMinor?: number;
   /** Until when an unpaid booking keeps its place. After that the day is offered to others again. */
   readonly holdExpiresAt: string;
   /** The secret half of the customer's link to their booking. Never listed and never logged. */
@@ -97,7 +109,20 @@ export interface BookingFilter {
   readonly source?: BookingSource | undefined;
 }
 
+/** What a discount code brought: bookings that were paid for, never ones left halfway. */
+export interface CodeResult {
+  readonly bookings: number;
+  readonly guests: number;
+  readonly totalMinor: number;
+  readonly discountMinor: number;
+}
+
 export interface BookingsRepository {
+  /** Bookings holding a place with this code right now: paid ones, and ones still inside their hold. */
+  holdingCode(code: string, now: Date): Promise<number>;
+  byCode(): Promise<ReadonlyMap<string, CodeResult>>;
+  /** Bookings started on the site since then, whatever came of them. Newest first. */
+  startedOnline(since: Date): Promise<Booking[]>;
   /** Runs work for one key at a time, so counting the places of a day and taking one cannot be interleaved. */
   inTurn<T>(key: string, work: () => Promise<T>): Promise<T>;
   create(input: BookingInput, reference: string, online?: OnlineDetails): Promise<Booking>;
@@ -117,6 +142,21 @@ export const holdsPlace = (booking: Booking, now: Date): boolean => {
   if (booking.status === 'cancelled') return false;
   if (booking.status !== 'pending' || !booking.online) return true;
   return booking.online.paymentStatus === 'paid' || Date.parse(booking.online.holdExpiresAt) > now.getTime();
+};
+
+/**
+ * People who began to pay and stopped, from the bookings made on the site, newest first. One line for each person,
+ * about their last try; nobody who paid in the end, and nobody who is still inside their hold.
+ */
+export const leftHalfway = (newestFirst: readonly Booking[], now: Date): Booking[] => {
+  const whoIs = ({ customerEmail, customerPhone, id }: Booking) => customerEmail?.toLowerCase() ?? customerPhone ?? id;
+  const settled = new Set(newestFirst.filter((item) => holdsPlace(item, now)).map(whoIs));
+  return newestFirst.filter((item) => {
+    const who = whoIs(item);
+    if (settled.has(who) || item.online?.paymentStatus !== 'unpaid') return false;
+    settled.add(who);
+    return true;
+  });
 };
 
 /** A booking as the dashboard may see it: everything but the customer's secret link. */

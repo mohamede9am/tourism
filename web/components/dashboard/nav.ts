@@ -18,8 +18,10 @@ import {
   Share2,
   Sparkles,
   Star,
+  TicketPercent,
   TrendingUp,
   Users,
+  UsersRound,
   type LucideIcon,
 } from 'lucide-react';
 import type { Me } from '@/lib/dashboard/team/types';
@@ -54,6 +56,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
       { href: '/dashboard/leads', key: 'leads', icon: Inbox, needs: { read: 'leads' } },
       { href: '/dashboard/results', key: 'results', icon: ChartNoAxesColumn, needs: { read: 'measure' } },
       { href: '/dashboard/calendar', key: 'calendar', icon: CalendarDays, needs: { read: 'bookings' } },
+      { href: '/dashboard/day', key: 'day', icon: UsersRound, needs: { read: 'bookings' } },
       { href: '/dashboard/notes', key: 'notes', icon: NotebookPen, needs: { read: 'notes' } },
     ],
   },
@@ -63,6 +66,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
       { href: '/dashboard/tours', key: 'tours', icon: Map, needs: { write: 'catalog' } },
       { href: '/dashboard/packages', key: 'packages', icon: BedDouble, needs: { write: 'packages' } },
       { href: '/dashboard/availability', key: 'availability', icon: CalendarCheck, needs: { read: 'availability' } },
+      { href: '/dashboard/coupons', key: 'coupons', icon: TicketPercent, needs: { read: 'coupons' } },
       { href: '/dashboard/payments', key: 'payments', icon: CreditCard, needs: { read: 'payments' } },
       { href: '/dashboard/platforms', key: 'platforms', icon: Share2, needs: { read: 'integrations' } },
     ],

@@ -3,13 +3,14 @@ import { z } from 'zod';
 import { HttpError, handle, parse } from '../../infra/http';
 import { pageQuery } from '../../infra/pagination';
 import { startCheckout } from './checkout.service';
-import { checkoutBody, type CheckoutDeps } from './checkout.types';
+import { checkoutBody, quoteBody, type CheckoutDeps } from './checkout.types';
 import { kashierEvents } from './kashier.events';
 import { verifyKashierSignature } from './kashier.signature';
 import { stripeIsLive, usableProviders, type ProviderStatus } from './payments.config';
 import { applyPaymentEvent, viewBooking } from './payments.service';
 import { PaymentEventError, type PaymentsRepository } from './payments.types';
 import { PaymentProviderError } from './provider-http';
+import { quote } from './quote';
 import { createStripeClient } from './stripe.client';
 import { stripeEvents } from './stripe.events';
 import { verifyStripeSignature } from './stripe.signature';
@@ -30,6 +31,14 @@ export const publicCheckoutRouter = (deps: CheckoutDeps, limiter: RequestHandler
       })),
     });
   });
+
+  router.post(
+    '/checkout/quote',
+    limiter,
+    handle(async (req, res) => {
+      res.json((await quote(deps, parse(quoteBody, req.body))).price);
+    }),
+  );
 
   router.post(
     '/checkout',

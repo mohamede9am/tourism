@@ -1,8 +1,9 @@
 import type { Logger } from 'pino';
 import { z } from 'zod';
 import type { SchedulesRepository } from '../availability';
-import { isoDay, type BookingsRepository } from '../bookings';
+import { isoDay, type BookedExtra, type BookingsRepository } from '../bookings';
 import type { ToursRepository } from '../catalog';
+import { couponCode, type CouponsRepository } from '../coupons';
 import type { PaymentsConfig } from './payments.config';
 import { PAYMENT_PROVIDERS, type PaymentsRepository } from './payments.types';
 import type { ProviderHttpDeps } from './provider-http';
@@ -13,6 +14,7 @@ export interface CheckoutDeps {
   readonly schedules: SchedulesRepository;
   readonly bookings: BookingsRepository;
   readonly payments: PaymentsRepository;
+  readonly coupons: CouponsRepository;
   readonly config: PaymentsConfig;
   readonly http: ProviderHttpDeps;
   readonly now: () => Date;
@@ -21,8 +23,8 @@ export interface CheckoutDeps {
 
 export const SECTIONS = ['en', 'ar', 'de', 'ru', 'eg'] as const;
 
-/** What a visitor sends to book and pay. The price is worked out here; `expectedTotalMinor` is only what they saw. */
-export const checkoutBody = z.object({
+/** What has a price: the tour, the day, who is going, what they add and the code they type. */
+export const quoteBody = z.object({
   tourRef: z
     .string()
     .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
@@ -30,6 +32,17 @@ export const checkoutBody = z.object({
   date: isoDay,
   adults: z.number().int().min(1).max(50),
   children: z.number().int().min(0).max(20).default(0),
+  extras: z
+    .array(z.string().max(40))
+    .max(8)
+    .refine((ids) => new Set(ids).size === ids.length, 'An extra is chosen twice')
+    .default([]),
+  code: couponCode.optional(),
+});
+export type QuoteRequest = z.infer<typeof quoteBody>;
+
+/** What a visitor sends to book and pay. The price is worked out here; `expectedTotalMinor` is only what they saw. */
+export const checkoutBody = quoteBody.extend({
   section: z.enum(SECTIONS),
   guideLanguage: z
     .string()
@@ -73,6 +86,8 @@ export interface BookingView {
   readonly adults: number;
   readonly children: number;
   readonly totalMinor: number | null;
+  readonly extras: readonly BookedExtra[];
+  readonly discountMinor: number;
   readonly name: string;
   readonly section: string;
   readonly guideLanguage: string | null;

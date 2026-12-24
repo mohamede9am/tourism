@@ -253,6 +253,8 @@ describe('tour catalogue', () => {
       .send({ status: 'published', fromPriceMinor: 9500 })
       .expect(200);
     expect(patched.body).toMatchObject({ status: 'published', fromPriceMinor: 9500, durationHours: 8 });
+    const free = await request(app).patch(`/api/admin/catalog/tours/${id}`).set(auth).send({ fromPriceMinor: null });
+    expect([free.status, 'fromPriceMinor' in free.body]).toEqual([200, false]);
 
     const drafts = await request(app).get('/api/admin/catalog/tours?status=draft').set(auth).expect(200);
     expect(drafts.body.total).toBe(0);

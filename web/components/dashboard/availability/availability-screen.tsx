@@ -11,6 +11,7 @@ import { Button } from '../ui/button';
 import { Checkbox, Field, Select } from '../ui/field';
 import { EmptyState, PageHeader, Skeleton } from '../ui/misc';
 import { DaysCard } from './days-card';
+import { ExtrasCard } from './extras-card';
 import { PricesCard } from './prices-card';
 import { RulesCard } from './rules-card';
 import { TagsCard } from './tags-card';
@@ -18,10 +19,11 @@ import { TagsCard } from './tags-card';
 const titleOf = (tour: CatalogTour, locale: string): string =>
   tour.texts[locale]?.title ?? Object.values(tour.texts)[0]?.title ?? tour.ref;
 
-/** The schedule as the API takes it: a note with no words is left out, the rest goes as typed. */
+/** The schedule as the API takes it: a note or an extra with no words is left out, the rest goes as typed. */
 const toBody = (schedule: TourSchedule): TourSchedule => ({
   ...schedule,
   dayTags: schedule.dayTags.filter((tag) => tag.en.trim()),
+  extras: schedule.extras.filter((item) => item.en.trim()),
 });
 
 interface EditorProps {
@@ -70,6 +72,7 @@ function ScheduleEditor({ tour }: EditorProps) {
       </section>
       <RulesCard schedule={draft} onChange={change} />
       <PricesCard schedule={draft} onChange={change} />
+      <ExtrasCard schedule={draft} onChange={change} />
       <DaysCard schedule={draft} onChange={change} tourRef={tour.ref} />
       <TagsCard schedule={draft} onChange={change} />
       <div className="sticky bottom-4 flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-surface p-4 shadow-lg">

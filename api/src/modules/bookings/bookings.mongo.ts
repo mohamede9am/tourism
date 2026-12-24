@@ -10,6 +10,7 @@ import {
   type BookingInput,
   type BookingPatch,
   type BookingsRepository,
+  type CodeResult,
   type OnlineDetails,
 } from './bookings.types';
 import { inTurn } from './turns.mongo';
@@ -49,6 +50,12 @@ const schema = new Schema<BookingDoc>(
           adults: { type: Number, required: true, min: 1 },
           children: { type: Number, required: true, min: 0 },
           guideLanguage: String,
+          extras: {
+            type: [{ _id: false, id: String, en: String, ar: String, totalMinor: Number }],
+            default: undefined,
+          },
+          code: String,
+          discountMinor: Number,
           holdExpiresAt: { type: String, required: true },
           accessToken: { type: String, required: true },
           paymentStatus: { type: String, enum: PAYMENT_STATES, required: true },
@@ -65,6 +72,8 @@ schema.index({ reference: 1 }, { name: 'reference', unique: true });
 schema.index({ date: 1, lastDay: 1 }, { name: 'calendar' });
 schema.index({ itemRef: 1, date: 1, lastDay: 1 }, { name: 'by_item_day' });
 schema.index({ date: -1, _id: -1 }, { name: 'newest' });
+schema.index({ createdAt: -1, _id: -1 }, { name: 'newest_made' });
+schema.index({ 'online.code': 1, 'online.paymentStatus': 1 }, { name: 'by_code', sparse: true });
 schema.index({ status: 1, date: -1, _id: -1 }, { name: 'by_status' });
 schema.index({ source: 1, date: -1, _id: -1 }, { name: 'by_source' });
 
@@ -101,6 +110,40 @@ const onlinePaths = (online: BookingChange['online']): Record<string, unknown> =
 
 export class MongoBookingsRepository implements BookingsRepository {
   readonly inTurn = inTurn;
+
+  async holdingCode(code: string, now: Date): Promise<number> {
+    const holding = [{ 'online.paymentStatus': 'paid' }, { 'online.holdExpiresAt': { $gt: now.toISOString() } }];
+    return BookingModel.countDocuments({
+      'online.code': code,
+      status: { $ne: 'cancelled' },
+      $or: [...holding, { status: { $in: ['confirmed', 'completed'] } }],
+    }).maxTimeMS(5000);
+  }
+
+  async byCode(): Promise<ReadonlyMap<string, CodeResult>> {
+    const rows = await BookingModel.aggregate<CodeResult & { _id: string }>([
+      { $match: { 'online.code': { $exists: true }, 'online.paymentStatus': 'paid' } },
+      {
+        $group: {
+          _id: '$online.code',
+          bookings: { $sum: 1 },
+          guests: { $sum: '$partySize' },
+          totalMinor: { $sum: '$totalMinor' },
+          discountMinor: { $sum: '$online.discountMinor' },
+        },
+      },
+    ]).option({ maxTimeMS: 5000 });
+    return new Map(rows.map(({ _id, ...result }) => [_id, result]));
+  }
+
+  async startedOnline(since: Date): Promise<Booking[]> {
+    const docs = await BookingModel.find({ createdAt: { $gte: since }, online: { $exists: true } })
+      .sort({ createdAt: -1, _id: -1 })
+      .limit(1000)
+      .maxTimeMS(5000)
+      .lean<Lean[]>();
+    return docs.map(toBooking);
+  }
 
   async create(input: BookingInput, reference: string, online?: OnlineDetails): Promise<Booking> {
     const doc = await BookingModel.create({

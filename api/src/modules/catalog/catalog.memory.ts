@@ -61,7 +61,8 @@ export class MemoryToursRepository implements ToursRepository {
     const current = this.tours.get(id);
     if (!current) return null;
     const defined = Object.fromEntries(Object.entries(patch).filter(([, value]) => value !== undefined));
-    const next: Tour = { ...current, ...defined, updatedAt: new Date().toISOString() };
+    const { fromPriceMinor, ...rest }: Tour = { ...current, ...defined, updatedAt: new Date().toISOString() };
+    const next: Tour = { ...rest, ...(typeof fromPriceMinor === 'number' ? { fromPriceMinor } : {}) };
     this.assertFree(next, id);
     this.tours.set(id, next);
     return next;

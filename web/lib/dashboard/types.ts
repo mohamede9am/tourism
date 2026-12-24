@@ -62,6 +62,7 @@ export interface Booking {
   readonly customerName: string;
   readonly customerPhone?: string;
   readonly itemKind: 'tour' | 'package';
+  readonly itemRef: string;
   readonly itemTitle: string;
   readonly date: string;
   readonly endDate?: string;
@@ -71,6 +72,16 @@ export interface Booking {
   readonly totalMinor?: number;
   readonly pickup?: string;
   readonly notes: string;
+  /** Only on a booking made on the site. */
+  readonly online?: {
+    readonly section: string;
+    readonly adults: number;
+    readonly children: number;
+    readonly guideLanguage?: string;
+    readonly paymentStatus: 'unpaid' | 'paid' | 'refunded';
+    readonly holdExpiresAt: string;
+    readonly extras?: readonly { readonly en: string; readonly ar: string }[];
+  };
 }
 
 export interface CalendarDay {
@@ -202,6 +213,15 @@ export interface DayTag {
   readonly ar: string;
 }
 
+/** Something a visitor can add while booking, in US cents. */
+export interface ScheduleExtra {
+  readonly id: string;
+  readonly en: string;
+  readonly ar: string;
+  readonly priceMinor: number;
+  readonly per: 'person' | 'party';
+}
+
 /** When a tour runs and what it costs. The same shape the API saves. */
 export interface TourSchedule {
   readonly enabled: boolean;
@@ -215,6 +235,7 @@ export interface TourSchedule {
   readonly childPercent: number;
   readonly dayTags: readonly DayTag[];
   readonly exceptions: readonly ScheduleException[];
+  readonly extras: readonly ScheduleExtra[];
 }
 
 export interface ScheduleDay {

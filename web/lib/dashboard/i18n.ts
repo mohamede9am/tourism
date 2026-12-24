@@ -1,9 +1,11 @@
 import { contentAr, contentEn } from './content/i18n';
+import { sellingAr, sellingEn } from './selling/i18n';
 import { teamAr, teamEn } from './team/i18n';
 
 const ar = {
   ...contentAr,
   ...teamAr,
+  ...sellingAr,
   dashboard: 'لوحة التحكم',
   nav: {
     overview: 'نظرة عامة',
@@ -25,6 +27,8 @@ const ar = {
     payments: 'المدفوعات',
     reviews: 'التقييمات',
     questions: 'أسئلة الزوار',
+    day: 'كشف اليوم',
+    coupons: 'أكواد الخصم',
     team: 'الفريق',
     activity: 'سجل التعديلات',
   },
@@ -384,6 +388,7 @@ export type Dictionary = typeof ar;
 const en: Dictionary = {
   ...contentEn,
   ...teamEn,
+  ...sellingEn,
   dashboard: 'Dashboard',
   nav: {
     overview: 'Overview',
@@ -405,6 +410,8 @@ const en: Dictionary = {
     payments: 'Payments',
     reviews: 'Reviews',
     questions: 'Visitor questions',
+    day: 'Day sheet',
+    coupons: 'Discount codes',
     team: 'Team',
     activity: 'Log of changes',
   },

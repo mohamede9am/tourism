@@ -14,6 +14,7 @@ const ALLOWED = new Set([
   'measure',
   'settings',
   'availability',
+  'coupons',
   'payments',
   'reviews',
   'questions',

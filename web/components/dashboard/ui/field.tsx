@@ -11,12 +11,20 @@ const CONTROL =
   'w-full rounded-lg border border-line bg-surface px-3 text-sm text-ink placeholder:text-muted/70 transition-colors ' +
   'hover:border-muted/60 focus:border-primary aria-[invalid=true]:border-danger';
 
+interface FieldProps {
+  readonly label: string;
+  readonly hint?: string;
+  readonly error?: string | undefined;
+  readonly children: ReactNode;
+}
+
 /** A label, its control and its error, always in that order so the form reads the same everywhere. */
-export function Field({ label, error, children }: { label: string; error?: string | undefined; children: ReactNode }) {
+export function Field({ label, hint, error, children }: FieldProps) {
   return (
     <label className="block">
       <span className="mb-1.5 block text-sm font-medium">{label}</span>
       {children}
+      {hint && !error && <span className="mt-1 block text-xs text-muted">{hint}</span>}
       {error && (
         <span role="alert" className="mt-1 block text-sm text-danger">
           {error}

@@ -116,7 +116,10 @@ export class MongoToursRepository implements ToursRepository {
     try {
       const doc = await TourModel.findByIdAndUpdate(
         id,
-        { $set: fromPriceMinor === undefined ? set : { ...set, fromPriceMinor } },
+        {
+          $set: { ...set, ...(typeof fromPriceMinor === 'number' ? { fromPriceMinor } : {}) },
+          ...(fromPriceMinor === null ? { $unset: { fromPriceMinor: 1 } } : {}),
+        },
         { new: true, runValidators: true },
       )
         .maxTimeMS(5000)

@@ -6,6 +6,7 @@ export {
   BOOKING_STATUSES,
   holdsPlace,
   isoDay,
+  type BookedExtra,
   type Booking,
   type BookingChange,
   type BookingInput,

@@ -1,14 +1,18 @@
 import { randomUUID } from 'node:crypto';
 import { paginate, type Page, type PageQuery } from '../../infra/pagination';
-import type {
-  Booking,
-  BookingChange,
-  BookingFilter,
-  BookingInput,
-  BookingPatch,
-  BookingsRepository,
-  OnlineDetails,
+import {
+  holdsPlace,
+  type CodeResult,
+  type Booking,
+  type BookingChange,
+  type BookingFilter,
+  type BookingInput,
+  type BookingPatch,
+  type BookingsRepository,
+  type OnlineDetails,
 } from './bookings.types';
+
+const NO_RESULT: CodeResult = { bookings: 0, guests: 0, totalMinor: 0, discountMinor: 0 };
 
 export class MemoryBookingsRepository implements BookingsRepository {
   private readonly bookings = new Map<string, Booking>();
@@ -18,6 +22,35 @@ export class MemoryBookingsRepository implements BookingsRepository {
     const mine = (this.turns.get(key) ?? Promise.resolve()).then(work, work);
     this.turns.set(key, mine);
     return mine;
+  }
+
+  private online(): (Booking & { online: OnlineDetails })[] {
+    return [...this.bookings.values()].filter((item): item is Booking & { online: OnlineDetails } => !!item.online);
+  }
+
+  async holdingCode(code: string, now: Date): Promise<number> {
+    return this.online().filter((item) => item.online.code === code && holdsPlace(item, now)).length;
+  }
+
+  async byCode(): Promise<ReadonlyMap<string, CodeResult>> {
+    const results = new Map<string, CodeResult>();
+    for (const { online, partySize, totalMinor = 0 } of this.online()) {
+      if (!online.code || online.paymentStatus !== 'paid') continue;
+      const { bookings, ...sum } = results.get(online.code) ?? NO_RESULT;
+      results.set(online.code, {
+        bookings: bookings + 1,
+        guests: sum.guests + partySize,
+        totalMinor: sum.totalMinor + totalMinor,
+        discountMinor: sum.discountMinor + (online.discountMinor ?? 0),
+      });
+    }
+    return results;
+  }
+
+  async startedOnline(since: Date): Promise<Booking[]> {
+    return this.online()
+      .filter(({ createdAt }) => createdAt >= since.toISOString())
+      .reverse();
   }
 
   async create(input: BookingInput, reference: string, online?: OnlineDetails): Promise<Booking> {

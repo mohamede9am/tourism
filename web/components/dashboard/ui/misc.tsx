@@ -17,7 +17,7 @@ export function PageHeader({ title, action }: { title: string; action?: ReactNod
 const TONES = {
   neutral: 'bg-ink/5 text-ink',
   primary: 'bg-primary/10 text-primary',
-  gold: 'bg-gold/15 text-gold',
+  gold: 'bg-gold/20 text-ink',
   danger: 'bg-danger/10 text-danger',
   muted: 'bg-ink/5 text-muted',
 } as const;

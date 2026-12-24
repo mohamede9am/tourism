@@ -39,6 +39,19 @@ const schema = new Schema<ScheduleDoc>(
       ],
       default: [],
     },
+    extras: {
+      type: [
+        {
+          _id: false,
+          id: { type: String, required: true },
+          en: { type: String, required: true },
+          ar: { type: String, default: '' },
+          priceMinor: { type: Number, required: true },
+          per: { type: String, enum: ['person', 'party'], required: true },
+        },
+      ],
+      default: [],
+    },
   },
   { timestamps: true },
 );
@@ -65,6 +78,7 @@ const toSchedule = (doc: ScheduleDoc): TourSchedule => ({
     ...(item.parties == null ? {} : { parties: item.parties }),
     ...(item.pricePercent == null ? {} : { pricePercent: item.pricePercent }),
   })),
+  extras: (doc.extras ?? []).map(({ id, en, ar, priceMinor, per }) => ({ id, en, ar, priceMinor, per })),
   updatedAt: doc.updatedAt.toISOString(),
 });
 

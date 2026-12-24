@@ -13,6 +13,8 @@ import {
   type Length,
   type Sort,
 } from '@/lib/tour-filter';
+import { byDay } from '@/lib/tour-day';
+import { DaySearch, dayNote, useDay, type DaySearchCopy } from './day-search';
 import { TourCard } from './tour-card';
 
 export interface TourFilterCopy {
@@ -29,6 +31,7 @@ export interface TourFilterCopy {
   readonly clear: string;
   /** With `{count}` where the number goes. */
   readonly count: string;
+  readonly day: DaySearchCopy;
 }
 
 interface Option {
@@ -120,10 +123,14 @@ export function TourFilter({ tours, categories, languages, copy }: TourFilterPro
     categories: categories.map((item) => item.id),
     languages: languages.map((item) => item.id),
   });
-  const shown = sorted(
+  const day = useDay(tours);
+  const chosen = sorted(
     tours.filter((tour) => matches(tour, choice)),
     choice.sort,
   );
+  const shown = day.standing ? byDay(chosen, day.standing) : chosen;
+  // Asked only when some tour can answer: the rest are arranged by message, whatever the day.
+  const datable = tours.some((tour) => tour.onlineText);
   // A length nobody can pick a tour from is not offered; with one length only, the whole row goes.
   const offered = (
     [
@@ -142,6 +149,7 @@ export function TourFilter({ tours, categories, languages, copy }: TourFilterPro
   return (
     <div>
       <div className="space-y-3">
+        {datable && <DaySearch copy={copy.day} day={day} />}
         <ChipRow
           label={copy.type}
           options={[{ id: 'all', name: copy.all }, ...categories]}
@@ -180,7 +188,13 @@ export function TourFilter({ tours, categories, languages, copy }: TourFilterPro
       {shown.length === 0 && <p className="mt-6 text-muted">{copy.none}</p>}
       <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((tour, index) => (
-          <TourCard key={tour.id} tour={tour} level="h2" eager={index < 3} />
+          <TourCard
+            key={tour.id}
+            tour={tour}
+            level="h2"
+            eager={index < 3}
+            note={dayNote(copy.day, day.people, day.standing?.get(tour.id))}
+          />
         ))}
       </div>
     </div>

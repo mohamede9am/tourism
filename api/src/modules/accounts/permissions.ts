@@ -34,6 +34,7 @@ export const RULES: readonly Rule[] = [
   { area: 'packages', read: ALL, write: EDITORS },
   { area: 'leads', read: SALES, write: SALES },
   { area: 'bookings', read: SALES, write: SALES },
+  { area: 'coupons', read: SALES, write: SALES },
   { area: 'availability', read: SALES, write: SALES },
   { area: 'payments', read: SALES, write: OWNER },
   { area: 'integrations', read: SALES, write: SALES },

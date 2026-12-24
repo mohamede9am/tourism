@@ -95,12 +95,31 @@ export const availabilityRouter = (deps: AvailabilityDeps): Router => {
   return router;
 };
 
+/** Every tour that can be booked, judged for one date: "I am in Cairo on this day, what can I do?" */
+const onDate = (deps: AvailabilityDeps): RequestHandler =>
+  handle(async (req, res) => {
+    const date = parse(isoDay, req.params.date);
+    const party = parse(publicQuery.pick({ adults: true, children: true }), req.query);
+    const open = (await deps.schedules.list()).filter(
+      (item) => item.enabled && item.priceTiers.length > 0 && partySize(party) <= item.maxPartySize,
+    );
+    const items = await Promise.all(
+      open.map(async (item) => {
+        const [day] = viewDays(await contextFor(deps, item, [date]), [date], party);
+        return { tourRef: item.tourRef, startTime: item.startTime, state: day?.state, totalMinor: day?.totalMinor };
+      }),
+    );
+    res.set('Cache-Control', 'no-store').json({ date, items });
+  });
+
 /**
  * The visitor's side: which days a tour can be booked and what the party would pay. It never says how many places a
  * day has, only whether one is left.
  */
 export const publicAvailabilityRouter = (deps: AvailabilityDeps, limiter: RequestHandler): Router => {
   const router = Router();
+
+  router.get('/on/:date', limiter, onDate(deps));
 
   // The tours that can be booked online, with their lowest price per adult: read when the site is built.
   router.get(
@@ -142,6 +161,7 @@ export const publicAvailabilityRouter = (deps: AvailabilityDeps, limiter: Reques
         maxPartySize: schedule.maxPartySize,
         startTime: schedule.startTime,
         childPercent: schedule.childPercent,
+        extras: schedule.extras,
         lastDay: lastBookableDay(context),
         days,
         suggestions: suggest(days),

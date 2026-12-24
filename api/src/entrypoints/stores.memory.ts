@@ -5,6 +5,7 @@ import { MemorySchedulesRepository } from '../modules/availability';
 import { MemoryBookingsRepository } from '../modules/bookings';
 import { MemoryAttractionsRepository, MemoryPackagesRepository, MemoryToursRepository } from '../modules/catalog';
 import { MemoryArticlesRepository } from '../modules/content';
+import { MemoryCouponsRepository } from '../modules/coupons';
 import { MemoryListingsRepository } from '../modules/integrations';
 import { MemoryLeadsRepository } from '../modules/leads';
 import { MemoryMeasureStore } from '../modules/measure';
@@ -32,6 +33,7 @@ export const memoryStores = (): Stores => ({
   measure: new MemoryMeasureStore(),
   settings: new MemorySettingsRepository(),
   schedules: new MemorySchedulesRepository(),
+  coupons: new MemoryCouponsRepository(),
   payments: new MemoryPaymentsRepository(),
   reviews: new MemoryReviewsRepository(),
   questions: new MemoryQuestionsRepository(),

@@ -529,3 +529,115 @@ describe('payment helpers', () => {
     expect(verifyStripeSignature(body, header, { secret: 'wrong', nowSeconds: 1100 })).toBe(false);
   });
 });
+
+describe('extras, discount codes and the day someone is free', () => {
+  const EXTRAS = [
+    { id: 'entry-tickets', en: 'Entry tickets', ar: 'تذاكر الدخول', priceMinor: 3000, per: 'person' },
+    { id: 'photographer', en: 'Photographer', ar: 'مصور', priceMinor: 9000, per: 'party' },
+  ];
+  const admin = (method: 'post' | 'put' | 'get', path: string, body?: object) => {
+    const call = request(app)[method](`/api/admin${path}`).set(auth);
+    return body ? call.send(body) : call;
+  };
+  const price = (body: Record<string, unknown> = {}) =>
+    request(app)
+      .post('/api/public/checkout/quote')
+      .send({ tourRef: ORDER.tourRef, date: ORDER.date, adults: 2, ...body });
+  const payLast = async () => {
+    const id = [...providers.sessions.keys()].at(-1) ?? '';
+    providers.pay(id);
+    await stripeEvent('checkout.session.completed', { id }).expect(200);
+  };
+
+  beforeEach(async () => {
+    await setUp({ ...SCHEDULE, partiesPerDay: 3, extras: EXTRAS });
+    await admin('post', '/coupons', { code: 'nile10', source: 'Nile Hotel', kind: 'percent', value: 10 }).expect(201);
+  });
+
+  it('adds extras for each person or the party, and takes a code off the tour alone', async () => {
+    const { body } = await price({ extras: ['entry-tickets', 'photographer'], code: ' nile10 ' }).expect(200);
+    expect(body).toMatchObject({ tourMinor: 17000, discountMinor: 1700, code: 'NILE10', totalMinor: 30300 });
+    expect(body.extras.map((item: { totalMinor: number }) => item.totalMinor)).toEqual([6000, 9000]);
+  });
+
+  it('charges the price it quoted, keeps its parts on the booking, and shows them to the customer', async () => {
+    const order = { extras: ['photographer'], code: 'NILE10', expectedTotalMinor: 24300 };
+    const { body } = await checkout(order).expect(201);
+    expect([...providers.sessions.values()][0]).toMatchObject({ amount_total: 24300 });
+    const mine = await request(app).get(`/api/public/bookings/${body.reference}?t=${body.token}`).expect(200);
+    expect(mine.body).toMatchObject({ totalMinor: 24300, discountMinor: 1700, extras: [{ en: 'Photographer' }] });
+    expect((await checkout({ ...order, expectedTotalMinor: 17000 })).body.error.code).toBe('price_changed');
+  });
+
+  it('gives one answer for every code that does not work here', async () => {
+    const make = (code: string, change: object) =>
+      admin('post', '/coupons', { code, source: 'Test', kind: 'percent', value: 10, ...change }).expect(201);
+    await make('OLD', { endsOn: '2026-12-31' });
+    await make('OTHER', { tourRefs: ['another-tour'] });
+    await make('OFF', { active: false });
+    for (const code of ['NOPE', 'OLD', 'OTHER', 'OFF']) {
+      const { body } = await price({ code }).expect(409);
+      expect([code, body.error.code]).toEqual([code, 'code_refused']);
+    }
+    await price({ extras: ['camel'] }).expect(409);
+  });
+
+  it('never brings a booking under a dollar', async () => {
+    await admin('post', '/coupons', { code: 'HUGE', source: 'Test', kind: 'amount', value: 900000 }).expect(201);
+    expect((await price({ code: 'HUGE' })).body.totalMinor).toBe(100);
+  });
+
+  it('lets a code with one use be used once, even by two people at once', async () => {
+    const once = { code: 'ONCE', source: 'Test', kind: 'percent', value: 50, maxUses: 1 };
+    await admin('post', '/coupons', once).expect(201);
+    const dates = ['2027-01-10', '2027-01-11', '2027-01-12'];
+    const answers = await Promise.all(
+      dates.map((date) => checkout({ date, code: 'ONCE', expectedTotalMinor: 8500, email: `${date}@example.com` })),
+    );
+    expect(answers.map(({ status }) => status).sort()).toEqual([201, 409, 409]);
+  });
+
+  it('counts for a partner only what was paid', async () => {
+    const order = { code: 'NILE10', expectedTotalMinor: 15300 };
+    await checkout(order).expect(201);
+    await payLast();
+    await checkout({ ...order, email: 'omar@example.com' }).expect(201);
+    const { items } = (await admin('get', '/coupons').expect(200)).body;
+    expect(items[0].results).toEqual({ bookings: 1, guests: 2, totalMinor: 15300, discountMinor: 1700 });
+    await admin('post', '/coupons', { code: 'NILE10', source: 'Again', kind: 'percent', value: 5 }).expect(409);
+    const change = { source: 'Nile Hotel', kind: 'percent', value: 15, active: false };
+    expect((await admin('put', '/coupons/nile10', change).expect(200)).body).toMatchObject({ value: 15 });
+  });
+
+  it('lists people who stopped halfway once each, and nobody who paid in the end', async () => {
+    const tries = async () => (await admin('get', '/bookings/unfinished').expect(200)).body.items;
+    vi.useFakeTimers({ toFake: ['Date'], now: clock.now });
+    await checkout().expect(201);
+    await checkout({ date: '2027-01-11' }).expect(201);
+    await checkout({ email: 'omar@example.com' }).expect(201);
+    expect(await tries()).toEqual([]);
+    clock.now = new Date(clock.now.getTime() + 60 * 60_000);
+    vi.setSystemTime(clock.now);
+    const found = await tries();
+    expect(found.map((item: { customerEmail: string }) => item.customerEmail)).toEqual([
+      'omar@example.com',
+      'sara@example.com',
+    ]);
+    expect(found.map((item: { online: { accessToken: string } }) => item.online.accessToken)).toEqual(['', '']);
+    await checkout({ date: '2027-01-12' }).expect(201);
+    await payLast();
+    expect(await tries()).toHaveLength(1);
+    vi.useRealTimers();
+  });
+
+  it('answers which tours run on a date, and at what price for the party', async () => {
+    const on = async (date: string, party = '') =>
+      (await request(app).get(`/api/public/availability/on/${date}${party}`).expect(200)).body.items;
+    expect(await on('2027-01-10')).toEqual([
+      { tourRef: 'pyramids-gem', startTime: '08:00', state: 'available', totalMinor: 17000 },
+    ]);
+    expect((await on('2027-01-05'))[0]).toMatchObject({ state: 'closed' });
+    expect(await on('2027-01-10', '?adults=9')).toEqual([]);
+    await request(app).get('/api/public/availability/on/tomorrow').expect(400);
+  });
+});

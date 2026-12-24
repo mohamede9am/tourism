@@ -1,4 +1,4 @@
-import { holdsPlace, type Booking } from '../bookings';
+import { holdsPlace, type BookedExtra, type Booking } from '../bookings';
 import { addDays, dayDiff, daysFrom, toMinutes, weekdayOf, type CairoClock } from '../../infra/days';
 import type { DayState, DayView, Party, ScheduleInput } from './availability.types';
 
@@ -17,6 +17,20 @@ export const totalFor = (schedule: ScheduleInput, party: Party, date: string): n
   const child = Math.round((adult * schedule.childPercent) / 100);
   const percent = exceptionOn(schedule, date)?.pricePercent ?? 100;
   return Math.round(((party.adults * adult + party.children * child) * percent) / 100);
+};
+
+/** The chosen extras with what the party pays for each, or null when one is not offered. */
+export const extrasFor = (schedule: ScheduleInput, ids: readonly string[], party: Party): BookedExtra[] | null => {
+  const chosen = ids.map((id) => schedule.extras.find((item) => item.id === id));
+  if (chosen.some((item) => !item)) return null;
+  return chosen
+    .filter((item) => item !== undefined)
+    .map(({ id, en, ar, priceMinor, per }) => ({
+      id,
+      en,
+      ar,
+      totalMinor: priceMinor * (per === 'person' ? partySize(party) : 1),
+    }));
 };
 
 /** How many parties the date can take: the exception's word first, then the week. */

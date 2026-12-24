@@ -93,6 +93,8 @@ export const tourPatch = z
   .object(fields)
   .omit({ ref: true })
   .partial()
+  /** Null takes the price off: the site asks the visitor to write instead of showing one. */
+  .extend({ fromPriceMinor: fields.fromPriceMinor.nullable() })
   .refine((patch) => patch.texts === undefined || hasText(patch.texts), {
     path: ['texts'],
     message: 'Write the tour in at least one section',

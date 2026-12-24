@@ -82,6 +82,7 @@ export const teamAr = {
     more: 'عرض الأقدم',
     areas: {
       users: 'الفريق',
+      coupons: 'أكواد الخصم',
       notes: 'الملاحظات',
       reviews: 'التقييمات',
       questions: 'أسئلة الزوار',
@@ -188,6 +189,7 @@ export const teamEn: typeof teamAr = {
     more: 'Show older',
     areas: {
       users: 'Team',
+      coupons: 'Discount codes',
       notes: 'Notebook',
       reviews: 'Reviews',
       questions: 'Visitor questions',

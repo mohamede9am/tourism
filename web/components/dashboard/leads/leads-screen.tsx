@@ -12,6 +12,7 @@ import { Select } from '../ui/field';
 import { Badge, Chips, EmptyState, PageHeader, Skeleton } from '../ui/misc';
 import { QueryState } from '../ui/query-state';
 import { useResourceMutations } from '../use-resource';
+import { Unfinished } from './unfinished';
 
 type Filter = LeadStatus | 'all';
 type LeadPage = Page<Lead> & { readonly counts: Readonly<Record<LeadStatus, number>> };
@@ -119,6 +120,7 @@ export function LeadsScreen() {
     <>
       <PageHeader title={t.leads.title} />
       <p className="-mt-3 mb-5 max-w-2xl text-sm text-muted">{t.leads.hint}</p>
+      <Unfinished />
       <div className="mb-5">
         <Chips options={options} value={status} onChange={setStatus} label={t.leads.status} />
       </div>

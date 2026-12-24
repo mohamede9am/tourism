@@ -4,6 +4,7 @@ import { encode } from 'uqr';
 import type { BookingView } from '@/lib/booking/api';
 import type { BookingCopy } from '@/lib/booking/copy';
 import { formatDay, formatUsd } from '@/lib/booking/dates';
+import { PriceLines } from './summary';
 
 /** The voucher's own address as a QR code, drawn as one path so it prints sharp at any size. */
 function QrCode({ text, label }: { text: string; label: string }) {
@@ -117,6 +118,11 @@ export function Voucher({ booking, copy, locale, address, whatsappNumber }: Vouc
             </div>
           ))}
       </dl>
+      <PriceLines
+        copy={copy}
+        locale={locale}
+        quote={{ extras: booking.extras, discountMinor: booking.discountMinor }}
+      />
 
       <div className="mt-6 flex flex-wrap gap-3 print:hidden">
         <button
