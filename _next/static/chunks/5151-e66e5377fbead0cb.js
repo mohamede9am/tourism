@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[5151],{5151:(e,n,r)=>{r.d(n,{VR:()=>l,oH:()=>a}),RegExp("\\p{Mn}|\\u0640","gu");let u={en:"en",ar:"ar",eg:"ar",de:"de",ru:"en"},a=(e,n)=>{var r;return null!=(r=n[(e=>{var n;return null!=(n=u[e])?n:"en"})(e)])?r:n.en},l=e=>a(e,{en:"en-GB",ar:"ar",de:"de-DE"})}}]);

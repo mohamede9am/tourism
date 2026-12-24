@@ -4,12 +4,21 @@
     <loc>https://mohamede9am.github.io/tourism/en/guide/topics/planning</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://mohamede9am.github.io/tourism/en/guide/topics/planning"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mohamede9am.github.io/tourism/ar/guide/topics/%D8%A7%D9%84%D8%AA%D8%AE%D8%B7%D9%8A%D8%B7"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mohamede9am.github.io/tourism/de/guide/topics/reiseplanung"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamede9am.github.io/tourism/en/guide/topics/planning"/>
   </url>
   <url>
     <loc>https://mohamede9am.github.io/tourism/ar/guide/topics/%D8%A7%D9%84%D8%AA%D8%AE%D8%B7%D9%8A%D8%B7</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://mohamede9am.github.io/tourism/en/guide/topics/planning"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mohamede9am.github.io/tourism/ar/guide/topics/%D8%A7%D9%84%D8%AA%D8%AE%D8%B7%D9%8A%D8%B7"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mohamede9am.github.io/tourism/de/guide/topics/reiseplanung"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamede9am.github.io/tourism/en/guide/topics/planning"/>
+  </url>
+  <url>
+    <loc>https://mohamede9am.github.io/tourism/de/guide/topics/reiseplanung</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamede9am.github.io/tourism/en/guide/topics/planning"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamede9am.github.io/tourism/ar/guide/topics/%D8%A7%D9%84%D8%AA%D8%AE%D8%B7%D9%8A%D8%B7"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mohamede9am.github.io/tourism/de/guide/topics/reiseplanung"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamede9am.github.io/tourism/en/guide/topics/planning"/>
   </url>
   <url>
@@ -99,6 +108,7 @@
     <lastmod>2026-12-22T00:00:00.000Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mohamede9am.github.io/tourism/en/guide/best-time-to-visit-cairo"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mohamede9am.github.io/tourism/ar/guide/%D8%A3%D9%81%D8%B6%D9%84-%D9%88%D9%82%D8%AA-%D9%84%D8%B2%D9%8A%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mohamede9am.github.io/tourism/de/guide/beste-reisezeit-kairo"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamede9am.github.io/tourism/en/guide/best-time-to-visit-cairo"/>
   </url>
   <url>
@@ -106,6 +116,15 @@
     <lastmod>2026-12-22T00:00:00.000Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mohamede9am.github.io/tourism/en/guide/best-time-to-visit-cairo"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mohamede9am.github.io/tourism/ar/guide/%D8%A3%D9%81%D8%B6%D9%84-%D9%88%D9%82%D8%AA-%D9%84%D8%B2%D9%8A%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mohamede9am.github.io/tourism/de/guide/beste-reisezeit-kairo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamede9am.github.io/tourism/en/guide/best-time-to-visit-cairo"/>
+  </url>
+  <url>
+    <loc>https://mohamede9am.github.io/tourism/de/guide/beste-reisezeit-kairo</loc>
+    <lastmod>2026-12-22T00:00:00.000Z</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamede9am.github.io/tourism/en/guide/best-time-to-visit-cairo"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamede9am.github.io/tourism/ar/guide/%D8%A3%D9%81%D8%B6%D9%84-%D9%88%D9%82%D8%AA-%D9%84%D8%B2%D9%8A%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mohamede9am.github.io/tourism/de/guide/beste-reisezeit-kairo"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamede9am.github.io/tourism/en/guide/best-time-to-visit-cairo"/>
   </url>
   <url>
@@ -124,30 +143,50 @@
   </url>
   <url>
     <loc>https://mohamede9am.github.io/tourism/en/guide/is-cairo-safe</loc>
-    <lastmod>2026-12-22T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-24T00:00:00.000Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mohamede9am.github.io/tourism/en/guide/is-cairo-safe"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mohamede9am.github.io/tourism/ar/guide/%D9%87%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D8%A2%D9%85%D9%86%D8%A9"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mohamede9am.github.io/tourism/de/guide/ist-kairo-sicher"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamede9am.github.io/tourism/en/guide/is-cairo-safe"/>
   </url>
   <url>
     <loc>https://mohamede9am.github.io/tourism/ar/guide/%D9%87%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D8%A2%D9%85%D9%86%D8%A9</loc>
-    <lastmod>2026-12-22T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-24T00:00:00.000Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mohamede9am.github.io/tourism/en/guide/is-cairo-safe"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mohamede9am.github.io/tourism/ar/guide/%D9%87%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D8%A2%D9%85%D9%86%D8%A9"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mohamede9am.github.io/tourism/de/guide/ist-kairo-sicher"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamede9am.github.io/tourism/en/guide/is-cairo-safe"/>
+  </url>
+  <url>
+    <loc>https://mohamede9am.github.io/tourism/de/guide/ist-kairo-sicher</loc>
+    <lastmod>2026-12-24T00:00:00.000Z</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamede9am.github.io/tourism/en/guide/is-cairo-safe"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamede9am.github.io/tourism/ar/guide/%D9%87%D9%84-%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9-%D8%A2%D9%85%D9%86%D8%A9"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mohamede9am.github.io/tourism/de/guide/ist-kairo-sicher"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamede9am.github.io/tourism/en/guide/is-cairo-safe"/>
   </url>
   <url>
     <loc>https://mohamede9am.github.io/tourism/en/guide/egypt-tourist-visa</loc>
-    <lastmod>2026-12-22T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-24T00:00:00.000Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mohamede9am.github.io/tourism/en/guide/egypt-tourist-visa"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mohamede9am.github.io/tourism/ar/guide/%D8%AA%D8%A3%D8%B4%D9%8A%D8%B1%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D9%8A%D8%A9"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mohamede9am.github.io/tourism/de/guide/visum-aegypten"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamede9am.github.io/tourism/en/guide/egypt-tourist-visa"/>
   </url>
   <url>
     <loc>https://mohamede9am.github.io/tourism/ar/guide/%D8%AA%D8%A3%D8%B4%D9%8A%D8%B1%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D9%8A%D8%A9</loc>
-    <lastmod>2026-12-22T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-24T00:00:00.000Z</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mohamede9am.github.io/tourism/en/guide/egypt-tourist-visa"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://mohamede9am.github.io/tourism/ar/guide/%D8%AA%D8%A3%D8%B4%D9%8A%D8%B1%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D9%8A%D8%A9"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mohamede9am.github.io/tourism/de/guide/visum-aegypten"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamede9am.github.io/tourism/en/guide/egypt-tourist-visa"/>
+  </url>
+  <url>
+    <loc>https://mohamede9am.github.io/tourism/de/guide/visum-aegypten</loc>
+    <lastmod>2026-12-24T00:00:00.000Z</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamede9am.github.io/tourism/en/guide/egypt-tourist-visa"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mohamede9am.github.io/tourism/ar/guide/%D8%AA%D8%A3%D8%B4%D9%8A%D8%B1%D8%A9-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D9%8A%D8%A9"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mohamede9am.github.io/tourism/de/guide/visum-aegypten"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamede9am.github.io/tourism/en/guide/egypt-tourist-visa"/>
   </url>
   <url>
