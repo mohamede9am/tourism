@@ -1,5 +1,7 @@
+import type { SectionCode } from '@siyaha/seo-core';
 import type { CSSProperties } from 'react';
 import type { Infographic } from '@/lib/content/types';
+import { numberLocale } from '@/lib/language';
 
 type Of<T extends Infographic['type']> = Extract<Infographic, { type: T }>;
 
@@ -12,7 +14,7 @@ const SLOPE = 0.72;
  * Pyramids side by side as outlines, each as tall as its number says against the tallest. The drawing compares
  * heights only; the numbers themselves are printed under each shape.
  */
-export function Silhouettes({ figure }: { figure: Of<'silhouettes'> }) {
+export function Silhouettes({ figure, section }: { figure: Of<'silhouettes'>; section: SectionCode }) {
   const max = Math.max(...figure.items.map((item) => item.value), 1);
   const width = figure.items.length * SLOT;
   return (
@@ -43,7 +45,7 @@ export function Silhouettes({ figure }: { figure: Of<'silhouettes'> }) {
           <div key={item.label}>
             <dt className="font-medium">{item.label}</dt>
             <dd className="tabular-nums text-muted">
-              {item.value.toLocaleString('en-US')} {figure.unit}
+              {item.value.toLocaleString(numberLocale(section))} {figure.unit}
             </dd>
           </div>
         ))}

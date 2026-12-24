@@ -10,8 +10,8 @@ interface BookingStatusProps {
   readonly section: string;
   readonly reference: string;
   readonly whatsappNumber: string;
-  /** Each tour's own page, by its reference, so "book again" leads back to the right one. */
-  readonly tourPaths: Readonly<Record<string, string>>;
+  /** Each tour's own page and its name in the page's language, by its reference. */
+  readonly tours: Readonly<Record<string, { readonly path: string; readonly title: string }>>;
   readonly toursPath: string;
 }
 
@@ -28,6 +28,15 @@ const isGone = (error: Error): boolean =>
 /** Sent to pay and not yet heard from: the one state worth asking about again. */
 const isWaiting = (booking: BookingView): boolean => booking.status === 'pending' && booking.paymentStatus === 'unpaid';
 
+/** The booking keeps the name its tour was sold under; the page says it in the reader's language when it can. */
+const named = (booking: BookingView, tours: BookingStatusProps['tours']): BookingView => ({
+  ...booking,
+  title: tours[booking.tourRef]?.title ?? booking.title,
+});
+
+const backTo = (booking: BookingView, tours: BookingStatusProps['tours']): string | undefined =>
+  tours[booking.tourRef]?.path;
+
 type Loaded = { booking: BookingView | null; missing: boolean; address: string; abandoned: boolean; token: string };
 
 /**
@@ -35,7 +44,7 @@ type Loaded = { booking: BookingView | null; missing: boolean; address: string; 
  * booking, and while the payment is still on its way asks again every few seconds: the customer often gets here a
  * moment before the payment company's own message does.
  */
-export function BookingStatus({ section, reference, whatsappNumber, tourPaths, toursPath }: BookingStatusProps) {
+export function BookingStatus({ section, reference, whatsappNumber, tours, toursPath }: BookingStatusProps) {
   const copy = bookingCopy(section);
   const v = copy.voucher;
   const [state, setState] = useState<Loaded>({
@@ -94,7 +103,7 @@ export function BookingStatus({ section, reference, whatsappNumber, tourPaths, t
     return (
       <>
         <Voucher
-          booking={booking}
+          booking={named(booking, tours)}
           copy={copy}
           locale={localeOf(section)}
           address={state.address}
@@ -110,7 +119,7 @@ export function BookingStatus({ section, reference, whatsappNumber, tourPaths, t
       <div className={BOX}>
         <p>{unpaid}</p>
         <a
-          href={tourPaths[booking.tourRef] ?? toursPath}
+          href={backTo(booking, tours) ?? toursPath}
           className="mt-4 inline-block rounded-full bg-accent px-5 py-3 font-medium text-paper"
         >
           {v.bookAgain}

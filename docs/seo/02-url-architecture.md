@@ -61,12 +61,12 @@ Reserved first segments (never a destination slug): `tours`, `packages`, `attrac
 |---|---|---|---|---|
 | `en` | English | `en` | USD | launch |
 | `ar` | Arabic (Gulf) | `ar` | USD | launch |
-| `de` | German | `de` | USD | phase 2 |
+| `de` | German | `de` | USD | written, off until a German speaker has read it |
 | `ru` | Russian | `ru` | USD | phase 2 |
 | `eg` | Arabic (Egypt) | `ar-EG` | USD | phase 3 |
 
 - Every section prices in US dollars today. Each section has its own `currency` field in `sections.ts`, so showing euros in the German section later is a configuration change plus a price list, not a rebuild.
-- The visitor's section is chosen from the browser's language: a German browser opens `/de`, a Russian one `/ru`, once those sections are switched on.
+- `/` opens English for everyone who has not chosen another language (owner, 2026-12-23). A German reader arrives on `/de` from a German search result, through hreflang, or from the language links in the header. The code can choose by the browser's language instead: one line in `web/middleware.ts`.
 - `x-default` points at `en`.
 - A page lists only the translations that really exist and are published; a missing translation is never faked.
 - Redirect by browser language happens on `/` only, never on a deep link, and never by IP. The visitor's choice is saved in a cookie.

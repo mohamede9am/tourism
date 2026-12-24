@@ -336,6 +336,7 @@ export const GIZA_PAGES: Readonly<Record<string, PlacePage>> = {
       at: CHECKED,
       source: 'Grand Egyptian Museum, official ticketing website',
       sourceAr: 'الموقع الرسمي لتذاكر المتحف المصري الكبير',
+      sourceDe: 'Großes Ägyptisches Museum, offizielle Ticketseite',
     },
     en: {
       title: 'Grand Egyptian Museum: what to see, tickets and hours',

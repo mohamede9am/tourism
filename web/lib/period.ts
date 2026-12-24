@@ -8,9 +8,9 @@ export interface Span {
   readonly to: number;
 }
 
-const BEFORE_ERA = /\bBCE?\b|ق\.?\s?م|قبل الميلاد/i;
+const BEFORE_ERA = /\bBCE?\b|v\.\s?Chr|ق\.?\s?م|قبل الميلاد/i;
 /** "About 4,700 years ago" names no year, so it is not placed on a scale. */
-const RELATIVE = /years? ago|سنة|عام/;
+const RELATIVE = /years? ago|vor .*Jahren|سنة|عام/;
 const LATEST_YEAR = 2100;
 
 const ARABIC_UNITS: Readonly<Record<string, number>> = {
@@ -42,6 +42,8 @@ const centurySpan = (first: number, last: number, before: boolean): Span =>
 const centuries = (text: string, before: boolean): Span | null => {
   const english = /(\d{1,2})(?:st|nd|rd|th)(?:\s*[–-]\s*(\d{1,2})(?:st|nd|rd|th))?\s+centur/i.exec(text);
   if (english) return centurySpan(Number(english[1]), Number(english[2] ?? english[1]), before);
+  const german = /(\d{1,2})\.(?:\s*(?:[–-]|bis)\s*(\d{1,2})\.)?\s+Jahrhundert/.exec(text);
+  if (german) return centurySpan(Number(german[1]), Number(german[2] ?? german[1]), before);
   const arabic = /القرن\s+(.+)/.exec(text);
   if (!arabic?.[1]) return null;
   const digits = /^(\d{1,2})(?:\s*[–-]\s*(\d{1,2}))?/.exec(arabic[1]);

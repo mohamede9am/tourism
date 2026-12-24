@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { SECTIONS, absoluteUrl, pathFor, webSite } from '@siyaha/seo-core';
+import { SECTIONS, absoluteUrl, pathFor, webSite, type Route } from '@siyaha/seo-core';
 import { TourCard } from '@/components/blocks';
 import { PlaceExplorer } from '@/components/home/place-explorer';
 import { HomeQuestions } from '@/components/home/questions';
@@ -16,10 +16,13 @@ import { listTours } from '@/lib/content/repository';
 import { explorerThemes, homeQuestions } from '@/lib/home-data';
 import { dictionary } from '@/lib/i18n';
 import { requireSection } from '@/lib/params';
+import { pageExists } from '@/lib/section-pages';
 import { pageMetadata } from '@/lib/seo';
 import { enabledSections, organizationId, siteUrl } from '@/lib/site';
 import { tripCopy } from '@/lib/trip-copy';
 import { tripData } from '@/lib/trip-data';
+
+const HISTORY: Route = { type: 'historyIndex' };
 
 type Props = { params: Promise<{ section: string }> };
 
@@ -75,13 +78,15 @@ export default async function HomePage({ params }: Props) {
 
       <DrawnAndReal section={section} />
 
-      <HomeSection
-        title={t.storiesTitle}
-        intro={t.storiesIntro}
-        more={{ label: t.history, path: pathFor(section, { type: 'historyIndex' }) }}
-      >
-        <StoryDoors section={section} />
-      </HomeSection>
+      {pageExists(section, HISTORY) && (
+        <HomeSection
+          title={t.storiesTitle}
+          intro={t.storiesIntro}
+          more={{ label: t.history, path: pathFor(section, HISTORY) }}
+        >
+          <StoryDoors section={section} />
+        </HomeSection>
+      )}
 
       <HomeSection
         title={t.explorerTitle}

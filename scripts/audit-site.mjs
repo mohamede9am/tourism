@@ -11,10 +11,16 @@ const DESCRIPTION = { min: 70, max: 160 };
 const root = join(process.cwd(), 'web', '.next', 'server', 'app');
 const SECTIONS = ['en', 'ar', 'de', 'ru', 'eg'];
 
+// A page a section does not have is built as its not-found answer. It is not a page, so it is not checked.
+const isMissing = (file) => {
+  const meta = file.replace(/\.html$/, '.meta');
+  return existsSync(meta) && JSON.parse(readFileSync(meta, 'utf8')).status === 404;
+};
+
 const walk = (dir) =>
   readdirSync(dir).flatMap((name) => {
     const full = join(dir, name);
-    return statSync(full).isDirectory() ? walk(full) : full.endsWith('.html') ? [full] : [];
+    return statSync(full).isDirectory() ? walk(full) : full.endsWith('.html') && !isMissing(full) ? [full] : [];
   });
 
 const decode = (text) =>

@@ -117,7 +117,12 @@ export interface Attraction {
   /** Where the description comes from. Shown on the page. */
   readonly sources: PerSection<readonly SourceLink[]>;
   /** When opening hours were last read, and who publishes them. Shown on the page. */
-  readonly verified?: { readonly at: string; readonly source: string; readonly sourceAr?: string };
+  readonly verified?: {
+    readonly at: string;
+    readonly source: string;
+    readonly sourceAr?: string;
+    readonly sourceDe?: string;
+  };
   readonly updatedAt: string;
   readonly t: PerSection<{
     slug: string;

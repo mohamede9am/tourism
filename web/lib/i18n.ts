@@ -1,4 +1,6 @@
 import type { SectionCode } from '@siyaha/seo-core';
+import { de } from './german/dictionary';
+import { inLanguage } from './language';
 
 const en = {
   home: 'Home',
@@ -506,7 +508,5 @@ const ar: Dictionary = {
   contactForm: 'أرسل تواريخك',
 };
 
-// German and Russian interface strings are written by a native speaker before those sections open.
-const DICTIONARIES: Readonly<Record<SectionCode, Dictionary>> = { en, ar, eg: ar, de: en, ru: en };
-
-export const dictionary = (section: SectionCode): Dictionary => DICTIONARIES[section];
+// The German waits for a German speaker's reading before the section opens; the Russian is not written yet.
+export const dictionary = (section: SectionCode): Dictionary => inLanguage(section, { en, ar, de });

@@ -47,6 +47,10 @@ The owner is a marketer and former developer. Reply in Egyptian Arabic. Code, co
 23. Radix is the only headless library, in the dashboard only (ADR 0002).
 24. A new area under `/api/admin` gets a line in `accounts/permissions.ts` (without one, only the owner may use it) and
     its name in `web/lib/dashboard/areas.ts` and a menu item with `needs` in `components/dashboard/nav.ts`. The log of changes keeps field names, never values.
+25. A text is chosen by language only through `inLanguage` in `web/lib/language.ts`, and an index page exists in a section
+    only when it lists something (`lib/section-pages.ts`). German lives in `lib/german` and `seed/german-*.ts`: a fact
+    changed in English is changed there too. It stays off until a German speaker has read it
+    (`docs/engineering/13-languages.md`).
 10. `pnpm verify` and `pnpm build` pass before any commit.
 
 ## Open decisions for the owner

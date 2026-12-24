@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { pathFor, type SectionCode } from '@siyaha/seo-core';
 import { ratingOf, type Review } from '@/lib/content/reviews';
 import { dictionary } from '@/lib/i18n';
+import { dateLocale, numberLocale } from '@/lib/language';
 
 const STAR = 'M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z';
 
@@ -28,13 +29,16 @@ export function Stars({ value, label }: { value: number; label: string }) {
 }
 
 const outOfFive = (section: SectionCode, value: number): string =>
-  dictionary(section).outOfFive.replace('{value}', value.toFixed(1).replace(/\.0$/, ''));
+  dictionary(section).outOfFive.replace(
+    '{value}',
+    new Intl.NumberFormat(numberLocale(section), { maximumFractionDigits: 1 }).format(value),
+  );
 
 /** One review: who, when, how many stars, their words, where it comes from, and the team's answer if any. */
 export function ReviewCard({ section, review }: { section: SectionCode; review: Review }) {
   const t = dictionary(section);
   const when = review.tripDate
-    ? new Intl.DateTimeFormat(section === 'ar' || section === 'eg' ? 'ar' : 'en-GB', {
+    ? new Intl.DateTimeFormat(dateLocale(section), {
         month: 'long',
         year: 'numeric',
         timeZone: 'UTC',

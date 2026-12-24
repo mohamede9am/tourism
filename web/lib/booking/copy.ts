@@ -1,3 +1,6 @@
+import { bookingDe } from '../german/booking';
+import { dateLocale, inLanguage } from '../language';
+
 /** The words of the booking flow. Kept apart from the site's dictionary so only the booking code carries them. */
 const en = {
   bookOnline: 'Check dates and book',
@@ -276,11 +279,11 @@ const ar: Copy = {
 export type BookingCopy = Copy;
 export type ErrorCode = keyof Copy['errors'];
 
-/** Arabic for the Arabic sections, English for the rest until their own words are written. */
-export const bookingCopy = (section: string): BookingCopy => (section === 'ar' || section === 'eg' ? ar : en);
+/** A language without words of its own shows the English until they are written. */
+export const bookingCopy = (section: string): BookingCopy => inLanguage(section, { en, ar, de: bookingDe });
 
 export const errorText = (copy: BookingCopy, code: string): string =>
   copy.errors[code in copy.errors ? (code as ErrorCode) : 'failed'];
 
 /** The language tag for dates and names in a section. */
-export const localeOf = (section: string): string => (section === 'ar' || section === 'eg' ? 'ar' : 'en-GB');
+export const localeOf = dateLocale;

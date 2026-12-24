@@ -1,5 +1,6 @@
 import type { SectionCode } from '@siyaha/seo-core';
 import { linksOf, searchReply, strongHits, type AssistantReply } from './compose';
+import { languageOf } from '../language';
 import { assistantCopy } from './copy';
 import { askModel, withoutContacts, type ModelConfig, type Turn } from './model';
 import { passagesOf } from './passages';
@@ -38,12 +39,13 @@ interface Found {
  */
 const find = (question: Question): Found => {
   const passages = passagesOf(question.section);
+  const page = { path: question.path, language: languageOf(question.section) };
   const asked = withoutContacts(question.question);
   const previous = [...question.history].reverse().find((turn) => turn.role === 'user')?.text;
-  const alone = retrieve(passages, { question: asked, path: question.path });
+  const alone = retrieve(passages, { question: asked, ...page });
   if (!previous) return { hits: alone, notes: strongHits(alone).slice(0, MAX_NOTES) };
-  const inContext = retrieve(passages, { question: `${asked} ${withoutContacts(previous)}`, path: question.path });
-  const [hits, others] = tokens(asked).length <= 1 ? [inContext, alone] : [alone, inContext];
+  const inContext = retrieve(passages, { question: `${asked} ${withoutContacts(previous)}`, ...page });
+  const [hits, others] = tokens(asked, page.language).length <= 1 ? [inContext, alone] : [alone, inContext];
   const strong = strongHits(hits);
   const extra = strongHits(others).filter((hit) => !strong.some((kept) => kept.passage === hit.passage));
   return { hits, notes: [...strong, ...extra].slice(0, MAX_NOTES) };

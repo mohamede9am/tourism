@@ -1,4 +1,6 @@
+import type { Language } from '../language';
 import { normalize } from '../search';
+import { GERMAN_SAME, GERMAN_STOP, germanStem } from './words-german';
 
 /** Words too common to say anything about what is being asked, in English, written Arabic and Egyptian Arabic. */
 const STOP = new Set(
@@ -92,11 +94,26 @@ const stem = (word: string): string => {
   return SAME[cut] ?? SAME[word] ?? cut;
 };
 
-/** The words of a text that carry its meaning, in the form they are matched in. */
-export const tokens = (text: string): string[] =>
-  normalize(text)
-    // "How much" asks for a price, and both of its words are otherwise too common to keep.
-    .replace(/\bhow much\b(?! time)/g, 'price')
-    .split(/[^\p{L}\p{N}]+/u)
-    .filter((word) => word.length > 1 && !STOP.has(word))
+const germanTokens = (words: readonly string[]): string[] =>
+  words
+    .filter((word) => !GERMAN_STOP.has(word))
+    .map((word) => {
+      const cut = germanStem(word);
+      return GERMAN_SAME[cut] ?? GERMAN_SAME[word] ?? cut;
+    });
+
+const wordsOf = (text: string): string[] => text.split(/[^\p{L}\p{N}]+/u).filter((word) => word.length > 1);
+
+/**
+ * The words of a text that carry its meaning, in the form they are matched in. English and Arabic are told apart by
+ * their letters; German has to be named, because its everyday words are other words in English.
+ */
+export const tokens = (text: string, language: Language = 'en'): string[] => {
+  const plain = normalize(text);
+  if (language === 'de') return germanTokens(wordsOf(plain));
+  // "How much" asks for a price, and both of its words are otherwise too common to keep.
+  const asked = plain.replace(/\bhow much\b(?! time)/g, 'price');
+  return wordsOf(asked)
+    .filter((word) => !STOP.has(word))
     .map(stem);
+};

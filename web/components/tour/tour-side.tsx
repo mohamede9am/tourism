@@ -1,11 +1,12 @@
 import Link from 'next/link';
-import { SECTIONS, pathFor, type SectionCode } from '@siyaha/seo-core';
+import { pathFor, type SectionCode } from '@siyaha/seo-core';
 import { PriceLine } from '@/components/blocks';
 import { BookOnline } from '@/components/booking/book-online';
 import { BOOK_ID } from '@/lib/booking/anchor';
 import { bookingCopy } from '@/lib/booking/copy';
 import type { Tour, TourText } from '@/lib/content/types';
 import { dictionary } from '@/lib/i18n';
+import { guideLanguageNames } from '@/lib/language';
 import { whatsappNumber } from '@/lib/site';
 import { pageReference } from '@/lib/whatsapp';
 import { BookingBox } from './booking-box';
@@ -25,7 +26,6 @@ interface TourSideProps {
  */
 export function TourSide({ section, tour, path, price, online }: TourSideProps) {
   const t = dictionary(section);
-  const languageNames = new Intl.DisplayNames([SECTIONS[section].language], { type: 'language' });
   // The planner opens knowing which tour the question is about.
   const quoteHref = `${pathFor(section, { type: 'planYourTrip' })}?about=${encodeURIComponent(tour.text.title)}#request`;
   return (
@@ -41,7 +41,7 @@ export function TourSide({ section, tour, path, price, online }: TourSideProps) 
           section={section}
           tourRef={tour.id}
           title={tour.text.title}
-          languages={tour.guideLanguages.map((code) => ({ code, name: languageNames.of(code) ?? code }))}
+          languages={guideLanguageNames(section, tour.guideLanguages)}
           groupHref={quoteHref}
         />
       )}

@@ -46,4 +46,4 @@ a mosque, the best time to visit, tours with children, the cancellation policy.
 
 - Checking a date inside the chat (the calendar on the tour page does it).
 - Sending the conversation to Hena as a contact; today the hand-over is a WhatsApp link with the question filled in.
-- German and Russian: the stemmer handles English and Arabic only.
+- Russian: the stemmer handles English, Arabic and German.

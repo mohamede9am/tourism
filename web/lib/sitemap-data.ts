@@ -1,6 +1,7 @@
 import { pathFor, type Route, type SitemapPage } from '@siyaha/seo-core';
 import { allContent, destinationSlug, listTopics, translationsOf } from './content/repository';
 import { allReviews } from './content/reviews';
+import { pageTranslations } from './section-pages';
 import { enabledSections } from './site';
 
 export const SITEMAP_NAMES = ['pages', 'tours', 'packages', 'attractions', 'guide', 'history'] as const;
@@ -9,8 +10,8 @@ export type SitemapName = (typeof SITEMAP_NAMES)[number];
 export const isSitemapName = (value: string): value is SitemapName =>
   (SITEMAP_NAMES as readonly string[]).includes(value);
 
-/** Pages that exist in every enabled section: the home page and the index of each area. */
-const EVERYWHERE: readonly Route[] = [
+/** The home page, the index of each area and the fixed pages, each in the sections that have it. */
+const FIXED: readonly Route[] = [
   { type: 'home' },
   { type: 'toursIndex' },
   { type: 'packages' },
@@ -30,8 +31,8 @@ const EVERYWHERE: readonly Route[] = [
 const generalPages = (content: ReturnType<typeof allContent>): SitemapPage[] => {
   return [
     // The reviews page is listed once it has a review to show.
-    ...[...EVERYWHERE, ...(allReviews().length > 0 ? [{ type: 'reviews' } as const] : [])].map((route) => ({
-      translations: enabledSections().map((section) => ({ section, path: pathFor(section, route) })),
+    ...[...FIXED, ...(allReviews().length > 0 ? [{ type: 'reviews' } as const] : [])].map((route) => ({
+      translations: pageTranslations(route),
     })),
     ...content.destinations.map((item) => ({
       translations: translationsOf(item.t, (text) => ({ type: 'destination', destination: text.slug })),

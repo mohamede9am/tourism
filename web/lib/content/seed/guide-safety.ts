@@ -1,5 +1,5 @@
 import type { Article, SourceLink } from '../types';
-import { DRAFT } from './shared';
+import { DRAFT, SECOND_BATCH } from './shared';
 
 const US_ADVISORY: SourceLink = {
   label: 'U.S. Department of State: Egypt Travel Advisory, Level 2, issued 24 November 2026',
@@ -30,7 +30,7 @@ export const safetyGuide: Article = {
   attractionIds: ['khan-el-khalili', 'giza-pyramids', 'citadel'],
   primaryTourId: 'pyramids-gem',
   publishedAt: DRAFT,
-  updatedAt: DRAFT,
+  updatedAt: SECOND_BATCH,
   t: {
     en: {
       slug: 'is-cairo-safe',

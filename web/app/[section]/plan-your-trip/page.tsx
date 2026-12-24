@@ -1,11 +1,12 @@
 import { ItineraryLinks } from '@/components/itinerary/links';
-import { SECTIONS, pathFor, type Route, type SectionCode } from '@siyaha/seo-core';
+import { pathFor, type Route, type SectionCode } from '@siyaha/seo-core';
 import { ListingPage, listingMetadata, type ListingCopy, type SectionParams } from '@/components/listing-page';
 import { TripBuilder } from '@/components/trip/trip-builder';
 import { tripCopy } from '@/lib/trip-copy';
 import { tripData } from '@/lib/trip-data';
 import { PlanForm } from '@/components/plan-form';
 import { dictionary } from '@/lib/i18n';
+import { guideLanguageNames } from '@/lib/language';
 import { requireSection } from '@/lib/params';
 import { whatsappNumber } from '@/lib/site';
 import { pageReference } from '@/lib/whatsapp';
@@ -24,7 +25,6 @@ export const generateMetadata = ({ params }: { params: SectionParams }) => listi
 export default async function PlanYourTripPage({ params }: { params: SectionParams }) {
   const section = requireSection((await params).section);
   const t = dictionary(section);
-  const names = new Intl.DisplayNames([SECTIONS[section].language], { type: 'language' });
   return (
     <ListingPage section={section} route={ROUTE} copy={copy(section)}>
       <h2 className="home-title mb-6">{tripCopy(section).title}</h2>
@@ -35,7 +35,7 @@ export default async function PlanYourTripPage({ params }: { params: SectionPara
       >
         <h2 className="home-title mb-6">{t.planFormTitle}</h2>
         <PlanForm
-          languages={GUIDE_LANGUAGES.map((code) => names.of(code) ?? code)}
+          languages={guideLanguageNames(section, GUIDE_LANGUAGES).map(({ name }) => name)}
           whatsappNumber={whatsappNumber()}
           section={section}
           reference={pageReference(pathFor(section, ROUTE))}

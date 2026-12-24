@@ -4,18 +4,12 @@ import generatedPlaces from './generated/attractions.json';
 import generatedTours from './generated/tours.json';
 import { CAIRO_CLIMATE_SOURCE, CAIRO_NORMALS } from './seed/climate';
 import { fromCatalogue } from './dates';
-import { articles, packages } from './merge';
-import {
-  attractions as samplePlaces,
-  categories,
-  destinations,
-  itineraries,
-  mapThemes,
-  series,
-  staticPages,
-  topics,
-  tours as sampleTours,
-} from './seed';
+import { placesWithGerman, toursWithGerman, withGerman } from './german';
+import * as merged from './merge';
+import * as seed from './seed';
+import { GUIDES_DE } from './seed/german-guides';
+import * as pagesDe from './seed/german-pages';
+import { ITINERARIES_DE, PACKAGES_DE } from './seed/german-tours';
 import type {
   SourceLink,
   Article,
@@ -39,14 +33,14 @@ import type {
  * Tours come from the catalogue when `pnpm sync:catalog` has written them, and from the sample content otherwise.
  * The file is checked when it is written, so it is trusted here.
  */
-const tours = fromCatalogue<Tour>(sampleTours, generatedTours as unknown as readonly Tour[]);
+const tours = toursWithGerman(fromCatalogue<Tour>(seed.tours, generatedTours as unknown as readonly Tour[]));
 
 /**
  * Places come from the catalogue when it has published ones. The catalogue holds the name, summary, point and
  * sources; the long text of a place page stays in the site's own content and is joined on by id.
  */
 const withLongText = (place: Attraction): Attraction => {
-  const sample = samplePlaces.find((item) => item.id === place.id);
+  const sample = seed.attractions.find((item) => item.id === place.id);
   if (!sample) return place;
   const t = Object.fromEntries(
     Object.entries(place.t).map(([section, text]) => {
@@ -68,10 +62,19 @@ const withLongText = (place: Attraction): Attraction => {
   };
   return { ...place, t, ...extra };
 };
-const attractions = fromCatalogue<Attraction>(
-  samplePlaces,
-  (generatedPlaces as unknown as readonly Attraction[]).map(withLongText),
+const attractions = placesWithGerman(
+  fromCatalogue<Attraction>(seed.attractions, (generatedPlaces as unknown as readonly Attraction[]).map(withLongText)),
 );
+
+const { series } = seed;
+const articles: readonly Article[] = withGerman(merged.articles, GUIDES_DE);
+const packages: readonly Package[] = withGerman(merged.packages, PACKAGES_DE);
+const itineraries: readonly Itinerary[] = withGerman(seed.itineraries, ITINERARIES_DE);
+const destinations: readonly Destination[] = withGerman(seed.destinations, pagesDe.DESTINATIONS_DE);
+const categories: readonly Category[] = withGerman(seed.categories, pagesDe.CATEGORIES_DE);
+const mapThemes: readonly MapTheme[] = withGerman(seed.mapThemes, pagesDe.MAP_THEMES_DE);
+const topics: readonly Topic[] = withGerman(seed.topics, pagesDe.TOPICS_DE);
+const staticPages: readonly StaticPage[] = withGerman(seed.staticPages, pagesDe.STATIC_PAGES_DE);
 
 type WithText<T extends { t: PerSection<unknown> }> = T & { text: NonNullable<T['t'][SectionCode]> };
 

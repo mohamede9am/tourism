@@ -1,3 +1,4 @@
+import type { Language } from '../language';
 import type { Passage } from './passages';
 import { tokens } from './words';
 
@@ -21,10 +22,10 @@ const countWords = (words: readonly string[]): Map<string, number> => {
   return counts;
 };
 
-const buildIndex = (passages: readonly Passage[]): Index => {
+const buildIndex = (passages: readonly Passage[], language: Language | undefined): Index => {
   // The page's title counts twice: a passage from the page about the thing asked beats one that mentions it.
   const docs = passages.map((passage) => {
-    const words = tokens(`${passage.title} ${passage.title} ${passage.heading} ${passage.text}`);
+    const words = tokens(`${passage.title} ${passage.title} ${passage.heading} ${passage.text}`, language);
     return { passage, counts: countWords(words), length: words.length };
   });
   const frequency = new Map<string, number>();
@@ -33,10 +34,11 @@ const buildIndex = (passages: readonly Passage[]): Index => {
   return { docs, frequency, averageLength: total / Math.max(docs.length, 1) };
 };
 
-const indexOf = (passages: readonly Passage[]): Index => {
+/** One list of passages is in one language, so the list alone is enough to find its index again. */
+const indexOf = (passages: readonly Passage[], language: Language | undefined): Index => {
   const cached = INDEXES.get(passages);
   if (cached) return cached;
-  const built = buildIndex(passages);
+  const built = buildIndex(passages, language);
   INDEXES.set(passages, built);
   return built;
 };
@@ -78,9 +80,9 @@ export interface Hit {
   readonly coverage: number;
 }
 
-const overlapOf = (passage: Passage, words: readonly string[]): number => {
+const overlapOf = (passage: Passage, words: readonly string[], language: Language | undefined): number => {
   if (!passage.isAnswer || words.length === 0) return 0;
-  const asked = new Set(tokens(passage.heading));
+  const asked = new Set(tokens(passage.heading, language));
   return words.filter((word) => asked.has(word)).length / Math.max(words.length, asked.size);
 };
 
@@ -88,13 +90,18 @@ export interface Query {
   readonly question: string;
   /** The page the visitor is on. Its own passages get a lift: "what is included?" means this tour. */
   readonly path?: string | undefined;
+  /** The language of the passages. Needed for German; the others are told apart by their letters. */
+  readonly language?: Language | undefined;
   readonly limit?: number;
 }
 
 const ON_PAGE_LIFT = 1.6;
 const TOUR_LIFT = 1.5;
 /** Asking for a tour, a price or a booking is asking for a tour page. The words are in their matched form. */
-const TOUR_WORDS = new Set(tokens('tour price book pay جولة سعر حجز دفع رحلة'));
+const TOUR_WORDS = new Set([
+  ...tokens('tour price book pay جولة سعر حجز دفع رحلة'),
+  ...tokens('Tour Preis buchen bezahlen', 'de'),
+]);
 
 /** The address bar shows an Arabic path encoded; the site's own paths are compared in one form. */
 const plainPath = (path: string | undefined): string | undefined => {
@@ -108,15 +115,15 @@ const plainPath = (path: string | undefined): string | undefined => {
 
 /** The passages most likely to answer the question, best first. Empty when nothing on the site speaks to it. */
 export const retrieve = (passages: readonly Passage[], query: Query): Hit[] => {
-  const words = [...new Set(tokens(query.question))];
+  const words = [...new Set(tokens(query.question, query.language))];
   if (words.length === 0) return [];
-  const index = indexOf(passages);
+  const index = indexOf(passages, query.language);
   const here = plainPath(query.path);
   const onPage = (passage: Passage): boolean => here !== undefined && plainPath(passage.path) === here;
   const wantsTour = words.some((word) => TOUR_WORDS.has(word));
   return index.docs
     .map((doc) => {
-      const overlap = overlapOf(doc.passage, words);
+      const overlap = overlapOf(doc.passage, words, query.language);
       const coverage = coverageOf(index, doc, words);
       const lift = (onPage(doc.passage) ? ON_PAGE_LIFT : 1) * (wantsTour && doc.passage.isTour ? TOUR_LIFT : 1);
       // A passage that speaks to all of the question outranks one that says a lot about half of it.

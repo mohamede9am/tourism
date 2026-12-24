@@ -1,4 +1,6 @@
 import type { SectionCode } from '@siyaha/seo-core';
+import { tripDe } from './german/trip';
+import { inLanguage } from './language';
 import type { AreaId, Pace } from './trip';
 
 export interface TripCopy {
@@ -43,6 +45,8 @@ export interface TripCopy {
   readonly mapNote: string;
   readonly nile: string;
   readonly comma: string;
+  /** Between a whole and its half: 5.5 or 5,5. */
+  readonly point: string;
   /** What the request form calls a trip that comes from here. */
   readonly subject: string;
   readonly addPlace: string;
@@ -109,6 +113,7 @@ const EN: TripCopy = {
   mapNote: 'A sketch: the places are where they are, the river is simplified.',
   nile: 'The Nile',
   comma: ', ',
+  point: '.',
   subject: 'A trip I built on the site',
   addPlace: 'Add it to your trip',
   yoursTitle: 'A start. The rest is yours.',
@@ -173,6 +178,7 @@ const AR: TripCopy = {
   mapNote: 'رسم تقريبي: الأماكن في مواقعها، ومجرى النهر مبسّط.',
   nile: 'النيل',
   comma: '، ',
+  point: '.',
   subject: 'رحلة صممتها على الموقع',
   addPlace: 'أضفه إلى رحلتك',
   yoursTitle: 'هذه بداية، والباقي لك',
@@ -183,7 +189,7 @@ const AR: TripCopy = {
   sendNote: 'هذا ليس حجزًا. نرد عليك بخطة وسعر بالدولار الأمريكي، ويمكنك تغيير أي شيء.',
 };
 
-export const tripCopy = (section: SectionCode): TripCopy => (section === 'ar' || section === 'eg' ? AR : EN);
+export const tripCopy = (section: SectionCode): TripCopy => inLanguage(section, { en: EN, ar: AR, de: tripDe });
 
 export const fillIn = (template: string, values: Readonly<Record<string, string | number>>): string =>
   template.replace(/\{(\w+)\}/g, (_match, key: string) => String(values[key] ?? ''));
@@ -192,7 +198,7 @@ export const hoursText = (copy: TripCopy, n: number): string => {
   const [one, two, few, other] = copy.hours;
   if (n === 1) return one;
   if (n === 2) return two;
-  return fillIn(n >= 3 && n <= 10 ? few : other, { n });
+  return fillIn(n >= 3 && n <= 10 ? few : other, { n: String(n).replace('.', copy.point) });
 };
 
 export const daysText = (copy: TripCopy, n: number): string => {

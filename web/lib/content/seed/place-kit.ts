@@ -18,7 +18,12 @@ export interface PlaceText {
 export interface PlacePage {
   readonly sources: readonly SourceLink[];
   /** Set when the page gives opening hours: the day they were read, and who publishes them. */
-  readonly verified?: { readonly at: string; readonly source: string; readonly sourceAr: string };
+  readonly verified?: {
+    readonly at: string;
+    readonly source: string;
+    readonly sourceAr: string;
+    readonly sourceDe: string;
+  };
   readonly en: PlaceText;
   readonly ar: PlaceText;
 }
@@ -32,6 +37,7 @@ export const BY_MINISTRY = {
   at: CHECKED,
   source: 'Ministry of Tourism and Antiquities',
   sourceAr: 'وزارة السياحة والآثار',
+  sourceDe: 'Ministerium für Tourismus und Altertümer',
 } as const;
 
 export const UNESCO_MEMPHIS = src(

@@ -3,6 +3,7 @@ import type { SectionCode } from '@siyaha/seo-core';
 import type { CSSProperties } from 'react';
 import type { Infographic } from '@/lib/content/types';
 import { dictionary } from '@/lib/i18n';
+import { numberLocale } from '@/lib/language';
 import { ScaledTimeline, spansOf } from './scaled-timeline';
 
 type Of<T extends Infographic['type']> = Extract<Infographic, { type: T }>;
@@ -10,7 +11,7 @@ type Of<T extends Infographic['type']> = Extract<Infographic, { type: T }>;
 const BAR_WIDTH = 100;
 
 /** Horizontal bars drawn as SVG on the server: no script, and readable as a list by screen readers. */
-export function Bars({ figure }: { figure: Of<'bars'> }) {
+export function Bars({ figure, section }: { figure: Of<'bars'>; section: SectionCode }) {
   const max = Math.max(...figure.items.map((item) => item.value), 1);
   const width = scaleLinear<number>({ domain: [0, max], range: [0, BAR_WIDTH] });
   return (
@@ -20,7 +21,7 @@ export function Bars({ figure }: { figure: Of<'bars'> }) {
           <div className="flex items-baseline justify-between gap-4">
             <span className="font-medium">{item.label}</span>
             <span className="tabular-nums text-muted">
-              {item.value.toLocaleString('en-US')} {figure.unit}
+              {item.value.toLocaleString(numberLocale(section))} {figure.unit}
             </span>
           </div>
           <svg

@@ -26,6 +26,15 @@ const COPY = {
     map: 'الخريطة',
     search: 'ابحث في الموقع',
   },
+  de: {
+    dir: 'ltr',
+    title: 'Diese Seite gibt es hier nicht',
+    text: 'Vielleicht ist die Adresse falsch geschrieben, oder die Seite ist umgezogen.',
+    home: 'Startseite',
+    tours: 'Touren ansehen',
+    map: 'Karte',
+    search: 'Website durchsuchen',
+  },
 } as const;
 
 export default function NotFound() {

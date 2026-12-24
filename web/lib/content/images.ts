@@ -1,4 +1,6 @@
 import type { SectionCode } from '@siyaha/seo-core';
+import { PHOTO_ALTS_DE } from '../german/photos';
+import { inLanguage } from '../language';
 import selfHosted from './generated/images.json';
 import { BATCH_4_PHOTOS } from './images-batch-4';
 import { EXTRA_PHOTOS } from './images-extra';
@@ -209,4 +211,7 @@ export const allPhotos = (): readonly Photo[] => {
 };
 
 /** The photo's description in the page's language. */
-export const altOf = (item: Photo, section: SectionCode): string => (section === 'ar' ? item.alt.ar : item.alt.en);
+export const altOf = (item: Photo, section: SectionCode): string => {
+  const german = PHOTO_ALTS_DE[item.file];
+  return inLanguage(section, { ...item.alt, ...(german ? { de: german } : {}) });
+};

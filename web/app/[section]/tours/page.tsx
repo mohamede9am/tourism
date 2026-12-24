@@ -1,9 +1,10 @@
-import { SECTIONS, absoluteUrl, itemList, pathFor, type Route } from '@siyaha/seo-core';
+import { absoluteUrl, itemList, pathFor, type Route } from '@siyaha/seo-core';
 import { ListingPage, listingMetadata, type ListingCopy, type SectionParams } from '@/components/listing-page';
 import { TourFilter } from '@/components/tour/tour-filter';
 import { listCategories, listDestinations, listTours } from '@/lib/content/repository';
 import { JsonLd } from '@/components/seo';
 import { dictionary } from '@/lib/i18n';
+import { guideLanguageNames } from '@/lib/language';
 import { requireSection } from '@/lib/params';
 import { siteUrl } from '@/lib/site';
 import { tourCardData } from '@/lib/tour-card';
@@ -20,12 +21,9 @@ export default async function ToursIndexPage({ params }: { params: SectionParams
   const section = requireSection((await params).section);
   const t = dictionary(section);
   const tours = listTours(section).map((tour) => tourCardData(section, tour));
-  // Only the languages a tour is really guided in are offered, in the order the first tours list them.
-  const names = new Intl.DisplayNames([SECTIONS[section].language], { type: 'language' });
-  const languages = [...new Set(tours.flatMap((tour) => tour.guideLanguages))].map((code) => ({
-    id: code,
-    name: names.of(code) ?? code,
-  }));
+  // Only the languages a tour is really guided in are offered, the reader's own one first.
+  const spoken = [...new Set(tours.flatMap((tour) => tour.guideLanguages))];
+  const languages = guideLanguageNames(section, spoken).map(({ code, name }) => ({ id: code, name }));
   const categories = listDestinations(section).flatMap((destination) =>
     listCategories(section, destination.id).map((category) => ({ id: category.id, name: category.text.name })),
   );

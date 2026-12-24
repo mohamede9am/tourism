@@ -1,5 +1,5 @@
 import type { Article, SourceLink } from '../types';
-import { DRAFT } from './shared';
+import { DRAFT, SECOND_BATCH } from './shared';
 
 const PORTAL: SourceLink = {
   label: 'Egypt e-Visa Portal, the official government portal: FAQ (visa types and fees, what to carry, who may apply)',
@@ -37,7 +37,7 @@ export const visaGuide: Article = {
   attractionIds: ['giza-pyramids', 'gem'],
   primaryTourId: 'pyramids-gem',
   publishedAt: DRAFT,
-  updatedAt: DRAFT,
+  updatedAt: SECOND_BATCH,
   t: {
     en: {
       slug: 'egypt-tourist-visa',

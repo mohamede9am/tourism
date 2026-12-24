@@ -22,8 +22,11 @@ export default async function BookingPage({ params }: Props) {
   const { section: rawSection, reference } = await params;
   const section = requireSection(rawSection);
   if (!/^[A-Z0-9-]{4,32}$/.test(reference)) notFound();
-  const tourPaths = Object.fromEntries(
-    listTours(section).map((tour) => [tour.id, pathFor(section, { type: 'tour', slug: tour.text.slug })]),
+  const tours = Object.fromEntries(
+    listTours(section).map(({ id, text }) => [
+      id,
+      { path: pathFor(section, { type: 'tour', slug: text.slug }), title: text.title },
+    ]),
   );
   return (
     <PageShell section={section} translations={[]} narrow>
@@ -32,7 +35,7 @@ export default async function BookingPage({ params }: Props) {
         section={section}
         reference={reference}
         whatsappNumber={whatsappNumber()}
-        tourPaths={tourPaths}
+        tours={tours}
         toursPath={pathFor(section, { type: 'toursIndex' })}
       />
     </PageShell>

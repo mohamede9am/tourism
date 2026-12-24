@@ -1,4 +1,5 @@
-import type { SectionCode } from '@siyaha/seo-core';
+import { openingDe } from '../german/opening';
+import { inLanguage, type Language } from '../language';
 
 /** A stop of the opening: a time, a place, one line, and the places or the article it opens. */
 export interface OpeningStop {
@@ -25,7 +26,7 @@ export interface OpeningText {
  * and Khufu's height in "How were the pyramids built?", the fortress in "Coptic Cairo", Ibn Tulun and the Citadel in
  * "Historic Cairo".
  */
-export const OPENING: Partial<Record<SectionCode, OpeningText>> = {
+const OPENING: Readonly<Record<Language, OpeningText>> = {
   en: {
     name: 'Cairo along the Nile, from the pyramids to today',
     skip: 'Skip to the trip builder',
@@ -98,4 +99,7 @@ export const OPENING: Partial<Record<SectionCode, OpeningText>> = {
       text: 'كم تبقى ومن أين تبدأ؟ القرار لك.',
     },
   },
+  de: openingDe,
 };
+
+export const openingText = (section: string): OpeningText => inLanguage(section, OPENING);

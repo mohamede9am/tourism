@@ -13,11 +13,11 @@ type Renderer<K extends Infographic['type']> = (
 ) => ReactNode;
 
 const RENDERERS: { readonly [K in Infographic['type']]: Renderer<K> } = {
-  bars: (figure) => <Bars figure={figure} />,
+  bars: (figure, section) => <Bars figure={figure} section={section} />,
   timeline: (figure, section) => <Timeline figure={figure} section={section} />,
   stats: (figure) => <Stats figure={figure} />,
   steps: (figure) => <Steps figure={figure} />,
-  silhouettes: (figure) => <Silhouettes figure={figure} />,
+  silhouettes: (figure, section) => <Silhouettes figure={figure} section={section} />,
   week: (figure) => <Week figure={figure} />,
   table: (figure) => <FigureTable figure={figure} />,
   months: (figure) => <Months figure={figure} />,

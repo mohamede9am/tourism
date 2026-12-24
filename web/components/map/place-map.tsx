@@ -4,6 +4,7 @@ import { CardArt } from '@/components/card-art';
 import { cardPhoto } from '@/lib/card-photo';
 import { hasPoint } from '@/lib/geo';
 import { dictionary } from '@/lib/i18n';
+import { numberLocale } from '@/lib/language';
 import { sceneOfPlaces } from '@/lib/scenes';
 import { mapTiles } from '@/lib/site';
 import { LazyMap } from './lazy-map';
@@ -34,7 +35,7 @@ export function PlaceMap({ section, places, route = false, list = true, label }:
   const t = dictionary(section);
   const located = places.filter(hasPoint);
   if (located.length === 0) return null;
-  const number = new Intl.NumberFormat(section === 'ar' || section === 'eg' ? 'ar-EG-u-nu-latn' : 'en');
+  const number = new Intl.NumberFormat(numberLocale(section));
   const points: MapPoint[] = located.map((place, index) => ({
     id: place.id,
     label: place.text.name,

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { pathFor, type SectionCode } from '@siyaha/seo-core';
 import { StaticDrawing } from '@/components/motion/static-drawing';
 import { attractionsById } from '@/lib/content/repository';
-import { OPENING, type OpeningStop, type OpeningText } from '@/lib/stories/opening';
+import { openingText, type OpeningStop, type OpeningText } from '@/lib/stories/opening';
 import { CityScene } from './city-scene';
 import { Loader } from './loader';
 import { OpeningPlayer } from './opening-player';
@@ -49,8 +49,7 @@ function Rail({ text }: { text: OpeningText }) {
  * a day passes on the way. The page's title is its first scene and the trip builder is where it lands.
  */
 export function Opening({ section, title, text, children }: OpeningProps) {
-  const words = OPENING[section];
-  if (!words) return null;
+  const words = openingText(section);
   return (
     <>
       <Loader label={words.loading} />

@@ -27,6 +27,7 @@ import { bookableTour } from '@/lib/booking/bookable';
 import { ratingOf, reviewsOf } from '@/lib/content/reviews';
 import { bookingCopy } from '@/lib/booking/copy';
 import { dictionary } from '@/lib/i18n';
+import { guideLanguageNames } from '@/lib/language';
 import { photoOfPlaces, sceneOfPlaces } from '@/lib/scenes';
 import { requireSection } from '@/lib/params';
 import { pageMetadata } from '@/lib/seo';
@@ -96,7 +97,6 @@ export default async function TourPage({ params }: Props) {
   const rating = ratingOf(reviews);
   // A tour booked online shows the price of its own price list; the catalogue's figure is the fallback.
   const price = online?.fromMinor ?? tour.fromPriceMinor;
-  const languageNames = new Intl.DisplayNames([SECTIONS[section].language], { type: 'language' });
 
   return (
     <PageShell
@@ -122,7 +122,9 @@ export default async function TourPage({ params }: Props) {
               </li>
               <li>
                 <span className="sr-only">{t.guideLanguages}: </span>
-                {tour.guideLanguages.map((code) => languageNames.of(code) ?? code).join(' · ')}
+                {guideLanguageNames(section, tour.guideLanguages)
+                  .map(({ name }) => name)
+                  .join(' · ')}
               </li>
             </ul>
             <p className="page-opening-actions">

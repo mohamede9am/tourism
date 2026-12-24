@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { CSSProperties } from 'react';
 import { pathFor, type SectionCode } from '@siyaha/seo-core';
 import { dictionary } from '@/lib/i18n';
+import { numberLocale } from '@/lib/language';
 import type { NearbySite } from '@/lib/place-distances';
 
 const BAR = 100;
@@ -14,7 +15,7 @@ export function NearbySites({ section, sites }: { section: SectionCode; sites: r
   if (sites.length === 0) return null;
   const t = dictionary(section);
   const farthest = Math.max(...sites.map((site) => site.km));
-  const number = new Intl.NumberFormat(section === 'ar' ? 'ar-EG-u-nu-latn' : 'en', { maximumFractionDigits: 1 });
+  const number = new Intl.NumberFormat(numberLocale(section), { maximumFractionDigits: 1 });
   return (
     <section className="mt-10">
       <h2 className="text-2xl font-semibold">{t.nearby}</h2>

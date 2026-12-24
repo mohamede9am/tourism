@@ -4,6 +4,7 @@ import { ArticleBody } from '@/components/article/body';
 import { RichText } from '@/components/rich-text';
 import type { Attraction } from '@/lib/content/types';
 import { dictionary } from '@/lib/i18n';
+import { inLanguage } from '@/lib/language';
 
 interface PlaceTextProps {
   readonly section: SectionCode;
@@ -20,8 +21,14 @@ interface PlaceTextProps {
  */
 export function PlaceText({ section, text, verified, cta }: PlaceTextProps) {
   const t = dictionary(section);
-  const { language, dir } = SECTIONS[section];
-  const checkedBy = verified && (dir === 'rtl' ? (verified.sourceAr ?? verified.source) : verified.source);
+  const { language } = SECTIONS[section];
+  const checkedBy =
+    verified &&
+    inLanguage(section, {
+      en: verified.source,
+      ...(verified.sourceAr ? { ar: verified.sourceAr } : {}),
+      ...(verified.sourceDe ? { de: verified.sourceDe } : {}),
+    });
   const formatDate = new Intl.DateTimeFormat(language, { dateStyle: 'long' });
   return (
     <>

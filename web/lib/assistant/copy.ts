@@ -1,3 +1,6 @@
+import { assistantDe } from '../german/assistant';
+import { inLanguage } from '../language';
+
 /** The assistant's own words, apart from the answers. */
 const en = {
   open: 'Ask about your trip',
@@ -53,4 +56,4 @@ const ar: Copy = {
 
 export type AssistantCopy = Copy;
 
-export const assistantCopy = (section: string): AssistantCopy => (section === 'ar' || section === 'eg' ? ar : en);
+export const assistantCopy = (section: string): AssistantCopy => inLanguage(section, { en, ar, de: assistantDe });
