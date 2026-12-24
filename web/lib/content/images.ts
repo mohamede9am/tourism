@@ -2,6 +2,7 @@ import type { SectionCode } from '@siyaha/seo-core';
 import selfHosted from './generated/images.json';
 import { BATCH_4_PHOTOS } from './images-batch-4';
 import { EXTRA_PHOTOS } from './images-extra';
+import { LEAD_FILES } from './images-leads';
 import { MORE_PHOTOS } from './images-more';
 import { PEOPLE_PHOTOS } from './images-people';
 import { STORY_PHOTOS } from './images-stories';
@@ -186,9 +187,14 @@ export const photosOf = (placeId: string): readonly Photo[] => {
   if (picked.length > 0) return picked;
   const key = SAME_PICTURES[placeId] ?? placeId;
   // The team's own uploads come first: a photo somebody took is worth more than a stock one.
-  return [...libraryPhotosOf(key), ...REGISTRIES.flatMap((registry) => registry[key] ?? [])];
+  const filed = REGISTRIES.flatMap((registry) => registry[key] ?? []);
+  const lead = LEAD_FILES[placeId] ? sitePhoto(LEAD_FILES[placeId]) : undefined;
+  return [...libraryPhotosOf(key), ...(lead ? [lead, ...filed.filter(({ file }) => file !== lead.file)] : filed)];
 };
 export const leadPhoto = (placeId: string): Photo | undefined => photosOf(placeId)[0];
+
+/** A second look at a place, for a page that already shows its lead picture. The lead again when it is the only one. */
+export const otherPhoto = (placeId: string): Photo | undefined => photosOf(placeId)[1] ?? leadPhoto(placeId);
 
 /** The lead photo of each place that has one, in the order given: the pictures of a tour, a day or an article. */
 export const leadPhotos = (placeIds: readonly string[]): readonly { placeId: string; photo: Photo }[] =>

@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { pathFor, type SectionCode } from '@siyaha/seo-core';
 import { PlaceMap, type MappedPlace } from '@/components/map/place-map';
+import { PhotoImage } from '@/components/photo';
+import { otherPhoto } from '@/lib/content/images';
 import type { ItineraryStop } from '@/lib/content/types';
 import { DayStrip } from './day-strip';
 import { dictionary } from '@/lib/i18n';
@@ -29,12 +31,13 @@ interface StopProps {
 
 function Stop({ section, stop, place, pin }: StopProps) {
   const t = dictionary(section);
+  const photo = place && otherPhoto(place.id);
   return (
     <li className="relative grid grid-cols-[3.5rem_1fr] gap-x-4 pb-6 last:pb-0">
       <time className="pt-0.5 text-sm font-medium tabular-nums text-muted" dir="ltr">
         {stop.time ?? ''}
       </time>
-      <div className="relative border-s border-line ps-6">
+      <div className="relative flex items-start gap-4 border-s border-line ps-6">
         {pin === undefined ? (
           <span
             aria-hidden="true"
@@ -48,24 +51,34 @@ function Stop({ section, stop, place, pin }: StopProps) {
             {pin}
           </span>
         )}
-        <h3 className="font-semibold">
-          {place ? (
-            <Link
-              href={pathFor(section, { type: 'attraction', slug: place.text.slug })}
-              className="underline underline-offset-4"
-            >
-              {stop.name}
-            </Link>
-          ) : (
-            stop.name
+        <div className="min-w-0 flex-1">
+          <h3 className="font-semibold">
+            {place ? (
+              <Link
+                href={pathFor(section, { type: 'attraction', slug: place.text.slug })}
+                className="underline underline-offset-4"
+              >
+                {stop.name}
+              </Link>
+            ) : (
+              stop.name
+            )}
+          </h3>
+          {stop.minutes !== undefined && (
+            <p className="text-sm text-muted">
+              {t.about} {stop.minutes} {t.minutes}
+            </p>
           )}
-        </h3>
-        {stop.minutes !== undefined && (
-          <p className="text-sm text-muted">
-            {t.about} {stop.minutes} {t.minutes}
-          </p>
+          <p className="mt-1 text-muted">{stop.description}</p>
+        </div>
+        {photo && (
+          <PhotoImage
+            photo={photo}
+            section={section}
+            sizes="(min-width: 640px) 128px, 80px"
+            className="aspect-square w-20 shrink-0 rounded-xl bg-line object-cover sm:aspect-[4/3] sm:w-32"
+          />
         )}
-        <p className="mt-1 text-muted">{stop.description}</p>
       </div>
     </li>
   );

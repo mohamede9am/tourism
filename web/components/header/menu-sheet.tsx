@@ -27,10 +27,16 @@ export function MenuSheet(props: MenuSheetProps) {
   return (
     <dialog ref={sheet} className="menu" aria-label={copy.menu}>
       <div className="menu-top">
-        <Link href={home.href} onClick={close} aria-label={home.label}>
+        <Link prefetch={false} href={home.href} onClick={close} aria-label={home.label}>
           <Logo name={brand} />
         </Link>
-        <Link href={search.href} onClick={close} aria-label={search.label} className="header-icon ms-auto">
+        <Link
+          prefetch={false}
+          href={search.href}
+          onClick={close}
+          aria-label={search.label}
+          className="header-icon ms-auto"
+        >
           <SearchIcon />
         </Link>
         <button type="button" aria-label={copy.close} onClick={close} className="header-icon">
@@ -44,7 +50,12 @@ export function MenuSheet(props: MenuSheetProps) {
             <ul>
               {group.links.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} onClick={close} aria-current={isHere(link.href) ? 'true' : undefined}>
+                  <Link
+                    prefetch={false}
+                    href={link.href}
+                    onClick={close}
+                    aria-current={isHere(link.href) ? 'true' : undefined}
+                  >
                     {link.label}
                   </Link>
                 </li>
@@ -54,7 +65,7 @@ export function MenuSheet(props: MenuSheetProps) {
         ))}
       </div>
       <div className="menu-foot">
-        <Link href={build.href} onClick={close} className="header-build">
+        <Link prefetch={false} href={build.href} onClick={close} className="header-build">
           {build.label}
         </Link>
         <Languages languages={languages} long />

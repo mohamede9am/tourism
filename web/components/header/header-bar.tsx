@@ -61,16 +61,16 @@ export function HeaderBar(props: HeaderBarProps) {
   return (
     <header className="header" data-solid={solid ? '' : undefined}>
       <div className="header-row">
-        <Link href={home.href} aria-label={`${brand}, ${home.label}`}>
+        <Link prefetch={false} href={home.href} aria-label={`${brand}, ${home.label}`}>
           <Logo name={brand} />
         </Link>
         <MegaNav groups={groups} pathname={pathname} label={copy.menu} isHere={isHere} />
         <div className="header-tools">
-          <Link href={search.href} aria-label={search.label} className="header-icon">
+          <Link prefetch={false} href={search.href} aria-label={search.label} className="header-icon">
             <SearchIcon />
           </Link>
           <Languages languages={languages} />
-          <Link href={build.href} className="header-build">
+          <Link prefetch={false} href={build.href} className="header-build">
             {build.label}
           </Link>
           <button

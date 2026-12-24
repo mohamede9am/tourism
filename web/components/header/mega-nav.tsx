@@ -71,7 +71,7 @@ export function MegaNav({ groups, pathname, label, isHere }: MegaNavProps) {
                 <ul>
                   {group.links.map((link) => (
                     <li key={link.href}>
-                      <Link href={link.href} aria-current={isHere(link.href) ? 'true' : undefined}>
+                      <Link prefetch={false} href={link.href} aria-current={isHere(link.href) ? 'true' : undefined}>
                         {link.label}
                       </Link>
                     </li>

@@ -23,6 +23,7 @@ function SectionSwitcher({ section, translations }: SiteFooterProps) {
       {enabledSections().map((code) => (
         <li key={code}>
           <Link
+            prefetch={false}
             href={translations.find((item) => item.section === code)?.path ?? pathFor(code, { type: 'home' })}
             hrefLang={SECTIONS[code].hreflang}
             lang={SECTIONS[code].language}
@@ -67,7 +68,7 @@ export function SiteFooter({ section, translations }: SiteFooterProps) {
         <p className="footer-title">{t.seeYou}</p>
         <p className="mt-3 text-lg leading-relaxed text-[#e6dff0]">{t.seeYouText}</p>
         <div className="mt-6 flex flex-wrap items-center gap-3">
-          <Link href={`${home}#build`} className="gold-button">
+          <Link prefetch={false} href={`${home}#build`} className="gold-button">
             {t.navBuild}
           </Link>
           <WhatsAppButton section={section} subject={brandName(section)} path={home} />
@@ -82,7 +83,9 @@ export function SiteFooter({ section, translations }: SiteFooterProps) {
               <ul>
                 {group.links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href}>{link.label}</Link>
+                    <Link prefetch={false} href={link.href}>
+                      {link.label}
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -90,7 +93,7 @@ export function SiteFooter({ section, translations }: SiteFooterProps) {
           ))}
         </nav>
         <div className="footer-end">
-          <Link href={home} aria-label={t.home}>
+          <Link prefetch={false} href={home} aria-label={t.home}>
             <Logo name={brandName(section)} />
           </Link>
           <SectionSwitcher section={section} translations={translations} />

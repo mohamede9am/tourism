@@ -27,5 +27,7 @@ export const articlePhotos = (section: SectionCode, placeIds: readonly string[],
       if (photo) dealt.push({ photo, name: stack.name, href: stack.href });
     }
   }
-  return { gallery: dealt.slice(0, GALLERY_MAX), breaks: dealt.slice(GALLERY_MAX) };
+  // The cover may be a place's own photo too: it is shown once, first, with the place's name when it has one.
+  const once = [...new Map(dealt.map((item) => [item.photo.file, item])).values()];
+  return { gallery: once.slice(0, GALLERY_MAX), breaks: once.slice(GALLERY_MAX) };
 };

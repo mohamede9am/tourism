@@ -12,6 +12,7 @@ export interface HeaderLanguage {
 export function Languages({ languages, long = false }: { languages: readonly HeaderLanguage[]; long?: boolean }) {
   return languages.map((item) => (
     <Link
+      prefetch={false}
       key={item.code}
       href={item.href}
       hrefLang={item.hrefLang}
