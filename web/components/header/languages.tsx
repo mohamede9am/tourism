@@ -17,7 +17,7 @@ export function Languages({ languages, long = false }: { languages: readonly Hea
       href={item.href}
       hrefLang={item.hrefLang}
       lang={item.code}
-      aria-label={item.name}
+      aria-label={long ? item.name : `${item.short}, ${item.name}`}
       className="header-language"
     >
       <span className={long ? undefined : 'header-long'}>{item.name}</span>

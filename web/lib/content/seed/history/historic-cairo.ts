@@ -1,6 +1,6 @@
 import type { Article } from '../../types';
 import { DRAFT } from '../shared';
-import { UNESCO_CAIRO } from './sources';
+import { CAIRO_GOV_CITADEL_VISIT, UNESCO_CAIRO } from './sources';
 import { MAP_NOTE, mapOfPlaces } from '../place-map';
 
 export const historicCairo: Article = {
@@ -52,7 +52,7 @@ export const historicCairo: Article = {
         {
           heading: 'Who built the Citadel and the great mosques?',
           paragraphs: [
-            '[[article:cairo-citadel-history|The Citadel]] was established in 1176, under the Ayyubids, as the seat of government. The mosque of Muhammad Ali that crowns it today is far later.',
+            '[[article:cairo-citadel-history|The Citadel]] was established in 1176, under the Ayyubids, as the seat of government. The mosque of Muhammad Ali that crowns it today is far later: it was built between 1830 and 1849.',
             'The Mamluks ruled from 1250 to 1517 and gave the city its skyline. The madrasa of Sultan Hassan and the complex of Sultan Qalawun are theirs. UNESCO places the city’s golden age in the 14th century, in the middle of their rule.',
           ],
           figures: [
@@ -94,7 +94,7 @@ export const historicCairo: Article = {
           ],
         },
       ],
-      sources: [UNESCO_CAIRO],
+      sources: [UNESCO_CAIRO, CAIRO_GOV_CITADEL_VISIT],
       faq: [
         {
           question: 'Is Islamic Cairo a UNESCO World Heritage site?',
@@ -146,7 +146,7 @@ export const historicCairo: Article = {
         {
           heading: 'من بنى القلعة والمساجد الكبرى؟',
           paragraphs: [
-            'أُنشئت [[article:cairo-citadel-history|القلعة]] عام 1176 في عهد الأيوبيين مقرًا للحكم. أما مسجد محمد علي الذي يعلوها اليوم فأحدث منها بكثير.',
+            'أُنشئت [[article:cairo-citadel-history|القلعة]] عام 1176 في عهد الأيوبيين مقرًا للحكم. أما مسجد محمد علي الذي يعلوها اليوم فأحدث منها بكثير، إذ بُني بين عامي 1830 و1849.',
             'وحكم المماليك من 1250 إلى 1517 وهم من منحوا المدينة أفقها. مدرسة السلطان حسن ومجموعة السلطان قلاوون من عمائرهم. وتضع اليونسكو العصر الذهبي للمدينة في القرن الرابع عشر، في منتصف حكمهم.',
           ],
           figures: [
@@ -188,7 +188,7 @@ export const historicCairo: Article = {
           ],
         },
       ],
-      sources: [UNESCO_CAIRO],
+      sources: [UNESCO_CAIRO, CAIRO_GOV_CITADEL_VISIT],
       faq: [
         {
           question: 'هل القاهرة الإسلامية مسجلة في اليونسكو؟',

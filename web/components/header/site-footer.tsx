@@ -93,7 +93,7 @@ export function SiteFooter({ section, translations }: SiteFooterProps) {
           ))}
         </nav>
         <div className="footer-end">
-          <Link prefetch={false} href={home} aria-label={t.home}>
+          <Link prefetch={false} href={home} aria-label={`${brandName(section)}, ${t.home}`}>
             <Logo name={brandName(section)} />
           </Link>
           <SectionSwitcher section={section} translations={translations} />

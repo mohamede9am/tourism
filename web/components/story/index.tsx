@@ -1,9 +1,11 @@
 import Link from 'next/link';
 import type { ComponentType, CSSProperties } from 'react';
 import type { SectionCode } from '@siyaha/seo-core';
+import { cairoStory } from '@/lib/stories/cairo';
 import { pyramidStory } from '@/lib/stories/pyramids';
 import { tombStory } from '@/lib/stories/tutankhamun';
 import type { StoryStep, StoryText, StoryTexts } from '@/lib/stories/types';
+import { CairoScene } from './cairo-scene';
 import { PyramidScene } from './pyramid-scene';
 import { StoryPlayer, type StoryId } from './player';
 import { TombScene } from './tomb-scene';
@@ -30,6 +32,12 @@ const STORIES: Readonly<Record<string, Story>> = {
     texts: tombStory,
     Scene: TombScene,
     skies: ['noon', 'dusk'],
+  },
+  'historic-cairo-thousand-years': {
+    id: 'cairo',
+    texts: cairoStory,
+    Scene: CairoScene,
+    skies: ['morning', 'noon', 'dusk', 'night'],
   },
 };
 

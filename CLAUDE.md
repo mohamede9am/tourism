@@ -22,7 +22,8 @@ The owner is a marketer and former developer. Reply in Egyptian Arabic. Code, co
 12. Performance: public pages are server components; a client component needs a reason. A heavy library is loaded on demand and only on pages that use it. First-load JavaScript of a public page stays under 130 kB.
 13. History and guide articles carry figures (`Infographic` blocks). Every number in a figure is covered by a source listed on the page. The full rules are in `docs/content/01-history-style-guide.md`.
 14. A story (`components/story`) fills the screen and moves with the scroll: phones first, GSAP fetched on the first
-    scroll, the reader's scroll never taken over, a still version for reduced motion, and only facts its article sources.
+    scroll, the reader's scroll never taken over, a still version for reduced motion, and only facts its article sources
+    (`web/test/stories.test.ts` checks the numbers). The camera moves by a written-out transform, not `svgOrigin`.
 15. The visitor's trip is theirs: no page numbers their days, fixes an order or offers only ready-made lengths. The
     trip builder (`components/trip`, rules in `lib/trip.ts`) takes any stay and any places; a tour's hours are an
     example and say so.

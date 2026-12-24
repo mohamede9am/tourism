@@ -6,6 +6,7 @@ import { useEffect, useRef } from 'react';
 const TIMELINES = {
   pyramids: () => import('./pyramid-timeline'),
   tutankhamun: () => import('./tomb-timeline'),
+  cairo: () => import('./cairo-timeline'),
 } as const;
 
 export type StoryId = keyof typeof TIMELINES;

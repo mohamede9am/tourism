@@ -23,6 +23,7 @@ export const howBuilt: Article = {
           heading: 'Who built them, and when?',
           paragraphs: [
             'The three pyramids were built for the kings Khufu, Khafre and Menkaure, in that order, in the 26th and 25th centuries BC. Khufu was the father of Khafre, and Khafre the father of Menkaure, so the whole site is the work of three generations of one family.',
+            'The first one built was also the tallest: Khufu’s pyramid was originally 481 feet high, about 147 metres.',
           ],
           figures: [
             {
@@ -114,6 +115,7 @@ export const howBuilt: Article = {
           heading: 'من بناها ومتى؟',
           paragraphs: [
             'بُنيت الأهرامات الثلاثة للملوك خوفو ثم خفرع ثم منكاورع، في القرنين السادس والعشرين والخامس والعشرين قبل الميلاد. خوفو والد خفرع، وخفرع والد منكاورع، فالموقع كله عمل ثلاثة أجيال من أسرة واحدة.',
+            'وأولها بناءً هو أعلاها: كان ارتفاع هرم خوفو الأصلي 481 قدمًا، أي نحو 147 مترًا.',
           ],
           figures: [
             {

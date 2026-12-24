@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { pathFor, type SectionCode } from '@siyaha/seo-core';
+import { Citadel } from '@/components/story/cairo-citadel';
+import { Gate, Homes, Minaret, SultanHassan } from '@/components/story/cairo-shapes';
 import { GoldMask } from '@/components/story/gold-mask';
 import { listArticles } from '@/lib/content/repository';
 import { dictionary } from '@/lib/i18n';
@@ -52,9 +54,39 @@ function Tomb() {
   );
 }
 
+const MINARETS = [
+  [160, 36],
+  [150, 30],
+  [196, 38],
+  [262, 34],
+] as const;
+
+/** The old city at dusk. Its minarets come up over the roofs one after another. */
+function Skyline() {
+  return (
+    <svg viewBox="0 0 320 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <circle cx="70" cy="150" r="24" fill="#ffe2a8" className="door-sun" />
+      <g transform="translate(-262 -340) scale(1.72)">
+        <Citadel x={222} />
+        {MINARETS.map(([x, high], index) => (
+          <g key={x} className="door-minaret" style={{ transitionDelay: `${index * 110}ms` }}>
+            <Minaret x={x} foot={312} high={high} />
+          </g>
+        ))}
+        <SultanHassan x={206} />
+        <Homes from={150} to={206} tall={16} />
+        <Homes from={246} to={350} tall={13} />
+        <Gate x={176} round minarets />
+        <path d="M100 330H380V318H100Z" fill="#7a5a34" />
+      </g>
+    </svg>
+  );
+}
+
 const DOORS: readonly { readonly articleId: string; readonly tone: string; readonly picture: ReactNode }[] = [
   { articleId: 'how-pyramids-built', tone: 'door-day', picture: <Building /> },
   { articleId: 'tutankhamun-tomb-and-treasure', tone: 'door-night', picture: <Tomb /> },
+  { articleId: 'historic-cairo-thousand-years', tone: 'door-dusk', picture: <Skyline /> },
 ];
 
 /** The stories of the history section, each behind its own drawing. */
@@ -62,7 +94,7 @@ export function StoryDoors({ section }: { section: SectionCode }) {
   const t = dictionary(section);
   const articles = new Map(listArticles(section, 'history').map((article) => [article.id, article]));
   return (
-    <ul className="grid gap-4 md:grid-cols-2 md:gap-6">
+    <ul className="grid gap-4 md:grid-cols-3 lg:gap-6">
       {DOORS.map(({ articleId, tone, picture }) => {
         const article = articles.get(articleId);
         if (!article) return null;

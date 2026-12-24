@@ -1,12 +1,6 @@
 import type { StoryText } from '@/lib/stories/types';
 import { GROUND, Plateau } from './pyramid-shapes';
-
-/** Star positions are worked out from their number, so the server and the browser draw the same sky. */
-const STARS = Array.from({ length: 70 }, (_, n) => ({
-  x: ((n * 197) % 1500) - 550,
-  y: ((n * 89) % 330) - 90,
-  r: 0.5 + ((n * 7) % 5) / 5,
-}));
+import { Stars, Waves } from './sky';
 
 const FRONDS = [-150, -115, -80, -45, -15, 195];
 
@@ -49,11 +43,7 @@ export function PyramidScene({ text }: { text: Pick<StoryText, 'name' | 'labels'
       role="img"
       aria-label={text.name}
     >
-      <g data-s="stars" fill="#fff">
-        {STARS.map((star, index) => (
-          <circle key={index} cx={star.x} cy={star.y} r={star.r} />
-        ))}
-      </g>
+      <Stars />
       <circle data-s="sun" cx="0" cy="0" r="17" fill="#ffe9b0" transform="translate(70 250)" />
       <path
         d={`M-3000 ${GROUND + 1}H-300C-150 322 -60 ${GROUND} 60 ${GROUND - 3}S330 ${GROUND} 420 ${GROUND}S700 318 3400 ${GROUND}V2000H-3000Z`}
@@ -65,11 +55,7 @@ export function PyramidScene({ text }: { text: Pick<StoryText, 'name' | 'labels'
       />
       <Plateau labels={text.labels} metre={text.metre} />
       <rect x="-3000" y="362" width="6400" height="36" fill="#1c7380" />
-      <g data-s="waves" stroke="#7cc4c6" strokeWidth="1" strokeLinecap="round" opacity="0.7">
-        {Array.from({ length: 60 }, (_, n) => (
-          <path key={n} d={`M${n * 47 - 1000} ${369 + ((n * 7) % 24)}h${10 + ((n * 5) % 14)}`} />
-        ))}
-      </g>
+      <Waves y={369} />
       <Boat />
       <path d="M-3000 396C-200 388 100 398 400 392S1200 390 3400 396V2000H-3000Z" fill="#132029" />
       <Palm x={26} y={400} size={0.95} />

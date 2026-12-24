@@ -17,6 +17,9 @@
 .door-night {
   background: #160f0c;
 }
+.door-dusk {
+  background: linear-gradient(#3b3a6e, #b0607a 38%, #f0a366 64%);
+}
 .door-words {
   position: absolute;
   inset: auto 0 0;
@@ -30,6 +33,14 @@
   font-weight: 700;
   line-height: 1.4;
   text-wrap: balance;
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .door-words {
+    padding-inline: 1.1rem;
+  }
+  .door-words strong {
+    font-size: 1.15rem;
+  }
 }
 .door-words span {
   display: inline-block;
@@ -64,6 +75,12 @@
   [data-armed]:not([data-seen]) .door-course {
     opacity: 0;
     transform: translateY(-30px);
+  }
+  .door-minaret {
+    transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  [data-armed]:not([data-seen]) .door-minaret {
+    transform: translateY(46px);
   }
   @keyframes door-sledge {
     from {
