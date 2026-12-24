@@ -280,7 +280,7 @@ export const attractions: readonly Attraction[] = [
     en: [
       'giza-pyramids',
       'Giza Pyramids',
-      `The three great pyramids on the Giza plateau, west of Cairo. ${IN_MEMPHIS_EN}`,
+      `The three great pyramids on the Giza plateau, west of Cairo. They are part of the UNESCO World Heritage property “Memphis and its Necropolis”.`,
     ],
     ar: ['أهرامات-الجيزة', 'أهرامات الجيزة', `الأهرامات الثلاثة الكبرى على هضبة الجيزة غرب القاهرة. ${IN_MEMPHIS_AR}`],
   }),

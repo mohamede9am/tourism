@@ -8,6 +8,7 @@ import { MemoryBookingsRepository } from '../src/modules/bookings';
 import { MemoryAttractionsRepository, MemoryToursRepository } from '../src/modules/catalog';
 import { MemoryListingsRepository } from '../src/modules/integrations';
 import { MemoryLeadsRepository } from '../src/modules/leads';
+import { MemoryMeasureStore } from '../src/modules/measure';
 import { MemoryNotesRepository } from '../src/modules/notes';
 import {
   MemoryPaymentsRepository,
@@ -96,6 +97,7 @@ const build = (env: Record<string, string> = ENV) => {
     tours: new MemoryToursRepository(),
     attractions: new MemoryAttractionsRepository(),
     leads: new MemoryLeadsRepository(),
+    measure: new MemoryMeasureStore(),
     settings: new MemorySettingsRepository(),
     schedules: new MemorySchedulesRepository(),
     payments,

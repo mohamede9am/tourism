@@ -39,6 +39,9 @@ The owner is a marketer and former developer. Reply in Egyptian Arabic. Code, co
     team, and never stand beside a story of Islamic history.
 21. The dashboard's version of an article, package, tour or place wins over `lib/content/seed` by id. A new field on
     one of them is added to the API schema, the import and the sync together, or copying the site's content loses it.
+22. A page's opening leaves room for the page: on a phone a drawn one stays under about half the screen. The main action
+    of a tour, package or contact page is on the first screen, and is counted (`data-measure`, `lib/measure.ts`).
+23. Radix is the only headless library, in the dashboard only (ADR 0002).
 10. `pnpm verify` and `pnpm build` pass before any commit.
 
 ## Open decisions for the owner

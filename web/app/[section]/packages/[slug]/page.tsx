@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { pathFor } from '@siyaha/seo-core';
 import { BulletList, Faq, PriceLine, TourCard } from '@/components/blocks';
@@ -16,6 +17,7 @@ import {
   translationsOf,
 } from '@/lib/content/repository';
 import type { HotelTier } from '@/lib/content/types';
+import { BOOK_ID } from '@/lib/booking/anchor';
 import { dictionary, type Dictionary } from '@/lib/i18n';
 import { requireSection } from '@/lib/params';
 import { pageMetadata } from '@/lib/seo';
@@ -85,14 +87,21 @@ export default async function PackagePage({ params }: Props) {
         text: item.text.summary,
         backdrop: { scene: 'today', sky: 'dusk' },
         after: (
-          <ul className="page-opening-facts">
-            <li>
-              {item.days} {t.days}
-            </li>
-            <li>
-              {item.nights} {t.nights}
-            </li>
-          </ul>
+          <>
+            <ul className="page-opening-facts">
+              <li>
+                {item.days} {t.days}
+              </li>
+              <li>
+                {item.nights} {t.nights}
+              </li>
+            </ul>
+            <p className="page-opening-actions">
+              <Link href={`#${BOOK_ID}`} data-measure="book_open" className="gold-button">
+                {t.bookJump}
+              </Link>
+            </p>
+          </>
         ),
       }}
     >
@@ -106,7 +115,11 @@ export default async function PackagePage({ params }: Props) {
           <MakeItYours section={section} placeIds={tours.flatMap((tour) => tour.attractionIds)} />
         </article>
 
-        <aside className="h-fit rounded-2xl border border-line bg-paper p-6 lg:sticky lg:top-24">
+        <aside
+          id={BOOK_ID}
+          aria-label={t.bookJump}
+          className="h-fit scroll-mt-24 rounded-2xl border border-line bg-paper p-6 lg:sticky lg:top-24"
+        >
           <h2 className="text-lg font-semibold">{t.hotelTiers}</h2>
           <ul className="mt-4 divide-y divide-line">
             {item.tiers.map(({ tier, fromPriceMinor }) => (
@@ -143,7 +156,13 @@ export default async function PackagePage({ params }: Props) {
           </div>
         </section>
       )}
-      <StickyCta section={section} subject={item.text.title} path={path} priceMinor={lowest} />
+      <StickyCta
+        section={section}
+        subject={item.text.title}
+        path={path}
+        priceMinor={lowest}
+        action={{ href: `#${BOOK_ID}`, label: t.bookJump }}
+      />
     </PageShell>
   );
 }

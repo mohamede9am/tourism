@@ -2,8 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { SECTIONS, absoluteUrl, pathFor, tourGraph, type SectionCode, type TourInput } from '@siyaha/seo-core';
-import { BulletList, Faq, PriceLine, TourCard } from '@/components/blocks';
-import { BookOnline } from '@/components/booking/book-online';
+import { BulletList, Faq, TourCard } from '@/components/blocks';
 import { PageShell } from '@/components/page-shell';
 import { ItineraryLinks } from '@/components/itinerary/links';
 import { ThemeLinks } from '@/components/map/theme-links';
@@ -12,8 +11,7 @@ import { TourReviews } from '@/components/reviews';
 import { PlacePhotos, placeImageUrls } from '@/components/place-photos';
 import { JsonLd } from '@/components/seo';
 import { StickyCta } from '@/components/sticky-cta';
-import { BookingBox } from '@/components/tour/booking-box';
-import { BookingFacts } from '@/components/tour/booking-facts';
+import { TourSide } from '@/components/tour/tour-side';
 import { MakeItYours } from '@/components/trip/make-it-yours';
 import { Itinerary } from '@/components/tour/itinerary';
 import {
@@ -24,6 +22,7 @@ import {
   listTours,
   translationsOf,
 } from '@/lib/content/repository';
+import { BOOK_ID } from '@/lib/booking/anchor';
 import { bookableTour } from '@/lib/booking/bookable';
 import { ratingOf, reviewsOf } from '@/lib/content/reviews';
 import { bookingCopy } from '@/lib/booking/copy';
@@ -31,8 +30,10 @@ import { dictionary } from '@/lib/i18n';
 import { photoOfPlaces, sceneOfPlaces } from '@/lib/scenes';
 import { requireSection } from '@/lib/params';
 import { pageMetadata } from '@/lib/seo';
-import { enabledSections, organizationId, siteUrl, whatsappNumber } from '@/lib/site';
-import { pageReference } from '@/lib/whatsapp';
+import { enabledSections, organizationId, siteUrl } from '@/lib/site';
+
+/** A tour's page sells the tour: a few ways on, not every article about its places. */
+const MORE = 2;
 
 type Props = { params: Promise<{ section: string; slug: string }> };
 
@@ -96,8 +97,6 @@ export default async function TourPage({ params }: Props) {
   // A tour booked online shows the price of its own price list; the catalogue's figure is the fallback.
   const price = online?.fromMinor ?? tour.fromPriceMinor;
   const languageNames = new Intl.DisplayNames([SECTIONS[section].language], { type: 'language' });
-  // The planner opens knowing which tour the question is about.
-  const quoteHref = `${pathFor(section, { type: 'planYourTrip' })}?about=${encodeURIComponent(tour.text.title)}`;
 
   return (
     <PageShell
@@ -116,78 +115,48 @@ export default async function TourPage({ params }: Props) {
         backdrop: { scene: sceneOfPlaces(tour.attractionIds), sky: 'gold' },
         photo: photoOfPlaces([...tour.attractionIds, `tour:${tour.id}`]),
         after: (
-          <ul className="page-opening-facts">
-            <li>
-              {tour.durationHours} {t.hours}
-            </li>
-            <li>
-              <span className="sr-only">{t.guideLanguages}: </span>
-              {tour.guideLanguages.map((code) => languageNames.of(code) ?? code).join(' · ')}
-            </li>
-          </ul>
+          <>
+            <ul className="page-opening-facts">
+              <li>
+                {tour.durationHours} {t.hours}
+              </li>
+              <li>
+                <span className="sr-only">{t.guideLanguages}: </span>
+                {tour.guideLanguages.map((code) => languageNames.of(code) ?? code).join(' · ')}
+              </li>
+            </ul>
+            <p className="page-opening-actions">
+              <Link href={`#${BOOK_ID}`} data-measure="book_open" className="gold-button">
+                {t.bookJump}
+              </Link>
+            </p>
+          </>
         ),
       }}
     >
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_21rem]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_21rem] lg:grid-rows-[auto_1fr]">
         <article>
           <PlacePhotos section={section} placeIds={tour.attractionIds} label={t.placesInPhotos} />
-
           <BulletList title={t.highlights} items={tour.text.highlights} />
-
           <Itinerary section={section} stops={tour.text.itinerary} places={visited} />
-
           <BulletList title={t.included} items={tour.text.included} />
           <BulletList title={t.excluded} items={tour.text.excluded} without />
-
           <section className="mt-8">
             <h2 className="text-2xl font-semibold">{t.pickup}</h2>
             <p className="mt-3">{tour.text.pickup}</p>
           </section>
-
-          <MakeItYours section={section} placeIds={tour.attractionIds} />
-          <ThemeLinks section={section} themeIds={visited.flatMap((item) => item.themeIds)} />
-
-          <ItineraryLinks section={section} tourId={tour.id} />
-          <RelatedArticles section={section} attractionIds={tour.attractionIds} title={t.readBefore} />
-
-          <TourReviews section={section} reviews={reviews} />
-
-          <Faq section={section} items={tour.text.faq} />
         </article>
 
-        <aside className="h-fit rounded-2xl border border-line bg-paper p-6 lg:sticky lg:top-24">
-          <PriceLine section={section} priceMinor={price} />
-          {online && (
-            <BookOnline
-              label={bookingCopy(section).bookOnline}
-              section={section}
-              tourRef={tour.id}
-              title={tour.text.title}
-              languages={tour.guideLanguages.map((code) => ({ code, name: languageNames.of(code) ?? code }))}
-              groupHref={quoteHref}
-            />
-          )}
-          <BookingBox
-            subject={tour.text.title}
-            kind="tour"
-            section={section}
-            whatsappNumber={whatsappNumber()}
-            reference={pageReference(path)}
-            copy={{
-              date: t.bookDate,
-              people: t.bookPeople,
-              send: t.bookSend,
-              hello: t.whatsappHello,
-              noNumber: t.planNoNumber,
-            }}
-          />
-          <p className="mt-4 text-sm">
-            <Link href={quoteHref} className="underline underline-offset-4">
-              {t.quoteLink}
-            </Link>
-          </p>
-          <BookingFacts section={section} online={Boolean(online)} />
-        </aside>
+        <TourSide section={section} tour={tour} path={path} price={price} online={Boolean(online)} />
+
+        <div>
+          <Faq section={section} items={tour.text.faq} />
+          <TourReviews section={section} reviews={reviews} />
+          <MakeItYours section={section} placeIds={tour.attractionIds} />
+          <ThemeLinks section={section} themeIds={visited.flatMap((item) => item.themeIds)} />
+          <ItineraryLinks section={section} tourId={tour.id} limit={MORE} />
+          <RelatedArticles section={section} attractionIds={tour.attractionIds} title={t.readBefore} limit={MORE} />
+        </div>
       </div>
 
       {related.length > 0 && (
@@ -206,7 +175,10 @@ export default async function TourPage({ params }: Props) {
         subject={tour.text.title}
         path={path}
         priceMinor={price}
-        action={online ? { href: '#book-online', label: bookingCopy(section).bookShort } : undefined}
+        action={{
+          href: online ? '#book-online' : `#${BOOK_ID}`,
+          label: online ? bookingCopy(section).bookShort : t.bookJump,
+        }}
       />
 
       <JsonLd data={tourGraph(graphInput({ tour, section, path, price, rating }))} />

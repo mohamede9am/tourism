@@ -283,6 +283,10 @@ body {
 [data-at-opening] [data-floating] {
   visibility: hidden;
 }
+/* Nor is the booking box, with the bar that only leads to it. */
+[data-at-booking] [data-sticky-cta] {
+  visibility: hidden;
+}
 
 /* Choices in a row; on a phone they slide sideways and stay one line high. */
 .chip-row {

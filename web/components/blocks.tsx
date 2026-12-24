@@ -39,6 +39,7 @@ export function WhatsAppButton({ section, subject, path }: { section: SectionCod
   if (!href) return null;
   return (
     <a
+      data-measure="whatsapp"
       href={href}
       target="_blank"
       rel="noopener nofollow"

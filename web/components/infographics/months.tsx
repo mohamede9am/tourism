@@ -19,7 +19,7 @@ export function Months({ figure }: { figure: MonthsFigure }) {
     <div>
       <ol className="grid grid-cols-12 gap-1 sm:gap-2">
         {figure.items.map((item, index) => (
-          <li key={item.label} className="flex flex-col items-center text-[11px] tabular-nums sm:text-xs">
+          <li key={item.label} className="flex flex-col items-center text-xs tabular-nums">
             <span className="sr-only">
               {item.label}: {item.low} – {item.high} {figure.unit}
             </span>

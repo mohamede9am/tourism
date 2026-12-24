@@ -21,7 +21,10 @@ export function HomeQuestions({ items, more }: { items: readonly HomeQuestion[];
           </summary>
           <div className="px-5 pb-5">
             <p className="max-w-prose leading-relaxed text-muted">{item.answer}</p>
-            <Link href={item.path} className="mt-3 inline-block font-medium text-accent underline underline-offset-4">
+            <Link
+              href={item.path}
+              className="mt-2 inline-block py-1 font-medium text-accent underline underline-offset-4"
+            >
               {more}
             </Link>
           </div>

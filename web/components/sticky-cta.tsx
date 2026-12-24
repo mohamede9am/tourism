@@ -3,7 +3,9 @@ import type { SectionCode } from '@siyaha/seo-core';
 import { dictionary } from '@/lib/i18n';
 import { whatsappNumber } from '@/lib/site';
 import { whatsappLink } from '@/lib/whatsapp';
+import { BOOK_ID } from '@/lib/booking/anchor';
 import { PriceLine } from './blocks';
+import { StickyWatch } from './sticky-watch';
 
 interface StickyCtaProps {
   readonly section: SectionCode;
@@ -24,6 +26,7 @@ export function StickyCta({ section, subject, path, priceMinor, action }: Sticky
   if (!href && !action) return null;
   return (
     <>
+      <StickyWatch target={BOOK_ID} />
       <div className="h-20 lg:hidden" aria-hidden="true" />
       <div
         data-sticky-cta
@@ -33,11 +36,16 @@ export function StickyCta({ section, subject, path, priceMinor, action }: Sticky
         <div className="mx-auto flex max-w-page items-center justify-between gap-4 px-4 py-3">
           <PriceLine section={section} priceMinor={priceMinor} />
           {action ? (
-            <Link href={action.href} className="shrink-0 rounded-full bg-accent px-5 py-3 font-medium text-paper">
+            <Link
+              href={action.href}
+              data-measure="book_open"
+              className="shrink-0 rounded-full bg-accent px-5 py-3 font-medium text-paper"
+            >
               {action.label}
             </Link>
           ) : (
             <a
+              data-measure="whatsapp"
               href={href ?? '#'}
               target="_blank"
               rel="noopener nofollow"

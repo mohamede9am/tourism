@@ -10,6 +10,7 @@ import { MongoToursRepository } from '../modules/catalog/catalog.mongo';
 import { MongoPackagesRepository } from '../modules/catalog/packages.mongo';
 import { MongoArticlesRepository } from '../modules/content/article.mongo';
 import { MongoListingsRepository } from '../modules/integrations/integrations.mongo';
+import { MongoMeasureStore } from '../modules/measure/measure.mongo';
 import { MongoLeadsRepository } from '../modules/leads/leads.mongo';
 import { DiskMediaStore } from '../modules/media';
 import { MongoMediaRepository } from '../modules/media/media.mongo';
@@ -45,6 +46,7 @@ const app = buildApp({
   tours: new MongoToursRepository(),
   attractions: new MongoAttractionsRepository(),
   leads: new MongoLeadsRepository(),
+  measure: new MongoMeasureStore(),
   settings: new MongoSettingsRepository(),
   schedules: new MongoSchedulesRepository(),
   payments: new MongoPaymentsRepository(),

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { pathFor, type Route } from '@siyaha/seo-core';
+import { pathFor, type Route, type SectionCode } from '@siyaha/seo-core';
 import type { Photo } from '@/lib/content/images';
 import { PEOPLE } from '@/lib/content/images-people';
 import { staticPage } from '@/lib/content/repository';
@@ -12,6 +12,7 @@ import { backdropOf } from '@/lib/scenes';
 import { pageMetadata } from '@/lib/seo';
 import { enabledSections } from '@/lib/site';
 import { Faq, WhatsAppButton } from './blocks';
+import { HowItWorks } from './home/sections';
 import { People } from './real/people';
 import { PageShell } from './page-shell';
 
@@ -39,6 +40,19 @@ export const staticMetadata = async (params: Params, id: StaticPage['id']): Prom
   return pageMetadata({ section, path, title: page.text.title, description: page.text.description, translations });
 };
 
+/** The pages a visitor opens to reach us or to be sure of us: the way to write to us is in the opening itself. */
+function Actions({ section, name, path }: { section: SectionCode; name: string; path: string }) {
+  const t = dictionary(section);
+  return (
+    <div className="page-opening-actions">
+      <Link href={`${pathFor(section, { type: 'planYourTrip' })}#request`} className="gold-button">
+        {t.contactForm}
+      </Link>
+      <WhatsAppButton section={section} subject={name} path={path} />
+    </div>
+  );
+}
+
 /** About, contact and questions share one frame: a heading, a few paragraphs, questions if any, and WhatsApp. */
 export async function StaticPageView({ params, id }: { params: Params; id: StaticPage['id'] }) {
   const { section, page, route, path, translations } = await load(params, id);
@@ -52,7 +66,13 @@ export async function StaticPageView({ params, id }: { params: Params; id: Stati
         { name: t.home, path: pathFor(section, { type: 'home' }) },
         { name: page.text.name, path },
       ]}
-      intro={{ title: page.text.title, backdrop: backdropOf(route.type), photo: PHOTOS[id] }}
+      intro={{
+        title: page.text.title,
+        backdrop: backdropOf(route.type),
+        photo: PHOTOS[id],
+        ...(id === 'contact' ? { text: t.contactLead } : {}),
+        ...(id === 'privacy' ? {} : { after: <Actions section={section} name={page.text.name} path={path} /> }),
+      }}
     >
       {page.text.paragraphs.map((paragraph) => (
         <p key={paragraph} className="mt-4 text-lg leading-relaxed">
@@ -60,16 +80,13 @@ export async function StaticPageView({ params, id }: { params: Params; id: Stati
         </p>
       ))}
       {id === 'about' && <People section={section} />}
+      {id === 'contact' && (
+        <section className="mt-10">
+          <h2 className="mb-4 text-2xl font-semibold">{t.howItWorks}</h2>
+          <HowItWorks section={section} />
+        </section>
+      )}
       <Faq section={section} items={page.text.faq} />
-      <div className="mt-8 flex flex-wrap items-center gap-3">
-        <WhatsAppButton section={section} subject={page.text.name} path={path} />
-        <Link
-          href={pathFor(section, { type: 'planYourTrip' })}
-          className="rounded-full border border-line bg-paper px-5 py-3 font-medium hover:border-ink"
-        >
-          {t.planTrip}
-        </Link>
-      </div>
     </PageShell>
   );
 }

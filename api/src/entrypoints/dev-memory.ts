@@ -7,6 +7,7 @@ import { MemoryBookingsRepository } from '../modules/bookings';
 import { MemoryAttractionsRepository, MemoryToursRepository } from '../modules/catalog';
 import { MemoryListingsRepository } from '../modules/integrations';
 import { MemoryLeadsRepository } from '../modules/leads';
+import { MemoryMeasureStore } from '../modules/measure';
 import { MemoryPaymentsRepository, providerStatuses, readPaymentsConfig } from '../modules/payments';
 import { MemoryQuestionsRepository } from '../modules/questions';
 import { MemoryReviewsRepository } from '../modules/reviews';
@@ -36,6 +37,7 @@ buildApp({
   tours: new MemoryToursRepository(),
   attractions: new MemoryAttractionsRepository(),
   leads: new MemoryLeadsRepository(),
+  measure: new MemoryMeasureStore(),
   settings: new MemorySettingsRepository(),
   schedules: new MemorySchedulesRepository(),
   payments: new MemoryPaymentsRepository(),

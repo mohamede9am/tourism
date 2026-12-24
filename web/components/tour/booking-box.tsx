@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
+import { measure } from '@/lib/measure';
 import { newLeadCode, sendLead, wholeNumber } from '@/lib/lead';
 
 export interface BookingBoxCopy {
@@ -51,6 +52,7 @@ export function BookingBox({ copy, subject, kind, section, whatsappNumber, refer
       ...(date ? { date } : {}),
     });
     const text = encodeURIComponent(lines.filter(Boolean).join('\n'));
+    measure('request_sent');
     window.open(`https://wa.me/${whatsappNumber}?text=${text}`, '_blank', 'noopener');
   };
 

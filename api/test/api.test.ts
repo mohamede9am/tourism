@@ -9,6 +9,7 @@ import { MemoryBookingsRepository } from '../src/modules/bookings';
 import { MemoryAttractionsRepository, MemoryToursRepository } from '../src/modules/catalog';
 import { MemoryListingsRepository } from '../src/modules/integrations';
 import { MemoryLeadsRepository } from '../src/modules/leads';
+import { MemoryMeasureStore } from '../src/modules/measure';
 import { MemoryNotesRepository } from '../src/modules/notes';
 import { MemoryPaymentsRepository, providerStatuses, readPaymentsConfig } from '../src/modules/payments';
 import { MemoryQuestionsRepository } from '../src/modules/questions';
@@ -29,6 +30,7 @@ const deps = (overrides: Partial<AppDeps> = {}): AppDeps => ({
   tours: new MemoryToursRepository(),
   attractions: new MemoryAttractionsRepository(),
   leads: new MemoryLeadsRepository(),
+  measure: new MemoryMeasureStore(),
   settings: new MemorySettingsRepository(),
   schedules: new MemorySchedulesRepository(),
   payments: new MemoryPaymentsRepository(),
@@ -513,5 +515,26 @@ describe('rate limit', () => {
     time = 1001;
     hit();
     expect(outcomes).toEqual([undefined, undefined, 429, undefined]);
+  });
+});
+
+describe('counting what visitors do', () => {
+  it('adds up by page and day, and keeps nothing else', async () => {
+    const send = (body: object) => request(app).post('/api/public/events').send(body);
+    await send({ event: 'view', path: '/en/tours', visitor: 'someone' }).expect(204);
+    await send({ event: 'view', path: '/en/tours' }).expect(204);
+    await send({ event: 'request_sent', path: '/en/tours' }).expect(204);
+    await send({ event: 'view', path: '/en/tours?email=a@b.c' }).expect(400);
+    await send({ event: 'view', path: 'https://other.test/' }).expect(400);
+    await send({ event: 'purchase', path: '/en' }).expect(400);
+    await request(app).get('/api/admin/measure?from=2026-01-01&to=2026-01-02').expect(401);
+    const day = new Date().toISOString().slice(0, 10);
+    const { body } = await request(app)
+      .get(`/api/admin/measure?from=${day}&to=${day}`)
+      .set('Authorization', `Bearer ${TOKEN}`)
+      .expect(200);
+    expect(body.items).toEqual([
+      { path: '/en/tours', counts: { view: 2, book_open: 0, trip_ask: 0, whatsapp: 0, request_sent: 1 } },
+    ]);
   });
 });

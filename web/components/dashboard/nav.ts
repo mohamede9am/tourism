@@ -1,4 +1,5 @@
 import {
+  ChartNoAxesColumn,
   BedDouble,
   CalendarCheck,
   CalendarDays,
@@ -42,6 +43,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
     items: [
       { href: '/dashboard', key: 'overview', icon: LayoutDashboard },
       { href: '/dashboard/leads', key: 'leads', icon: Inbox },
+      { href: '/dashboard/results', key: 'results', icon: ChartNoAxesColumn },
       { href: '/dashboard/calendar', key: 'calendar', icon: CalendarDays },
       { href: '/dashboard/notes', key: 'notes', icon: NotebookPen },
     ],

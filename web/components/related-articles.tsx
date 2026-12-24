@@ -9,11 +9,15 @@ interface RelatedArticlesProps {
   readonly title: string;
   /** An article to leave out: the one the reader is already on. */
   readonly exceptId?: string;
+  /** At most this many. All of them when left out. */
+  readonly limit?: number;
 }
 
 /** The articles written about a set of places. Renders nothing when there are none. */
-export function RelatedArticles({ section, attractionIds, title, exceptId }: RelatedArticlesProps) {
-  const items = articlesAbout(section, attractionIds).filter((item) => item.id !== exceptId);
+export function RelatedArticles({ section, attractionIds, title, exceptId, limit }: RelatedArticlesProps) {
+  const items = articlesAbout(section, attractionIds)
+    .filter((item) => item.id !== exceptId)
+    .slice(0, limit);
   if (items.length === 0) return null;
   return (
     <section className="mt-10">

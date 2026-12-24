@@ -10,6 +10,7 @@ import { MemoryBookingsRepository } from '../src/modules/bookings';
 import { MemoryAttractionsRepository, MemoryToursRepository } from '../src/modules/catalog';
 import { MemoryListingsRepository } from '../src/modules/integrations';
 import { MemoryLeadsRepository } from '../src/modules/leads';
+import { MemoryMeasureStore } from '../src/modules/measure';
 import { MemoryNotesRepository } from '../src/modules/notes';
 import { MemoryPaymentsRepository, providerStatuses, readPaymentsConfig } from '../src/modules/payments';
 import { MemoryQuestionsRepository } from '../src/modules/questions';
@@ -31,6 +32,7 @@ const build = (overrides: Partial<AppDeps> = {}) =>
     tours: new MemoryToursRepository(),
     attractions: new MemoryAttractionsRepository(),
     leads: new MemoryLeadsRepository(),
+    measure: new MemoryMeasureStore(),
     settings: new MemorySettingsRepository(),
     schedules: new MemorySchedulesRepository(),
     payments: new MemoryPaymentsRepository(),

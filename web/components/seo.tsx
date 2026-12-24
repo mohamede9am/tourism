@@ -29,7 +29,7 @@ export function Breadcrumbs({ crumbs }: { crumbs: readonly Crumb[] }) {
                   <span aria-current="page">{crumb.name}</span>
                 ) : (
                   <>
-                    <Link href={crumb.path} className="underline-offset-4 hover:underline">
+                    <Link href={crumb.path} className="-my-1 inline-block py-1 underline-offset-4 hover:underline">
                       {crumb.name}
                     </Link>
                     <span aria-hidden="true">/</span>

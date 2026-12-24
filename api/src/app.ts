@@ -29,6 +29,7 @@ import {
 } from './modules/catalog';
 import type { ArticlesRepository } from './modules/content';
 import { integrationsRouter, type ListingsRepository } from './modules/integrations';
+import { measureRouter, publicMeasureRouter, type MeasureStore } from './modules/measure';
 import { leadsRouter, publicLeadsRouter, type LeadsRepository } from './modules/leads';
 import { publicQuestionsRouter, questionsRouter, type QuestionsRepository } from './modules/questions';
 import type { MediaRepository, MediaStore } from './modules/media';
@@ -62,6 +63,7 @@ export interface AppDeps {
   readonly tours: ToursRepository;
   readonly attractions: AttractionsRepository;
   readonly leads: LeadsRepository;
+  readonly measure: MeasureStore;
   readonly settings: SettingsRepository;
   readonly schedules: SchedulesRepository;
   readonly payments: PaymentsRepository;
@@ -112,6 +114,9 @@ const CHECKOUT_LIMIT = { windowMs: 10 * 60 * 1000, max: 300 };
 /** The web server forwards visitors' requests, so this allows a busy hour from one address, not one visitor's. */
 const LEAD_LIMIT = { windowMs: 10 * 60 * 1000, max: 120 };
 
+/** Every page view of every visitor arrives from the web server's one address. */
+const EVENTS_LIMIT = { windowMs: 60 * 1000, max: 3000 };
+
 const cors =
   (origin: string): RequestHandler =>
   (req, res, next) => {
@@ -132,6 +137,7 @@ const adminRoutes = (deps: AppDeps): Router => {
   router.use('/integrations', integrationsRouter(deps.listings));
   router.use('/bookings', bookingsRouter(deps.bookings));
   router.use('/leads', leadsRouter(deps.leads));
+  router.use('/measure', measureRouter(deps.measure));
   router.use('/settings', settingsRouter(deps.settings));
   router.use('/availability', availabilityRouter(flows(deps).availability));
   router.use('/payments', paymentsRouter(deps.payments, deps.providerStatuses));
@@ -169,6 +175,7 @@ export const buildApp = (deps: AppDeps): Express => {
   app.use('/api/public', publicCatalogRouter(deps.tours, deps.attractions));
   app.use('/api/public/settings', publicSettingsRouter(deps.settings));
   app.use('/api/public/leads', publicLeadsRouter(deps.leads, rateLimit(LEAD_LIMIT)));
+  app.use('/api/public/events', publicMeasureRouter(deps.measure, rateLimit(EVENTS_LIMIT), checkout.now));
   app.use('/api/public/availability', publicAvailabilityRouter(availability, rateLimit(BROWSE_LIMIT)));
   app.use('/api/public', publicCheckoutRouter(checkout, rateLimit(CHECKOUT_LIMIT)));
   const ownBooking = (reference: string, token: string) => findOwnBooking(checkout, reference, token);

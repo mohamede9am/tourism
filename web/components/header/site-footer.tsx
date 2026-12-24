@@ -75,7 +75,7 @@ export function SiteFooter({ section, translations }: SiteFooterProps) {
       </div>
       <FooterSkyline />
       <div className="footer-foot">
-        <nav aria-label={t.navMenu} className="footer-links">
+        <nav aria-label={t.navFooter} className="footer-links">
           {navigation(section).map((group) => (
             <section key={group.id}>
               <h2>{group.title}</h2>

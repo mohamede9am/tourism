@@ -11,6 +11,7 @@ const ALLOWED = new Set([
   'assistant',
   'catalog',
   'leads',
+  'measure',
   'settings',
   'availability',
   'payments',

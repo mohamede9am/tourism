@@ -20,6 +20,7 @@ const en = {
   peopleText: 'Come for the stones. Leave time for the mornings, the markets and the talk.',
   peopleLink: 'Leave a free day in your trip',
   navMenu: 'Main menu',
+  navFooter: 'All pages',
   navOpen: 'Open the menu',
   navClose: 'Close the menu',
   tours: 'Tours',
@@ -177,7 +178,6 @@ const en = {
   planDays: 'Days in Cairo',
   planAdults: 'Adults',
   planChildren: 'Children',
-  planInterests: 'What would you like to see?',
   planLanguage: 'Guide language',
   planNotes: 'Anything else we should know?',
   planSend: 'Send on WhatsApp',
@@ -245,6 +245,9 @@ const en = {
   moreReading: 'More to read',
   bookPeople: 'People',
   bookSend: 'Check this date on WhatsApp',
+  bookJump: 'Check your date',
+  contactLead: 'Write to us and a person answers: a plan, the price in US dollars, and what to change.',
+  contactForm: 'Send your dates',
 };
 
 export type Dictionary = typeof en;
@@ -269,6 +272,7 @@ const ar: Dictionary = {
   peopleText: 'تعال من أجل الحجر، واترك وقتًا للصباح والأسواق والحكايات.',
   peopleLink: 'اترك يومًا حرًّا في رحلتك',
   navMenu: 'القائمة الرئيسية',
+  navFooter: 'كل الصفحات',
   navOpen: 'افتح القائمة',
   navClose: 'أغلق القائمة',
   tours: 'الرحلات',
@@ -420,7 +424,6 @@ const ar: Dictionary = {
   planDays: 'عدد الأيام في القاهرة',
   planAdults: 'البالغون',
   planChildren: 'الأطفال',
-  planInterests: 'ماذا تود أن ترى؟',
   planLanguage: 'لغة المرشد',
   planNotes: 'هل هناك شيء آخر نحتاج معرفته؟',
   planSend: 'أرسل عبر واتساب',
@@ -486,6 +489,9 @@ const ar: Dictionary = {
   moreReading: 'اقرأ أيضًا',
   bookPeople: 'عدد الأفراد',
   bookSend: 'اسأل عن هذا التاريخ عبر واتساب',
+  bookJump: 'اختر تاريخك',
+  contactLead: 'اكتب لنا ويرد عليك شخص حقيقي ببرنامج وسعر بالدولار الأمريكي، ولك أن تغيّر فيه ما تشاء.',
+  contactForm: 'أرسل تواريخك',
 };
 
 // German and Russian interface strings are written by a native speaker before those sections open.

@@ -2,6 +2,7 @@
 
 import { useCallback, useState, type FormEvent } from 'react';
 import { QueryWatch } from './query-watch';
+import { measure } from '@/lib/measure';
 import { newLeadCode, sendLead, wholeNumber, type LeadPayload } from '@/lib/lead';
 
 export interface PlanFormCopy {
@@ -9,7 +10,6 @@ export interface PlanFormCopy {
   readonly days: string;
   readonly adults: string;
   readonly children: string;
-  readonly interests: string;
   readonly language: string;
   readonly notes: string;
   readonly send: string;
@@ -22,7 +22,6 @@ export interface PlanFormCopy {
 
 interface PlanFormProps {
   readonly copy: PlanFormCopy;
-  readonly interests: readonly string[];
   readonly languages: readonly string[];
   /** Digits only. Empty until a number is configured. */
   readonly whatsappNumber: string;
@@ -43,7 +42,6 @@ const compose = (form: FormData, copy: PlanFormCopy, tail: { about: string; refe
     line(copy.days, text('days')),
     line(copy.adults, text('adults')),
     line(copy.children, text('children')),
-    line(copy.interests, form.getAll('interest').join(', ')),
     line(copy.language, text('language')),
     line(copy.notes, text('notes')),
     `Ref: ${tail.reference}`,
@@ -63,7 +61,6 @@ const toLead = (form: FormData, base: LeadBase): LeadPayload => {
     ...base,
     kind: 'plan',
     adults: wholeNumber(form.get('adults')) ?? 1,
-    interests: form.getAll('interest').map(String),
     notes: text('notes'),
     guideLanguage: text('language'),
     ...(text('arrival') ? { date: text('arrival') } : {}),
@@ -89,7 +86,7 @@ const readLink = (search: string) => {
  * A client component because it reads the form and opens WhatsApp with the answers. The answers are also
  * recorded as a request for the team, with no name or phone number; Hena's API takes this over when it is connected.
  */
-export function PlanForm({ copy, interests, languages, whatsappNumber, reference, section }: PlanFormProps) {
+export function PlanForm({ copy, languages, whatsappNumber, reference, section }: PlanFormProps) {
   const [blocked, setBlocked] = useState(false);
   const [about, setAbout] = useState('');
   const [adults, setAdults] = useState('2');
@@ -109,6 +106,7 @@ export function PlanForm({ copy, interests, languages, whatsappNumber, reference
     const code = newLeadCode();
     const text = compose(form, copy, { about, reference: `${reference} ${code}` });
     sendLead(toLead(form, { code, section, pageRef: reference, ...(about ? { subject: about } : {}) }));
+    measure('request_sent');
     window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
   };
 
@@ -168,17 +166,6 @@ export function PlanForm({ copy, interests, languages, whatsappNumber, reference
           />
         </label>
       </div>
-      <fieldset>
-        <legend className="text-sm font-medium">{copy.interests}</legend>
-        <div className="mt-2 grid gap-2 sm:grid-cols-2">
-          {interests.map((interest) => (
-            <label key={interest} className="flex items-center gap-2.5 rounded-md border border-line px-3 py-2.5">
-              <input type="checkbox" name="interest" value={interest} className="h-4 w-4" />
-              {interest}
-            </label>
-          ))}
-        </div>
-      </fieldset>
       <label className="block text-sm font-medium">
         {copy.language}
         <select name="language" className={FIELD}>

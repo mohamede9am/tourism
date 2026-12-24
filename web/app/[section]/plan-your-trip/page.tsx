@@ -5,7 +5,6 @@ import { TripBuilder } from '@/components/trip/trip-builder';
 import { tripCopy } from '@/lib/trip-copy';
 import { tripData } from '@/lib/trip-data';
 import { PlanForm } from '@/components/plan-form';
-import { listCategories, listDestinations } from '@/lib/content/repository';
 import { dictionary } from '@/lib/i18n';
 import { requireSection } from '@/lib/params';
 import { whatsappNumber } from '@/lib/site';
@@ -26,9 +25,6 @@ export default async function PlanYourTripPage({ params }: { params: SectionPara
   const section = requireSection((await params).section);
   const t = dictionary(section);
   const names = new Intl.DisplayNames([SECTIONS[section].language], { type: 'language' });
-  const interests = listDestinations(section).flatMap((destination) =>
-    listCategories(section, destination.id).map((category) => category.text.name),
-  );
   return (
     <ListingPage section={section} route={ROUTE} copy={copy(section)}>
       <h2 className="home-title mb-6">{tripCopy(section).title}</h2>
@@ -39,7 +35,6 @@ export default async function PlanYourTripPage({ params }: { params: SectionPara
       >
         <h2 className="home-title mb-6">{t.planFormTitle}</h2>
         <PlanForm
-          interests={interests}
           languages={GUIDE_LANGUAGES.map((code) => names.of(code) ?? code)}
           whatsappNumber={whatsappNumber()}
           section={section}
@@ -49,7 +44,6 @@ export default async function PlanYourTripPage({ params }: { params: SectionPara
             days: t.planDays,
             adults: t.planAdults,
             children: t.planChildren,
-            interests: t.planInterests,
             language: t.planLanguage,
             notes: t.planNotes,
             send: t.planSend,

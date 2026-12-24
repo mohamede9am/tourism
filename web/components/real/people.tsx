@@ -25,7 +25,8 @@ export function People({ section, href }: { section: SectionCode; href?: string 
     <section className="mt-20 sm:mt-28">
       <h2 className="home-title">{t.peopleTitle}</h2>
       <p className="mt-3 max-w-prose text-muted">{t.peopleText}</p>
-      <ul className="prints">
+      {/* On a phone the row is swiped, so the keyboard has to reach it too. */}
+      <ul className="prints" tabIndex={0} aria-label={t.peopleTitle}>
         {PRINTS.map(({ id, says }) => (
           <li key={id} data-print={id}>
             <figure>

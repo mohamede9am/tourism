@@ -36,7 +36,7 @@ function Rail({ text }: { text: OpeningText }) {
   return (
     <div data-rail className="opening-rail">
       {names.map((name, index) => (
-        <button key={name} type="button" data-go={index} data-on={index === 0 ? '' : undefined}>
+        <button key={name} type="button" aria-label={name} data-go={index} data-on={index === 0 ? '' : undefined}>
           <span>{name}</span>
         </button>
       ))}
