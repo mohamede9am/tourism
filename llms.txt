@@ -37,6 +37,9 @@
 - [Hanging Church in Coptic Cairo: what to see inside](https://mohamede9am.github.io/tourism/en/attractions/hanging-church)
 - [Coptic Museum in Cairo: what to see, hours, tickets](https://mohamede9am.github.io/tourism/en/attractions/coptic-museum)
 - [Ben Ezra Synagogue in Old Cairo: history and visit](https://mohamede9am.github.io/tourism/en/attractions/ben-ezra-synagogue)
+- [Al-Hussein Mosque, Cairo: history and how to visit](https://mohamede9am.github.io/tourism/en/attractions/al-hussein-mosque)
+- [Al-Azhar Park, Cairo: the view, the story, the visit](https://mohamede9am.github.io/tourism/en/attractions/al-azhar-park)
+- [Cairo Tower: height, history and the view from the top](https://mohamede9am.github.io/tourism/en/attractions/cairo-tower)
 - [Step Pyramid of Djoser at Saqqara: Egypt’s first pyramid](https://mohamede9am.github.io/tourism/en/attractions/step-pyramid-of-djoser)
 - [Bent Pyramid at Dahshur: the first smooth-sided pyramid](https://mohamede9am.github.io/tourism/en/attractions/bent-pyramid)
 - [Red Pyramid at Dahshur: the first planned true pyramid](https://mohamede9am.github.io/tourism/en/attractions/red-pyramid)
@@ -60,6 +63,11 @@
 - [Is Cairo safe to visit? What the official advice says](https://mohamede9am.github.io/tourism/en/guide/is-cairo-safe)
 - [Egypt tourist visa: e-visa, visa on arrival and cost](https://mohamede9am.github.io/tourism/en/guide/egypt-tourist-visa)
 - [Grand Egyptian Museum vs Egyptian Museum vs NMEC](https://mohamede9am.github.io/tourism/en/guide/grand-egyptian-museum-vs-egyptian-museum-vs-nmec)
+- [Ramadan in Egypt 2027: dates, hours, what to expect](https://mohamede9am.github.io/tourism/en/guide/ramadan-in-egypt)
+- [What to wear in Egypt: women, men, mosques, months](https://mohamede9am.github.io/tourism/en/guide/what-to-wear-in-egypt)
+- [Cairo airport to the pyramids or downtown: the ways](https://mohamede9am.github.io/tourism/en/guide/cairo-airport-to-pyramids-and-downtown)
+- [Cairo layover: can you see the pyramids in time?](https://mohamede9am.github.io/tourism/en/guide/cairo-layover)
+- [Cairo with kids: what works, by age and by hour](https://mohamede9am.github.io/tourism/en/guide/cairo-with-kids)
 
 ## History
 
@@ -83,6 +91,8 @@
 - [The Nile and Cairo: why the city was built here](https://mohamede9am.github.io/tourism/en/history/why-cairo-was-built-here)
 - [Ancient Egypt on one page: Old, Middle and New Kingdom](https://mohamede9am.github.io/tourism/en/history/ancient-egypt-old-middle-new-kingdom)
 - [Who built the pyramids of Giza?](https://mohamede9am.github.io/tourism/en/history/who-built-the-pyramids-of-giza)
+- [Mummification step by step: how Egypt made mummies](https://mohamede9am.github.io/tourism/en/history/mummification-step-by-step)
+- [Egyptian gods: names, and how to tell them apart](https://mohamede9am.github.io/tourism/en/history/egyptian-gods-names-and-meanings)
 - [Salah al-Din (Saladin): his life, Cairo and Jerusalem](https://mohamede9am.github.io/tourism/en/history/salah-al-din-al-ayyubi)
 - [The battles of the Prophet in order: how many, and when](https://mohamede9am.github.io/tourism/en/history/battles-of-the-prophet-in-order)
 - [Battle of Badr: what happened, the numbers, why it matters](https://mohamede9am.github.io/tourism/en/history/battle-of-badr)
