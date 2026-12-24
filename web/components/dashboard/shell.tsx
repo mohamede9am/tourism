@@ -1,14 +1,17 @@
 'use client';
 
-import * as Menu from '@radix-ui/react-dropdown-menu';
-import { Languages, LogOut, Menu as MenuIcon, UserRound } from 'lucide-react';
+import { Lock, Menu as MenuIcon } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { useEffect, useState, type ReactNode } from 'react';
 import { PublishButton } from './publishing/publish-button';
 import { Dialog } from './ui/dialog';
+import { useCan } from './me';
+import { screenOf } from './nav';
 import { useDash } from './providers';
 import { Brand, NavList, Sidebar } from './sidebar';
+import { EmptyState } from './ui/misc';
+import { UserMenu } from './user-menu';
 
 const COLLAPSED_KEY = 'dash_sidebar_collapsed';
 
@@ -28,57 +31,18 @@ const saveCollapsed = (value: boolean): void => {
   }
 };
 
-const ITEM =
-  'flex h-10 cursor-pointer select-none items-center gap-3 rounded-lg px-3 text-sm outline-none transition-colors data-[highlighted]:bg-ink/5';
-
-function UserMenu() {
-  const { t, locale, dir } = useDash();
-  const router = useRouter();
-  const session = (method: 'DELETE' | 'PATCH', body?: object) =>
-    fetch('/dashboard/api/session', {
-      method,
-      ...(body ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}),
-    });
-  const switchLanguage = async () => {
-    await session('PATCH', { locale: locale === 'ar' ? 'en' : 'ar' });
-    router.refresh();
-  };
-  const signOut = async () => {
-    await session('DELETE');
-    router.replace('/dashboard/login');
-  };
-  return (
-    <Menu.Root dir={dir}>
-      <Menu.Trigger
-        aria-label={t.common.menu}
-        className="grid h-10 w-10 place-items-center rounded-full bg-primary/10 text-primary transition-colors hover:bg-primary/15"
-      >
-        <UserRound size={18} aria-hidden="true" />
-      </Menu.Trigger>
-      <Menu.Portal>
-        <Menu.Content
-          align="end"
-          sideOffset={8}
-          className="z-50 min-w-48 origin-top rounded-xl border border-line bg-surface p-1.5 shadow-xl shadow-ink/10 data-[state=closed]:animate-menu-out data-[state=open]:animate-menu-in"
-        >
-          <Menu.Item className={ITEM} onSelect={() => void switchLanguage()}>
-            <Languages size={16} aria-hidden="true" />
-            {t.common.language}
-          </Menu.Item>
-          <Menu.Separator className="my-1 h-px bg-line" />
-          <Menu.Item className={`${ITEM} text-danger`} onSelect={() => void signOut()}>
-            <LogOut size={16} aria-hidden="true" />
-            {t.common.signOut}
-          </Menu.Item>
-        </Menu.Content>
-      </Menu.Portal>
-    </Menu.Root>
-  );
+/** A screen outside the person's role says so, for someone who opened its address or whose role has changed. */
+function Allowed({ pathname, children }: { pathname: string; children: ReactNode }) {
+  const { t } = useDash();
+  const can = useCan();
+  if (can(screenOf(pathname)?.needs ?? {})) return <>{children}</>;
+  return <EmptyState icon={Lock} title={t.account.forbiddenTitle} hint={t.account.forbiddenHint} />;
 }
 
 /** The frame of every dashboard screen: sidebar on desktop, a drawer on phones, and a top bar. */
 export function Shell({ children }: { children: ReactNode }) {
   const { t } = useDash();
+  const can = useCan();
   const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(false);
   const [drawer, setDrawer] = useState(false);
@@ -107,7 +71,7 @@ export function Shell({ children }: { children: ReactNode }) {
           </button>
           <span className="text-sm text-muted max-lg:hidden">{t.dashboard}</span>
           <div className="flex items-center gap-3">
-            <PublishButton />
+            {can({ write: 'publishing' }) && <PublishButton />}
             <UserMenu />
           </div>
         </header>
@@ -120,7 +84,7 @@ export function Shell({ children }: { children: ReactNode }) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18, ease: 'easeOut' }}
           >
-            {children}
+            <Allowed pathname={pathname}>{children}</Allowed>
           </motion.main>
         </AnimatePresence>
       </div>

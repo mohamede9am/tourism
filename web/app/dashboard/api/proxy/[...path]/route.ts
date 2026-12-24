@@ -24,6 +24,8 @@ const ALLOWED = new Set([
   'seo',
   'writer',
   'publishing',
+  'users',
+  'audit',
 ]);
 
 /** JSON and photos are all the dashboard ever sends; anything else is passed on as JSON and refused there. */

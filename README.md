@@ -29,7 +29,7 @@ Status on 2026-12-23:
 - API: Express modules with tests against in-memory storage. The MongoDB classes are written and have not been run
   against a real database.
 - Tours, schedules, reviews and settings reach the site through `pnpm sync:catalog` followed by a build.
-- Not built: admin accounts (one token for now), WhatsApp messages through Hena, a cancellation policy.
+- Not built: WhatsApp messages through Hena, a cancellation policy.
 
 ## Read first
 
@@ -80,6 +80,6 @@ The site answers `noindex` and a closed `robots.txt` until `SITE_INDEXABLE=true`
 3. Messages through Hena: booking confirmed, reminder, review request (`docs/engineering/03-hena-integration.md`).
 4. The high-priority gaps in `docs/strategy/06-feature-gap.md`: unfinished bookings, promo codes, add-ons, the day
    sheet for guides, search by date.
-5. Admin accounts and roles in place of the single token; editors for packages, itineraries and articles.
+5. Editor for itineraries. (Accounts, roles, and the editors for packages and articles are built.)
 
 Run `pnpm verify`, `pnpm build`, `pnpm audit:site` and `pnpm check:bundle` before any commit.

@@ -1,4 +1,6 @@
 import { cookies } from 'next/headers';
+import { cache } from 'react';
+import type { Me } from './team/types';
 import { DEFAULT_DASH_LOCALE, isDashLocale, type DashLocale } from './i18n';
 
 export const SESSION_COOKIE = 'dash_session';
@@ -22,3 +24,14 @@ export const sessionCookieOptions = {
   path: '/dashboard',
   maxAge: 60 * 60 * 12,
 } as const;
+
+/** Who is signed in, or null when nobody is or the session has ended. Asked once for each page. */
+export const currentUser = cache(async (): Promise<Me | null> => {
+  const token = await sessionToken();
+  if (!token) return null;
+  const response = await fetch(`${apiBase()}/api/auth/me`, {
+    headers: { Authorization: `Bearer ${token}` },
+    cache: 'no-store',
+  }).catch(() => null);
+  return response?.ok ? ((await response.json()) as Me) : null;
+});

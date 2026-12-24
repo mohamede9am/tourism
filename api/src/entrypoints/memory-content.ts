@@ -1,5 +1,7 @@
 import type { AppDeps } from '../app';
 import { readContentConfig } from '../infra/content-config';
+import { MemoryAccountsRepository } from '../modules/accounts';
+import { MemoryAuditStore } from '../modules/audit';
 import { MemoryPackagesRepository } from '../modules/catalog';
 import { MemoryArticlesRepository } from '../modules/content';
 import { MemoryMediaRepository, MemoryMediaStore } from '../modules/media';
@@ -10,6 +12,8 @@ import { MemoryJobsRepository } from '../modules/writer';
 
 type ContentDeps = Pick<
   AppDeps,
+  | 'accounts'
+  | 'audit'
   | 'articles'
   | 'packages'
   | 'redirects'
@@ -22,8 +26,10 @@ type ContentDeps = Pick<
   | 'ai'
 >;
 
-/** The content tools with nothing saved to disk, for tests and for previewing the dashboard. */
+/** The accounts and the content tools with nothing saved to disk, for tests and for previewing the dashboard. */
 export const memoryContent = (siteUrl: string, env: NodeJS.ProcessEnv = {}): ContentDeps => ({
+  accounts: new MemoryAccountsRepository(),
+  audit: new MemoryAuditStore(),
   articles: new MemoryArticlesRepository(),
   packages: new MemoryPackagesRepository(),
   redirects: new MemoryRedirectsRepository(),

@@ -3,6 +3,8 @@ import { connectMongo, disconnectMongo } from '../db/mongo';
 import { readContentConfig } from '../infra/content-config';
 import { loadEnv } from '../infra/env';
 import { createLogger } from '../infra/logger';
+import { MongoAccountsRepository } from '../modules/accounts/accounts.mongo';
+import { MongoAuditStore } from '../modules/audit/audit.mongo';
 import { MongoSchedulesRepository } from '../modules/availability/availability.mongo';
 import { MongoBookingsRepository } from '../modules/bookings/bookings.mongo';
 import { MongoAttractionsRepository } from '../modules/catalog/attractions.mongo';
@@ -39,6 +41,8 @@ await writingJobs.failUnfinished('interrupted');
 const app = buildApp({
   logger,
   adminToken: env.ADMIN_TOKEN,
+  accounts: new MongoAccountsRepository(),
+  audit: new MongoAuditStore(),
   webOrigin: env.WEB_ORIGIN,
   notes: new MongoNotesRepository(),
   listings: new MongoListingsRepository(),

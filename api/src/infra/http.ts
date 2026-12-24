@@ -1,4 +1,3 @@
-import { timingSafeEqual } from 'node:crypto';
 import type { NextFunction, Request, RequestHandler, Response } from 'express';
 import type { Logger } from 'pino';
 import type { ZodError, ZodTypeAny, z } from 'zod';
@@ -43,24 +42,6 @@ export const handle =
   (handler: AsyncHandler): RequestHandler =>
   (req, res, next) => {
     handler(req, res).catch(next);
-  };
-
-const safeEqual = (a: string, b: string): boolean => {
-  const left = Buffer.from(a);
-  const right = Buffer.from(b);
-  return left.length === right.length && timingSafeEqual(left, right);
-};
-
-/**
- * Interim guard for the dashboard API: one bearer token from the environment, compared in constant time. The auth
- * module (admin accounts, sessions, roles) replaces it; no route may be mounted without one of the two.
- */
-export const requireAdmin =
-  (adminToken: string): RequestHandler =>
-  (req, _res, next) => {
-    const header = req.get('authorization') ?? '';
-    const token = header.startsWith('Bearer ') ? header.slice(7) : '';
-    next(token && safeEqual(token, adminToken) ? undefined : new HttpError(401, 'unauthorized', 'Sign in first'));
   };
 
 export const errorMiddleware =

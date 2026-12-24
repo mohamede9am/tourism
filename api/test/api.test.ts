@@ -1,51 +1,16 @@
-import pino from 'pino';
 import request from 'supertest';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { buildApp, type AppDeps } from '../src/app';
-import { memoryContent } from '../src/entrypoints/memory-content';
+import { buildApp } from '../src/app';
 import { loadEnv } from '../src/infra/env';
-import { MemorySchedulesRepository } from '../src/modules/availability';
-import { MemoryBookingsRepository } from '../src/modules/bookings';
-import { MemoryAttractionsRepository, MemoryToursRepository } from '../src/modules/catalog';
-import { MemoryListingsRepository } from '../src/modules/integrations';
-import { MemoryLeadsRepository } from '../src/modules/leads';
-import { MemoryMeasureStore } from '../src/modules/measure';
-import { MemoryNotesRepository } from '../src/modules/notes';
-import { MemoryPaymentsRepository, providerStatuses, readPaymentsConfig } from '../src/modules/payments';
-import { MemoryQuestionsRepository } from '../src/modules/questions';
-import { MemoryReviewsRepository } from '../src/modules/reviews';
-import { DEFAULT_SETTINGS, MemorySettingsRepository } from '../src/modules/settings';
+import { DEFAULT_SETTINGS } from '../src/modules/settings';
 import { rateLimit } from '../src/infra/rate-limit';
+import { memoryDeps, TOKEN } from './deps';
 
-const TOKEN = 'test-token-that-is-long-enough-000000';
 const auth = { Authorization: `Bearer ${TOKEN}` };
-
-const deps = (overrides: Partial<AppDeps> = {}): AppDeps => ({
-  logger: pino({ level: 'silent' }),
-  adminToken: TOKEN,
-  webOrigin: 'http://localhost:3000',
-  notes: new MemoryNotesRepository(),
-  listings: new MemoryListingsRepository(),
-  bookings: new MemoryBookingsRepository(),
-  tours: new MemoryToursRepository(),
-  attractions: new MemoryAttractionsRepository(),
-  leads: new MemoryLeadsRepository(),
-  measure: new MemoryMeasureStore(),
-  settings: new MemorySettingsRepository(),
-  schedules: new MemorySchedulesRepository(),
-  payments: new MemoryPaymentsRepository(),
-  reviews: new MemoryReviewsRepository(),
-  questions: new MemoryQuestionsRepository(),
-  paymentsConfig: readPaymentsConfig({}, { webOrigin: 'http://localhost:3000', apiPublicUrl: 'http://localhost:5000' }),
-  providerStatuses: providerStatuses({}),
-  assistantModel: null,
-  ...memoryContent('http://localhost:3000'),
-  ...overrides,
-});
 
 let app: ReturnType<typeof buildApp>;
 beforeEach(() => {
-  app = buildApp(deps());
+  app = buildApp(memoryDeps());
 });
 
 const booking = {
@@ -251,7 +216,9 @@ describe('assistant groundwork', () => {
     const off = await request(app).post('/api/admin/assistant/ask').set(auth).send(ask).expect(503);
     expect(off.body.error.code).toBe('assistant_not_configured');
 
-    const withModel = buildApp(deps({ assistantModel: { answer: async (q, k) => `${q} | ${k.length} sections` } }));
+    const withModel = buildApp(
+      memoryDeps({ assistantModel: { answer: async (q, k) => `${q} | ${k.length} sections` } }),
+    );
     const on = await request(withModel).post('/api/admin/assistant/ask').set(auth).send(ask).expect(200);
     expect(on.body.answer).toBe('What is our cancellation policy? | 3 sections');
   });
@@ -469,7 +436,7 @@ describe('site settings', () => {
 });
 
 describe('visitor questions', () => {
-  const app = buildApp(deps());
+  const app = buildApp(memoryDeps());
   const ask = (body: Record<string, unknown>) => request(app).post('/api/public/questions').send(body);
   const asked = { section: 'en', question: 'Is it safe to visit Cairo?', answered: false, mode: 'search' };
 

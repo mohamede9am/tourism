@@ -1,49 +1,16 @@
-import pino from 'pino';
+import { memoryDeps, TOKEN } from './deps';
 import sharp from 'sharp';
 import request from 'supertest';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { buildApp, type AppDeps } from '../src/app';
 import { memoryContent } from '../src/entrypoints/memory-content';
 import { readContentConfig } from '../src/infra/content-config';
-import { MemorySchedulesRepository } from '../src/modules/availability';
-import { MemoryBookingsRepository } from '../src/modules/bookings';
-import { MemoryAttractionsRepository, MemoryToursRepository } from '../src/modules/catalog';
-import { MemoryListingsRepository } from '../src/modules/integrations';
-import { MemoryLeadsRepository } from '../src/modules/leads';
-import { MemoryMeasureStore } from '../src/modules/measure';
-import { MemoryNotesRepository } from '../src/modules/notes';
-import { MemoryPaymentsRepository, providerStatuses, readPaymentsConfig } from '../src/modules/payments';
-import { MemoryQuestionsRepository } from '../src/modules/questions';
-import { MemoryReviewsRepository } from '../src/modules/reviews';
-import { MemorySettingsRepository } from '../src/modules/settings';
 
-const TOKEN = 'test-token-that-is-long-enough-000000';
 const auth = { Authorization: `Bearer ${TOKEN}` };
 const SITE = 'https://site.test';
 
 const build = (overrides: Partial<AppDeps> = {}) =>
-  buildApp({
-    logger: pino({ level: 'silent' }),
-    adminToken: TOKEN,
-    webOrigin: SITE,
-    notes: new MemoryNotesRepository(),
-    listings: new MemoryListingsRepository(),
-    bookings: new MemoryBookingsRepository(),
-    tours: new MemoryToursRepository(),
-    attractions: new MemoryAttractionsRepository(),
-    leads: new MemoryLeadsRepository(),
-    measure: new MemoryMeasureStore(),
-    settings: new MemorySettingsRepository(),
-    schedules: new MemorySchedulesRepository(),
-    payments: new MemoryPaymentsRepository(),
-    reviews: new MemoryReviewsRepository(),
-    questions: new MemoryQuestionsRepository(),
-    paymentsConfig: readPaymentsConfig({}, { webOrigin: SITE, apiPublicUrl: 'http://localhost:5000' }),
-    providerStatuses: providerStatuses({}),
-    assistantModel: null,
-    ...memoryContent(SITE),
-    ...overrides,
-  });
+  buildApp(memoryDeps({ webOrigin: SITE, ...memoryContent(SITE), ...overrides }));
 
 let app: ReturnType<typeof buildApp>;
 beforeEach(() => {

@@ -5,7 +5,8 @@ import { PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { NAV_GROUPS, isActive, type NavItem } from './nav';
+import { useMe } from './me';
+import { isActive, navFor, type NavItem } from './nav';
 import { BRAND } from '@/lib/site';
 import { useDash } from './providers';
 import { cn } from './ui/button';
@@ -74,7 +75,7 @@ export function NavList({ collapsed, onNavigate }: { collapsed: boolean; onNavig
   const { t } = useDash();
   return (
     <nav aria-label={t.common.menu} className="space-y-4 px-3 pb-4">
-      {NAV_GROUPS.map(({ key, items }) => (
+      {navFor(useMe()).map(({ key, items }) => (
         <div key={key} role="group" aria-label={t.navGroups[key]} className="space-y-0.5">
           {collapsed ? (
             <hr className="mx-3 mb-2 border-line" />

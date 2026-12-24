@@ -1,8 +1,8 @@
 import { redirect } from 'next/navigation';
-import { LoginForm } from '@/components/dashboard/login-form';
-import { sessionToken } from '@/lib/dashboard/session';
+import { LoginForm } from '@/components/dashboard/team/login-form';
+import { currentUser } from '@/lib/dashboard/session';
 
 export default async function LoginPage() {
-  if (await sessionToken()) redirect('/dashboard');
+  if (await currentUser()) redirect('/dashboard');
   return <LoginForm />;
 }

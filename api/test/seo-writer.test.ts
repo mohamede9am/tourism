@@ -1,55 +1,22 @@
 import { generateKeyPairSync } from 'node:crypto';
-import pino from 'pino';
 import request from 'supertest';
 import { describe, expect, it } from 'vitest';
+import { memoryDeps, TOKEN } from './deps';
 import { buildApp, type AppDeps } from '../src/app';
 import { memoryContent } from '../src/entrypoints/memory-content';
 import { readContentConfig } from '../src/infra/content-config';
 import { seal, unseal } from '../src/infra/seal';
-import { MemorySchedulesRepository } from '../src/modules/availability';
-import { MemoryBookingsRepository } from '../src/modules/bookings';
-import { MemoryAttractionsRepository, MemoryToursRepository } from '../src/modules/catalog';
-import { MemoryListingsRepository } from '../src/modules/integrations';
-import { MemoryLeadsRepository } from '../src/modules/leads';
-import { MemoryMeasureStore } from '../src/modules/measure';
-import { MemoryNotesRepository } from '../src/modules/notes';
-import { MemoryPaymentsRepository, readPaymentsConfig } from '../src/modules/payments';
-import { MemoryQuestionsRepository } from '../src/modules/questions';
-import { MemoryReviewsRepository } from '../src/modules/reviews';
 import { competingPages, decayingPages } from '../src/modules/seo/search-report';
 import { pagesToCheck } from '../src/modules/seo/index-check';
-import { MemorySettingsRepository } from '../src/modules/settings';
 import type { AiClient } from '../src/modules/writer';
 import { geminiClient } from '../src/modules/writer';
 import { inventedNumbers } from '../src/modules/writer/facts';
 
-const TOKEN = 'test-token-that-is-long-enough-000000';
 const auth = { Authorization: `Bearer ${TOKEN}` };
 const SITE = 'https://site.test';
 
 const build = (overrides: Partial<AppDeps> = {}) =>
-  buildApp({
-    logger: pino({ level: 'silent' }),
-    adminToken: TOKEN,
-    webOrigin: SITE,
-    notes: new MemoryNotesRepository(),
-    listings: new MemoryListingsRepository(),
-    bookings: new MemoryBookingsRepository(),
-    tours: new MemoryToursRepository(),
-    attractions: new MemoryAttractionsRepository(),
-    leads: new MemoryLeadsRepository(),
-    measure: new MemoryMeasureStore(),
-    settings: new MemorySettingsRepository(),
-    schedules: new MemorySchedulesRepository(),
-    payments: new MemoryPaymentsRepository(),
-    reviews: new MemoryReviewsRepository(),
-    questions: new MemoryQuestionsRepository(),
-    paymentsConfig: readPaymentsConfig({}, { webOrigin: SITE, apiPublicUrl: 'http://localhost:5000' }),
-    providerStatuses: [],
-    assistantModel: null,
-    ...memoryContent(SITE),
-    ...overrides,
-  });
+  buildApp(memoryDeps({ webOrigin: SITE, ...memoryContent(SITE), ...overrides }));
 
 type App = ReturnType<typeof build>;
 const get = (app: App, path: string) => request(app).get(`/api/admin${path}`).set(auth);

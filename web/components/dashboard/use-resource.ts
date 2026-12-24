@@ -26,7 +26,9 @@ export const useResourceMutations = <Body>(path: string, queryKey: string, messa
     toast.success(message);
   };
   const failed = (error: unknown) =>
-    toast.error((error instanceof ApiError && messages[error.code]) || t.common.failed);
+    toast.error(
+      (error instanceof ApiError && { forbidden: t.account.forbidden, ...messages }[error.code]) || t.common.failed,
+    );
 
   const save = useMutation({
     mutationFn: ({ id, body }: SaveInput<Body>) =>

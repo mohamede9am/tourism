@@ -42,6 +42,8 @@ The owner is a marketer and former developer. Reply in Egyptian Arabic. Code, co
 22. A page's opening leaves room for the page: on a phone a drawn one stays under about half the screen. The main action
     of a tour, package or contact page is on the first screen, and is counted (`data-measure`, `lib/measure.ts`).
 23. Radix is the only headless library, in the dashboard only (ADR 0002).
+24. A new area under `/api/admin` gets a line in `accounts/permissions.ts` (without one, only the owner may use it) and
+    a menu item with `needs` in `components/dashboard/nav.ts`. The log of changes keeps field names, never values.
 10. `pnpm verify` and `pnpm build` pass before any commit.
 
 ## Open decisions for the owner

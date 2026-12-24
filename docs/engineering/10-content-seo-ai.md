@@ -79,4 +79,4 @@ one once on staging before relying on it. `*.mongo.ts` follows the tested in-mem
 
 ## Not built yet
 
-Accounts and roles with an edit log: everyone who signs in today has the same single token.
+Accounts, roles and the log of changes are built: `11-accounts-and-log.md`.

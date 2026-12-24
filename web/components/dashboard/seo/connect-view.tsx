@@ -4,6 +4,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { CircleCheck, Link2 } from 'lucide-react';
 import { api } from '@/lib/dashboard/api';
 import type { SeoConnection } from '@/lib/dashboard/content/types';
+import { useCan } from '../me';
 import { useDash } from '../providers';
 import { Button } from '../ui/button';
 import { toastError } from '../ui/error-toast';
@@ -11,6 +12,7 @@ import { toastError } from '../ui/error-toast';
 /** Connecting the owner's Google account. The sign-in itself happens on Google's own page. */
 export function ConnectView({ connection }: { connection: SeoConnection }) {
   const { t } = useDash();
+  const mayConnect = useCan()({ write: 'seo/google' });
   const client = useQueryClient();
   const failed = (error: unknown) => toastError(error, t.seo.errors, t.common.failed);
   const connect = useMutation({
@@ -45,17 +47,21 @@ export function ConnectView({ connection }: { connection: SeoConnection }) {
           </ul>
         </div>
       )}
-      <div className="mt-5 flex flex-wrap gap-2">
-        <Button disabled={connection.missing.length > 0 || connect.isPending} onClick={() => connect.mutate()}>
-          <Link2 size={18} aria-hidden="true" />
-          {t.seo.connect}
-        </Button>
-        {connection.connectedAt && (
-          <Button variant="quiet" disabled={disconnect.isPending} onClick={() => disconnect.mutate()}>
-            {t.seo.disconnect}
+      {mayConnect ? (
+        <div className="mt-5 flex flex-wrap gap-2">
+          <Button disabled={connection.missing.length > 0 || connect.isPending} onClick={() => connect.mutate()}>
+            <Link2 size={18} aria-hidden="true" />
+            {t.seo.connect}
           </Button>
-        )}
-      </div>
+          {connection.connectedAt && (
+            <Button variant="quiet" disabled={disconnect.isPending} onClick={() => disconnect.mutate()}>
+              {t.seo.disconnect}
+            </Button>
+          )}
+        </div>
+      ) : (
+        <p className="mt-5 rounded-xl bg-ink/5 px-4 py-3 text-sm">{t.account.ownerOnly}</p>
+      )}
     </section>
   );
 }

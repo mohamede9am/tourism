@@ -5,8 +5,10 @@ import { Pin } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { api, query } from '@/lib/dashboard/api';
+import type { ArticleRow } from '@/lib/dashboard/content/types';
 import { CHANNELS, type CalendarDay, type ChannelSummary, type Note, type Page } from '@/lib/dashboard/types';
 import { addDays, formatDay, today } from '../calendar/dates';
+import { useCan } from '../me';
 import { useDash } from '../providers';
 import { PageHeader, Skeleton } from '../ui/misc';
 
@@ -61,8 +63,9 @@ const useWeek = () => {
   });
 };
 
-function WeekPanel({ days }: { days: readonly CalendarDay[] | undefined }) {
+function WeekPanel() {
   const { t, locale } = useDash();
+  const days = useWeek().data?.days;
   const busy = (days ?? []).filter((day) => day.guests > 0);
   return (
     <Panel title={t.overview.week} link={{ href: '/dashboard/calendar', label: t.overview.openCalendar }}>
@@ -103,8 +106,8 @@ function PinnedPanel() {
   );
 }
 
-/** What needs attention first: the coming week, what is live on the platforms, and the pinned notes. */
-export function OverviewScreen() {
+/** The numbers a salesperson starts the day with. */
+function SalesNumbers() {
   const { t } = useDash();
   const days = useWeek().data?.days;
   const summary = useQuery({
@@ -117,20 +120,53 @@ export function OverviewScreen() {
     queryKey: ['leads', 'new-count'],
     queryFn: () => api<{ counts: { new: number } }>('/leads?limit=1'),
   }).data?.counts.new;
+  return (
+    <div className="mb-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <Link href="/dashboard/leads" className="rounded-2xl">
+        <Stat value={newLeads} label={t.overview.newLeads} />
+      </Link>
+      <Stat value={days && countBookings(days)} label={`${t.overview.trips} ${week}`} />
+      <Stat value={days && sum(days.map((day) => day.guests))} label={`${t.overview.guests} ${week}`} />
+      <Stat value={live} label={t.overview.live} />
+    </div>
+  );
+}
 
+/** Where an editor's work stands. */
+function DraftsPanel() {
+  const { t } = useDash();
+  const drafts = useQuery({
+    queryKey: ['articles', 'drafts'],
+    queryFn: () => api<Page<ArticleRow>>('/content/articles?status=draft&limit=6'),
+  }).data;
+  return (
+    <Panel title={t.overview.drafts} link={{ href: '/dashboard/content', label: t.overview.openContent }}>
+      {drafts?.items.length === 0 && <p className="text-sm text-muted">{t.overview.noDrafts}</p>}
+      <ul className="divide-y divide-line">
+        {drafts?.items.map((item) => (
+          <li key={item.id}>
+            <Link href={`/dashboard/content/${item.id}`} className="block truncate py-2.5 text-sm hover:text-primary">
+              {Object.values(item.texts)[0]?.title ?? item.ref}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </Panel>
+  );
+}
+
+/** What needs attention first, for the work the person does. */
+export function OverviewScreen() {
+  const { t } = useDash();
+  const can = useCan();
+  const sells = can({ read: 'bookings' });
   return (
     <>
       <PageHeader title={t.overview.title} />
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Link href="/dashboard/leads" className="rounded-2xl">
-          <Stat value={newLeads} label={t.overview.newLeads} />
-        </Link>
-        <Stat value={days && countBookings(days)} label={`${t.overview.trips} ${week}`} />
-        <Stat value={days && sum(days.map((day) => day.guests))} label={`${t.overview.guests} ${week}`} />
-        <Stat value={live} label={t.overview.live} />
-      </div>
-      <div className="mt-4 grid gap-4 lg:grid-cols-2">
-        <WeekPanel days={days} />
+      {sells && <SalesNumbers />}
+      <div className="grid gap-4 lg:grid-cols-2">
+        {sells && <WeekPanel />}
+        {can({ write: 'content' }) && <DraftsPanel />}
         <PinnedPanel />
       </div>
     </>

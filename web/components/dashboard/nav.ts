@@ -5,6 +5,7 @@ import {
   CalendarDays,
   CreditCard,
   FileText,
+  History,
   Images,
   Inbox,
   LayoutDashboard,
@@ -18,14 +19,22 @@ import {
   Sparkles,
   Star,
   TrendingUp,
+  Users,
   type LucideIcon,
 } from 'lucide-react';
+import type { Me } from '@/lib/dashboard/team/types';
 import type { Dictionary } from '@/lib/dashboard/i18n';
 
 export interface NavItem {
   readonly href: string;
   readonly key: keyof Dictionary['nav'];
   readonly icon: LucideIcon;
+  /** The part of the API the screen works with. A person whose role lacks it does not see the screen. */
+  readonly needs?: Need;
+}
+export interface Need {
+  readonly read?: string;
+  readonly write?: string;
 }
 
 interface NavGroup {
@@ -42,42 +51,64 @@ export const NAV_GROUPS: readonly NavGroup[] = [
     key: 'daily',
     items: [
       { href: '/dashboard', key: 'overview', icon: LayoutDashboard },
-      { href: '/dashboard/leads', key: 'leads', icon: Inbox },
-      { href: '/dashboard/results', key: 'results', icon: ChartNoAxesColumn },
-      { href: '/dashboard/calendar', key: 'calendar', icon: CalendarDays },
-      { href: '/dashboard/notes', key: 'notes', icon: NotebookPen },
+      { href: '/dashboard/leads', key: 'leads', icon: Inbox, needs: { read: 'leads' } },
+      { href: '/dashboard/results', key: 'results', icon: ChartNoAxesColumn, needs: { read: 'measure' } },
+      { href: '/dashboard/calendar', key: 'calendar', icon: CalendarDays, needs: { read: 'bookings' } },
+      { href: '/dashboard/notes', key: 'notes', icon: NotebookPen, needs: { read: 'notes' } },
     ],
   },
   {
     key: 'selling',
     items: [
-      { href: '/dashboard/tours', key: 'tours', icon: Map },
-      { href: '/dashboard/packages', key: 'packages', icon: BedDouble },
-      { href: '/dashboard/availability', key: 'availability', icon: CalendarCheck },
-      { href: '/dashboard/payments', key: 'payments', icon: CreditCard },
-      { href: '/dashboard/platforms', key: 'platforms', icon: Share2 },
+      { href: '/dashboard/tours', key: 'tours', icon: Map, needs: { write: 'catalog' } },
+      { href: '/dashboard/packages', key: 'packages', icon: BedDouble, needs: { write: 'packages' } },
+      { href: '/dashboard/availability', key: 'availability', icon: CalendarCheck, needs: { read: 'availability' } },
+      { href: '/dashboard/payments', key: 'payments', icon: CreditCard, needs: { read: 'payments' } },
+      { href: '/dashboard/platforms', key: 'platforms', icon: Share2, needs: { read: 'integrations' } },
     ],
   },
   {
     key: 'site',
     items: [
-      { href: '/dashboard/content', key: 'content', icon: FileText },
-      { href: '/dashboard/places', key: 'places', icon: MapPin },
-      { href: '/dashboard/media', key: 'media', icon: Images },
-      { href: '/dashboard/seo', key: 'seo', icon: TrendingUp },
-      { href: '/dashboard/redirects', key: 'redirects', icon: Route },
-      { href: '/dashboard/settings', key: 'settings', icon: Settings },
+      { href: '/dashboard/content', key: 'content', icon: FileText, needs: { read: 'content' } },
+      { href: '/dashboard/places', key: 'places', icon: MapPin, needs: { write: 'catalog' } },
+      { href: '/dashboard/media', key: 'media', icon: Images, needs: { read: 'media' } },
+      { href: '/dashboard/seo', key: 'seo', icon: TrendingUp, needs: { read: 'seo' } },
+      { href: '/dashboard/redirects', key: 'redirects', icon: Route, needs: { read: 'redirects' } },
     ],
   },
   {
     key: 'visitors',
     items: [
-      { href: '/dashboard/questions', key: 'questions', icon: MessageCircleQuestion },
-      { href: '/dashboard/reviews', key: 'reviews', icon: Star },
-      { href: '/dashboard/assistant', key: 'assistant', icon: Sparkles },
+      { href: '/dashboard/questions', key: 'questions', icon: MessageCircleQuestion, needs: { read: 'questions' } },
+      { href: '/dashboard/reviews', key: 'reviews', icon: Star, needs: { read: 'reviews' } },
+      { href: '/dashboard/assistant', key: 'assistant', icon: Sparkles, needs: { read: 'assistant' } },
+    ],
+  },
+  {
+    key: 'admin',
+    items: [
+      { href: '/dashboard/team', key: 'team', icon: Users, needs: { read: 'users' } },
+      { href: '/dashboard/activity', key: 'activity', icon: History, needs: { read: 'audit' } },
+      { href: '/dashboard/settings', key: 'settings', icon: Settings, needs: { read: 'settings' } },
     ],
   },
 ];
 
 export const isActive = (pathname: string, href: string): boolean =>
   href === '/dashboard' ? pathname === href : pathname.startsWith(href);
+
+export const allows = ({ access }: Pick<Me, 'access'>, need: Need | undefined): boolean =>
+  (!need?.read || access.read.includes(need.read)) && (!need?.write || access.write.includes(need.write));
+
+/** The menu a person sees: only the screens their role can use, and no empty group. */
+export const navFor = (me: Pick<Me, 'access'>): readonly NavGroup[] =>
+  NAV_GROUPS.map(({ key, items }) => ({ key, items: items.filter(({ needs }) => allows(me, needs)) })).filter(
+    ({ items }) => items.length > 0,
+  );
+
+/** The screen an address belongs to, the longest match first. */
+export const screenOf = (pathname: string): NavItem | undefined =>
+  NAV_GROUPS.flatMap(({ items }) => items)
+    .filter(({ href }) => isActive(pathname, href))
+    .sort((one, other) => other.href.length - one.href.length)[0];

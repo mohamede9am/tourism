@@ -3,8 +3,9 @@ import helmet from 'helmet';
 import type { Logger } from 'pino';
 import { contentAdminRoutes, contentPublicRoutes } from './content-app';
 import type { ContentConfig } from './infra/content-config';
-import { errorMiddleware, HttpError, requireAdmin } from './infra/http';
+import { errorMiddleware, HttpError } from './infra/http';
 import { rateLimit } from './infra/rate-limit';
+import { Accounts, authRouter, requireAccess, usersRouter, type AccountsRepository } from './modules/accounts';
 import {
   assistantRouter,
   bookingsKnowledge,
@@ -12,6 +13,7 @@ import {
   notesKnowledge,
   type AssistantModel,
 } from './modules/assistant';
+import { auditRouter, recordChanges, type AuditStore } from './modules/audit';
 import {
   availabilityRouter,
   publicAvailabilityRouter,
@@ -55,7 +57,10 @@ import {
 /** Everything the app needs from outside. Tests pass in-memory repositories; the entry point passes Mongo ones. */
 export interface AppDeps {
   readonly logger: Logger;
+  /** The server's own key: for scripts, for making the first owner, and for letting a locked-out one back in. */
   readonly adminToken: string;
+  readonly accounts: AccountsRepository;
+  readonly audit: AuditStore;
   readonly webOrigin: string;
   readonly notes: NotesRepository;
   readonly listings: ListingsRepository;
@@ -111,6 +116,9 @@ const flows = (deps: AppDeps): { availability: AvailabilityDeps; checkout: Check
 const BROWSE_LIMIT = { windowMs: 60 * 1000, max: 600 };
 const CHECKOUT_LIMIT = { windowMs: 10 * 60 * 1000, max: 300 };
 
+/** Everyone signs in through the web server's one address; each account has its own limit (`login-guard.ts`). */
+const AUTH_LIMIT = { windowMs: 60 * 1000, max: 60 };
+
 /** The web server forwards visitors' requests, so this allows a busy hour from one address, not one visitor's. */
 const LEAD_LIMIT = { windowMs: 10 * 60 * 1000, max: 120 };
 
@@ -130,9 +138,10 @@ const cors =
     else next();
   };
 
-const adminRoutes = (deps: AppDeps): Router => {
+const adminRoutes = (deps: AppDeps, accounts: Accounts): Router => {
   const router = Router();
-  router.use(requireAdmin(deps.adminToken));
+  router.use('/users', usersRouter(accounts, deps.accounts));
+  router.use('/audit', auditRouter(deps.audit));
   router.use('/notes', notesRouter(deps.notes));
   router.use('/integrations', integrationsRouter(deps.listings));
   router.use('/bookings', bookingsRouter(deps.bookings));
@@ -155,6 +164,28 @@ const adminRoutes = (deps: AppDeps): Router => {
   return router;
 };
 
+const signInRoutes = (deps: AppDeps, accounts: Accounts): Router =>
+  authRouter({
+    accounts,
+    serverKey: deps.adminToken,
+    limiter: rateLimit(AUTH_LIMIT),
+    onSetup: ({ email, id, name }) => {
+      const at = (deps.now ?? (() => new Date()))().toISOString();
+      const entry = {
+        at,
+        actorId: id,
+        actorName: name,
+        area: 'users',
+        action: 'run',
+        target: `setup ${email}`,
+        fields: [],
+      };
+      deps.audit
+        .add({ ...entry, action: 'run' })
+        .catch((error: unknown) => deps.logger.error({ err: error }, 'Audit entry lost'));
+    },
+  });
+
 /** The composition root: the only place that knows which modules exist and how they are wired. */
 export const buildApp = (deps: AppDeps): Express => {
   const app = express();
@@ -165,12 +196,19 @@ export const buildApp = (deps: AppDeps): Express => {
   // Before the JSON parser: a webhook's signature is checked on the body exactly as it arrived.
   app.use('/api/webhooks', paymentWebhooksRouter(checkout));
   // Before the JSON parser too: articles and photos are larger than the limit every other route keeps.
-  app.use('/api/admin', requireAdmin(deps.adminToken), contentAdminRoutes(deps));
+  const accounts = new Accounts(deps.accounts, checkout.now);
+  app.use(
+    '/api/admin',
+    requireAccess(accounts, deps.adminToken),
+    recordChanges(deps.audit, checkout.now, deps.logger),
+    contentAdminRoutes(deps),
+  );
   app.use(express.json({ limit: '100kb' }));
 
   app.get('/api/health', (_req, res) => {
     res.json({ status: 'ok' });
   });
+  app.use('/api/auth', signInRoutes(deps, accounts));
   app.use('/api/public', contentPublicRoutes(deps));
   app.use('/api/public', publicCatalogRouter(deps.tours, deps.attractions));
   app.use('/api/public/settings', publicSettingsRouter(deps.settings));
@@ -187,7 +225,8 @@ export const buildApp = (deps: AppDeps): Express => {
     ),
   );
   app.use('/api/public/questions', publicQuestionsRouter(deps.questions, rateLimit(LEAD_LIMIT)));
-  app.use('/api/admin', adminRoutes(deps));
+  // Already behind the guard above, which covers everything under this address.
+  app.use('/api/admin', adminRoutes(deps, accounts));
   app.use((_req, _res, next) => next(new HttpError(404, 'not_found', 'No such route')));
   app.use(errorMiddleware(deps.logger));
   return app;

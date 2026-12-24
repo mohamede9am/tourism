@@ -1,7 +1,9 @@
 import { contentAr, contentEn } from './content/i18n';
+import { teamAr, teamEn } from './team/i18n';
 
 const ar = {
   ...contentAr,
+  ...teamAr,
   dashboard: 'لوحة التحكم',
   nav: {
     overview: 'نظرة عامة',
@@ -23,8 +25,10 @@ const ar = {
     payments: 'المدفوعات',
     reviews: 'التقييمات',
     questions: 'أسئلة الزوار',
+    team: 'الفريق',
+    activity: 'سجل التعديلات',
   },
-  navGroups: { daily: 'كل يوم', selling: 'البيع', site: 'الموقع', visitors: 'الزوار' },
+  navGroups: { daily: 'كل يوم', selling: 'البيع', site: 'الموقع', visitors: 'الزوار', admin: 'الإدارة' },
   common: {
     add: 'إضافة',
     save: 'حفظ',
@@ -47,14 +51,6 @@ const ar = {
     saved: 'تم الحفظ',
     deleted: 'تم الحذف',
   },
-  login: {
-    title: 'تسجيل الدخول',
-    hint: 'أدخل رمز الدخول الخاص بلوحة التحكم.',
-    token: 'رمز الدخول',
-    submit: 'دخول',
-    wrong: 'الرمز غير صحيح.',
-    unreachable: 'تعذّر الوصول إلى الخادم.',
-  },
   overview: {
     title: 'نظرة عامة',
     week: 'الأيام السبعة القادمة',
@@ -67,6 +63,9 @@ const ar = {
     noTrips: 'لا حجوزات في الأيام السبعة القادمة.',
     openCalendar: 'فتح التقويم',
     openNotes: 'فتح الملاحظات',
+    drafts: 'مقالات لم تُنشر',
+    noDrafts: 'لا توجد مسودات.',
+    openContent: 'فتح المقالات',
   },
   notes: {
     title: 'الملاحظات',
@@ -384,6 +383,7 @@ export type Dictionary = typeof ar;
 
 const en: Dictionary = {
   ...contentEn,
+  ...teamEn,
   dashboard: 'Dashboard',
   nav: {
     overview: 'Overview',
@@ -405,8 +405,10 @@ const en: Dictionary = {
     payments: 'Payments',
     reviews: 'Reviews',
     questions: 'Visitor questions',
+    team: 'Team',
+    activity: 'Log of changes',
   },
-  navGroups: { daily: 'Every day', selling: 'Selling', site: 'The site', visitors: 'Visitors' },
+  navGroups: { daily: 'Every day', selling: 'Selling', site: 'The site', visitors: 'Visitors', admin: 'Management' },
   common: {
     add: 'Add',
     save: 'Save',
@@ -429,14 +431,6 @@ const en: Dictionary = {
     saved: 'Saved',
     deleted: 'Deleted',
   },
-  login: {
-    title: 'Sign in',
-    hint: 'Enter the dashboard access token.',
-    token: 'Access token',
-    submit: 'Sign in',
-    wrong: 'That token is not right.',
-    unreachable: 'Could not reach the server.',
-  },
   overview: {
     title: 'Overview',
     week: 'Next seven days',
@@ -449,6 +443,9 @@ const en: Dictionary = {
     noTrips: 'No bookings in the next seven days.',
     openCalendar: 'Open calendar',
     openNotes: 'Open notes',
+    drafts: 'Unpublished articles',
+    noDrafts: 'No drafts.',
+    openContent: 'Open articles',
   },
   notes: {
     title: 'Notes',

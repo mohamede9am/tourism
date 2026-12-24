@@ -117,12 +117,13 @@ How it is put together:
 - `use-resource.ts` gives every screen the same save and delete behaviour.
 - A dialog is a centred pop-up on a wide screen and a bottom sheet on a phone; the day panel is a side sheet. The
   sidebar collapses to icons on a wide screen and becomes a drawer on a phone.
-- The browser never holds the API token: sign-in stores it in an httpOnly cookie and every call goes through
+- The browser never holds the API session: sign-in stores its token in an httpOnly cookie and every call goes through
   `/dashboard/api/proxy`.
 - Motion follows the person's action only, and stops when the device asks for reduced motion.
 
 Preview without a database: `ADMIN_TOKEN=<32+ characters> pnpm --filter @siyaha/api dev:memory`, then start `web` with
-`API_INTERNAL_URL` pointing at it. Sign-in is still the single admin token; real accounts come with the auth module.
+`API_INTERNAL_URL` pointing at it. The first sign-in makes the owner's
+account with that key; see `11-accounts-and-log.md`.
 
 ### Tours (2026-12-22)
 
@@ -153,7 +154,7 @@ summary, point, themes and sources; the long text of a place page (body, facts, 
 and is joined on by id. The sync refuses to run when a published tour visits a place that is not published.
 `pnpm import:seed-places` loads the sample places once.
 
-Not built yet: WhatsApp inbox link, accounts and roles.
+Not built yet: WhatsApp inbox link.
 
 ## Settings (added 2026-12-23)
 
