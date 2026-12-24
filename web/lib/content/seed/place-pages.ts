@@ -1,3 +1,4 @@
+import { CITY_PAGES } from './place-pages-city';
 import { FIELDS_PAGES } from './place-pages-fields';
 import { GIZA_PAGES } from './place-pages-giza';
 import { MUSEUM_PAGES } from './place-pages-museums';
@@ -10,4 +11,5 @@ export const PLACE_PAGES: Readonly<Record<string, PlacePage>> = {
   ...FIELDS_PAGES,
   ...MUSEUM_PAGES,
   ...OLD_CITY_PAGES,
+  ...CITY_PAGES,
 };

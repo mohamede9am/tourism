@@ -1,5 +1,5 @@
 import type { SectionCode } from '@siyaha/seo-core';
-import { listAttractions } from './content/repository';
+import { findAttraction, listAttractions, toursVisiting } from './content/repository';
 import { distanceKm, hasPoint, nearest, roughKm } from './geo';
 
 type Place = ReturnType<typeof listAttractions>[number];
@@ -31,4 +31,18 @@ export const nearbySites = (section: SectionCode, place: Place, count = 5): read
     slug: other.text.slug,
     km: roughKm(distanceKm(place, other)),
   }));
+};
+
+/**
+ * The tour to offer on a place's page: one that goes there or, when none does, the one that visits the closest site.
+ * `near` says which, so the page never promises a stop the tour does not make.
+ */
+export const tourFor = (section: SectionCode, place: Place) => {
+  const [here] = toursVisiting(section, place);
+  if (here) return { tour: here, near: false };
+  const tours = nearbySites(section, place).flatMap(({ slug }) => {
+    const site = findAttraction(section, slug);
+    return site ? toursVisiting(section, site) : [];
+  });
+  return { tour: tours[0], near: true };
 };

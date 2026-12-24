@@ -18,7 +18,7 @@ import { decodeSlug, findAttraction, listAttractions, toursVisiting, translation
 import { sourceLabel } from '@/lib/content/sources';
 import { dictionary } from '@/lib/i18n';
 import { requireSection } from '@/lib/params';
-import { nearbySites } from '@/lib/place-distances';
+import { nearbySites, tourFor } from '@/lib/place-distances';
 import { sceneOfPlaces } from '@/lib/scenes';
 import { pageMetadata } from '@/lib/seo';
 import { enabledSections, siteUrl } from '@/lib/site';
@@ -53,7 +53,9 @@ export default async function AttractionPage({ params }: Props) {
   const { section, attraction, path, translations } = await load(params);
   const t = dictionary(section);
   const tours = toursVisiting(section, attraction);
-  const [primary, ...others] = tours;
+  const others = tours.slice(1);
+  const { tour: primary, near } = tourFor(section, attraction);
+  const lead = near ? t.ctaNearLead : undefined;
   const sources = attraction.sources[section] ?? [];
   const photos = photosOf(attraction.id);
 
@@ -91,12 +93,12 @@ export default async function AttractionPage({ params }: Props) {
           section={section}
           text={attraction.text}
           verified={attraction.verified}
-          cta={<TourCtaInline section={section} tour={primary} fromPath={path} />}
+          cta={<TourCtaInline section={section} tour={primary} fromPath={path} lead={lead} />}
         />
 
         <Faq section={section} items={attraction.text.faq} />
 
-        <TourCtaCard section={section} tour={primary} fromPath={path} />
+        <TourCtaCard section={section} tour={primary} fromPath={path} lead={lead} />
 
         <RelatedArticles section={section} attractionIds={[attraction.id]} title={t.readHistory} />
 

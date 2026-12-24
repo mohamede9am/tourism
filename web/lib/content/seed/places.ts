@@ -493,4 +493,48 @@ export const attractions: readonly Attraction[] = [
     ],
     ar: ['معبد-بن-عزرا', 'معبد بن عزرا', 'المعبد اليهودي في مصر القديمة، في نهاية منطقة الكنائس القبطية.'],
   }),
+  place({
+    id: 'al-hussein-mosque',
+    at: [30.0478, 31.2631],
+    themes: ['islamic'],
+    sources: HISTORIC_CAIRO,
+    en: [
+      'al-hussein-mosque',
+      'Al-Hussein Mosque',
+      `The mosque and shrine beside Khan el-Khalili, named after the grandson of the Prophet ﷺ. ${IN_HISTORIC_EN}`,
+    ],
+    ar: ['مسجد-الحسين', 'مسجد الحسين', `المسجد والمشهد الحسيني بجوار خان الخليلي. ${IN_HISTORIC_AR}`],
+  }),
+  place({
+    id: 'al-azhar-park',
+    at: [30.0405, 31.2646],
+    themes: ['islamic'],
+    sources: [],
+    en: [
+      'al-azhar-park',
+      'Al-Azhar Park',
+      'The green hill above the old city, with fountains, a stretch of Saladin’s wall and the widest view of the Citadel.',
+    ],
+    ar: [
+      'حديقة-الأزهر',
+      'حديقة الأزهر',
+      'التل الأخضر فوق القاهرة القديمة، بنوافيره وجزء من سور صلاح الدين وأوسع مشهد للقلعة.',
+    ],
+  }),
+  place({
+    id: 'cairo-tower',
+    at: [30.0458, 31.2244],
+    themes: [],
+    sources: [],
+    en: [
+      'cairo-tower',
+      'Cairo Tower',
+      'The 187-metre tower on Gezira island, shaped like a lotus stem, with the whole city around it.',
+    ],
+    ar: [
+      'برج-القاهرة',
+      'برج القاهرة',
+      'برج ارتفاعه 187 مترًا في الجزيرة وسط النيل على شكل ساق اللوتس، والمدينة كلها حوله.',
+    ],
+  }),
 ];

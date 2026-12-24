@@ -1,7 +1,8 @@
 import { unsplash, type Photo } from './photo-kit';
 
 /**
- * Pictures that belong to an article and to no place the tours visit, filed under `article:` and the article's id.
+ * Pictures that belong to an article and to no place the tours visit, filed under `article:` and the article's id, and
+ * the pictures of the city's places no tour stops at yet.
  * The stories of Islamic history show places only: no picture here shows a person (docs/content/02-...).
  */
 const FELUCCA = unsplash(
@@ -43,7 +44,23 @@ const MOSQUE_AND_COURT = unsplash(
   'المسجد النبوي في المدينة المنورة ومآذنه وقبته الخضراء من ساحته',
 );
 
+const CITADEL_OVER_ROOFS = unsplash(
+  '1758573795553-8dd07e10aae5',
+  [1600, 2396],
+  'The mosque of Muhammad Ali on the Citadel, above the rooftops of Cairo under a cloudy sky',
+  'مسجد محمد علي في القلعة فوق أسطح بيوت القاهرة تحت سماء غائمة',
+);
+const PARK_FOUNTAINS = unsplash(
+  '1693273647335-f4db423cc8ae',
+  [1600, 1200],
+  'A long pool with fountains in Al-Azhar Park, leading to a stone building with arches and orange umbrellas',
+  'حوض طويل بنوافير في حديقة الأزهر ينتهي إلى مبنى حجري بأقواس ومظلات برتقالية',
+);
+
 export const STORY_PHOTOS: Readonly<Record<string, readonly Photo[]>> = {
+  'al-azhar-park': [PARK_FOUNTAINS],
+  'cairo-tower': [TOWER_AT_SUNSET, FELUCCA],
+  'article:cairo-layover': [CITADEL_OVER_ROOFS],
   'article:why-cairo-is-here': [FELUCCA],
   'article:things-to-do-in-cairo': [TOWER_AT_SUNSET],
   'article:best-time-to-visit-cairo': [FELUCCA],

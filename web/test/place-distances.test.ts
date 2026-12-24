@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { listAttractions } from '../lib/content/repository';
-import { nearbySites } from '../lib/place-distances';
+import { nearbySites, tourFor } from '../lib/place-distances';
 
 const all = listAttractions('en');
 const place = (id: string) => {
@@ -8,6 +8,15 @@ const place = (id: string) => {
   if (!found) throw new Error(`no place ${id}`);
   return found;
 };
+
+describe('the tour a place page offers', () => {
+  it('is always there, and says so when it only passes close by', () => {
+    expect(all.filter((item) => !tourFor('en', item).tour)).toEqual([]);
+    expect(tourFor('en', place('khan-el-khalili'))).toMatchObject({ near: false, tour: { id: 'old-city' } });
+    expect(tourFor('en', place('al-hussein-mosque'))).toMatchObject({ near: true, tour: { id: 'old-city' } });
+    expect(tourFor('en', place('cairo-tower'))).toMatchObject({ near: true, tour: { id: 'museums-day' } });
+  });
+});
 
 describe('the sites around a place', () => {
   it('lists the nearest first, each with a distance above zero', () => {

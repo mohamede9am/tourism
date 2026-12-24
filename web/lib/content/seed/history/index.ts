@@ -1,4 +1,6 @@
 import type { Article } from '../../types';
+import { egyptianGods } from './egyptian-gods';
+import { mummification } from './mummification';
 import { badr } from './badr';
 import { ghazawat } from './ghazawat';
 import { howBuilt } from './how-built';
@@ -32,6 +34,8 @@ export const history: readonly Article[] = [
   nileAndCairo,
   threeKingdoms,
   whoBuilt,
+  mummification,
+  egyptianGods,
   salahAlDin,
   ghazawat,
   badr,

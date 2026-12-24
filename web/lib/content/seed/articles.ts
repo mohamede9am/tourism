@@ -1,13 +1,18 @@
 import type { Article, SourceLink, Topic } from '../types';
+import { airportGuide } from './guide-airport';
 import { bestTime } from './guide-best-time';
 import { howManyDays } from './guide-days';
 import { gemTickets } from './guide-gem-tickets';
 import { gizaDay } from './guide-giza';
+import { kidsGuide } from './guide-kids';
+import { layoverGuide } from './guide-layover';
 import { museumsCompared } from './guide-museums';
 import { oldCityDay } from './guide-old-city';
+import { ramadanGuide } from './guide-ramadan';
 import { safetyGuide } from './guide-safety';
 import { thingsToDo } from './guide-things-to-do';
 import { visaGuide } from './guide-visa';
+import { whatToWear } from './guide-what-to-wear';
 import { history } from './history';
 import { DRAFT } from './shared';
 
@@ -202,6 +207,11 @@ export const articles: readonly Article[] = [
   safetyGuide,
   visaGuide,
   museumsCompared,
+  ramadanGuide,
+  whatToWear,
+  airportGuide,
+  layoverGuide,
+  kidsGuide,
 ];
 
 const topic = (key: `${Topic['kind']}:${string}`, en: TopicWords, ar: TopicWords): Topic => ({

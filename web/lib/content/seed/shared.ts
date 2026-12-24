@@ -4,3 +4,5 @@
  * (CLAUDE.md, rule 4). Tour times are a draft schedule to be confirmed with the operating partner.
  */
 export const DRAFT = '2026-12-22T00:00:00.000Z';
+/** The pages written on 24 December 2026: guides, two history pages, and the city's park, tower and mosque. */
+export const SECOND_BATCH = '2026-12-24T00:00:00.000Z';
