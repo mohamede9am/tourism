@@ -1,16 +1,15 @@
-import { memoryDeps, TOKEN } from './deps';
 import sharp from 'sharp';
 import request from 'supertest';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { buildApp, type AppDeps } from '../src/app';
-import { memoryContent } from '../src/entrypoints/memory-content';
 import { readContentConfig } from '../src/infra/content-config';
+import { testDeps, TOKEN } from './deps';
 
 const auth = { Authorization: `Bearer ${TOKEN}` };
 const SITE = 'https://site.test';
 
 const build = (overrides: Partial<AppDeps> = {}) =>
-  buildApp(memoryDeps({ webOrigin: SITE, ...memoryContent(SITE), ...overrides }));
+  buildApp(testDeps({ webOrigin: SITE, contentConfig: readContentConfig({}, SITE), ...overrides }));
 
 let app: ReturnType<typeof buildApp>;
 beforeEach(() => {

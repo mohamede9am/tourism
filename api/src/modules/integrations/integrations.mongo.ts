@@ -34,7 +34,7 @@ const schema = new Schema<ListingDoc>(
 );
 // One listing per tour per platform.
 schema.index({ channel: 1, itemRef: 1 }, { name: 'one_per_channel', unique: true });
-schema.index({ channel: 1, status: 1, updatedAt: -1 }, { name: 'by_channel_status' });
+schema.index({ channel: 1, status: 1, updatedAt: -1, _id: -1 }, { name: 'by_channel_status' });
 
 const ListingModel = model<ListingDoc>('Listing', schema);
 
@@ -68,7 +68,7 @@ export class MongoListingsRepository implements ListingsRepository {
     };
     const [docs, total] = await Promise.all([
       ListingModel.find(where)
-        .sort({ updatedAt: -1 })
+        .sort({ updatedAt: -1, _id: -1 })
         .skip((page - 1) * limit)
         .limit(limit)
         .maxTimeMS(5000)

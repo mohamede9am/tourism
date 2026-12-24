@@ -1,30 +1,12 @@
-import pino from 'pino';
 import request from 'supertest';
-import { beforeEach, describe, expect, it } from 'vitest';
-import { buildApp, type AppDeps } from '../src/app';
-import { memoryContent } from '../src/entrypoints/memory-content';
-import { MemorySchedulesRepository } from '../src/modules/availability';
-import { MemoryBookingsRepository } from '../src/modules/bookings';
-import { MemoryAttractionsRepository, MemoryToursRepository } from '../src/modules/catalog';
-import { MemoryListingsRepository } from '../src/modules/integrations';
-import { MemoryLeadsRepository } from '../src/modules/leads';
-import { MemoryMeasureStore } from '../src/modules/measure';
-import { MemoryNotesRepository } from '../src/modules/notes';
-import {
-  MemoryPaymentsRepository,
-  providerStatuses,
-  readPaymentsConfig,
-  signKashierData,
-  signStripeBody,
-} from '../src/modules/payments';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { buildApp, type Stores } from '../src/app';
+import { providerStatuses, readPaymentsConfig, signKashierData, signStripeBody } from '../src/modules/payments';
 import { parseRate, usdToEgpMinor } from '../src/modules/payments/fx';
 import { formEncode } from '../src/modules/payments/stripe.client';
 import { verifyStripeSignature } from '../src/modules/payments/stripe.signature';
-import { MemoryQuestionsRepository } from '../src/modules/questions';
-import { MemoryReviewsRepository } from '../src/modules/reviews';
-import { MemorySettingsRepository } from '../src/modules/settings';
+import { emptyMongo, testDeps, testStores, TOKEN } from './deps';
 
-const TOKEN = 'test-token-that-is-long-enough-000000';
 const auth = { Authorization: `Bearer ${TOKEN}` };
 const WEBHOOK_SECRET = 'whsec_test_secret';
 const KASHIER_API_KEY = 'kashier-api-key';
@@ -77,40 +59,22 @@ const pretendProviders = () => {
 
 const clock = { now: new Date('2027-01-01T08:00:00Z') };
 let providers: ReturnType<typeof pretendProviders>;
-let bookings: MemoryBookingsRepository;
-let payments: MemoryPaymentsRepository;
-let reviews: MemoryReviewsRepository;
+let stores: Stores;
 let app: ReturnType<typeof buildApp>;
 
 const build = (env: Record<string, string> = ENV) => {
   providers = pretendProviders();
-  bookings = new MemoryBookingsRepository();
-  payments = new MemoryPaymentsRepository();
-  reviews = new MemoryReviewsRepository();
-  const deps: AppDeps = {
-    logger: pino({ level: 'silent' }),
-    adminToken: TOKEN,
-    webOrigin: URLS.webOrigin,
-    notes: new MemoryNotesRepository(),
-    listings: new MemoryListingsRepository(),
-    bookings,
-    tours: new MemoryToursRepository(),
-    attractions: new MemoryAttractionsRepository(),
-    leads: new MemoryLeadsRepository(),
-    measure: new MemoryMeasureStore(),
-    settings: new MemorySettingsRepository(),
-    schedules: new MemorySchedulesRepository(),
-    payments,
-    reviews,
-    questions: new MemoryQuestionsRepository(),
-    paymentsConfig: readPaymentsConfig(env, URLS),
-    providerStatuses: providerStatuses(env),
-    providerHttp: { fetch: providers.fetch },
-    now: () => clock.now,
-    assistantModel: null,
-    ...memoryContent('http://localhost:3000'),
-  };
-  app = buildApp(deps);
+  stores = testStores();
+  app = buildApp(
+    testDeps({
+      ...stores,
+      webOrigin: URLS.webOrigin,
+      paymentsConfig: readPaymentsConfig(env, URLS),
+      providerStatuses: providerStatuses(env),
+      providerHttp: { fetch: providers.fetch },
+      now: () => clock.now,
+    }),
+  );
 };
 
 const TOUR = {
@@ -268,15 +232,15 @@ describe('booking and paying with Stripe', () => {
     providers.pay(String(session?.['id']));
     await stripeEvent('checkout.session.completed', { id: session?.['id'] }).expect(200);
 
-    const [booking] = await bookings.forItem('pyramids-gem', '2027-01-10', '2027-01-10');
+    const [booking] = await stores.bookings.forItem('pyramids-gem', '2027-01-10', '2027-01-10');
     expect(booking).toMatchObject({ status: 'confirmed', totalMinor: 17000, source: 'website' });
     expect(booking?.online).toMatchObject({ paymentStatus: 'paid', adults: 2 });
-    const payment = await payments.findByBooking(booking?.id ?? '');
+    const payment = await stores.payments.findByBooking(booking?.id ?? '');
     expect(payment).toMatchObject({ status: 'paid', transactionId: 'pi_1', chargeCurrency: 'USD' });
 
     // The same event again changes nothing.
     await stripeEvent('checkout.session.completed', { id: session?.['id'] }).expect(200);
-    expect((await payments.list({ page: 1, limit: 10 })).total).toBe(1);
+    expect((await stores.payments.list({ page: 1, limit: 10 })).total).toBe(1);
   });
 
   it('refuses a webhook whose signature does not match, and one from the other mode', async () => {
@@ -289,7 +253,7 @@ describe('booking and paying with Stripe', () => {
       .send('{}')
       .expect(400);
     await stripeEvent('checkout.session.completed', { id: session?.['id'] }, true).expect(200);
-    const [booking] = await bookings.forItem('pyramids-gem', '2027-01-10', '2027-01-10');
+    const [booking] = await stores.bookings.forItem('pyramids-gem', '2027-01-10', '2027-01-10');
     expect(booking?.status).toBe('pending');
   });
 
@@ -298,9 +262,47 @@ describe('booking and paying with Stripe', () => {
     const [session] = [...providers.sessions.values()];
     providers.pay(String(session?.['id']), { amount_total: 1700 });
     await stripeEvent('checkout.session.completed', { id: session?.['id'] }).expect(200);
-    const [booking] = await bookings.forItem('pyramids-gem', '2027-01-10', '2027-01-10');
+    const [booking] = await stores.bookings.forItem('pyramids-gem', '2027-01-10', '2027-01-10');
     expect(booking?.status).toBe('pending');
-    expect(await payments.findByBooking(booking?.id ?? '')).toMatchObject({ status: 'mismatch' });
+    expect(await stores.payments.findByBooking(booking?.id ?? '')).toMatchObject({ status: 'mismatch' });
+  });
+
+  it('never sells the last place twice, however many ask in the same instant', async () => {
+    const dates = ['10', '11', '12', '13', '14', '17', '18', '19', '20', '21'].map((day) => `2027-01-${day}`);
+    for (const date of dates) {
+      const total = (await dayOf(date))?.totalMinor ?? ORDER.expectedTotalMinor;
+      const answers = await Promise.all(
+        Array.from({ length: 8 }, (_, n) => checkout({ date, email: `g${n}@example.com`, expectedTotalMinor: total })),
+      );
+      expect([date, answers.map(({ status }) => status).filter((status) => status === 201).length]).toEqual([date, 1]);
+    }
+  });
+
+  it('keeps the last place safe when a second server asks with its clock behind', async () => {
+    const { bookings } = stores;
+    const counted = { quotes: 0, open: () => undefined as void };
+    const both = new Promise<void>((open) => (counted.open = open));
+    // Both visitors are told the day is free before either has written anything.
+    const forItem = bookings.forItem.bind(bookings);
+    vi.spyOn(bookings, 'forItem').mockImplementation(async (...args) => {
+      const found = await forItem(...args);
+      counted.quotes += 1;
+      if (counted.quotes === 2) counted.open();
+      if (counted.quotes <= 2) await both;
+      return found;
+    });
+    const create = bookings.create.bind(bookings);
+    let made = 0;
+    vi.spyOn(bookings, 'create').mockImplementation(async (...args) => {
+      made += 1;
+      if (made === 2) {
+        await new Promise((done) => setTimeout(done, 60));
+        vi.useFakeTimers({ toFake: ['Date'], now: Date.now() - 5000 });
+      }
+      return create(...args).finally(() => vi.useRealTimers());
+    });
+    const answers = await Promise.all([checkout(), checkout({ email: 'omar@example.com' })]);
+    expect(answers.map(({ status }) => status).sort()).toEqual([201, 409]);
   });
 
   it('gives the place to whoever asked first, and frees it when the page expires', async () => {
@@ -328,6 +330,7 @@ describe('booking and paying with Stripe', () => {
     expect(await code({ date: '2027-01-05' })).toBe('day_closed');
     expect(await code({ adults: 7, expectedTotalMinor: 42000 })).toBe('party_too_large');
     expect(await code({ tourRef: 'no-such-tour' })).toBe('not_bookable');
+    await emptyMongo();
     build({});
     await setUp();
     expect(await code({})).toBe('provider_unavailable');
@@ -352,7 +355,7 @@ describe('booking and paying with Stripe', () => {
     providers.pay(String(session?.['id']));
     await stripeEvent('checkout.session.completed', { id: session?.['id'] }).expect(200);
     await stripeEvent('charge.refunded', { payment_intent: 'pi_1' }).expect(200);
-    const [booking] = await bookings.forItem('pyramids-gem', '2027-01-10', '2027-01-10');
+    const [booking] = await stores.bookings.forItem('pyramids-gem', '2027-01-10', '2027-01-10');
     expect(booking?.online?.paymentStatus).toBe('refunded');
   });
 
@@ -373,7 +376,7 @@ describe('booking and paying with Stripe', () => {
 describe('booking and paying with Kashier', () => {
   beforeEach(() => setUp());
 
-  const paymentId = async () => (await payments.list({ page: 1, limit: 1 })).items[0]?.id ?? '';
+  const paymentId = async () => (await stores.payments.list({ page: 1, limit: 1 })).items[0]?.id ?? '';
   const paid = (amount: unknown, currency = 'USD') => ({
     merchantOrderId: '',
     transactionId: 'TX-1',
@@ -392,7 +395,7 @@ describe('booking and paying with Kashier', () => {
     expect(String(sent?.['merchantRedirect'])).toMatch(/^https:\/\/site\.test\/en\/booking\/S-[A-Z0-9]{6}\?t=/);
 
     await kashierEvent({ ...paid('170.00'), merchantOrderId: order }).expect(200);
-    const [booking] = await bookings.forItem('pyramids-gem', '2027-01-10', '2027-01-10');
+    const [booking] = await stores.bookings.forItem('pyramids-gem', '2027-01-10', '2027-01-10');
     expect(booking?.status).toBe('confirmed');
   });
 
@@ -400,9 +403,9 @@ describe('booking and paying with Kashier', () => {
     await checkout({ provider: 'kashier' }).expect(201);
     const order = `tour_${await paymentId()}`;
     await kashierEvent({ ...paid(17000), merchantOrderId: order, status: 'FAILURE' }).expect(200);
-    expect((await payments.findById(await paymentId()))?.status).toBe('created');
+    expect((await stores.payments.findById(await paymentId()))?.status).toBe('created');
     await kashierEvent({ ...paid(17000), merchantOrderId: order }).expect(200);
-    expect((await payments.findById(await paymentId()))?.status).toBe('paid');
+    expect((await stores.payments.findById(await paymentId()))?.status).toBe('paid');
   });
 
   it('refuses an event that is unsigned, tampered with, or missing a field it acts on', async () => {
@@ -419,15 +422,16 @@ describe('booking and paying with Kashier', () => {
       .set('x-kashier-signature', signKashierData(data, 'another-key'))
       .send(JSON.stringify({ event: 'pay', data }))
       .expect(400);
-    expect((await payments.findById(await paymentId()))?.status).toBe('created');
+    expect((await stores.payments.findById(await paymentId()))?.status).toBe('created');
   });
 
   it('charges in pounds at the typed rate when the account cannot take dollars', async () => {
+    await emptyMongo();
     build({ ...ENV, KASHIER_CURRENCY: 'EGP', KASHIER_EGP_PER_USD: '50.25' });
     await setUp();
     await checkout({ provider: 'kashier' }).expect(201);
     expect(providers.kashierBodies[0]).toMatchObject({ amount: '8543.00', currency: 'EGP' });
-    const payment = (await payments.list({ page: 1, limit: 1 })).items[0];
+    const payment = (await stores.payments.list({ page: 1, limit: 1 })).items[0];
     expect(payment).toMatchObject({
       amountMinor: 17000,
       chargeMinor: 854300,
@@ -435,7 +439,7 @@ describe('booking and paying with Kashier', () => {
       rateMicro: 50250000,
     });
     await kashierEvent({ ...paid('8543', 'EGP'), merchantOrderId: `tour_${payment?.id}` }).expect(200);
-    expect((await payments.findById(payment?.id ?? ''))?.status).toBe('paid');
+    expect((await stores.payments.findById(payment?.id ?? ''))?.status).toBe('paid');
     const options = await request(app).get('/api/public/checkout/providers').expect(200);
     expect(options.body.providers).toContainEqual({ id: 'kashier', chargeCurrency: 'EGP' });
   });

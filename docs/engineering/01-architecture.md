@@ -28,7 +28,7 @@ siyaha/
 │   └── src/
 │       ├── entrypoints/            api.ts, worker.ts
 │       ├── infra/                  env, logger, redis, queues, http errors
-│       ├── db/                     connection, migrations
+│       ├── db/                     connection, indexes at start
 │       └── modules/
 │           ├── auth/               admin sign-in, sessions, roles
 │           ├── catalog/            destinations, categories, attractions

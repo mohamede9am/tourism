@@ -12,6 +12,7 @@ import {
   type BookingsRepository,
   type OnlineDetails,
 } from './bookings.types';
+import { inTurn } from './turns.mongo';
 
 interface BookingDoc extends BookingInput {
   online?: OnlineDetails;
@@ -63,8 +64,9 @@ const schema = new Schema<BookingDoc>(
 schema.index({ reference: 1 }, { name: 'reference', unique: true });
 schema.index({ date: 1, lastDay: 1 }, { name: 'calendar' });
 schema.index({ itemRef: 1, date: 1, lastDay: 1 }, { name: 'by_item_day' });
-schema.index({ status: 1, date: -1 }, { name: 'by_status' });
-schema.index({ source: 1, date: -1 }, { name: 'by_source' });
+schema.index({ date: -1, _id: -1 }, { name: 'newest' });
+schema.index({ status: 1, date: -1, _id: -1 }, { name: 'by_status' });
+schema.index({ source: 1, date: -1, _id: -1 }, { name: 'by_source' });
 
 const BookingModel = model<BookingDoc>('Booking', schema);
 
@@ -98,6 +100,8 @@ const onlinePaths = (online: BookingChange['online']): Record<string, unknown> =
   Object.fromEntries(Object.entries(online ?? {}).map(([key, value]) => [`online.${key}`, value]));
 
 export class MongoBookingsRepository implements BookingsRepository {
+  readonly inTurn = inTurn;
+
   async create(input: BookingInput, reference: string, online?: OnlineDetails): Promise<Booking> {
     const doc = await BookingModel.create({
       ...input,
@@ -115,7 +119,7 @@ export class MongoBookingsRepository implements BookingsRepository {
     };
     const [docs, total] = await Promise.all([
       BookingModel.find(where)
-        .sort({ date: -1 })
+        .sort({ date: -1, _id: -1 })
         .skip((page - 1) * limit)
         .limit(limit)
         .maxTimeMS(5000)
@@ -147,7 +151,7 @@ export class MongoBookingsRepository implements BookingsRepository {
 
   async between(from: string, to: string): Promise<Booking[]> {
     const docs = await BookingModel.find({ date: { $lte: to }, lastDay: { $gte: from } })
-      .sort({ date: 1 })
+      .sort({ date: 1, _id: 1 })
       .limit(2000)
       .maxTimeMS(5000)
       .lean<Lean[]>();

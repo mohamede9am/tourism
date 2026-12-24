@@ -21,7 +21,7 @@ const schema = new Schema<RedirectDoc>({
 });
 schema.index({ from: 1 }, { name: 'from_unique', unique: true });
 schema.index({ to: 1 }, { name: 'by_target' });
-schema.index({ createdAt: -1 }, { name: 'newest' });
+schema.index({ createdAt: -1, _id: -1 }, { name: 'newest' });
 
 const RedirectModel = model<RedirectDoc>('Redirect', schema);
 type Lean = RedirectDoc & { _id: unknown };
@@ -41,7 +41,7 @@ export class MongoRedirectsRepository implements RedirectsRepository {
     const where = pattern ? { $or: [{ from: pattern }, { to: pattern }] } : {};
     const [docs, total] = await Promise.all([
       RedirectModel.find(where)
-        .sort({ createdAt: -1 })
+        .sort({ createdAt: -1, _id: -1 })
         .skip((page - 1) * limit)
         .limit(limit)
         .maxTimeMS(5000)

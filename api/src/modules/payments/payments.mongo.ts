@@ -37,9 +37,9 @@ const schema = new Schema<PaymentDoc>(
   },
   { timestamps: true },
 );
-schema.index({ bookingId: 1, createdAt: -1 }, { name: 'by_booking' });
+schema.index({ bookingId: 1, createdAt: -1, _id: -1 }, { name: 'by_booking' });
 schema.index({ transactionId: 1 }, { name: 'by_transaction', sparse: true });
-schema.index({ createdAt: -1 }, { name: 'newest' });
+schema.index({ createdAt: -1, _id: -1 }, { name: 'newest' });
 
 const PaymentModel = model<PaymentDoc>('Payment', schema);
 
@@ -72,7 +72,7 @@ export class MongoPaymentsRepository implements PaymentsRepository {
   }
 
   async findByBooking(bookingId: string): Promise<Payment | null> {
-    const doc = await PaymentModel.findOne({ bookingId }).sort({ createdAt: -1 }).maxTimeMS(5000).lean<Lean>();
+    const doc = await PaymentModel.findOne({ bookingId }).sort({ createdAt: -1, _id: -1 }).maxTimeMS(5000).lean<Lean>();
     return doc ? toPayment(doc) : null;
   }
 
@@ -97,7 +97,7 @@ export class MongoPaymentsRepository implements PaymentsRepository {
   async list({ page, limit }: PageQuery): Promise<Page<Payment>> {
     const [docs, total] = await Promise.all([
       PaymentModel.find({})
-        .sort({ createdAt: -1 })
+        .sort({ createdAt: -1, _id: -1 })
         .skip((page - 1) * limit)
         .limit(limit)
         .maxTimeMS(5000)

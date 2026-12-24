@@ -26,9 +26,9 @@ const schema = new Schema<NoteDoc>(
   { timestamps: true },
 );
 // The notebook list: one category, pinned first, newest first.
-schema.index({ category: 1, pinned: -1, updatedAt: -1 }, { name: 'by_category' });
-schema.index({ tags: 1, updatedAt: -1 }, { name: 'by_tag' });
-schema.index({ shareWithAssistant: 1, updatedAt: -1 }, { name: 'shared_with_assistant' });
+schema.index({ category: 1, pinned: -1, updatedAt: -1, _id: -1 }, { name: 'by_category' });
+schema.index({ tags: 1, updatedAt: -1, _id: -1 }, { name: 'by_tag' });
+schema.index({ shareWithAssistant: 1, updatedAt: -1, _id: -1 }, { name: 'shared_with_assistant' });
 
 const NoteModel = model<NoteDoc>('Note', schema);
 
@@ -60,7 +60,7 @@ const query = (filter: NoteFilter): FilterQuery<NoteDoc> => ({
     : {}),
 });
 
-const SORT = { pinned: -1, updatedAt: -1 } as const;
+const SORT = { pinned: -1, updatedAt: -1, _id: -1 } as const;
 
 export class MongoNotesRepository implements NotesRepository {
   async create(input: NoteInput): Promise<Note> {

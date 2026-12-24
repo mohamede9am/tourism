@@ -114,7 +114,11 @@ export class MongoAccountsRepository implements AccountsRepository {
   }
 
   async list(): Promise<User[]> {
-    const docs = await UserModel.find().sort({ createdAt: 1 }).limit(MAX_USERS).maxTimeMS(5000).lean<Stored[]>();
+    const docs = await UserModel.find()
+      .sort({ createdAt: 1, _id: 1 })
+      .limit(MAX_USERS)
+      .maxTimeMS(5000)
+      .lean<Stored[]>();
     return docs.map(toUser);
   }
 

@@ -44,7 +44,7 @@ const schema = new Schema<ArticleDoc>(
 );
 schema.index({ ref: 1 }, { name: 'ref_unique', unique: true });
 schema.index({ slugKeys: 1 }, { name: 'slug_unique_per_section', unique: true });
-schema.index({ status: 1, kind: 1, updatedAt: -1 }, { name: 'by_status_and_kind' });
+schema.index({ status: 1, kind: 1, updatedAt: -1, _id: -1 }, { name: 'by_status_and_kind' });
 
 const ArticleModel = model<ArticleDoc>('Article', schema);
 type Lean = ArticleDoc & { _id: unknown };
@@ -104,7 +104,7 @@ export class MongoArticlesRepository implements ArticlesRepository {
     const where = query(filter);
     const [docs, total] = await Promise.all([
       ArticleModel.find(where)
-        .sort({ updatedAt: -1 })
+        .sort({ updatedAt: -1, _id: -1 })
         .skip((page - 1) * limit)
         .limit(limit)
         .maxTimeMS(5000)

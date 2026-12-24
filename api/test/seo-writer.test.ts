@@ -1,9 +1,7 @@
 import { generateKeyPairSync } from 'node:crypto';
 import request from 'supertest';
 import { describe, expect, it } from 'vitest';
-import { memoryDeps, TOKEN } from './deps';
 import { buildApp, type AppDeps } from '../src/app';
-import { memoryContent } from '../src/entrypoints/memory-content';
 import { readContentConfig } from '../src/infra/content-config';
 import { seal, unseal } from '../src/infra/seal';
 import { competingPages, decayingPages } from '../src/modules/seo/search-report';
@@ -11,12 +9,13 @@ import { pagesToCheck } from '../src/modules/seo/index-check';
 import type { AiClient } from '../src/modules/writer';
 import { geminiClient } from '../src/modules/writer';
 import { inventedNumbers } from '../src/modules/writer/facts';
+import { emptyMongo, testDeps, testStores, TOKEN } from './deps';
 
 const auth = { Authorization: `Bearer ${TOKEN}` };
 const SITE = 'https://site.test';
 
 const build = (overrides: Partial<AppDeps> = {}) =>
-  buildApp(memoryDeps({ webOrigin: SITE, ...memoryContent(SITE), ...overrides }));
+  buildApp(testDeps({ webOrigin: SITE, contentConfig: readContentConfig({}, SITE), ...overrides }));
 
 type App = ReturnType<typeof build>;
 const get = (app: App, path: string) => request(app).get(`/api/admin${path}`).set(auth);
@@ -132,16 +131,14 @@ describe('connecting Search Console', () => {
   });
 
   it('keeps the sign-in sealed, never shows it, and uses a state only once', async () => {
-    const content = memoryContent(SITE, OAUTH);
-    const app = build({ ...content, contentHttp: world().fetch });
+    const { seo } = testStores();
+    const app = build({ seo, contentConfig: readContentConfig(OAUTH, SITE), contentHttp: world().fetch });
     const { body: started } = await post(app, '/seo/google/start');
     const state = new URL(started.url).searchParams.get('state') ?? '';
     expect(started.url).toContain(encodeURIComponent(`${SITE}/dashboard/google`));
     const done = await post(app, '/seo/google/finish', { state, code: 'one-time-code' }).expect(200);
     expect(done.body.connected).toBe(true);
-    expect(JSON.stringify([done.body, await content.seo.read('connection')])).not.toMatch(
-      /refresh-token|client-secret/,
-    );
+    expect(JSON.stringify([done.body, await seo.read('connection')])).not.toMatch(/refresh-token|client-secret/);
     expect((await post(app, '/seo/google/finish', { state, code: 'one-time-code' })).body.error.code).toBe(
       'google_expired',
     );
@@ -149,11 +146,14 @@ describe('connecting Search Console', () => {
 
   it('refuses an account that does not own the site, and a sign-in Google gave nothing to keep for', async () => {
     const strangers = build({
-      ...memoryContent(SITE, OAUTH),
+      contentConfig: readContentConfig(OAUTH, SITE),
       contentHttp: world({ permission: 'siteUnverifiedUser' }).fetch,
     });
     expect((await connect(strangers)).body.error.code).toBe('google_not_owner');
-    const forgetful = build({ ...memoryContent(SITE, OAUTH), contentHttp: world({ refresh: false }).fetch });
+    const forgetful = build({
+      contentConfig: readContentConfig(OAUTH, SITE),
+      contentHttp: world({ refresh: false }).fetch,
+    });
     expect((await connect(forgetful)).body.error.code).toBe('google_no_refresh_token');
     expect((await get(forgetful, '/seo/connection')).body.connected).toBe(false);
   });
@@ -168,7 +168,7 @@ describe('connecting Search Console', () => {
       SEARCH_CONSOLE_PROPERTY: 'sc-domain:site.test',
       GOOGLE_SERVICE_ACCOUNT_JSON: JSON.stringify(account),
     };
-    const app = build({ ...memoryContent(SITE, env), contentHttp: world().fetch });
+    const app = build({ contentConfig: readContentConfig(env, SITE), contentHttp: world().fetch });
     await post(app, '/seo/search').expect(202);
     expect((await settled(app, '/seo/search', idle)).task.error).toBeNull();
   });
@@ -178,7 +178,7 @@ const order = (name: string) =>
 
 describe('SEO reports', () => {
   it('scores searches, knows our own name, and saves the report', async () => {
-    const app = build({ ...memoryContent(SITE, OAUTH), contentHttp: world().fetch });
+    const app = build({ contentConfig: readContentConfig(OAUTH, SITE), contentHttp: world().fetch });
     await connect(app);
     await post(app, '/seo/search').expect(202);
     const { report, task } = await settled(app, '/seo/search', idle);
@@ -194,7 +194,7 @@ describe('SEO reports', () => {
   });
 
   it('records which pages Google has indexed', async () => {
-    const app = build({ ...memoryContent(SITE, OAUTH), contentHttp: world().fetch });
+    const app = build({ contentConfig: readContentConfig(OAUTH, SITE), contentHttp: world().fetch });
     await connect(app);
     await post(app, '/seo/index').expect(202);
     const { report } = await settled(app, '/seo/index', idle);
@@ -326,8 +326,7 @@ const order1 = {
 const over = (body: { jobs: { status: string }[] }) => ['done', 'failed'].includes(body.jobs[0]?.status ?? '');
 
 describe('writing with AI', () => {
-  const writer = (ai: AiClient, extra: Partial<AppDeps> = {}) =>
-    build({ ...memoryContent(SITE), ai, contentHttp: pages, ...extra });
+  const writer = (ai: AiClient, extra: Partial<AppDeps> = {}) => build({ ai, contentHttp: pages, ...extra });
 
   it('says so when no key is set', async () => {
     expect((await post(build(), '/writer/jobs', order1).expect(503)).body.error.code).toBe('ai_not_configured');
@@ -356,6 +355,7 @@ describe('writing with AI', () => {
     await post(app, '/writer/jobs', order1);
     expect((await settled(app, '/writer', over)).jobs[0].warnings).toEqual([]);
     expect(fixed.prompts.some((prompt) => prompt.includes('(1300)'))).toBe(true);
+    await emptyMongo();
     const stubborn = writer(model(['Built in 1300.']).ai);
     await post(stubborn, '/writer/jobs', order1);
     const { jobs } = await settled(stubborn, '/writer', over);

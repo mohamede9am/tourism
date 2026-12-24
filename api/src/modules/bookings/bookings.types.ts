@@ -98,6 +98,8 @@ export interface BookingFilter {
 }
 
 export interface BookingsRepository {
+  /** Runs work for one key at a time, so counting the places of a day and taking one cannot be interleaved. */
+  inTurn<T>(key: string, work: () => Promise<T>): Promise<T>;
   create(input: BookingInput, reference: string, online?: OnlineDetails): Promise<Booking>;
   findByReference(reference: string): Promise<Booking | null>;
   /** Bookings of one tour or package whose days touch the range, oldest booking first. */

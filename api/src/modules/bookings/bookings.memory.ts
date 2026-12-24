@@ -12,6 +12,13 @@ import type {
 
 export class MemoryBookingsRepository implements BookingsRepository {
   private readonly bookings = new Map<string, Booking>();
+  private readonly turns = new Map<string, Promise<unknown>>();
+
+  inTurn<T>(key: string, work: () => Promise<T>): Promise<T> {
+    const mine = (this.turns.get(key) ?? Promise.resolve()).then(work, work);
+    this.turns.set(key, mine);
+    return mine;
+  }
 
   async create(input: BookingInput, reference: string, online?: OnlineDetails): Promise<Booking> {
     const now = new Date().toISOString();

@@ -1,18 +1,10 @@
 import { buildApp } from '../app';
 import { createLogger } from '../infra/logger';
-import { memoryContent } from './memory-content';
+import { readContentConfig } from '../infra/content-config';
+import { MemoryMediaStore } from '../modules/media';
+import { providerStatuses, readPaymentsConfig } from '../modules/payments';
 import { PREVIEW_ENV, previewProviderHttp } from './preview-payments';
-import { MemorySchedulesRepository } from '../modules/availability';
-import { MemoryBookingsRepository } from '../modules/bookings';
-import { MemoryAttractionsRepository, MemoryToursRepository } from '../modules/catalog';
-import { MemoryListingsRepository } from '../modules/integrations';
-import { MemoryLeadsRepository } from '../modules/leads';
-import { MemoryMeasureStore } from '../modules/measure';
-import { MemoryPaymentsRepository, providerStatuses, readPaymentsConfig } from '../modules/payments';
-import { MemoryQuestionsRepository } from '../modules/questions';
-import { MemoryReviewsRepository } from '../modules/reviews';
-import { MemorySettingsRepository } from '../modules/settings';
-import { MemoryNotesRepository } from '../modules/notes';
+import { memoryStores } from './stores.memory';
 
 /**
  * The API with nothing saved to disk: for previewing the dashboard on a machine with no database. Everything is lost
@@ -29,20 +21,11 @@ const paymentEnv = preview ? { ...process.env, ...PREVIEW_ENV } : process.env;
 buildApp({
   logger,
   adminToken,
-  ...memoryContent(process.env.WEB_ORIGIN ?? 'http://localhost:3000', process.env),
+  ...memoryStores(),
+  mediaStore: new MemoryMediaStore(),
+  contentConfig: readContentConfig(process.env, process.env.WEB_ORIGIN ?? 'http://localhost:3000'),
+  ai: null,
   webOrigin: process.env.WEB_ORIGIN ?? 'http://localhost:3000',
-  notes: new MemoryNotesRepository(),
-  listings: new MemoryListingsRepository(),
-  bookings: new MemoryBookingsRepository(),
-  tours: new MemoryToursRepository(),
-  attractions: new MemoryAttractionsRepository(),
-  leads: new MemoryLeadsRepository(),
-  measure: new MemoryMeasureStore(),
-  settings: new MemorySettingsRepository(),
-  schedules: new MemorySchedulesRepository(),
-  payments: new MemoryPaymentsRepository(),
-  reviews: new MemoryReviewsRepository(),
-  questions: new MemoryQuestionsRepository(),
   paymentsConfig: readPaymentsConfig(paymentEnv, {
     webOrigin: process.env.WEB_ORIGIN ?? 'http://localhost:3000',
     apiPublicUrl: process.env.API_PUBLIC_URL ?? `http://localhost:${port}`,

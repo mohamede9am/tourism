@@ -17,7 +17,7 @@ const schema = new Schema<MediaDoc>({
   createdAt: { type: Date, required: true },
 });
 schema.index({ file: 1 }, { name: 'file_unique', unique: true });
-schema.index({ createdAt: -1 }, { name: 'newest' });
+schema.index({ createdAt: -1, _id: -1 }, { name: 'newest' });
 
 const MediaModel = model<MediaDoc>('Media', schema);
 type Lean = MediaDoc & { _id: unknown };
@@ -46,7 +46,7 @@ export class MongoMediaRepository implements MediaRepository {
       : {};
     const [docs, total] = await Promise.all([
       MediaModel.find(where)
-        .sort({ createdAt: -1 })
+        .sort({ createdAt: -1, _id: -1 })
         .skip((page - 1) * limit)
         .limit(limit)
         .maxTimeMS(5000)

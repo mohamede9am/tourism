@@ -1,7 +1,7 @@
 import pino from 'pino';
 import request from 'supertest';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { memoryDeps, TOKEN } from './deps';
+import { testDeps, TOKEN } from './deps';
 import { buildApp } from '../src/app';
 import { may, RULES } from '../src/modules/accounts';
 
@@ -13,7 +13,7 @@ let time: Date;
 let app: ReturnType<typeof buildApp>;
 beforeEach(() => {
   time = new Date('2027-01-01T08:00:00Z');
-  app = buildApp(memoryDeps({ now: () => time, logger: pino({ level: 'silent' }) }));
+  app = buildApp(testDeps({ now: () => time, logger: pino({ level: 'silent' }) }));
 });
 const later = (minutes: number) => (time = new Date(time.getTime() + minutes * 60_000));
 const as = (token: string) => ({ Authorization: `Bearer ${token}` });

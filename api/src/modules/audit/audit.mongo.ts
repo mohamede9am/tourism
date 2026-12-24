@@ -15,9 +15,10 @@ const schema = new Schema<AuditDoc>({
   target: { type: String, default: '' },
   fields: { type: [String], default: [] },
 });
-schema.index({ at: -1 }, { name: 'newest_then_expire', expireAfterSeconds: KEEP_DAYS * 24 * 60 * 60 });
-schema.index({ actorId: 1, at: -1 }, { name: 'by_actor' });
-schema.index({ area: 1, at: -1 }, { name: 'by_area' });
+schema.index({ at: -1, _id: -1 }, { name: 'newest' });
+schema.index({ at: 1 }, { name: 'expire_old', expireAfterSeconds: KEEP_DAYS * 24 * 60 * 60 });
+schema.index({ actorId: 1, at: -1, _id: -1 }, { name: 'by_actor' });
+schema.index({ area: 1, at: -1, _id: -1 }, { name: 'by_area' });
 
 const AuditModel = model<AuditDoc>('AuditEntry', schema);
 
@@ -30,7 +31,7 @@ export class MongoAuditStore implements AuditStore {
     const where = { ...(actorId ? { actorId } : {}), ...(area ? { area } : {}) };
     const [docs, total] = await Promise.all([
       AuditModel.find(where)
-        .sort({ at: -1 })
+        .sort({ at: -1, _id: -1 })
         .skip((page - 1) * limit)
         .limit(limit)
         .maxTimeMS(5000)

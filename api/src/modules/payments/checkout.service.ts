@@ -54,14 +54,9 @@ const quote = async (deps: CheckoutDeps, request: CheckoutRequest): Promise<Offe
   return { tour, schedule, totalMinor };
 };
 
-/**
- * Holds a place for the party. Two visitors can ask for the last place at the same moment, so the booking is written
- * first and its turn checked afterwards: the bookings of the day are read back oldest first, and one that falls
- * beyond what the day can take gives its place up. Whoever asked first keeps it.
- */
-const reserve = async (deps: CheckoutDeps, request: CheckoutRequest, offer: Offer): Promise<Booking> => {
-  const now = deps.now();
-  const booking = await deps.bookings.create(
+/** The booking as it is stored while the visitor pays. */
+const write = (deps: CheckoutDeps, request: CheckoutRequest, offer: Offer): Promise<Booking> =>
+  deps.bookings.create(
     {
       customerName: request.name,
       customerPhone: request.phone,
@@ -83,19 +78,24 @@ const reserve = async (deps: CheckoutDeps, request: CheckoutRequest, offer: Offe
       adults: request.adults,
       children: request.children,
       ...(request.guideLanguage ? { guideLanguage: request.guideLanguage } : {}),
-      holdExpiresAt: new Date(now.getTime() + HOLD_MINUTES * 60_000).toISOString(),
+      holdExpiresAt: new Date(deps.now().getTime() + HOLD_MINUTES * 60_000).toISOString(),
       accessToken: randomBytes(18).toString('base64url'),
       paymentStatus: 'unpaid',
     },
   );
-  const holders = (await deps.bookings.forItem(request.tourRef, request.date, request.date)).filter((item) =>
-    holdsPlace(item, now),
-  );
-  const turn = holders.findIndex((item) => item.id === booking.id);
-  if (turn >= 0 && turn < partiesOn(offer.schedule, request.date)) return booking;
-  await deps.bookings.settle(booking.id, { status: 'cancelled' });
-  throw new HttpError(409, 'sold_out', 'That day is fully booked');
-};
+
+/**
+ * Holds a place for the party. Two visitors can ask for the last place at the same moment, so the places of a day are
+ * counted and taken in turn: the second one counts after the first has written. No clock decides who was first.
+ */
+const reserve = (deps: CheckoutDeps, request: CheckoutRequest, offer: Offer): Promise<Booking> =>
+  deps.bookings.inTurn(`${request.tourRef}|${request.date}`, async () => {
+    const taken = (await deps.bookings.forItem(request.tourRef, request.date, request.date)).filter((item) =>
+      holdsPlace(item, deps.now()),
+    );
+    if (taken.length < partiesOn(offer.schedule, request.date)) return write(deps, request, offer);
+    throw new HttpError(409, 'sold_out', 'That day is fully booked');
+  });
 
 /** Books the day, opens the provider's payment page and answers where to send the customer. */
 export const startCheckout = async (deps: CheckoutDeps, request: CheckoutRequest): Promise<CheckoutStarted> => {

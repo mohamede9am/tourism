@@ -4,13 +4,13 @@ import { buildApp } from '../src/app';
 import { loadEnv } from '../src/infra/env';
 import { DEFAULT_SETTINGS } from '../src/modules/settings';
 import { rateLimit } from '../src/infra/rate-limit';
-import { memoryDeps, TOKEN } from './deps';
+import { testDeps, TOKEN } from './deps';
 
 const auth = { Authorization: `Bearer ${TOKEN}` };
 
 let app: ReturnType<typeof buildApp>;
 beforeEach(() => {
-  app = buildApp(memoryDeps());
+  app = buildApp(testDeps());
 });
 
 const booking = {
@@ -216,9 +216,7 @@ describe('assistant groundwork', () => {
     const off = await request(app).post('/api/admin/assistant/ask').set(auth).send(ask).expect(503);
     expect(off.body.error.code).toBe('assistant_not_configured');
 
-    const withModel = buildApp(
-      memoryDeps({ assistantModel: { answer: async (q, k) => `${q} | ${k.length} sections` } }),
-    );
+    const withModel = buildApp(testDeps({ assistantModel: { answer: async (q, k) => `${q} | ${k.length} sections` } }));
     const on = await request(withModel).post('/api/admin/assistant/ask').set(auth).send(ask).expect(200);
     expect(on.body.answer).toBe('What is our cancellation policy? | 3 sections');
   });
@@ -436,7 +434,6 @@ describe('site settings', () => {
 });
 
 describe('visitor questions', () => {
-  const app = buildApp(memoryDeps());
   const ask = (body: Record<string, unknown>) => request(app).post('/api/public/questions').send(body);
   const asked = { section: 'en', question: 'Is it safe to visit Cairo?', answered: false, mode: 'search' };
 
@@ -452,6 +449,8 @@ describe('visitor questions', () => {
   });
 
   it('lists what the site could not answer on its own, and lets the team clear a line', async () => {
+    await ask(asked).expect(204);
+    await ask({ ...asked, question: 'How long is it?', answered: true, topPath: '/en/tours/giza' }).expect(204);
     const open = await request(app).get('/api/admin/questions?answered=false').set(auth).expect(200);
     expect(open.body.items).toHaveLength(1);
     await request(app).delete(`/api/admin/questions/${open.body.items[0].id}`).set(auth).expect(204);

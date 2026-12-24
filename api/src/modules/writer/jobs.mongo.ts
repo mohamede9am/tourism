@@ -20,7 +20,7 @@ const schema = new Schema<JobDoc>(
   },
   { minimize: false },
 );
-schema.index({ createdAt: -1 }, { name: 'newest' });
+schema.index({ createdAt: -1, _id: -1 }, { name: 'newest' });
 schema.index({ status: 1 }, { name: 'by_status' });
 const JobModel = model<JobDoc>('WritingJob', schema);
 
@@ -44,7 +44,9 @@ export class MongoJobsRepository implements JobsRepository {
   }
 
   async recent(limit: number): Promise<readonly WritingJob[]> {
-    return (await JobModel.find().sort({ createdAt: -1 }).limit(limit).maxTimeMS(5000).lean<Lean[]>()).map(toJob);
+    return (await JobModel.find().sort({ createdAt: -1, _id: -1 }).limit(limit).maxTimeMS(5000).lean<Lean[]>()).map(
+      toJob,
+    );
   }
 
   async spentSince(from: string): Promise<number> {

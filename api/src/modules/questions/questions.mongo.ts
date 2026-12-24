@@ -34,7 +34,7 @@ const schema = new Schema<QuestionDoc>({
   lastAskedAt: { type: Date, required: true },
 });
 schema.index({ key: 1 }, { name: 'key_unique', unique: true });
-schema.index({ answered: 1, count: -1, lastAskedAt: -1 }, { name: 'by_demand' });
+schema.index({ answered: 1, count: -1, lastAskedAt: -1, _id: -1 }, { name: 'by_demand' });
 // A question nobody has asked for half a year is dropped by the database itself.
 schema.index({ lastAskedAt: 1 }, { name: 'expire_old', expireAfterSeconds: KEEP_DAYS * 24 * 60 * 60 });
 
@@ -76,7 +76,7 @@ export class MongoQuestionsRepository implements QuestionsRepository {
     };
     const [docs, total] = await Promise.all([
       QuestionModel.find(where)
-        .sort({ count: -1, lastAskedAt: -1 })
+        .sort({ count: -1, lastAskedAt: -1, _id: -1 })
         .skip((page.page - 1) * page.limit)
         .limit(page.limit)
         .maxTimeMS(5000)

@@ -54,14 +54,10 @@ import {
   type ProviderStatus,
 } from './modules/payments';
 
-/** Everything the app needs from outside. Tests pass in-memory repositories; the entry point passes Mongo ones. */
-export interface AppDeps {
-  readonly logger: Logger;
-  /** The server's own key: for scripts, for making the first owner, and for letting a locked-out one back in. */
-  readonly adminToken: string;
+/** Where everything is kept: in memory for tests and previews, in MongoDB for real. Both pass the same tests. */
+export interface Stores {
   readonly accounts: AccountsRepository;
   readonly audit: AuditStore;
-  readonly webOrigin: string;
   readonly notes: NotesRepository;
   readonly listings: ListingsRepository;
   readonly bookings: BookingsRepository;
@@ -78,10 +74,18 @@ export interface AppDeps {
   readonly packages: PackagesRepository;
   readonly redirects: RedirectsRepository;
   readonly media: MediaRepository;
-  readonly mediaStore: MediaStore;
   readonly seo: SeoStore;
   readonly writingJobs: JobsRepository;
   readonly publishing: PublishingStore;
+}
+
+/** Everything the app needs from outside. Tests pass in-memory repositories; the entry point passes Mongo ones. */
+export interface AppDeps extends Stores {
+  readonly logger: Logger;
+  /** The server's own key: for scripts, for making the first owner, and for letting a locked-out one back in. */
+  readonly adminToken: string;
+  readonly webOrigin: string;
+  readonly mediaStore: MediaStore;
   readonly contentConfig: ContentConfig;
   /** The model that writes drafts. Null until a key is set. */
   readonly ai: AiClient | null;

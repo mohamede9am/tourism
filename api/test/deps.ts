@@ -1,40 +1,35 @@
+import mongoose from 'mongoose';
 import pino from 'pino';
-import type { AppDeps } from '../src/app';
-import { memoryContent } from '../src/entrypoints/memory-content';
-import { MemorySchedulesRepository } from '../src/modules/availability';
-import { MemoryBookingsRepository } from '../src/modules/bookings';
-import { MemoryAttractionsRepository, MemoryToursRepository } from '../src/modules/catalog';
-import { MemoryListingsRepository } from '../src/modules/integrations';
-import { MemoryLeadsRepository } from '../src/modules/leads';
-import { MemoryMeasureStore } from '../src/modules/measure';
-import { MemoryNotesRepository } from '../src/modules/notes';
-import { MemoryPaymentsRepository, providerStatuses, readPaymentsConfig } from '../src/modules/payments';
-import { MemoryQuestionsRepository } from '../src/modules/questions';
-import { MemoryReviewsRepository } from '../src/modules/reviews';
-import { MemorySettingsRepository } from '../src/modules/settings';
+import type { AppDeps, Stores } from '../src/app';
+import { memoryStores } from '../src/entrypoints/stores.memory';
+import { mongoStores } from '../src/entrypoints/stores.mongo';
+import { readContentConfig } from '../src/infra/content-config';
+import { MemoryMediaStore } from '../src/modules/media';
+import { providerStatuses, readPaymentsConfig } from '../src/modules/payments';
 
 export const TOKEN = 'test-token-that-is-long-enough-000000';
+const SITE = 'http://localhost:3000';
 
-/** The whole app with nothing saved to disk. A test replaces only the parts it is about. */
-export const memoryDeps = (overrides: Partial<AppDeps> = {}): AppDeps => ({
+/** With `TEST_MONGO_URL` set, every test runs on a real MongoDB instead (`mongo-setup.ts` empties it between tests). */
+export const testStores = (): Stores => (process.env.TEST_MONGO_URL ? mongoStores() : memoryStores());
+
+/** Forgets everything between two apps of one test. In memory a new app starts empty by itself. */
+export const emptyMongo = async (): Promise<void> => {
+  if (!process.env.TEST_MONGO_URL) return;
+  await Promise.all(Object.values(mongoose.connection.collections).map((collection) => collection.deleteMany({})));
+};
+
+/** The whole app with no outside service. A test replaces only the parts it is about. */
+export const testDeps = (overrides: Partial<AppDeps> = {}): AppDeps => ({
   logger: pino({ level: 'silent' }),
   adminToken: TOKEN,
-  webOrigin: 'http://localhost:3000',
-  notes: new MemoryNotesRepository(),
-  listings: new MemoryListingsRepository(),
-  bookings: new MemoryBookingsRepository(),
-  tours: new MemoryToursRepository(),
-  attractions: new MemoryAttractionsRepository(),
-  leads: new MemoryLeadsRepository(),
-  measure: new MemoryMeasureStore(),
-  settings: new MemorySettingsRepository(),
-  schedules: new MemorySchedulesRepository(),
-  payments: new MemoryPaymentsRepository(),
-  reviews: new MemoryReviewsRepository(),
-  questions: new MemoryQuestionsRepository(),
-  paymentsConfig: readPaymentsConfig({}, { webOrigin: 'http://localhost:3000', apiPublicUrl: 'http://localhost:5000' }),
+  webOrigin: SITE,
+  ...testStores(),
+  mediaStore: new MemoryMediaStore(),
+  contentConfig: readContentConfig({}, SITE),
+  ai: null,
+  paymentsConfig: readPaymentsConfig({}, { webOrigin: SITE, apiPublicUrl: 'http://localhost:5000' }),
   providerStatuses: providerStatuses({}),
   assistantModel: null,
-  ...memoryContent('http://localhost:3000'),
   ...overrides,
 });

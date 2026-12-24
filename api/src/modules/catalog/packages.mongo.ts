@@ -34,7 +34,7 @@ const schema = new Schema<PackageDoc>(
 );
 schema.index({ ref: 1 }, { name: 'ref_unique', unique: true });
 schema.index({ slugKeys: 1 }, { name: 'slug_unique_per_section', unique: true });
-schema.index({ status: 1, updatedAt: -1 }, { name: 'by_status' });
+schema.index({ status: 1, updatedAt: -1, _id: -1 }, { name: 'by_status' });
 
 const PackageModel = model<PackageDoc>('Package', schema);
 type Lean = PackageDoc & { _id: unknown };
@@ -79,7 +79,7 @@ export class MongoPackagesRepository implements PackagesRepository {
     const where = query(filter);
     const [docs, total] = await Promise.all([
       PackageModel.find(where)
-        .sort({ updatedAt: -1 })
+        .sort({ updatedAt: -1, _id: -1 })
         .skip((page - 1) * limit)
         .limit(limit)
         .maxTimeMS(5000)

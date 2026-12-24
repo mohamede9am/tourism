@@ -23,3 +23,24 @@ jobs:
           NEXT_PUBLIC_SITE_URL: https://example.test
       - run: pnpm check:bundle
       - run: pnpm audit:site
+  # The API's whole test suite again, on a real database instead of the in-memory stores.
+  mongo:
+    runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:7
+        ports: ['27017:27017']
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ ping: 1 }).ok'"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @siyaha/api test
+        env:
+          TEST_MONGO_URL: mongodb://localhost:27017/

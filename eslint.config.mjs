@@ -69,7 +69,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['api/src/**/*.mongo.ts'],
+    files: ['api/src/modules/**/*.mongo.ts'],
     rules: {
       'no-restricted-imports': [
         'error',

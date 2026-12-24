@@ -40,7 +40,8 @@ const schema = new Schema<LeadDoc>(
 );
 schema.index({ code: 1 }, { name: 'code_unique', unique: true });
 // The dashboard list: one status, newest first.
-schema.index({ status: 1, createdAt: -1 }, { name: 'by_status' });
+schema.index({ createdAt: -1, _id: -1 }, { name: 'newest' });
+schema.index({ status: 1, createdAt: -1, _id: -1 }, { name: 'by_status' });
 
 const LeadModel = model<LeadDoc>('Lead', schema);
 
@@ -94,7 +95,7 @@ export class MongoLeadsRepository implements LeadsRepository {
     const where = query(filter);
     const [docs, total] = await Promise.all([
       LeadModel.find(where)
-        .sort({ createdAt: -1 })
+        .sort({ createdAt: -1, _id: -1 })
         .skip((page - 1) * limit)
         .limit(limit)
         .maxTimeMS(5000)

@@ -36,8 +36,9 @@ const schema = new Schema<ReviewDoc>(
 );
 // One booking, one review: a second one for the same booking is refused by the index itself.
 schema.index({ bookingReference: 1 }, { name: 'one_per_booking', unique: true, sparse: true });
-schema.index({ status: 1, createdAt: -1 }, { name: 'by_status' });
-schema.index({ tourRef: 1, status: 1, createdAt: -1 }, { name: 'by_tour' });
+schema.index({ createdAt: -1, _id: -1 }, { name: 'newest' });
+schema.index({ status: 1, createdAt: -1, _id: -1 }, { name: 'by_status' });
+schema.index({ tourRef: 1, status: 1, createdAt: -1, _id: -1 }, { name: 'by_tour' });
 
 const ReviewModel = model<ReviewDoc>('Review', schema);
 
@@ -77,7 +78,7 @@ export class MongoReviewsRepository implements ReviewsRepository {
     };
     const [docs, total] = await Promise.all([
       ReviewModel.find(where)
-        .sort({ createdAt: -1 })
+        .sort({ createdAt: -1, _id: -1 })
         .skip((page - 1) * limit)
         .limit(limit)
         .maxTimeMS(5000)
@@ -102,7 +103,7 @@ export class MongoReviewsRepository implements ReviewsRepository {
 
   async published(limit: number): Promise<Review[]> {
     const docs = await ReviewModel.find({ status: 'published' })
-      .sort({ createdAt: -1 })
+      .sort({ createdAt: -1, _id: -1 })
       .limit(limit)
       .maxTimeMS(5000)
       .lean<Lean[]>();
