@@ -8,5 +8,6 @@ coverage
 *.log
 *.tsbuildinfo
 demo-out/
-media/
+/media/
+/api/media/
 web/public/images/library/
