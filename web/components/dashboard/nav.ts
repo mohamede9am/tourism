@@ -11,6 +11,7 @@ import {
   LayoutDashboard,
   Map,
   MapPin,
+  MessageCircle,
   MessageCircleQuestion,
   NotebookPen,
   Settings,
@@ -84,6 +85,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
   {
     key: 'visitors',
     items: [
+      { href: '/dashboard/messages', key: 'messages', icon: MessageCircle, needs: { read: 'messaging' } },
       { href: '/dashboard/questions', key: 'questions', icon: MessageCircleQuestion, needs: { read: 'questions' } },
       { href: '/dashboard/reviews', key: 'reviews', icon: Star, needs: { read: 'reviews' } },
       { href: '/dashboard/assistant', key: 'assistant', icon: Sparkles, needs: { read: 'assistant' } },

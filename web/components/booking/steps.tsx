@@ -72,12 +72,22 @@ export interface Details {
   readonly name: string;
   readonly email: string;
   readonly phone: string;
+  /** Agreed to hear about this booking on WhatsApp. Never ticked for them. */
+  readonly whatsapp: boolean;
   readonly guideLanguage: string;
   readonly pickup: string;
   readonly notes: string;
 }
 
-export const EMPTY_DETAILS: Details = { name: '', email: '', phone: '', guideLanguage: '', pickup: '', notes: '' };
+export const EMPTY_DETAILS: Details = {
+  name: '',
+  email: '',
+  phone: '',
+  whatsapp: false,
+  guideLanguage: '',
+  pickup: '',
+  notes: '',
+};
 
 /** What is wrong with the details, field by field. Empty when they can be sent. */
 export const detailErrors = (details: Details, copy: BookingCopy): Partial<Record<keyof Details, string>> => ({
@@ -91,6 +101,8 @@ interface DetailsFormProps {
   readonly details: Details;
   readonly errors: Partial<Record<keyof Details, string>>;
   readonly languages: readonly { code: string; name: string }[];
+  /** Offer messages on WhatsApp: only while they really go out. */
+  readonly whatsapp: boolean;
   readonly onChange: (details: Details) => void;
 }
 
@@ -119,7 +131,7 @@ function Labelled({
   );
 }
 
-export function DetailsForm({ copy, details, errors, languages, onChange }: DetailsFormProps) {
+export function DetailsForm({ copy, details, errors, languages, whatsapp, onChange }: DetailsFormProps) {
   const set = (key: keyof Details) => (event: { target: { value: string } }) =>
     onChange({ ...details, [key]: event.target.value });
   return (
@@ -149,6 +161,17 @@ export function DetailsForm({ copy, details, errors, languages, onChange }: Deta
           required
         />
       </Labelled>
+      {whatsapp && (
+        <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-lg border border-line bg-paper p-3 text-sm">
+          <input
+            type="checkbox"
+            className="mt-0.5 h-5 w-5 shrink-0 accent-[rgb(var(--accent))]"
+            checked={details.whatsapp}
+            onChange={(event) => onChange({ ...details, whatsapp: event.target.checked })}
+          />
+          <span>{copy.whatsapp}</span>
+        </label>
+      )}
       {languages.length > 1 && (
         <Labelled label={copy.guideLanguage}>
           <select className={FIELD} value={details.guideLanguage} onChange={set('guideLanguage')}>

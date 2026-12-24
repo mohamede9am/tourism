@@ -22,15 +22,19 @@ const token = z.string().min(8).max(100);
 export const publicCheckoutRouter = (deps: CheckoutDeps, limiter: RequestHandler): Router => {
   const router = Router();
 
-  router.get('/checkout/providers', (_req, res) => {
-    const kashierInPounds = deps.config.kashier?.currency === 'EGP';
-    res.set('Cache-Control', 'no-store').json({
-      providers: usableProviders(deps.config).map((id) => ({
-        id,
-        chargeCurrency: id === 'kashier' && kashierInPounds ? 'EGP' : 'USD',
-      })),
-    });
-  });
+  router.get(
+    '/checkout/providers',
+    handle(async (_req, res) => {
+      const kashierInPounds = deps.config.kashier?.currency === 'EGP';
+      res.set('Cache-Control', 'no-store').json({
+        whatsapp: await deps.writesOnWhatsapp(),
+        providers: usableProviders(deps.config).map((id) => ({
+          id,
+          chargeCurrency: id === 'kashier' && kashierInPounds ? 'EGP' : 'USD',
+        })),
+      });
+    }),
+  );
 
   router.post(
     '/checkout/quote',

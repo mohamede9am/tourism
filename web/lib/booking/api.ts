@@ -75,6 +75,7 @@ export interface CheckoutOrder extends Party {
   readonly name: string;
   readonly email: string;
   readonly phone: string;
+  readonly whatsapp: boolean;
   readonly guideLanguage?: string;
   readonly pickup?: string;
   readonly notes?: string;
@@ -137,8 +138,13 @@ export const getQuote = (
 export const getToursOn = async (date: string, adults: number): Promise<readonly TourOnDay[]> =>
   (await call<{ items: TourOnDay[] }>(`availability/on/${date}?adults=${adults}`)).items;
 
-export const getProviders = async (): Promise<readonly ProviderOption[]> =>
-  (await call<{ providers: ProviderOption[] }>('checkout/providers')).providers;
+export interface CheckoutOptions {
+  readonly providers: readonly ProviderOption[];
+  /** Messages about a booking can go to WhatsApp, so the form may offer it. */
+  readonly whatsapp: boolean;
+}
+
+export const getCheckoutOptions = (): Promise<CheckoutOptions> => call('checkout/providers');
 
 export const startCheckout = (order: CheckoutOrder): Promise<{ reference: string; token: string; url: string }> =>
   call('checkout', post(order));

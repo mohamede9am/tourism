@@ -30,6 +30,7 @@ const schema = new Schema<BookingDoc>(
     customerName: { type: String, required: true },
     customerPhone: String,
     customerEmail: String,
+    whatsapp: Boolean,
     itemKind: { type: String, enum: ['tour', 'package'], required: true },
     itemRef: { type: String, required: true },
     itemTitle: { type: String, required: true },
@@ -73,6 +74,7 @@ schema.index({ date: 1, lastDay: 1 }, { name: 'calendar' });
 schema.index({ itemRef: 1, date: 1, lastDay: 1 }, { name: 'by_item_day' });
 schema.index({ date: -1, _id: -1 }, { name: 'newest' });
 schema.index({ createdAt: -1, _id: -1 }, { name: 'newest_made' });
+schema.index({ updatedAt: -1, _id: -1 }, { name: 'newest_changed' });
 schema.index({ 'online.code': 1, 'online.paymentStatus': 1 }, { name: 'by_code', sparse: true });
 schema.index({ status: 1, date: -1, _id: -1 }, { name: 'by_status' });
 schema.index({ source: 1, date: -1, _id: -1 }, { name: 'by_source' });
@@ -81,7 +83,15 @@ const BookingModel = model<BookingDoc>('Booking', schema);
 
 type Lean = BookingDoc & { _id: unknown };
 
-const OPTIONAL = ['customerPhone', 'customerEmail', 'endDate', 'totalMinor', 'externalReference', 'pickup'] as const;
+const OPTIONAL = [
+  'customerPhone',
+  'customerEmail',
+  'whatsapp',
+  'endDate',
+  'totalMinor',
+  'externalReference',
+  'pickup',
+] as const;
 
 const toBooking = (doc: Lean): Booking => {
   const optional = Object.fromEntries(OPTIONAL.filter((key) => doc[key] != null).map((key) => [key, doc[key]]));
@@ -139,6 +149,15 @@ export class MongoBookingsRepository implements BookingsRepository {
   async startedOnline(since: Date): Promise<Booking[]> {
     const docs = await BookingModel.find({ createdAt: { $gte: since }, online: { $exists: true } })
       .sort({ createdAt: -1, _id: -1 })
+      .limit(1000)
+      .maxTimeMS(5000)
+      .lean<Lean[]>();
+    return docs.map(toBooking);
+  }
+
+  async changedSince(since: Date): Promise<Booking[]> {
+    const docs = await BookingModel.find({ updatedAt: { $gte: since } })
+      .sort({ updatedAt: -1, _id: -1 })
       .limit(1000)
       .maxTimeMS(5000)
       .lean<Lean[]>();

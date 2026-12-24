@@ -53,6 +53,10 @@ export class MemoryBookingsRepository implements BookingsRepository {
       .reverse();
   }
 
+  async changedSince(since: Date): Promise<Booking[]> {
+    return [...this.bookings.values()].filter(({ updatedAt }) => updatedAt >= since.toISOString());
+  }
+
   async create(input: BookingInput, reference: string, online?: OnlineDetails): Promise<Booking> {
     const now = new Date().toISOString();
     const booking: Booking = {

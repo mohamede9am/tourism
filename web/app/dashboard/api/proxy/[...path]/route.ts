@@ -1,33 +1,8 @@
 import { NextResponse } from 'next/server';
+import { API_AREAS } from '@/lib/dashboard/areas';
 import { apiBase, sessionToken } from '@/lib/dashboard/session';
 
 type Context = { params: Promise<{ path: string[] }> };
-
-// Only the admin areas the dashboard uses may be reached through the proxy.
-const ALLOWED = new Set([
-  'notes',
-  'integrations',
-  'bookings',
-  'assistant',
-  'catalog',
-  'leads',
-  'measure',
-  'settings',
-  'availability',
-  'coupons',
-  'payments',
-  'reviews',
-  'questions',
-  'content',
-  'media',
-  'packages',
-  'redirects',
-  'seo',
-  'writer',
-  'publishing',
-  'users',
-  'audit',
-]);
 
 /** JSON and photos are all the dashboard ever sends; anything else is passed on as JSON and refused there. */
 const typeOf = (request: Request): string => {
@@ -43,7 +18,7 @@ const forward = async (request: Request, { params }: Context): Promise<Response>
   const token = await sessionToken();
   if (!token) return NextResponse.json({ error: { code: 'unauthorized' } }, { status: 401 });
   const { path } = await params;
-  if (!path[0] || !ALLOWED.has(path[0])) return NextResponse.json({ error: { code: 'not_found' } }, { status: 404 });
+  if (!path[0] || !API_AREAS.has(path[0])) return NextResponse.json({ error: { code: 'not_found' } }, { status: 404 });
 
   const target = `${apiBase()}/api/admin/${path.map(encodeURIComponent).join('/')}${new URL(request.url).search}`;
   const hasBody = request.method !== 'GET' && request.method !== 'DELETE';

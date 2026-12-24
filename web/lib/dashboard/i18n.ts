@@ -1,4 +1,5 @@
 import { contentAr, contentEn } from './content/i18n';
+import { messagesAr, messagesEn } from './messages/i18n';
 import { sellingAr, sellingEn } from './selling/i18n';
 import { teamAr, teamEn } from './team/i18n';
 
@@ -6,6 +7,7 @@ const ar = {
   ...contentAr,
   ...teamAr,
   ...sellingAr,
+  ...messagesAr,
   dashboard: 'لوحة التحكم',
   nav: {
     overview: 'نظرة عامة',
@@ -29,6 +31,7 @@ const ar = {
     questions: 'أسئلة الزوار',
     day: 'كشف اليوم',
     coupons: 'أكواد الخصم',
+    messages: 'رسائل واتساب',
     team: 'الفريق',
     activity: 'سجل التعديلات',
   },
@@ -126,6 +129,7 @@ const ar = {
     noBookings: 'لا حجوزات في هذا اليوم.',
     customer: 'اسم العميل',
     phone: 'الهاتف بالصيغة الدولية',
+    whatsapp: 'وافق على رسائل واتساب عن حجزه',
     kind: 'النوع',
     tour: 'رحلة',
     package: 'برنامج',
@@ -389,6 +393,7 @@ const en: Dictionary = {
   ...contentEn,
   ...teamEn,
   ...sellingEn,
+  ...messagesEn,
   dashboard: 'Dashboard',
   nav: {
     overview: 'Overview',
@@ -414,6 +419,7 @@ const en: Dictionary = {
     coupons: 'Discount codes',
     team: 'Team',
     activity: 'Log of changes',
+    messages: 'WhatsApp messages',
   },
   navGroups: { daily: 'Every day', selling: 'Selling', site: 'The site', visitors: 'Visitors', admin: 'Management' },
   common: {
@@ -509,6 +515,7 @@ const en: Dictionary = {
     noBookings: 'No bookings on this day.',
     customer: 'Customer name',
     phone: 'Phone, international form',
+    whatsapp: 'Agreed to WhatsApp messages about this booking',
     kind: 'Type',
     tour: 'Tour',
     package: 'Package',

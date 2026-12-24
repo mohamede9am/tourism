@@ -12,6 +12,7 @@ import { MongoListingsRepository } from '../modules/integrations/integrations.mo
 import { MongoLeadsRepository } from '../modules/leads/leads.mongo';
 import { MongoMeasureStore } from '../modules/measure/measure.mongo';
 import { MongoMediaRepository } from '../modules/media/media.mongo';
+import { MongoMessagingRepository } from '../modules/messaging/messaging.mongo';
 import { MongoNotesRepository } from '../modules/notes/notes.mongo';
 import { MongoPaymentsRepository } from '../modules/payments/payments.mongo';
 import { MongoPublishingStore } from '../modules/publishing/publishing.mongo';
@@ -26,6 +27,7 @@ import { MongoJobsRepository } from '../modules/writer/jobs.mongo';
 export const mongoStores = (): Stores => ({
   accounts: new MongoAccountsRepository(),
   audit: new MongoAuditStore(),
+  messaging: new MongoMessagingRepository(),
   notes: new MongoNotesRepository(),
   listings: new MongoListingsRepository(),
   bookings: new MongoBookingsRepository(),

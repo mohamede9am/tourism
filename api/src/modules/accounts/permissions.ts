@@ -37,6 +37,9 @@ export const RULES: readonly Rule[] = [
   { area: 'coupons', read: SALES, write: SALES },
   { area: 'availability', read: SALES, write: SALES },
   { area: 'payments', read: SALES, write: OWNER },
+  // Who may read what was sent may also try a failed one again; what goes by itself is the owner's choice.
+  { area: 'messaging', read: SALES, write: OWNER },
+  { area: 'messaging/log', read: SALES, write: SALES },
   { area: 'integrations', read: SALES, write: SALES },
   // Its answers draw on bookings, so it is open to whoever may read those.
   { area: 'assistant', read: SALES, write: SALES },

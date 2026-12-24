@@ -32,6 +32,8 @@ const fields = z.object({
     .regex(/^\+?[1-9]\d{6,14}$/, 'Use the international form')
     .optional(),
   customerEmail: z.string().trim().email().max(200).optional(),
+  /** The customer agreed to hear about this booking on WhatsApp. Nobody is written to without it. */
+  whatsapp: z.boolean().optional(),
   itemKind: z.enum(['tour', 'package']),
   itemRef: z.string().trim().min(1).max(80),
   itemTitle: z.string().trim().min(1).max(200),
@@ -132,6 +134,8 @@ export interface BookingsRepository {
   settle(id: string, change: BookingChange): Promise<Booking | null>;
   list(filter: BookingFilter, page: PageQuery): Promise<Page<Booking>>;
   findById(id: string): Promise<Booking | null>;
+  /** Bookings made or changed since then, whatever changed. */
+  changedSince(since: Date): Promise<Booking[]>;
   update(id: string, patch: BookingPatch): Promise<Booking | null>;
   /** Bookings whose days touch the range, earliest first. Cancelled ones included: the calendar greys them. */
   between(from: string, to: string): Promise<Booking[]>;

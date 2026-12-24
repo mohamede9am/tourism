@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { NAV_GROUPS, navFor, screenOf } from '../components/dashboard/nav';
+import { API_AREAS } from '../lib/dashboard/areas';
 import { dashDictionary } from '../lib/dashboard/i18n';
 import { ROLES } from '../lib/dashboard/team/types';
 
@@ -14,6 +15,10 @@ describe('the menu', () => {
     };
     expect(screens(sales)).toEqual(['overview', 'leads', 'calendar', 'day', 'notes']);
     expect(navFor({ access: { read: [], write: [] } }).map(({ key }) => key)).toEqual(['daily']);
+  });
+  it('opens no screen whose part of the API the proxy would refuse', () => {
+    const needs = NAV_GROUPS.flatMap(({ items }) => items.flatMap((item) => Object.values(item.needs ?? {})));
+    expect(needs.filter((area) => !API_AREAS.has(area.split('/')[0] ?? ''))).toEqual([]);
   });
   it('asks for a right on every screen but the first', () => {
     const open = NAV_GROUPS.flatMap(({ items }) => items).filter(({ needs }) => !needs);

@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import {
   ShopError,
-  getProviders,
+  getCheckoutOptions,
   startCheckout,
   type CheckoutOrder,
   type ProviderId,
@@ -20,14 +20,16 @@ const STALE = ['sold_out', 'day_closed', 'too_late', 'price_changed', 'extra_gon
 export function useCheckout(onStale: () => void) {
   const [providers, setProviders] = useState<readonly ProviderOption[]>([]);
   const [provider, setProvider] = useState<ProviderId | null>(null);
+  const [whatsapp, setWhatsapp] = useState(false);
   const [paying, setPaying] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
 
   useEffect(() => {
-    getProviders()
+    getCheckoutOptions()
       .then((found) => {
-        setProviders(found);
-        setProvider(found[0]?.id ?? null);
+        setProviders(found.providers);
+        setProvider(found.providers[0]?.id ?? null);
+        setWhatsapp(found.whatsapp);
       })
       .catch(() => setProviders([]));
   }, []);
@@ -46,5 +48,5 @@ export function useCheckout(onStale: () => void) {
     }
   };
 
-  return { providers, provider, setProvider, paying, problem, clearProblem: () => setProblem(null), pay };
+  return { whatsapp, providers, provider, setProvider, paying, problem, clearProblem: () => setProblem(null), pay };
 }

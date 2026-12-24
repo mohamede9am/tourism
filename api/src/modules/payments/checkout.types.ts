@@ -17,6 +17,8 @@ export interface CheckoutDeps {
   readonly coupons: CouponsRepository;
   readonly config: PaymentsConfig;
   readonly http: ProviderHttpDeps;
+  /** Whether messages about a booking really go out on WhatsApp now, so the form never promises one that will not. */
+  readonly writesOnWhatsapp: () => Promise<boolean>;
   readonly now: () => Date;
   readonly logger: Logger;
 }
@@ -55,6 +57,8 @@ export const checkoutBody = quoteBody.extend({
     .string()
     .trim()
     .regex(/^\+?[1-9]\d{6,14}$/, 'Use the international form'),
+  /** The visitor ticked the box to hear about this booking on WhatsApp. */
+  whatsapp: z.boolean().default(false),
   pickup: z.string().trim().max(300).optional(),
   notes: z.string().trim().max(1000).default(''),
   /** The total the visitor was shown, in US cents. A price that changed meanwhile is refused, not charged. */

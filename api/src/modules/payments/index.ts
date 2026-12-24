@@ -1,6 +1,7 @@
 export { paymentWebhooksRouter, paymentsRouter, publicCheckoutRouter } from './payments.routes';
 export { MemoryPaymentsRepository } from './payments.memory';
 export { providerStatuses, readPaymentsConfig, type PaymentsConfig, type ProviderStatus } from './payments.config';
+export { bookingUrl } from './checkout.pages';
 export { findOwnBooking } from './payments.service';
 export { type CheckoutDeps } from './checkout.types';
 export { type Payment, type PaymentsRepository } from './payments.types';

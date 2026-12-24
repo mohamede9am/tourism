@@ -3,6 +3,7 @@ import helmet from 'helmet';
 import type { Logger } from 'pino';
 import { contentAdminRoutes, contentPublicRoutes } from './content-app';
 import type { ContentConfig } from './infra/content-config';
+import { henaClientOf } from './messaging-app';
 import { errorMiddleware, HttpError } from './infra/http';
 import { rateLimit } from './infra/rate-limit';
 import { Accounts, authRouter, requireAccess, usersRouter, type AccountsRepository } from './modules/accounts';
@@ -34,6 +35,14 @@ import { couponsRouter, type CouponsRepository } from './modules/coupons';
 import { integrationsRouter, type ListingsRepository } from './modules/integrations';
 import { measureRouter, publicMeasureRouter, type MeasureStore } from './modules/measure';
 import { leadsRouter, publicLeadsRouter, type LeadsRepository } from './modules/leads';
+import {
+  henaWebhookRouter,
+  messagingRouter,
+  type HenaConfig,
+  type HenaFetch,
+  type MessagingRepository,
+  type MessagingStatus,
+} from './modules/messaging';
 import { publicQuestionsRouter, questionsRouter, type QuestionsRepository } from './modules/questions';
 import type { MediaRepository, MediaStore } from './modules/media';
 import type { PublishingStore } from './modules/publishing';
@@ -60,6 +69,7 @@ export interface Stores {
   readonly accounts: AccountsRepository;
   readonly audit: AuditStore;
   readonly notes: NotesRepository;
+  readonly messaging: MessagingRepository;
   readonly listings: ListingsRepository;
   readonly bookings: BookingsRepository;
   readonly tours: ToursRepository;
@@ -98,6 +108,11 @@ export interface AppDeps extends Stores {
   readonly providerStatuses: readonly ProviderStatus[];
   /** Replaced in tests, so no test ever calls a real payment provider. */
   readonly providerHttp?: ProviderHttpDeps;
+  /** Hena's keys, or null until they are set; `messagingStatus` says which are missing. */
+  readonly henaConfig: HenaConfig | null;
+  readonly messagingStatus: MessagingStatus;
+  /** Replaced in tests, so no test ever calls Hena. */
+  readonly henaHttp?: HenaFetch;
   /** Replaced in tests, so time can be set by hand. */
   readonly now?: () => Date;
   readonly assistantModel: AssistantModel | null;
@@ -114,6 +129,10 @@ const flows = (deps: AppDeps): { availability: AvailabilityDeps; checkout: Check
     coupons: deps.coupons,
     config: deps.paymentsConfig,
     http: deps.providerHttp ?? {},
+    writesOnWhatsapp: async () => {
+      const on = deps.henaConfig ? await deps.messaging.switches() : null;
+      return Boolean(on?.booking_confirmed ?? on?.trip_reminder);
+    },
     logger: deps.logger,
   };
   return { availability, checkout };
@@ -150,6 +169,15 @@ const adminRoutes = (deps: AppDeps, accounts: Accounts): Router => {
   router.use('/users', usersRouter(accounts, deps.accounts));
   router.use('/audit', auditRouter(deps.audit));
   router.use('/notes', notesRouter(deps.notes));
+  router.use(
+    '/messaging',
+    messagingRouter({
+      messaging: deps.messaging,
+      status: deps.messagingStatus,
+      hena: henaClientOf(deps),
+      now: deps.now ?? (() => new Date()),
+    }),
+  );
   router.use('/integrations', integrationsRouter(deps.listings));
   router.use('/bookings', bookingsRouter(deps.bookings, deps.now ?? (() => new Date())));
   router.use('/coupons', couponsRouter(deps.coupons, deps.bookings));
@@ -202,6 +230,8 @@ export const buildApp = (deps: AppDeps): Express => {
   app.use(cors(deps.webOrigin));
   const { availability, checkout } = flows(deps);
   // Before the JSON parser: a webhook's signature is checked on the body exactly as it arrived.
+  const { messaging, henaConfig, logger } = deps;
+  app.use('/api/webhooks/hena', henaWebhookRouter({ messaging, config: henaConfig, now: checkout.now, logger }));
   app.use('/api/webhooks', paymentWebhooksRouter(checkout));
   // Before the JSON parser too: articles and photos are larger than the limit every other route keeps.
   const accounts = new Accounts(deps.accounts, checkout.now);

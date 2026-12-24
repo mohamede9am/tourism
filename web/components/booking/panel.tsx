@@ -72,6 +72,7 @@ function LaterSteps(props: LaterStepsProps) {
             details={props.details}
             errors={props.checked ? detailErrors(props.details, copy) : {}}
             languages={props.languages}
+            whatsapp={checkout.whatsapp}
             onChange={props.onDetails}
           />
         </>
@@ -115,6 +116,7 @@ const travellerOf = (details: Details) => ({
   name: details.name.trim(),
   email: details.email.trim(),
   phone: details.phone.replace(/[\s-]/g, ''),
+  whatsapp: details.whatsapp,
   ...(details.guideLanguage ? { guideLanguage: details.guideLanguage } : {}),
   ...(details.pickup.trim() ? { pickup: details.pickup.trim() } : {}),
   notes: details.notes.trim(),

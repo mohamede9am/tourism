@@ -6,7 +6,7 @@ import { z } from 'zod';
 import { BOOKING_SOURCES, BOOKING_STATUSES } from '@/lib/dashboard/types';
 import { useDash } from '../providers';
 import { Button } from '../ui/button';
-import { Field, Input, Select, Textarea } from '../ui/field';
+import { Checkbox, Field, Input, Select, Textarea } from '../ui/field';
 
 const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
@@ -20,6 +20,7 @@ const schema = z
         .trim()
         .regex(/^\+?[1-9]\d{6,14}$/),
     ]),
+    whatsapp: z.boolean(),
     itemKind: z.enum(['tour', 'package']),
     itemTitle: z.string().trim().min(1).max(200),
     date: day,
@@ -45,7 +46,7 @@ const toBody = (values: FormValues): Record<string, unknown> => ({
   source: values.source,
   status: values.status,
   notes: values.notes,
-  ...(values.customerPhone ? { customerPhone: values.customerPhone } : {}),
+  ...(values.customerPhone ? { customerPhone: values.customerPhone, whatsapp: values.whatsapp } : {}),
   ...(values.endDate ? { endDate: values.endDate } : {}),
   ...(values.totalDollars === '' ? {} : { totalMinor: Math.round(values.totalDollars * 100) }),
   ...(values.pickup ? { pickup: values.pickup } : {}),
@@ -65,6 +66,7 @@ export function BookingForm({ date, busy, onSubmit, onCancel }: BookingFormProps
     defaultValues: {
       customerName: '',
       customerPhone: '',
+      whatsapp: false,
       itemKind: 'tour',
       itemTitle: '',
       date,
@@ -90,6 +92,7 @@ export function BookingForm({ date, busy, onSubmit, onCancel }: BookingFormProps
           <Input dir="ltr" inputMode="tel" aria-invalid={bad('customerPhone')} {...register('customerPhone')} />
         </Field>
       </div>
+      <Checkbox label={t.calendar.whatsapp} {...register('whatsapp')} />
       <div className="grid gap-4 sm:grid-cols-[8rem_1fr]">
         <Field label={t.calendar.kind}>
           <Select {...register('itemKind')}>

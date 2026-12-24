@@ -15,7 +15,9 @@ The owner is a marketer and former developer. Reply in Egyptian Arabic. Code, co
 4. No invented numbers: ratings, review counts, prices, opening hours and historical facts come from real data with a source.
 5. Money is an integer in US cents. Every section prices in US dollars; there is no other currency anywhere on the site.
 6. A translation exists only when it is written and published; hreflang lists real pages only.
-7. WhatsApp goes through Hena's public API only (`docs/engineering/03-hena-integration.md`).
+7. WhatsApp goes through Hena's public API only (`api/src/modules/messaging`, `docs/engineering/03-hena-integration.md`),
+   and only to someone who agreed to it on that booking. A new message is a new rule in `due.ts`, never a call from
+   the code that changed the booking.
 8. Modules import each other through `index.ts`; layers are routes > controllers > services > repositories > models.
 9. Limits enforced by ESLint and Prettier: a file is at most 300 lines, a function 50 lines (150 for a `.tsx` component), a line 120 characters, 3 parameters, complexity 10, depth 3; no `any`, no `console`. A file that grows past a limit is split, not excused.
 11. SOLID in practice: one job per file; new page types, sections and figure types are added to a registry (`routes.ts`, `sections.ts`, `components/infographics/index.tsx`) without editing the pages that use them; pages depend on `lib/content/repository.ts`, never on where content is stored.
@@ -44,7 +46,7 @@ The owner is a marketer and former developer. Reply in Egyptian Arabic. Code, co
     of a tour, package or contact page is on the first screen, and is counted (`data-measure`, `lib/measure.ts`).
 23. Radix is the only headless library, in the dashboard only (ADR 0002).
 24. A new area under `/api/admin` gets a line in `accounts/permissions.ts` (without one, only the owner may use it) and
-    a menu item with `needs` in `components/dashboard/nav.ts`. The log of changes keeps field names, never values.
+    its name in `web/lib/dashboard/areas.ts` and a menu item with `needs` in `components/dashboard/nav.ts`. The log of changes keeps field names, never values.
 10. `pnpm verify` and `pnpm build` pass before any commit.
 
 ## Open decisions for the owner

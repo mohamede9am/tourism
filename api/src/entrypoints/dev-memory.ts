@@ -1,7 +1,9 @@
 import { buildApp } from '../app';
 import { createLogger } from '../infra/logger';
 import { readContentConfig } from '../infra/content-config';
+import { runMessaging } from '../messaging-app';
 import { MemoryMediaStore } from '../modules/media';
+import { messagingStatus, readHenaConfig } from '../modules/messaging';
 import { providerStatuses, readPaymentsConfig } from '../modules/payments';
 import { PREVIEW_ENV, previewProviderHttp } from './preview-payments';
 import { memoryStores } from './stores.memory';
@@ -18,10 +20,16 @@ const logger = createLogger('info');
 const preview = process.env.PREVIEW_PAYMENTS === '1';
 const paymentEnv = preview ? { ...process.env, ...PREVIEW_ENV } : process.env;
 
+const stores = memoryStores();
+const henaConfig = readHenaConfig(process.env);
+runMessaging({ ...stores, henaConfig, webOrigin: process.env.WEB_ORIGIN ?? 'http://localhost:3000', logger });
+
 buildApp({
   logger,
   adminToken,
-  ...memoryStores(),
+  ...stores,
+  henaConfig,
+  messagingStatus: messagingStatus(process.env),
   mediaStore: new MemoryMediaStore(),
   contentConfig: readContentConfig(process.env, process.env.WEB_ORIGIN ?? 'http://localhost:3000'),
   ai: null,

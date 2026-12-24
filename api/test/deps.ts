@@ -5,6 +5,7 @@ import { memoryStores } from '../src/entrypoints/stores.memory';
 import { mongoStores } from '../src/entrypoints/stores.mongo';
 import { readContentConfig } from '../src/infra/content-config';
 import { MemoryMediaStore } from '../src/modules/media';
+import { messagingStatus } from '../src/modules/messaging';
 import { providerStatuses, readPaymentsConfig } from '../src/modules/payments';
 
 export const TOKEN = 'test-token-that-is-long-enough-000000';
@@ -30,6 +31,8 @@ export const testDeps = (overrides: Partial<AppDeps> = {}): AppDeps => ({
   ai: null,
   paymentsConfig: readPaymentsConfig({}, { webOrigin: SITE, apiPublicUrl: 'http://localhost:5000' }),
   providerStatuses: providerStatuses({}),
+  henaConfig: null,
+  messagingStatus: messagingStatus({}),
   assistantModel: null,
   ...overrides,
 });

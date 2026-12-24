@@ -15,6 +15,7 @@ const write = (deps: CheckoutDeps, request: CheckoutRequest, { tour, price }: Of
       customerName: request.name,
       customerPhone: request.phone,
       customerEmail: request.email,
+      whatsapp: request.whatsapp,
       itemKind: 'tour',
       itemRef: request.tourRef,
       itemTitle: titleOf(tour, request.section),

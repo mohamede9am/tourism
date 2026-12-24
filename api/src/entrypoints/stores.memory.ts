@@ -10,6 +10,7 @@ import { MemoryListingsRepository } from '../modules/integrations';
 import { MemoryLeadsRepository } from '../modules/leads';
 import { MemoryMeasureStore } from '../modules/measure';
 import { MemoryMediaRepository } from '../modules/media';
+import { MemoryMessagingRepository } from '../modules/messaging';
 import { MemoryNotesRepository } from '../modules/notes';
 import { MemoryPaymentsRepository } from '../modules/payments';
 import { MemoryPublishingStore } from '../modules/publishing';
@@ -24,6 +25,7 @@ import { MemoryJobsRepository } from '../modules/writer';
 export const memoryStores = (): Stores => ({
   accounts: new MemoryAccountsRepository(),
   audit: new MemoryAuditStore(),
+  messaging: new MemoryMessagingRepository(),
   notes: new MemoryNotesRepository(),
   listings: new MemoryListingsRepository(),
   bookings: new MemoryBookingsRepository(),

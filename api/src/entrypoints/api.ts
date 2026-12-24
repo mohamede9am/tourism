@@ -3,7 +3,9 @@ import { buildIndexes, connectMongo, disconnectMongo } from '../db/mongo';
 import { readContentConfig } from '../infra/content-config';
 import { loadEnv } from '../infra/env';
 import { createLogger } from '../infra/logger';
+import { runMessaging } from '../messaging-app';
 import { DiskMediaStore } from '../modules/media';
+import { messagingStatus, readHenaConfig } from '../modules/messaging';
 import { providerStatuses, readPaymentsConfig } from '../modules/payments';
 import { geminiClient } from '../modules/writer';
 import { mongoStores } from './stores.mongo';
@@ -19,6 +21,7 @@ const stores = mongoStores();
 // A restart cut off whatever was being written; say so instead of leaving it "running" for ever.
 await stores.writingJobs.failUnfinished('interrupted');
 
+const henaConfig = readHenaConfig(process.env);
 const app = buildApp({
   logger,
   adminToken: env.ADMIN_TOKEN,
@@ -30,6 +33,8 @@ const app = buildApp({
     apiPublicUrl: env.API_PUBLIC_URL ?? `http://localhost:${env.PORT}`,
   }),
   providerStatuses: providerStatuses(process.env),
+  henaConfig,
+  messagingStatus: messagingStatus(process.env),
   mediaStore: new DiskMediaStore(contentConfig.mediaDir),
   contentConfig,
   ai: contentConfig.geminiKey
@@ -43,10 +48,12 @@ const app = buildApp({
 });
 
 const server = app.listen(env.PORT, () => logger.info({ port: env.PORT }, 'API listening'));
+const stopMessaging = runMessaging({ ...stores, henaConfig, webOrigin: env.WEB_ORIGIN, logger });
 
 // Finish in-flight requests, then let go of the database, so a deploy never cuts a request in half.
 const shutdown = (signal: string): void => {
   logger.info({ signal }, 'Shutting down');
+  stopMessaging();
   server.close(() => {
     void disconnectMongo().finally(() => process.exit(0));
   });
