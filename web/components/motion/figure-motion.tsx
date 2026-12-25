@@ -3,6 +3,12 @@
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 
+/** The numbers of a figure run up to their value. What does it is fetched only by a page that has such a figure. */
+const countIn = async (figure: Element): Promise<void> => {
+  const { countUp } = await import('./count-up');
+  for (const item of figure.querySelectorAll<HTMLElement>('[data-count]')) countUp(item);
+};
+
 /**
  * Lets a figure draw itself, and a section or a row of cards arrive, when it is scrolled to. Whatever is already on
  * screen when the page opens is left exactly as the server drew it, so nothing jumps; what is further down is marked
@@ -20,6 +26,7 @@ export function FigureMotion() {
           if (!entry.isIntersecting) continue;
           entry.target.setAttribute('data-seen', '');
           watcher.unobserve(entry.target);
+          if (entry.target.querySelector('[data-count]')) void countIn(entry.target);
         }
       },
       // Any part of it past a line a little above the bottom edge: a section taller than the screen still counts.

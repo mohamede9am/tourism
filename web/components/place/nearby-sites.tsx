@@ -19,7 +19,7 @@ export function NearbySites({ section, sites }: { section: SectionCode; sites: r
   return (
     <section className="mt-10">
       <h2 className="text-2xl font-semibold">{t.nearby}</h2>
-      <figure data-figure className="mt-4 rounded-xl border border-line p-6">
+      <figure data-figure className="mt-4 rounded-2xl border border-line bg-paper p-5 sm:p-7">
         <figcaption className="mb-5 text-lg font-semibold">{t.nearbyTitle}</figcaption>
         <ul className="space-y-4">
           {sites.map((site, index) => (

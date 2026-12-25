@@ -1,0 +1,52 @@
+/*
+ * The two grounds a figure stands on. Every mark in a figure takes its colour from the theme's variables, so the
+ * night only changes the variables: no figure knows which ground it is on.
+ */
+.figure-day {
+  background: rgb(var(--paper));
+  border: 1px solid rgb(var(--line));
+}
+.figure-night {
+  --ink: 255 255 255;
+  --muted: 206 212 228;
+  --line: 88 94 134;
+  --paper: 30 38 66;
+  --canvas: 30 38 66;
+  --accent: 255 208 138;
+  --gold: 255 208 138;
+  background: linear-gradient(150deg, #131c2e, #2b2f5f 78%, #4d3f6e);
+  color: rgb(var(--ink));
+}
+
+/* The way from each step to the next. It fills as the reader goes down it, where the browser can tie it to that. */
+.steps-path > li:not(:last-child)::before,
+.steps-path > li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset-block: 2.5rem 0;
+  inset-inline-start: -2px;
+  width: 4px;
+  border-radius: 4px;
+  background: rgb(var(--accent) / 0.2);
+}
+.steps-path > li:not(:last-child)::after {
+  background: rgb(var(--accent));
+  transform-origin: top;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .steps-path > li {
+      view-timeline: --step block;
+    }
+    .steps-path > li:not(:last-child)::after {
+      animation: step-fill linear both;
+      animation-timeline: --step;
+      animation-range: entry 100% cover 60%;
+    }
+    @keyframes step-fill {
+      from {
+        transform: scaleY(0);
+      }
+    }
+  }
+}

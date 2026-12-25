@@ -1,3 +1,4 @@
+import './figures.css';
 import type { SectionCode } from '@siyaha/seo-core';
 import type { ReactNode } from 'react';
 import type { Infographic } from '@/lib/content/types';
@@ -24,6 +25,9 @@ const RENDERERS: { readonly [K in Infographic['type']]: Renderer<K> } = {
   map: (figure) => <RouteMap figure={figure} />,
 };
 
+/** Figures that show a stretch of time or a few large numbers stand on the night of the page openings. */
+const AT_NIGHT: ReadonlySet<Infographic['type']> = new Set(['timeline', 'stats', 'silhouettes', 'map']);
+
 const render = <K extends Infographic['type']>(
   figure: Extract<Infographic, { type: K }>,
   section: SectionCode,
@@ -35,8 +39,11 @@ const render = <K extends Infographic['type']>(
  */
 export function InfographicFigure({ figure, section }: { figure: Infographic; section: SectionCode }) {
   return (
-    <figure data-figure className="my-8 rounded-xl border border-line p-6">
-      <figcaption className="mb-5 text-lg font-semibold">{figure.title}</figcaption>
+    <figure
+      data-figure={figure.type}
+      className={`my-8 rounded-2xl p-5 sm:p-7 ${AT_NIGHT.has(figure.type) ? 'figure-night' : 'figure-day'}`}
+    >
+      <figcaption className="mb-5 text-xl font-semibold leading-snug">{figure.title}</figcaption>
       {render(figure, section)}
     </figure>
   );

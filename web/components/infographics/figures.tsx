@@ -76,11 +76,13 @@ export function Timeline({ figure, section }: { figure: Of<'timeline'>; section:
 
 export function Stats({ figure }: { figure: Of<'stats'> }) {
   return (
-    <dl className="grid gap-4 sm:grid-cols-3">
+    <dl className="grid gap-6 sm:grid-cols-3">
       {figure.items.map((item) => (
-        <div key={item.label} className="rounded-2xl border border-line bg-paper p-4">
-          <dd className="text-3xl font-semibold tabular-nums text-accent">{item.value}</dd>
-          <dt className="mt-1 text-sm text-muted">{item.label}</dt>
+        <div key={item.label} className="flex flex-col border-s-4 border-accent ps-4">
+          <dt className="order-2 mt-1 text-[0.9375rem] leading-relaxed text-muted">{item.label}</dt>
+          <dd data-count className="text-4xl font-semibold tabular-nums text-accent sm:text-[2.75rem]">
+            {item.value}
+          </dd>
         </div>
       ))}
     </dl>
@@ -89,22 +91,22 @@ export function Stats({ figure }: { figure: Of<'stats'> }) {
 
 /**
  * Steps in order, joined by the line you follow from one to the next. The numbers are there because the order
- * matters: each badge lands in turn when the figure is scrolled to.
+ * matters: each badge lands in turn when the figure is scrolled to, and the line fills as the reader goes down it.
  */
 export function Steps({ figure }: { figure: Of<'steps'> }) {
   return (
-    <ol className="relative ms-4 border-s-2 border-accent/30">
+    <ol className="steps-path relative ms-5">
       {figure.items.map((item, index) => (
-        <li key={item.title} className="relative pb-6 ps-8 last:pb-0">
+        <li key={item.title} className="relative pb-8 ps-10 last:pb-0">
           <span
-            className="anim-pop absolute -start-[1.05rem] top-0 grid h-8 w-8 place-items-center rounded-full bg-accent text-sm font-semibold tabular-nums text-paper"
+            className="anim-pop absolute -start-5 top-0 grid h-10 w-10 place-items-center rounded-full bg-accent text-base font-semibold ring-4 ring-paper tabular-nums text-paper"
             style={nth(index)}
             aria-hidden="true"
           >
             {index + 1}
           </span>
-          <p className="pt-1 font-medium">{item.title}</p>
-          <p className="mt-1 text-muted">{item.text}</p>
+          <p className="pt-1.5 text-lg font-semibold">{item.title}</p>
+          <p className="mt-1 leading-relaxed text-muted">{item.text}</p>
         </li>
       ))}
     </ol>

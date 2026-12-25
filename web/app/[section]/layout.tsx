@@ -4,6 +4,7 @@ import { SECTIONS, absoluteUrl, pathFor, travelAgency } from '@siyaha/seo-core';
 import { AssistantLauncher } from '@/components/assistant/launcher';
 import { MeasureVisits } from '@/components/measure-visits';
 import { FigureMotion } from '@/components/motion/figure-motion';
+import { PageTransitions } from '@/components/motion/page-transitions';
 import { JsonLd } from '@/components/seo';
 import { assistantCopy } from '@/lib/assistant/copy';
 import { requireSection, sectionParams } from '@/lib/params';
@@ -39,7 +40,7 @@ export default async function SectionLayout(props: { children: ReactNode; params
         <style id="theme">{themeCss()}</style>
       </head>
       <body>
-        {props.children}
+        <PageTransitions>{props.children}</PageTransitions>
         <MeasureVisits />
         <FigureMotion />
         <AssistantLauncher section={section} label={assistantCopy(section).open} whatsappNumber={whatsappNumber()} />
