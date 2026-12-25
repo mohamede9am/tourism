@@ -14,6 +14,7 @@ import { MongoMeasureStore } from '../modules/measure/measure.mongo';
 import { MongoMediaRepository } from '../modules/media/media.mongo';
 import { MongoMessagingRepository } from '../modules/messaging/messaging.mongo';
 import { MongoNotesRepository } from '../modules/notes/notes.mongo';
+import { MongoPartnerRepository } from '../modules/partner/partner.mongo';
 import { MongoPaymentsRepository } from '../modules/payments/payments.mongo';
 import { MongoPublishingStore } from '../modules/publishing/publishing.mongo';
 import { MongoQuestionsRepository } from '../modules/questions/questions.mongo';
@@ -38,6 +39,7 @@ export const mongoStores = (): Stores => ({
   settings: new MongoSettingsRepository(),
   schedules: new MongoSchedulesRepository(),
   coupons: new MongoCouponsRepository(),
+  partner: new MongoPartnerRepository(),
   payments: new MongoPaymentsRepository(),
   reviews: new MongoReviewsRepository(),
   questions: new MongoQuestionsRepository(),

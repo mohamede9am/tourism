@@ -6,6 +6,7 @@ import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { cairoToday } from '@/lib/booking/dates';
 import { api, query } from '@/lib/dashboard/api';
+import { downloadCsv } from '@/lib/dashboard/csv';
 import { COLUMNS, sheetRows, toCsv, toMessage, type SheetRow } from '@/lib/dashboard/selling/day-sheet';
 import type { CalendarDay } from '@/lib/dashboard/types';
 import { formatDay } from '../calendar/dates';
@@ -36,14 +37,6 @@ const useSheet = (date: string) => {
     [day.data, tours.data, locale],
   );
   return { day, rows };
-};
-
-const download = (name: string, text: string): void => {
-  const link = document.createElement('a');
-  link.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
-  link.download = name;
-  link.click();
-  URL.revokeObjectURL(link.href);
 };
 
 /** One party: a card on a phone, a row of facts on paper. */
@@ -105,7 +98,7 @@ export function DayScreen() {
         <Button
           variant="outline"
           disabled={rows.length === 0}
-          onClick={() => download(`day-${date}.csv`, toCsv(rows, t.day.columns))}
+          onClick={() => downloadCsv(`day-${date}.csv`, toCsv(rows, t.day.columns))}
         >
           <FileSpreadsheet size={16} aria-hidden="true" />
           {t.day.csv}

@@ -12,6 +12,7 @@ import { MemoryMeasureStore } from '../modules/measure';
 import { MemoryMediaRepository } from '../modules/media';
 import { MemoryMessagingRepository } from '../modules/messaging';
 import { MemoryNotesRepository } from '../modules/notes';
+import { MemoryPartnerRepository } from '../modules/partner';
 import { MemoryPaymentsRepository } from '../modules/payments';
 import { MemoryPublishingStore } from '../modules/publishing';
 import { MemoryQuestionsRepository } from '../modules/questions';
@@ -36,6 +37,7 @@ export const memoryStores = (): Stores => ({
   settings: new MemorySettingsRepository(),
   schedules: new MemorySchedulesRepository(),
   coupons: new MemoryCouponsRepository(),
+  partner: new MemoryPartnerRepository(),
   payments: new MemoryPaymentsRepository(),
   reviews: new MemoryReviewsRepository(),
   questions: new MemoryQuestionsRepository(),

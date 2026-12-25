@@ -51,6 +51,9 @@ The owner is a marketer and former developer. Reply in Egyptian Arabic. Code, co
     only when it lists something (`lib/section-pages.ts`). German lives in `lib/german` and `seed/german-*.ts`: a fact
     changed in English is changed there too. It stays off until a German speaker has read it
     (`docs/engineering/13-languages.md`).
+26. The customer pays us and we pay the partner (owner, 2026-12-25). What the partner charges lives in `modules/partner`
+    and is the owner's alone: it never reaches a public route, another role, or the file sent to the partner
+    (`docs/engineering/14-partner-account.md`).
 10. `pnpm verify` and `pnpm build` pass before any commit.
 
 ## Open decisions for the owner

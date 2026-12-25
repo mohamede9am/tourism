@@ -123,11 +123,12 @@ describe('what each role may do', () => {
       'settings',
       'seo/google/start',
       'availability',
+      'partner/rates',
     ])
       await get(path, editor).expect(403);
     for (const path of ['leads', 'bookings', 'payments', 'availability', 'catalog/tours', 'notes'])
       await get(path, sales).expect(200);
-    for (const path of ['content/articles', 'media', 'users', 'audit', 'settings', 'redirects'])
+    for (const path of ['content/articles', 'media', 'users', 'audit', 'settings', 'redirects', 'partner/rates'])
       await get(path, sales).expect(403);
     await post('/api/admin/catalog/tours', {}, sales).expect(403);
     await post('/api/admin/users', { email: 'x@y.test', name: 'Me too', role: 'owner' }, editor).expect(403);

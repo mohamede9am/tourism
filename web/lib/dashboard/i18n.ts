@@ -1,5 +1,6 @@
 import { contentAr, contentEn } from './content/i18n';
 import { messagesAr, messagesEn } from './messages/i18n';
+import { partnerAr, partnerEn } from './partner/i18n';
 import { sellingAr, sellingEn } from './selling/i18n';
 import { teamAr, teamEn } from './team/i18n';
 
@@ -8,6 +9,7 @@ const ar = {
   ...teamAr,
   ...sellingAr,
   ...messagesAr,
+  ...partnerAr,
   dashboard: 'لوحة التحكم',
   nav: {
     overview: 'نظرة عامة',
@@ -27,6 +29,7 @@ const ar = {
     settings: 'الإعدادات',
     availability: 'التوافر والأسعار',
     payments: 'المدفوعات',
+    partner: 'حساب الشريك',
     reviews: 'التقييمات',
     questions: 'أسئلة الزوار',
     day: 'كشف اليوم',
@@ -394,6 +397,7 @@ const en: Dictionary = {
   ...teamEn,
   ...sellingEn,
   ...messagesEn,
+  ...partnerEn,
   dashboard: 'Dashboard',
   nav: {
     overview: 'Overview',
@@ -413,6 +417,7 @@ const en: Dictionary = {
     settings: 'Settings',
     availability: 'Availability and prices',
     payments: 'Payments',
+    partner: 'Partner account',
     reviews: 'Reviews',
     questions: 'Visitor questions',
     day: 'Day sheet',

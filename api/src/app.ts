@@ -52,6 +52,7 @@ import type { AiClient, JobsRepository } from './modules/writer';
 import { publicReviewsRouter, reviewsRouter, type ReviewsRepository } from './modules/reviews';
 import { publicSettingsRouter, settingsRouter, type SettingsRepository } from './modules/settings';
 import { notesRouter, type NotesRepository } from './modules/notes';
+import { partnerRouter, type PartnerRepository } from './modules/partner';
 import {
   findOwnBooking,
   paymentWebhooksRouter,
@@ -80,6 +81,7 @@ export interface Stores {
   readonly schedules: SchedulesRepository;
   readonly payments: PaymentsRepository;
   readonly coupons: CouponsRepository;
+  readonly partner: PartnerRepository;
   readonly reviews: ReviewsRepository;
   readonly questions: QuestionsRepository;
   readonly articles: ArticlesRepository;
@@ -181,6 +183,8 @@ const adminRoutes = (deps: AppDeps, accounts: Accounts): Router => {
   router.use('/integrations', integrationsRouter(deps.listings));
   router.use('/bookings', bookingsRouter(deps.bookings, deps.now ?? (() => new Date())));
   router.use('/coupons', couponsRouter(deps.coupons, deps.bookings));
+  const now = deps.now ?? (() => new Date());
+  router.use('/partner', partnerRouter({ partner: deps.partner, bookings: deps.bookings, now }));
   router.use('/leads', leadsRouter(deps.leads));
   router.use('/measure', measureRouter(deps.measure));
   router.use('/settings', settingsRouter(deps.settings));

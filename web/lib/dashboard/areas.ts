@@ -11,6 +11,7 @@ export const API_AREAS: ReadonlySet<string> = new Set([
   'availability',
   'coupons',
   'messaging',
+  'partner',
   'payments',
   'reviews',
   'questions',

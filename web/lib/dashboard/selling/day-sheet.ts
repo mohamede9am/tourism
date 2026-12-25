@@ -1,3 +1,4 @@
+import { csvOf } from '../csv';
 import type { Booking } from '../types';
 
 /** One party on the guide's sheet. */
@@ -74,20 +75,9 @@ export const COLUMNS: readonly SheetColumn[] = [
   'reference',
 ];
 
-/**
- * A cell a spreadsheet will show as written. A customer types some of these, and a cell that starts like a formula
- * would run as one, so it is marked as text. A phone keeps its plus the same way.
- */
-const cell = (value: string): string => {
-  const text = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
-  return `"${text.replace(/"/g, '""')}"`;
-};
-
-/** The sheet as a file Excel opens with Arabic intact: the mark at the start tells it the text is UTF-8. */
+/** The sheet as a file for a spreadsheet. */
 export const toCsv = (rows: readonly SheetRow[], names: Readonly<Record<SheetColumn, string>>): string =>
-  `\uFEFF${[COLUMNS.map((key) => names[key]), ...rows.map((row) => COLUMNS.map((key) => row[key]))]
-    .map((line) => line.map(cell).join(','))
-    .join('\r\n')}\r\n`;
+  csvOf([COLUMNS.map((key) => names[key]), ...rows.map((row) => COLUMNS.map((key) => row[key]))]);
 
 /** The sheet as a message for the guide or the driver, one short block for each party. */
 export const toMessage = (

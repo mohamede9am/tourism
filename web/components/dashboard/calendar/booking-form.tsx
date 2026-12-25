@@ -4,9 +4,11 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { BOOKING_SOURCES, BOOKING_STATUSES } from '@/lib/dashboard/types';
+import { refOf, type Sellable } from '@/lib/dashboard/sellable';
 import { useDash } from '../providers';
 import { Button } from '../ui/button';
 import { Checkbox, Field, Input, Select, Textarea } from '../ui/field';
+import { useSellable } from '../use-sellable';
 
 const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
@@ -36,10 +38,10 @@ const schema = z
 type FormValues = z.infer<typeof schema>;
 
 /** Form values turned into what the API takes: empty fields left out, dollars turned into cents. */
-const toBody = (values: FormValues): Record<string, unknown> => ({
+const toBody = (values: FormValues, items: readonly Sellable[]): Record<string, unknown> => ({
   customerName: values.customerName,
   itemKind: values.itemKind,
-  itemRef: values.itemTitle.toLowerCase().replace(/\s+/g, '-').slice(0, 80),
+  itemRef: refOf(items, values.itemKind, values.itemTitle),
   itemTitle: values.itemTitle,
   date: values.date,
   partySize: values.partySize,
@@ -61,7 +63,8 @@ interface BookingFormProps {
 
 export function BookingForm({ date, busy, onSubmit, onCancel }: BookingFormProps) {
   const { t } = useDash();
-  const { register, handleSubmit, formState } = useForm<FormValues>({
+  const items = useSellable();
+  const { register, handleSubmit, formState, watch } = useForm<FormValues>({
     resolver: zodResolver(schema),
     defaultValues: {
       customerName: '',
@@ -82,8 +85,10 @@ export function BookingForm({ date, busy, onSubmit, onCancel }: BookingFormProps
   const bad = (name: keyof FormValues) => Boolean(formState.errors[name]);
   const error = (name: keyof FormValues, label: string) => (bad(name) ? label : undefined);
 
+  const offered = items.filter(({ kind }) => kind === watch('itemKind'));
+
   return (
-    <form onSubmit={handleSubmit((values) => onSubmit(toBody(values)))} className="space-y-4" noValidate>
+    <form onSubmit={handleSubmit((values) => onSubmit(toBody(values, items)))} className="space-y-4" noValidate>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label={t.calendar.customer} error={error('customerName', t.calendar.customer)}>
           <Input autoFocus aria-invalid={bad('customerName')} {...register('customerName')} />
@@ -101,7 +106,12 @@ export function BookingForm({ date, busy, onSubmit, onCancel }: BookingFormProps
           </Select>
         </Field>
         <Field label={t.calendar.itemTitle} error={error('itemTitle', t.calendar.itemTitle)}>
-          <Input aria-invalid={bad('itemTitle')} {...register('itemTitle')} />
+          <Input list="sellable" autoComplete="off" aria-invalid={bad('itemTitle')} {...register('itemTitle')} />
+          <datalist id="sellable">
+            {offered.map(({ ref, title }) => (
+              <option key={ref} value={title} />
+            ))}
+          </datalist>
         </Field>
       </div>
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">

@@ -50,6 +50,7 @@ Status on 2026-12-23:
 | `docs/engineering/10-content-seo-ai.md` | Articles, photos, packages, SEO, redirects and AI writing |
 | `docs/design/01-review-2026-12-24.md` | Design review: research, findings, numbers, what is next |
 | `docs/engineering/03-hena-integration.md` | WhatsApp through Hena: flows, templates, what to prepare |
+| `docs/engineering/14-partner-account.md` | What the partner charges, what each month owes them, and what was paid |
 | `docs/engineering/05-ai-assistant.md` | The assistant: what it knows, how modules feed it, what is left |
 | `docs/engineering/04-reuse-from-hena.md` | Payments and engineering base to take from Hena, and how each piece changes |
 | `docs/engineering/08-online-booking.md` | Availability, checkout, Stripe and Kashier, webhooks, reviews, the sandbox checklist |
