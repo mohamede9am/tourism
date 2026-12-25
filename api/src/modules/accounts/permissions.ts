@@ -43,6 +43,7 @@ export const RULES: readonly Rule[] = [
   { area: 'messaging', read: SALES, write: OWNER },
   { area: 'messaging/log', read: SALES, write: SALES },
   { area: 'integrations', read: SALES, write: SALES },
+  { area: 'channels', read: SALES, write: SALES },
   // Its answers draw on bookings, so it is open to whoever may read those.
   { area: 'assistant', read: SALES, write: SALES },
 ];

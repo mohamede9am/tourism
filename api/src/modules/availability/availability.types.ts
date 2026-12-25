@@ -36,6 +36,38 @@ const extra = z.object({
 });
 export type Extra = z.infer<typeof extra>;
 
+/**
+ * A way to take the tour, over the price list: the first is the list itself, each one after it adds to every person's
+ * price. A tour with none is sold one way.
+ */
+const level = z.object({
+  /** Kept on bookings and on the platforms, so it stays the same when the name is reworded. */
+  id: z
+    .string()
+    .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+    .max(40),
+  en: z.string().trim().min(2).max(40),
+  ar: z.string().trim().max(40).default(''),
+  /** What it has that the one before it has not. Only what is delivered every time. */
+  includesEn: z.array(z.string().trim().min(2).max(120)).max(8).default([]),
+  includesAr: z.array(z.string().trim().min(2).max(120)).max(8).default([]),
+  /** US cents on top of the price list, for each adult. */
+  addPerPersonMinor: z.number().int().min(0).max(1_000_000),
+  /** The one shown first to a visitor who has not chosen. */
+  suggested: z.boolean().default(false),
+});
+export type Level = z.infer<typeof level>;
+
+/** What is wrong with a list of levels, or nothing. */
+const levelsProblem = (levels: readonly Level[]): string | null => {
+  if (!unique(levels.map((item) => item.id))) return 'A level is listed twice';
+  if (levels.length > 0 && levels[0]?.addPerPersonMinor !== 0) return 'The first level is the price list itself';
+  if (levels.some((item, at) => at > 0 && item.addPerPersonMinor < (levels[at - 1]?.addPerPersonMinor ?? 0))) {
+    return 'Each level costs at least what the one before it does';
+  }
+  return levels.filter((item) => item.suggested).length > 1 ? 'Suggest one level' : null;
+};
+
 /** A line the calendar shows on certain weekdays, e.g. "The museum stays open until 9 PM". */
 const dayTag = z.object({
   weekdays: z.array(weekday).min(1).max(7).refine(unique, 'A weekday is listed twice'),
@@ -67,6 +99,7 @@ export const scheduleInput = z
     dayTags: z.array(dayTag).max(6).default([]),
     exceptions: z.array(exception).max(400).default([]),
     extras: z.array(extra).max(8).default([]),
+    levels: z.array(level).max(4).default([]),
   })
   .superRefine((schedule, context) => {
     const sizes = schedule.priceTiers.map((item) => item.upTo);
@@ -76,6 +109,8 @@ export const scheduleInput = z
     if (schedule.enabled && schedule.priceTiers.length === 0) {
       context.addIssue({ code: 'custom', path: ['priceTiers'], message: 'Add a price before switching booking on' });
     }
+    const problem = levelsProblem(schedule.levels);
+    if (problem) context.addIssue({ code: 'custom', path: ['levels'], message: problem });
     if (!unique(schedule.extras.map((item) => item.id))) {
       context.addIssue({ code: 'custom', path: ['extras'], message: 'An extra is listed twice' });
     }
@@ -101,6 +136,8 @@ export const DAY_STATES = ['available', 'last', 'full', 'closed', 'too_late', 'p
 export type DayState = (typeof DAY_STATES)[number];
 
 export interface Party {
+  /** The level chosen, by its id. Absent: the first one, or a tour sold one way. */
+  readonly level?: string | undefined;
   readonly adults: number;
   readonly children: number;
 }
@@ -110,5 +147,7 @@ export interface DayView {
   readonly state: DayState;
   /** The whole party's price on this day, in US cents. Only on a day that can be booked. */
   readonly totalMinor?: number;
+  /** The same for each level of the tour, by its id. Absent when the tour is sold one way. */
+  readonly byLevel?: Readonly<Record<string, number>>;
   readonly tag?: { readonly en: string; readonly ar: string };
 }

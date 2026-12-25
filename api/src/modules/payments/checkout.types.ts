@@ -1,7 +1,7 @@
 import type { Logger } from 'pino';
 import { z } from 'zod';
 import type { SchedulesRepository } from '../availability';
-import { isoDay, type BookedExtra, type BookingsRepository } from '../bookings';
+import { isoDay, type BookedExtra, type BookedLevel, type BookingsRepository } from '../bookings';
 import type { ToursRepository } from '../catalog';
 import { couponCode, type CouponsRepository } from '../coupons';
 import type { PaymentsConfig } from './payments.config';
@@ -40,6 +40,11 @@ export const quoteBody = z.object({
     .refine((ids) => new Set(ids).size === ids.length, 'An extra is chosen twice')
     .default([]),
   code: couponCode.optional(),
+  level: z
+    .string()
+    .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+    .max(40)
+    .optional(),
 });
 export type QuoteRequest = z.infer<typeof quoteBody>;
 
@@ -91,6 +96,7 @@ export interface BookingView {
   readonly children: number;
   readonly totalMinor: number | null;
   readonly extras: readonly BookedExtra[];
+  readonly level: BookedLevel | null;
   readonly discountMinor: number;
   readonly name: string;
   readonly section: string;

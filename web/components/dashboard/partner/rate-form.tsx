@@ -8,6 +8,7 @@ import { useDash } from '../providers';
 import { Button } from '../ui/button';
 import { Field, Input, Select } from '../ui/field';
 import { useSellable } from '../use-sellable';
+import { AddOnFields, readAddOns, useAddOnNames } from './add-on-fields';
 
 interface RateFormProps {
   /** The price being corrected or followed by a new one, or null for a trip with none yet. */
@@ -32,22 +33,28 @@ const stepsOf = (rate: PartnerRate | null): readonly Step[] =>
   rate?.tiers.map(({ upTo, perPersonMinor }) => ({ upTo: String(upTo), dollars: String(perPersonMinor / 100) })) ??
   START;
 
+const titleOf = (items: ReturnType<typeof useSellable>, ref: string): string =>
+  items.find((item) => item.ref === ref)?.title ?? ref;
+
 export function RateForm({ rate, busy, onSave }: RateFormProps) {
   const { t } = useDash();
   const items = useSellable();
+  const start = rate ?? { itemRef: '', startsOn: cairoToday(), childPercent: 100, addOns: [] };
   const [steps, setSteps] = useState(() => stepsOf(rate));
+  const [itemRef, setItemRef] = useState(start.itemRef);
+  const names = useAddOnNames(itemRef);
   const change = (index: number, next: Partial<Step>) =>
     setSteps(steps.map((step, at) => (at === index ? { ...step, ...next } : step)));
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    const itemRef = rate?.itemRef ?? String(form.get('itemRef'));
     onSave({
       itemRef,
-      itemTitle: rate?.itemTitle ?? items.find((item) => item.ref === itemRef)?.title ?? itemRef,
+      itemTitle: rate?.itemTitle ?? titleOf(items, itemRef),
       startsOn: String(form.get('startsOn')),
       childPercent: Number(form.get('childPercent')),
+      addOns: readAddOns(form, names, start.addOns),
       // A step left without a price is one the partner gave no price for.
       tiers: steps
         .filter(({ dollars }) => dollars !== '')
@@ -59,7 +66,7 @@ export function RateForm({ rate, busy, onSave }: RateFormProps) {
     <form onSubmit={submit} className="space-y-4">
       {!rate && (
         <Field label={t.partner.item}>
-          <Select name="itemRef" required defaultValue="">
+          <Select required value={itemRef} onChange={(event) => setItemRef(event.target.value)}>
             <option value="" disabled>
               {t.partner.choose}
             </option>
@@ -117,9 +124,10 @@ export function RateForm({ rate, busy, onSave }: RateFormProps) {
         <Plus size={16} aria-hidden="true" />
         {t.partner.addStep}
       </Button>
+      <AddOnFields key={itemRef} names={names} saved={start.addOns} />
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label={t.partner.startsOn}>
-          <Input name="startsOn" type="date" required defaultValue={rate?.startsOn ?? cairoToday()} />
+          <Input name="startsOn" type="date" required defaultValue={start.startsOn} />
         </Field>
         <Field label={t.partner.child}>
           <Input
@@ -129,7 +137,7 @@ export function RateForm({ rate, busy, onSave }: RateFormProps) {
             required
             min={0}
             max={100}
-            defaultValue={rate?.childPercent ?? 100}
+            defaultValue={start.childPercent}
           />
         </Field>
       </div>

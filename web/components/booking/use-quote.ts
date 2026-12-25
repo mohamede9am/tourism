@@ -10,29 +10,37 @@ interface Answer {
   readonly error: string | null;
 }
 
-/** The day's own price, with nothing added and nothing off. */
-const plainQuote = (day: DayView | null): Quote => {
-  const total = day?.totalMinor ?? 0;
+/** The day's own price at the level chosen, with nothing added and nothing off. */
+const plainQuote = (day: DayView | null, level: string | undefined): Quote => {
+  const total = (level ? day?.byLevel?.[level] : undefined) ?? day?.totalMinor ?? 0;
   return { tourMinor: total, extras: [], discountMinor: 0, totalMinor: total };
 };
+
+interface Asked {
+  readonly tourRef: string;
+  readonly party: Party;
+  readonly day: DayView | null;
+  readonly level: string | undefined;
+}
 
 /**
  * The price of the chosen day with what the visitor adds to it. With nothing added it is the day's own price; an
  * extra or a code asks the server, which is the only place that works a price out.
  */
-export function useQuote(tourRef: string, party: Party, day: DayView | null) {
+export function useQuote({ tourRef, party, day, level }: Asked) {
   const [extras, setExtras] = useState<readonly string[]>([]);
   // A code from a partner's link is tried by itself; if it does not fit this booking it is dropped without a word.
   const [code, setCode] = useState(() => ({ text: savedCode(), typed: false }));
   const [refused, setRefused] = useState(false);
   const [answer, setAnswer] = useState<Answer>({ key: '', quote: null, error: null });
   const plain = extras.length === 0 && !code.text;
-  const key = [tourRef, day?.date, party.adults, party.children, extras.join(), code.text].join('|');
+  const key = [tourRef, day?.date, party.adults, party.children, extras.join(), code.text, level].join('|');
 
   useEffect(() => {
     if (!day || plain) return undefined;
     let current = true;
-    getQuote({ tourRef, date: day.date, ...party, extras, ...(code.text ? { code: code.text } : {}) })
+    const optional = { ...(code.text ? { code: code.text } : {}), ...(level ? { level } : {}) };
+    getQuote({ tourRef, date: day.date, ...party, extras, ...optional })
       .then((quote) => current && setAnswer({ key, quote, error: null }))
       .catch((failure: unknown) => {
         if (!current) return;
@@ -48,7 +56,7 @@ export function useQuote(tourRef: string, party: Party, day: DayView | null) {
     // `key` carries every input.
   }, [key]);
 
-  const base = plainQuote(day);
+  const base = plainQuote(day, level);
   const waiting = !plain && answer.key !== key;
   return {
     problem: answer.error,

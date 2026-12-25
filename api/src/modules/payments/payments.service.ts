@@ -105,15 +105,26 @@ const sameToken = (given: string, real: string): boolean => {
 /** A booking that went ahead: only these can be rated afterwards. */
 const HONOURED: readonly string[] = ['confirmed', 'completed'];
 
-type OnlineView = Pick<BookingView, 'adults' | 'children' | 'section' | 'guideLanguage' | 'extras' | 'discountMinor'>;
+type OnlineView = Pick<
+  BookingView,
+  'adults' | 'children' | 'section' | 'guideLanguage' | 'extras' | 'level' | 'discountMinor'
+>;
 
 /** The party as the customer entered it; a booking typed in by the team only knows its size. */
 const onlineView = ({ online, partySize }: Booking): OnlineView => {
   if (!online) {
-    return { adults: partySize, children: 0, section: 'en', guideLanguage: null, extras: [], discountMinor: 0 };
+    return {
+      adults: partySize,
+      children: 0,
+      section: 'en',
+      guideLanguage: null,
+      extras: [],
+      level: null,
+      discountMinor: 0,
+    };
   }
-  const { adults, children, section, guideLanguage = null, extras = [], discountMinor = 0 } = online;
-  return { adults, children, section, guideLanguage, extras, discountMinor };
+  const { adults, children, section, guideLanguage = null, extras = [], level = null, discountMinor = 0 } = online;
+  return { adults, children, section, guideLanguage, extras, level, discountMinor };
 };
 
 const toView = async (deps: CheckoutDeps, booking: Booking): Promise<BookingView> => {

@@ -108,15 +108,17 @@ describe('messages that go by themselves', () => {
   });
 
   it('sends nothing until a message is switched on', async () => {
-    await deps.bookings.create(BOOKING, 'S-AAAAAA', ONLINE);
+    await deps.bookings.create(BOOKING, 'S-AAAAAA', { online: ONLINE });
     await round();
     expect(hena.sent.size).toBe(0);
   });
 
   it('confirms a booking once, in its own language, however many rounds run', async () => {
     await turnOn('booking_confirmed');
-    await deps.bookings.create(BOOKING, 'S-AAAAAA', ONLINE);
-    await deps.bookings.create({ ...BOOKING, customerName: 'سارة' }, 'S-BBBBBB', { ...ONLINE, section: 'ar' });
+    await deps.bookings.create(BOOKING, 'S-AAAAAA', { online: ONLINE });
+    await deps.bookings.create({ ...BOOKING, customerName: 'سارة' }, 'S-BBBBBB', {
+      online: { ...ONLINE, section: 'ar' },
+    });
     clock = new Date(Date.now() + 1000);
     await round();
     await round();
@@ -139,8 +141,8 @@ describe('messages that go by themselves', () => {
 
   it('never writes to someone who did not agree, or whose booking is a platform’s', async () => {
     await turnOn('booking_confirmed');
-    await deps.bookings.create({ ...BOOKING, whatsapp: false }, 'S-AAAAAA', ONLINE);
-    await deps.bookings.create({ ...BOOKING, source: 'viator' }, 'S-BBBBBB', ONLINE);
+    await deps.bookings.create({ ...BOOKING, whatsapp: false }, 'S-AAAAAA', { online: ONLINE });
+    await deps.bookings.create({ ...BOOKING, source: 'viator' }, 'S-BBBBBB', { online: ONLINE });
     clock = new Date(Date.now() + 1000);
     await round();
     expect(await log()).toEqual([]);
@@ -148,8 +150,8 @@ describe('messages that go by themselves', () => {
 
   it('reminds the evening before, not earlier, and leaves out a trip cancelled since', async () => {
     await turnOn('trip_reminder');
-    const kept = await deps.bookings.create(BOOKING, 'S-AAAAAA', ONLINE);
-    const dropped = await deps.bookings.create(BOOKING, 'S-BBBBBB', ONLINE);
+    const kept = await deps.bookings.create(BOOKING, 'S-AAAAAA', { online: ONLINE });
+    const dropped = await deps.bookings.create(BOOKING, 'S-BBBBBB', { online: ONLINE });
     clock = at('2027-02-09T15:59');
     await round();
     expect(await log()).toEqual([]);
@@ -176,8 +178,8 @@ describe('messages that go by themselves', () => {
   it('asks for a review the day after, and tells of a cancellation only someone who had a confirmation', async () => {
     await turnOn('review_request');
     await turnOn('booking_cancelled');
-    await deps.bookings.create({ ...BOOKING, endDate: '2027-02-12' }, 'S-AAAAAA', ONLINE);
-    const never = await deps.bookings.create(BOOKING, 'S-CCCCCC', ONLINE);
+    await deps.bookings.create({ ...BOOKING, endDate: '2027-02-12' }, 'S-AAAAAA', { online: ONLINE });
+    const never = await deps.bookings.create(BOOKING, 'S-CCCCCC', { online: ONLINE });
     await deps.bookings.settle(never.id, { status: 'cancelled' });
     await round();
     expect(await log()).toEqual([]);
@@ -189,7 +191,7 @@ describe('messages that go by themselves', () => {
   it('tells of a cancellation when the confirmation had gone out', async () => {
     await turnOn('booking_confirmed');
     await turnOn('booking_cancelled');
-    const booking = await deps.bookings.create(BOOKING, 'S-AAAAAA', ONLINE);
+    const booking = await deps.bookings.create(BOOKING, 'S-AAAAAA', { online: ONLINE });
     clock = new Date(Date.now() + 1000);
     await round();
     await deps.bookings.settle(booking.id, { status: 'cancelled' });
@@ -202,7 +204,7 @@ describe('messages that go by themselves', () => {
 
   it('tries again after passing trouble, gives up on a refusal, and lets the team retry', async () => {
     await turnOn('booking_confirmed');
-    await deps.bookings.create(BOOKING, 'S-AAAAAA', ONLINE);
+    await deps.bookings.create(BOOKING, 'S-AAAAAA', { online: ONLINE });
     const start = Date.now() + 1000;
     clock = new Date(start);
     hena.state.failWith = { status: 503, body: null };
@@ -247,7 +249,7 @@ describe('messages that go by themselves', () => {
 
   it('follows a message through Hena’s signed webhooks, forward only', async () => {
     await turnOn('booking_confirmed');
-    await deps.bookings.create(BOOKING, 'S-AAAAAA', ONLINE);
+    await deps.bookings.create(BOOKING, 'S-AAAAAA', { online: ONLINE });
     clock = new Date(Date.now() + 1000);
     await round();
     const { id } = (await log())[0];

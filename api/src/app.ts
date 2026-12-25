@@ -2,6 +2,7 @@ import express, { Router, type Express, type RequestHandler } from 'express';
 import helmet from 'helmet';
 import type { Logger } from 'pino';
 import { contentAdminRoutes, contentPublicRoutes } from './content-app';
+import { channelDeps, useChannels } from './channels-app';
 import type { ContentConfig } from './infra/content-config';
 import { henaClientOf } from './messaging-app';
 import { errorMiddleware, HttpError } from './infra/http';
@@ -30,6 +31,7 @@ import {
   type PackagesRepository,
   type ToursRepository,
 } from './modules/catalog';
+import { channelsRouter, type ChannelsConfig, type ChannelsStore, type ConnectionStatus } from './modules/channels';
 import type { ArticlesRepository } from './modules/content';
 import { couponsRouter, type CouponsRepository } from './modules/coupons';
 import { integrationsRouter, type ListingsRepository } from './modules/integrations';
@@ -72,6 +74,7 @@ export interface Stores {
   readonly notes: NotesRepository;
   readonly messaging: MessagingRepository;
   readonly listings: ListingsRepository;
+  readonly channels: ChannelsStore;
   readonly bookings: BookingsRepository;
   readonly tours: ToursRepository;
   readonly attractions: AttractionsRepository;
@@ -110,6 +113,9 @@ export interface AppDeps extends Stores {
   readonly providerStatuses: readonly ProviderStatus[];
   /** Replaced in tests, so no test ever calls a real payment provider. */
   readonly providerHttp?: ProviderHttpDeps;
+  /** The booking platforms' keys, and which of them are still missing. */
+  readonly channelsConfig: ChannelsConfig;
+  readonly channelStatuses: readonly ConnectionStatus[];
   /** Hena's keys, or null until they are set; `messagingStatus` says which are missing. */
   readonly henaConfig: HenaConfig | null;
   readonly messagingStatus: MessagingStatus;
@@ -181,10 +187,14 @@ const adminRoutes = (deps: AppDeps, accounts: Accounts): Router => {
     }),
   );
   router.use('/integrations', integrationsRouter(deps.listings));
+  router.use('/channels', channelsRouter({ ...channelDeps(deps), statuses: deps.channelStatuses }));
   router.use('/bookings', bookingsRouter(deps.bookings, deps.now ?? (() => new Date())));
   router.use('/coupons', couponsRouter(deps.coupons, deps.bookings));
   const now = deps.now ?? (() => new Date());
-  router.use('/partner', partnerRouter({ partner: deps.partner, bookings: deps.bookings, now }));
+  router.use(
+    '/partner',
+    partnerRouter({ partner: deps.partner, bookings: deps.bookings, listings: deps.listings, now }),
+  );
   router.use('/leads', leadsRouter(deps.leads));
   router.use('/measure', measureRouter(deps.measure));
   router.use('/settings', settingsRouter(deps.settings));
@@ -250,6 +260,7 @@ export const buildApp = (deps: AppDeps): Express => {
   app.get('/api/health', (_req, res) => {
     res.json({ status: 'ok' });
   });
+  useChannels(app, deps);
   app.use('/api/auth', signInRoutes(deps, accounts));
   app.use('/api/public', contentPublicRoutes(deps));
   app.use('/api/public', publicCatalogRouter(deps.tours, deps.attractions));

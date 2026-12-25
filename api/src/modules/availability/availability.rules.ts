@@ -1,18 +1,36 @@
-import { holdsPlace, type BookedExtra, type Booking } from '../bookings';
+import { holdsPlace, type BookedExtra, type BookedLevel, type Booking } from '../bookings';
 import { addDays, dayDiff, daysFrom, toMinutes, weekdayOf, type CairoClock } from '../../infra/days';
-import type { DayState, DayView, Party, ScheduleInput } from './availability.types';
+import type { DayState, DayView, Level, Party, ScheduleInput } from './availability.types';
 
 export const partySize = (party: Party): number => party.adults + party.children;
 
 const exceptionOn = (schedule: ScheduleInput, date: string) => schedule.exceptions.find((item) => item.date === date);
 
-/** The price per adult for a party of this size: the first step that covers it, or the last one for a larger party. */
-const perAdult = (schedule: ScheduleInput, size: number): number | null =>
-  (schedule.priceTiers.find((item) => size <= item.upTo) ?? schedule.priceTiers.at(-1))?.perPersonMinor ?? null;
+/**
+ * The level a party takes: the one it asked for, or the first. Null when the tour is sold one way, undefined when it
+ * asks for a level the tour does not have.
+ */
+export const levelOf = (schedule: ScheduleInput, id: string | undefined): Level | null | undefined =>
+  id === undefined ? (schedule.levels[0] ?? null) : schedule.levels.find((item) => item.id === id);
+
+/** A level as a booking keeps it: its words as they were sold. */
+export const bookedLevel = ({ id, en, ar }: Level): BookedLevel => ({ id, en, ar });
+
+/**
+ * The price per adult for a party of this size: the first step that covers it, or the last one for a larger party,
+ * with what its level adds.
+ */
+const perAdult = (schedule: ScheduleInput, party: Party): number | null => {
+  const size = partySize(party);
+  const tier = schedule.priceTiers.find((item) => size <= item.upTo) ?? schedule.priceTiers.at(-1);
+  const level = levelOf(schedule, party.level);
+  if (!tier || level === undefined) return null;
+  return tier.perPersonMinor + (level?.addPerPersonMinor ?? 0);
+};
 
 /** What the party pays on a date, in US cents, or null when the tour has no price list. Whole cents at every step. */
 export const totalFor = (schedule: ScheduleInput, party: Party, date: string): number | null => {
-  const adult = perAdult(schedule, partySize(party));
+  const adult = perAdult(schedule, party);
   if (adult === null) return null;
   const child = Math.round((adult * schedule.childPercent) / 100);
   const percent = exceptionOn(schedule, date)?.pricePercent ?? 100;
@@ -81,13 +99,20 @@ const tagOn = (schedule: ScheduleInput, date: string): DayView['tag'] => {
   return tag ? { en: tag.en, ar: tag.ar } : undefined;
 };
 
+const levelTotals = (schedule: ScheduleInput, party: Party, date: string): Pick<DayView, 'byLevel'> => {
+  if (schedule.levels.length === 0) return {};
+  const totals = schedule.levels.map(({ id }) => [id, totalFor(schedule, { ...party, level: id }, date) ?? 0]);
+  return { byLevel: Object.fromEntries(totals) };
+};
+
 /** One entry per day of the range, as a visitor sees it for their party. */
 export const viewDays = (context: DayContext, dates: readonly string[], party: Party): DayView[] =>
   dates.map((date) => {
     const state = stateOf(context, date);
     const total = isOpen(state) ? totalFor(context.schedule, party, date) : null;
     const tag = tagOn(context.schedule, date);
-    return { date, state, ...(total === null ? {} : { totalMinor: total }), ...(tag ? { tag } : {}) };
+    const price = total === null ? {} : { totalMinor: total, ...levelTotals(context.schedule, party, date) };
+    return { date, state, ...price, ...(tag ? { tag } : {}) };
   });
 
 export interface Suggestions {

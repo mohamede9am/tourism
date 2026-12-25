@@ -12,7 +12,7 @@ import {
   viewDays,
   type DayContext,
 } from './availability.rules';
-import { scheduleInput, type SchedulesRepository, type TourSchedule } from './availability.types';
+import { scheduleInput, type Party, type SchedulesRepository, type TourSchedule } from './availability.types';
 
 const tourRef = z
   .string()
@@ -27,6 +27,7 @@ const rangeQuery = z.object({
 const publicQuery = rangeQuery.extend({
   adults: z.coerce.number().int().min(1).max(50).default(2),
   children: z.coerce.number().int().min(0).max(20).default(0),
+  level: tourRef.optional(),
 });
 
 export interface AvailabilityDeps {
@@ -112,6 +113,31 @@ const onDate = (deps: AvailabilityDeps): RequestHandler =>
     res.set('Cache-Control', 'no-store').json({ date, items });
   });
 
+interface Asked {
+  readonly party: Party;
+  readonly from: string | undefined;
+  readonly count: number;
+}
+
+/** What a visitor sees of one tour: its days for their party, and everything the booking form offers. */
+const daysFor = async (deps: AvailabilityDeps, schedule: TourSchedule, { party, from, count }: Asked) => {
+  const today = cairoClock(deps.now()).day;
+  const start = from && from > today ? from : today;
+  const context = await contextFor(deps, schedule, daysFrom(start, count));
+  const lastDay = lastBookableDay(context);
+  const fits = partySize(party) <= schedule.maxPartySize;
+  const days = fits
+    ? viewDays(
+        context,
+        daysFrom(start, count).filter((date) => date <= lastDay),
+        party,
+      )
+    : [];
+  const { maxPartySize, startTime, childPercent, extras, levels } = schedule;
+  const offer = { maxPartySize, startTime, childPercent, extras, levels };
+  return { bookable: true, fits, ...offer, lastDay, days, suggestions: suggest(days) };
+};
+
 /**
  * The visitor's side: which days a tour can be booked and what the party would pay. It never says how many places a
  * day has, only whether one is left.
@@ -131,6 +157,9 @@ export const publicAvailabilityRouter = (deps: AvailabilityDeps, limiter: Reques
           tourRef: item.tourRef,
           fromMinor: Math.min(...item.priceTiers.map((tier) => tier.perPersonMinor)),
           maxPartySize: item.maxPartySize,
+          childPercent: item.childPercent,
+          priceTiers: item.priceTiers,
+          levels: item.levels,
         })),
       });
     }),
@@ -143,29 +172,8 @@ export const publicAvailabilityRouter = (deps: AvailabilityDeps, limiter: Reques
       const ref = parse(tourRef, req.params.tourRef);
       const { from, count, ...party } = parse(publicQuery, req.query);
       const schedule = await deps.schedules.get(ref);
-      res.set('Cache-Control', 'no-store');
-      if (!schedule?.enabled) {
-        res.json({ tourRef: ref, bookable: false });
-        return;
-      }
-      const today = cairoClock(deps.now()).day;
-      const start = from && from > today ? from : today;
-      const context = await contextFor(deps, schedule, daysFrom(start, count));
-      const dates = daysFrom(start, count).filter((date) => date <= lastBookableDay(context));
-      const fits = partySize(party) <= schedule.maxPartySize;
-      const days = fits ? viewDays(context, dates, party) : [];
-      res.json({
-        tourRef: ref,
-        bookable: true,
-        fits,
-        maxPartySize: schedule.maxPartySize,
-        startTime: schedule.startTime,
-        childPercent: schedule.childPercent,
-        extras: schedule.extras,
-        lastDay: lastBookableDay(context),
-        days,
-        suggestions: suggest(days),
-      });
+      const answer = schedule?.enabled ? await daysFor(deps, schedule, { party, from, count }) : { bookable: false };
+      res.set('Cache-Control', 'no-store').json({ tourRef: ref, ...answer });
     }),
   );
   return router;

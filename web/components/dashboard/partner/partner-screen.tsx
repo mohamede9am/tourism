@@ -10,7 +10,9 @@ import { useDash } from '../providers';
 import { Button } from '../ui/button';
 import { IconButton } from '../ui/icon-button';
 import { LoadError, PageHeader, Skeleton } from '../ui/misc';
+import { MarginsSection } from './margins-section';
 import { PayoutsSection } from './payouts-section';
+import { ProfitSection } from './profit-section';
 import { RatesSection } from './rates-section';
 import { TripsSection } from './trips-section';
 import { useMonth } from './use-partner';
@@ -90,11 +92,13 @@ export function PartnerScreen() {
       {data && (
         <>
           <Totals totals={data.totals} />
+          <ProfitSection trips={data.trips} />
           <TripsSection trips={data.trips} />
           <PayoutsSection account={data} />
         </>
       )}
       <RatesSection />
+      <MarginsSection />
     </>
   );
 }

@@ -45,6 +45,10 @@ export class MemoryListingsRepository implements ListingsRepository {
     return this.listings.delete(id);
   }
 
+  async all(): Promise<Listing[]> {
+    return [...this.listings.values()];
+  }
+
   async statuses(): Promise<{ channel: Channel; status: ListingStatus }[]> {
     return [...this.listings.values()].map(({ channel, status }) => ({ channel, status }));
   }

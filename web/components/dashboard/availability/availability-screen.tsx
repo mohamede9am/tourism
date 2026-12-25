@@ -12,6 +12,7 @@ import { Checkbox, Field, Select } from '../ui/field';
 import { EmptyState, PageHeader, Skeleton } from '../ui/misc';
 import { DaysCard } from './days-card';
 import { ExtrasCard } from './extras-card';
+import { LevelsCard } from './levels-card';
 import { PricesCard } from './prices-card';
 import { RulesCard } from './rules-card';
 import { TagsCard } from './tags-card';
@@ -19,11 +20,16 @@ import { TagsCard } from './tags-card';
 const titleOf = (tour: CatalogTour, locale: string): string =>
   tour.texts[locale]?.title ?? Object.values(tour.texts)[0]?.title ?? tour.ref;
 
+const filled = (lines: readonly string[]): string[] => lines.map((line) => line.trim()).filter(Boolean);
+
 /** The schedule as the API takes it: a note or an extra with no words is left out, the rest goes as typed. */
 const toBody = (schedule: TourSchedule): TourSchedule => ({
   ...schedule,
   dayTags: schedule.dayTags.filter((tag) => tag.en.trim()),
   extras: schedule.extras.filter((item) => item.en.trim()),
+  levels: schedule.levels
+    .filter((item) => item.en.trim())
+    .map((item) => ({ ...item, includesEn: filled(item.includesEn), includesAr: filled(item.includesAr) })),
 });
 
 interface EditorProps {
@@ -72,6 +78,7 @@ function ScheduleEditor({ tour }: EditorProps) {
       </section>
       <RulesCard schedule={draft} onChange={change} />
       <PricesCard schedule={draft} onChange={change} />
+      <LevelsCard schedule={draft} onChange={change} />
       <ExtrasCard schedule={draft} onChange={change} />
       <DaysCard schedule={draft} onChange={change} tourRef={tour.ref} />
       <TagsCard schedule={draft} onChange={change} />

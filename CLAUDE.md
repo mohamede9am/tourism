@@ -54,6 +54,12 @@ The owner is a marketer and former developer. Reply in Egyptian Arabic. Code, co
 26. The customer pays us and we pay the partner (owner, 2026-12-25). What the partner charges lives in `modules/partner`
     and is the owner's alone: it never reaches a public route, another role, or the file sent to the partner
     (`docs/engineering/14-partner-account.md`).
+27. A tour's levels sit over its price list (`levels` on the schedule): the first is the list, each next one adds per
+    person. No level is chosen for the visitor, and a level lists only what the partner confirms every time.
+28. A booking platform sells only through `modules/channels`, in the same turn as the checkout, and only a tour whose
+    listing is switched to sell from our calendar (`docs/engineering/15-channels.md`). Its log never holds a customer.
+29. The change between pages belongs to `components/motion/page-transitions.tsx` alone; no page or link adds its own.
+    A figure takes its colours from the theme variables, so it works on both grounds in `infographics/figures.css`.
 10. `pnpm verify` and `pnpm build` pass before any commit.
 
 ## Open decisions for the owner

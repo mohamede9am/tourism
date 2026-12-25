@@ -1,3 +1,4 @@
+import { channelsAr, channelsEn } from './channels/i18n';
 import { contentAr, contentEn } from './content/i18n';
 import { messagesAr, messagesEn } from './messages/i18n';
 import { partnerAr, partnerEn } from './partner/i18n';
@@ -10,6 +11,7 @@ const ar = {
   ...sellingAr,
   ...messagesAr,
   ...partnerAr,
+  ...channelsAr,
   dashboard: 'لوحة التحكم',
   nav: {
     overview: 'نظرة عامة',
@@ -398,6 +400,7 @@ const en: Dictionary = {
   ...sellingEn,
   ...messagesEn,
   ...partnerEn,
+  ...channelsEn,
   dashboard: 'Dashboard',
   nav: {
     overview: 'Overview',

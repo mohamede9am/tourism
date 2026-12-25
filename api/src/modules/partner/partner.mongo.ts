@@ -13,6 +13,7 @@ const rateSchema = new Schema<RateInput>({
   startsOn: { type: String, required: true },
   tiers: { type: [{ _id: false, upTo: Number, perPersonMinor: Number }], required: true },
   childPercent: { type: Number, required: true },
+  addOns: { type: [{ _id: false, kind: String, id: String, netMinor: Number, per: String }], default: [] },
 });
 rateSchema.index({ itemRef: 1, startsOn: -1 }, { name: 'item_day_unique', unique: true });
 
@@ -36,13 +37,14 @@ const RateModel = model<RateInput>('PartnerRate', rateSchema);
 const CostModel = model<TripCost>('PartnerCost', costSchema);
 const PayoutModel = model<PayoutDoc>('PartnerPayout', payoutSchema);
 
-const toRate = ({ _id, itemRef, itemTitle, startsOn, tiers, childPercent }: Kept<RateInput>): PartnerRate => ({
+const toRate = ({ _id, itemRef, itemTitle, startsOn, tiers, childPercent, addOns }: Kept<RateInput>): PartnerRate => ({
   id: String(_id),
   itemRef,
   itemTitle,
   startsOn,
   tiers: tiers.map(({ upTo, perPersonMinor }) => ({ upTo, perPersonMinor })),
   childPercent,
+  addOns: (addOns ?? []).map(({ kind, id, netMinor, per }) => ({ kind, id, netMinor, per })),
 });
 
 const toPayout = ({ _id, forMonth, paidOn, amountMinor, note, voidedAt }: Kept<PayoutDoc>): Payout => ({

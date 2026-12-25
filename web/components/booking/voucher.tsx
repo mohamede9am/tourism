@@ -4,6 +4,7 @@ import { encode } from 'uqr';
 import type { BookingView } from '@/lib/booking/api';
 import type { BookingCopy } from '@/lib/booking/copy';
 import { formatDay, formatUsd } from '@/lib/booking/dates';
+import { nameOf } from '@/lib/booking/words';
 import { PriceLines } from './summary';
 
 /** The voucher's own address as a QR code, drawn as one path so it prints sharp at any size. */
@@ -70,7 +71,7 @@ export function Voucher({ booking, copy, locale, address, whatsappNumber }: Vouc
     ? (new Intl.DisplayNames([locale], { type: 'language' }).of(booking.guideLanguage) ?? booking.guideLanguage)
     : '';
   const rows: readonly (readonly [string, string])[] = [
-    [v.tour, booking.title],
+    [v.tour, booking.level ? `${booking.title} · ${nameOf(booking.level, locale)}` : booking.title],
     [v.date, formatDay(booking.date, locale)],
     [v.start, start],
     [v.travellers, people],

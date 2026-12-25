@@ -29,15 +29,18 @@ const write = (deps: CheckoutDeps, request: CheckoutRequest, { tour, price }: Of
     },
     newReference(),
     {
-      section: request.section,
-      adults: request.adults,
-      children: request.children,
-      ...(request.guideLanguage ? { guideLanguage: request.guideLanguage } : {}),
-      ...(price.extras.length > 0 ? { extras: price.extras } : {}),
-      ...(price.code ? { code: price.code, discountMinor: price.discountMinor } : {}),
-      holdExpiresAt: new Date(deps.now().getTime() + HOLD_MINUTES * 60_000).toISOString(),
-      accessToken: randomBytes(18).toString('base64url'),
-      paymentStatus: 'unpaid',
+      online: {
+        section: request.section,
+        adults: request.adults,
+        children: request.children,
+        ...(request.guideLanguage ? { guideLanguage: request.guideLanguage } : {}),
+        ...(price.extras.length > 0 ? { extras: price.extras } : {}),
+        ...(price.level ? { level: price.level } : {}),
+        ...(price.code ? { code: price.code, discountMinor: price.discountMinor } : {}),
+        holdExpiresAt: new Date(deps.now().getTime() + HOLD_MINUTES * 60_000).toISOString(),
+        accessToken: randomBytes(18).toString('base64url'),
+        paymentStatus: 'unpaid',
+      },
     },
   );
 

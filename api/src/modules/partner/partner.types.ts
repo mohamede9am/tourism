@@ -1,11 +1,20 @@
 import { z } from 'zod';
-import { isoDay, type Booking } from '../bookings';
+import { isoDay, type BookedLevel, type Booking, type BookingSource } from '../bookings';
 
 const cents = z.number().int().min(0).max(100_000_000);
 
 /** One step of the partner's price list: a party of up to this many people costs this much a person, in US cents. */
 const netTier = z.object({ upTo: z.number().int().min(1).max(50), perPersonMinor: cents.min(1) });
 export type NetTier = z.infer<typeof netTier>;
+
+/** What the partner charges on top for a level of the tour or for an extra, by the id it has on the tour's prices. */
+const addOn = z.object({
+  kind: z.enum(['level', 'extra']),
+  id: z.string().trim().min(1).max(40),
+  netMinor: cents,
+  per: z.enum(['person', 'party']),
+});
+export type AddOn = z.infer<typeof addOn>;
 
 /**
  * What the partner charges us for a tour or a package from a day onwards. A new price is a new entry with its own
@@ -24,6 +33,7 @@ export const rateInput = z.object({
     }),
   /** What the partner charges for a child, as a percentage of an adult. */
   childPercent: z.number().int().min(0).max(100).default(100),
+  addOns: z.array(addOn).max(12).default([]),
 });
 export type RateInput = z.infer<typeof rateInput>;
 export interface PartnerRate extends RateInput {
@@ -63,8 +73,12 @@ export interface AccountTrip {
   readonly itemTitle: string;
   readonly partySize: number;
   readonly status: Booking['status'];
+  readonly source: BookingSource;
+  readonly level: BookedLevel | null;
   readonly soldMinor: number | null;
   readonly netMinor: number | null;
+  /** What the platform keeps of the sale: zero for a direct one, `null` when its share was never entered. */
+  readonly commissionMinor: number | null;
   /** The cost was written for this trip by hand. */
   readonly byHand: boolean;
   readonly note: string;
@@ -79,9 +93,9 @@ export interface MonthAccount {
     readonly paidMinor: number;
     /** What is still owed to the partner. Below zero when more was paid than is owed. */
     readonly dueMinor: number;
-    /** Sold less the partner's cost, for the trips where both are known. Payment fees are not taken off. */
+    /** Sold less the partner's cost and the platform's share, where all are known. Payment fees stay in. */
     readonly leftMinor: number;
-    /** Trips whose cost or selling price is missing. */
+    /** Trips whose cost, selling price or platform share is missing. */
     readonly incomplete: number;
   };
 }

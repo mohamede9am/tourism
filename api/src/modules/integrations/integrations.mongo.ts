@@ -28,6 +28,7 @@ const schema = new Schema<ListingDoc>(
     status: { type: String, enum: LISTING_STATUSES, default: 'draft' },
     commissionPercent: Number,
     lastCheckedAt: Date,
+    connected: { type: Boolean, default: false },
     notes: { type: String, default: '' },
   },
   { timestamps: true },
@@ -46,6 +47,7 @@ const toListing = (doc: Lean): Listing => ({
   itemRef: doc.itemRef,
   title: doc.title,
   status: doc.status,
+  connected: doc.connected ?? false,
   notes: doc.notes,
   createdAt: doc.createdAt.toISOString(),
   updatedAt: doc.updatedAt.toISOString(),
@@ -97,6 +99,10 @@ export class MongoListingsRepository implements ListingsRepository {
   async remove(id: string): Promise<boolean> {
     if (!isValidObjectId(id)) return false;
     return (await ListingModel.deleteOne({ _id: id })).deletedCount === 1;
+  }
+
+  async all(): Promise<Listing[]> {
+    return (await ListingModel.find().limit(5000).maxTimeMS(5000).lean<Lean[]>()).map(toListing);
   }
 
   async statuses(): Promise<{ channel: Channel; status: ListingStatus }[]> {

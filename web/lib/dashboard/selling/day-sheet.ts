@@ -1,3 +1,4 @@
+import { nameOf } from '@/lib/booking/words';
 import { csvOf } from '../csv';
 import type { Booking } from '../types';
 
@@ -16,24 +17,37 @@ export interface SheetRow {
   readonly unpaid: boolean;
 }
 
-/** A booking that goes out: not cancelled, and not one a visitor left at the payment page. */
-const goesOut = ({ status, online }: Booking, now: string): boolean =>
-  status !== 'cancelled' &&
-  !(status === 'pending' && online?.paymentStatus === 'unpaid' && online.holdExpiresAt <= now);
+/** Until when a place is kept for somebody who has not paid yet, or nothing for any other booking. */
+const heldUntil = ({ status, online, channel }: Booking): string | undefined => {
+  if (status !== 'pending') return undefined;
+  return online?.paymentStatus === 'unpaid' ? online.holdExpiresAt : channel?.holdExpiresAt;
+};
 
-/** What only a booking made on the site knows: children apart from adults, the guide's language, the extras. */
+/** A booking that goes out: not cancelled, and not one left at a payment page, ours or a platform's. */
+const goesOut = (booking: Booking, now: string): boolean =>
+  booking.status !== 'cancelled' && (heldUntil(booking) ?? '9') > now;
+
+/** What only a booking that came by itself knows: children apart from adults, the guide's language, the extras. */
 const onlineCells = (
-  { online, partySize }: Booking,
+  { online, channel, partySize }: Booking,
   locale: 'ar' | 'en',
 ): Pick<SheetRow, 'people' | 'language' | 'extras'> => {
-  if (!online) return { people: String(partySize), language: '', extras: '' };
-  const { adults, children, guideLanguage, extras = [] } = online;
+  const details = online ?? channel;
+  if (!details) return { people: String(partySize), language: '', extras: '' };
+  const { adults, children, guideLanguage } = details;
+  const extras = online?.extras ?? [];
   const names = new Intl.DisplayNames([locale], { type: 'language' });
   return {
     people: children > 0 ? `${adults} + ${children}` : String(adults),
     language: guideLanguage ? (names.of(guideLanguage) ?? guideLanguage) : '',
-    extras: extras.map((item) => (locale === 'ar' && item.ar ? item.ar : item.en)).join(' + '),
+    extras: extras.map((item) => nameOf(item, locale)).join(' + '),
   };
+};
+
+/** The tour and the level it was sold at: what the driver and the guide must bring differs by it. */
+const tourWith = ({ itemTitle, online, channel }: Booking, locale: 'ar' | 'en'): string => {
+  const level = online?.level ?? channel?.level;
+  return level ? `${itemTitle} (${nameOf(level, locale)})` : itemTitle;
 };
 
 interface SheetInput {
@@ -50,12 +64,12 @@ export const sheetRows = ({ bookings, starts, locale, now }: SheetInput): SheetR
     .map((booking) => ({
       time: starts.get(booking.itemRef) ?? '',
       reference: booking.reference,
-      tour: booking.itemTitle,
+      tour: tourWith(booking, locale),
       name: booking.customerName,
       phone: booking.customerPhone ?? '',
       pickup: booking.pickup ?? '',
       notes: booking.notes,
-      unpaid: booking.online?.paymentStatus === 'unpaid' && booking.status === 'pending',
+      unpaid: heldUntil(booking) !== undefined,
       ...onlineCells(booking, locale),
     }))
     .sort((one, other) => (one.time || '99').localeCompare(other.time || '99'));

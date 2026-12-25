@@ -4,8 +4,10 @@ import { useEffect, useRef, useState } from 'react';
 import type { DayView, ExtraOffer, Party } from '@/lib/booking/api';
 import { bookingCopy, errorText, localeOf, type BookingCopy } from '@/lib/booking/copy';
 import { formatUsd } from '@/lib/booking/dates';
+import { nameOf } from '@/lib/booking/words';
 import { CodeField, ExtrasPicker } from './add-ons';
 import { DateStep } from './date-step';
+import { LevelStep } from './level-step';
 import {
   DetailsForm,
   EMPTY_DETAILS,
@@ -32,11 +34,15 @@ export interface BookingPanelProps {
   readonly onClose: () => void;
 }
 
-type Step = 0 | 1 | 2;
+type Step = 'date' | 'level' | 'details' | 'payment';
+
+/** The steps of this tour, in order. One sold a single way has no level to choose. */
+const stepsFor = (hasLevels: boolean): readonly Step[] =>
+  hasLevels ? ['date', 'level', 'details', 'payment'] : ['date', 'details', 'payment'];
 
 interface LaterStepsProps {
   readonly copy: BookingCopy;
-  readonly step: 1 | 2;
+  readonly paying: boolean;
   readonly locale: string;
   readonly party: Party;
   readonly offers: readonly ExtraOffer[];
@@ -52,12 +58,12 @@ interface LaterStepsProps {
 
 /** The details form, then the choice of how to pay. The same two buttons sit under both. */
 function LaterSteps(props: LaterStepsProps) {
-  const { copy, step, price, checkout } = props;
+  const { copy, paying, price, checkout } = props;
   const total = formatUsd(price.quote.totalMinor);
   const words = checkout.paying ? copy.opening : copy.pay.replace('{total}', total);
   return (
     <div>
-      {step === 1 ? (
+      {!paying ? (
         <>
           <ExtrasPicker
             copy={copy}
@@ -96,9 +102,9 @@ function LaterSteps(props: LaterStepsProps) {
           type="button"
           className={PRIMARY}
           onClick={props.onNext}
-          disabled={!price.ready || (step === 2 && (checkout.paying || !checkout.provider))}
+          disabled={!price.ready || (paying && (checkout.paying || !checkout.provider))}
         >
-          {step === 1 ? copy.continue : words}
+          {paying ? words : copy.continue}
         </button>
       </div>
     </div>
@@ -122,40 +128,41 @@ const travellerOf = (details: Details) => ({
   notes: details.notes.trim(),
 });
 
-/**
- * Booking in three steps inside a dialog: the day and the party, the traveller's details, the payment. The price
- * shown is the one the server worked out for that day and party; paying sends it back, and a price that changed in
- * between is refused there instead of being charged.
- */
-export function BookingPanel({ section, tourRef, title, languages, groupHref, onClose }: BookingPanelProps) {
+/** The step to show: the calendar again when the day is gone, the levels again when the one chosen was removed. */
+const reachable = (step: Step, { hasDay, needsLevel }: { hasDay: boolean; needsLevel: boolean }): Step => {
+  if (!hasDay) return 'date';
+  return needsLevel && step !== 'date' ? 'level' : step;
+};
+
+/** What was chosen so far, and the calls that follow from it. */
+const useBooking = ({ section, tourRef, languages }: Pick<BookingPanelProps, 'section' | 'tourRef' | 'languages'>) => {
   const copy = bookingCopy(section);
-  const locale = localeOf(section);
-  const dialog = useRef<HTMLDialogElement>(null);
   const [party, setParty] = useState<Party>({ adults: 2, children: 0 });
   const [date, setDate] = useState<string | null>(null);
-  const [step, setStep] = useState<Step>(0);
+  const [picked, setPicked] = useState<string | undefined>();
+  const [step, setStep] = useState<Step>('date');
   const [details, setDetails] = useState<Details>({ ...EMPTY_DETAILS, guideLanguage: languages[0]?.code ?? '' });
   const [checked, setChecked] = useState(false);
   const calendar = useAvailability(tourRef, party);
   // A day that went or a price that moved: back to the calendar, which is asked again for the same party.
   const checkout = useCheckout(() => {
-    setStep(0);
+    setStep('date');
     setDate(null);
     setParty((current) => ({ ...current }));
   });
+  const levels = calendar.data?.levels ?? [];
+  const level = levels.find(({ id }) => id === picked);
   const day = openDay(calendar.days, date);
-  const price = useQuote(tourRef, party, day);
-  const problem = checkout.problem ?? price.problem;
-
-  useEffect(() => {
-    dialog.current?.showModal();
-  }, []);
+  const price = useQuote({ tourRef, party, day, level: level?.id });
+  const steps = stepsFor(levels.length > 0);
+  const shown = reachable(step, { hasDay: day !== null, needsLevel: levels.length > 0 && !level });
+  const move = (by: 1 | -1) => setStep(steps[steps.indexOf(shown) + by] ?? shown);
 
   const next = () => {
     if (!day) return;
     setChecked(true);
     if (Object.keys(detailErrors(details, copy)).length > 0) return;
-    if (step === 1) return setStep(2);
+    if (shown === 'details') return move(1);
     void checkout.pay({
       tourRef,
       section,
@@ -163,15 +170,124 @@ export function BookingPanel({ section, tourRef, title, languages, groupHref, on
       ...party,
       ...travellerOf(details),
       extras: price.extras,
+      ...(level ? { level: level.id } : {}),
       ...(price.quote.code ? { code: price.quote.code } : {}),
       expectedTotalMinor: price.quote.totalMinor,
     });
   };
+  const pickLevel = (id: string) => {
+    setPicked(id);
+    move(1);
+  };
+  const state = { party, day, level, levels, details, checked, calendar, checkout, price, steps, shown };
+  return { ...state, setParty, setDate, setDetails, pickLevel, move, next };
+};
+
+type BookingState = ReturnType<typeof useBooking>;
+
+/** The details and the payment, with what is being booked kept in view beside them. */
+function LastSteps(props: Pick<BookingPanelProps, 'title' | 'languages' | 'section'> & { booking: BookingState }) {
+  const { booking, title, languages } = props;
+  const { party, day, level, calendar, price } = booking;
+  const copy = bookingCopy(props.section);
+  const locale = localeOf(props.section);
+  if (!day) return null;
+  return (
+    <div className="grid gap-6 md:grid-cols-[1fr_18rem]">
+      <LaterSteps
+        copy={copy}
+        locale={locale}
+        paying={booking.shown === 'payment'}
+        party={party}
+        offers={calendar.data?.extras ?? []}
+        price={price}
+        details={booking.details}
+        checked={booking.checked}
+        languages={languages}
+        checkout={booking.checkout}
+        onDetails={booking.setDetails}
+        onBack={() => booking.move(-1)}
+        onNext={booking.next}
+      />
+      <Summary
+        copy={copy}
+        locale={locale}
+        title={title}
+        day={day}
+        party={party}
+        quote={price.quote}
+        startTime={calendar.data?.startTime}
+        level={level && nameOf(level, locale)}
+      >
+        <CodeField copy={copy} state={price} />
+      </Summary>
+    </div>
+  );
+}
+
+function CurrentStep(props: BookingPanelProps & { booking: BookingState }) {
+  const { booking, section, title, languages, groupHref } = props;
+  const { party, day, shown, calendar, checkout } = booking;
+  const copy = bookingCopy(section);
+  const locale = localeOf(section);
+  if (shown === 'date' || !day) {
+    return (
+      <DateStep
+        copy={copy}
+        locale={locale}
+        party={party}
+        calendar={calendar}
+        selected={day}
+        groupHref={groupHref}
+        onParty={(changed) => {
+          booking.setParty(changed);
+          checkout.clearProblem();
+        }}
+        onSelect={booking.setDate}
+        onContinue={() => booking.move(1)}
+      />
+    );
+  }
+  if (shown !== 'level') {
+    return <LastSteps booking={booking} section={section} title={title} languages={languages} />;
+  }
+  return (
+    <LevelStep
+      copy={copy}
+      locale={locale}
+      day={day}
+      levels={booking.levels}
+      people={party.adults + party.children}
+      onPick={booking.pickLevel}
+      onBack={() => booking.move(-1)}
+    />
+  );
+}
+
+/**
+ * Booking inside a dialog, a step at a time: the day and the party, the level when the tour has any, the traveller's
+ * details, the payment. The price shown is the one the server worked out for that day and party; paying sends it back,
+ * and a price that changed in between is refused there instead of being charged.
+ */
+export function BookingPanel(props: BookingPanelProps) {
+  const copy = bookingCopy(props.section);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const booking = useBooking(props);
+  const { shown, steps } = booking;
+  const problem = booking.checkout.problem ?? booking.price.problem;
+
+  useEffect(() => {
+    dialog.current?.showModal();
+  }, []);
+  // A new step starts at its top.
+  useEffect(() => {
+    dialog.current?.scrollTo({ top: 0 });
+  }, [shown]);
 
   return (
     <dialog
       ref={dialog}
-      onClose={onClose}
+      onClose={props.onClose}
       aria-labelledby="booking-title"
       className="m-0 h-full max-h-none w-full max-w-none bg-canvas p-0 text-ink backdrop:bg-ink/60 sm:m-auto sm:h-auto sm:max-h-[92vh] sm:max-w-3xl sm:rounded-2xl"
     >
@@ -181,66 +297,22 @@ export function BookingPanel({ section, tourRef, title, languages, groupHref, on
             <h2 id="booking-title" className="text-2xl font-semibold">
               {copy.title}
             </h2>
-            <p className="mt-1 text-muted">{title}</p>
+            <p className="mt-1 text-muted">{props.title}</p>
           </div>
           <button type="button" onClick={() => dialog.current?.close()} className={QUIET} aria-label={copy.close}>
             ✕
           </button>
         </div>
         <div className="mt-5">
-          <Progress steps={copy.steps} current={step} />
+          <Progress steps={steps.map((name) => copy.steps[name])} current={steps.indexOf(shown)} />
         </div>
         {problem && (
           <p role="alert" className="mt-4 rounded-lg border border-gold bg-paper p-4">
             {errorText(copy, problem)}
           </p>
         )}
-        <div className="mt-6">
-          {step === 0 || !day ? (
-            <DateStep
-              copy={copy}
-              locale={locale}
-              party={party}
-              calendar={calendar}
-              selected={day}
-              groupHref={groupHref}
-              onParty={(changed) => {
-                setParty(changed);
-                checkout.clearProblem();
-              }}
-              onSelect={setDate}
-              onContinue={() => setStep(1)}
-            />
-          ) : (
-            <div className="grid gap-6 md:grid-cols-[1fr_18rem]">
-              <LaterSteps
-                copy={copy}
-                locale={locale}
-                step={step}
-                party={party}
-                offers={calendar.data?.extras ?? []}
-                price={price}
-                details={details}
-                checked={checked}
-                languages={languages}
-                checkout={checkout}
-                onDetails={setDetails}
-                onBack={() => setStep((step - 1) as Step)}
-                onNext={next}
-              />
-              <Summary
-                copy={copy}
-                locale={locale}
-                title={title}
-                day={day}
-                party={party}
-                quote={price.quote}
-                startTime={calendar.data?.startTime}
-              >
-                <CodeField copy={copy} state={price} />
-              </Summary>
-            </div>
-          )}
+        <div key={shown} className="booking-step mt-6">
+          <CurrentStep {...props} booking={booking} />
         </div>
       </div>
     </dialog>

@@ -22,6 +22,8 @@ export const listingInput = z.object({
   commissionPercent: z.number().min(0).max(60).optional(),
   /** When someone last looked at the listing on the platform. */
   lastCheckedAt: z.string().datetime().optional(),
+  /** The platform sells this tour straight from our calendar. Off until someone turns it on. */
+  connected: z.boolean().default(false),
   notes: z.string().trim().max(2000).default(''),
 });
 export type ListingInput = z.infer<typeof listingInput>;
@@ -48,6 +50,8 @@ export interface ListingsRepository {
   update(id: string, patch: ListingPatch): Promise<Listing | null>;
   remove(id: string): Promise<boolean>;
   /** Every listing's channel and status, for the summary. */
+  /** Every listing at once, for the work that goes on by itself. */
+  all(): Promise<Listing[]>;
   statuses(): Promise<{ channel: Channel; status: ListingStatus }[]>;
 }
 

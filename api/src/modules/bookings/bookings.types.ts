@@ -72,6 +72,31 @@ export interface BookedExtra {
   readonly totalMinor: number;
 }
 
+/** The level a tour was sold at, in the words it had then. */
+export interface BookedLevel {
+  readonly id: string;
+  readonly en: string;
+  readonly ar: string;
+}
+
+/** What a booking that arrived by itself from a platform carries on top of the booking itself. */
+export interface ChannelDetails {
+  readonly adults: number;
+  readonly children: number;
+  readonly level?: BookedLevel;
+  readonly guideLanguage?: string;
+  /** Until when a place the platform holds, but has not sold yet, is kept. */
+  readonly holdExpiresAt?: string;
+  /** What the platform keeps of the sale, as it was when the booking came. */
+  readonly commissionPercent?: number;
+}
+
+/** What a booking may be made with, beyond what a person can type. */
+export interface BookingOrigin {
+  readonly online?: OnlineDetails;
+  readonly channel?: ChannelDetails;
+}
+
 /** What a booking made on the website carries on top of the booking itself. One typed in by the team has none. */
 export interface OnlineDetails {
   /** The section the visitor booked in: the language of the messages they get. */
@@ -80,6 +105,7 @@ export interface OnlineDetails {
   readonly children: number;
   readonly guideLanguage?: string;
   readonly extras?: readonly BookedExtra[];
+  readonly level?: BookedLevel;
   /** The discount code used, and what it took off in US cents. */
   readonly code?: string;
   readonly discountMinor?: number;
@@ -95,10 +121,12 @@ export interface OnlineDetails {
 export interface BookingChange {
   readonly status?: BookingStatus;
   readonly online?: Partial<OnlineDetails>;
+  readonly channel?: Partial<ChannelDetails>;
 }
 
 export interface Booking extends BookingInput {
   readonly online?: OnlineDetails;
+  readonly channel?: ChannelDetails;
   readonly id: string;
   /** Short code the customer and the team quote, e.g. S-7KQ2MD. */
   readonly reference: string;
@@ -127,8 +155,10 @@ export interface BookingsRepository {
   startedOnline(since: Date): Promise<Booking[]>;
   /** Runs work for one key at a time, so counting the places of a day and taking one cannot be interleaved. */
   inTurn<T>(key: string, work: () => Promise<T>): Promise<T>;
-  create(input: BookingInput, reference: string, online?: OnlineDetails): Promise<Booking>;
+  create(input: BookingInput, reference: string, origin?: BookingOrigin): Promise<Booking>;
   findByReference(reference: string): Promise<Booking | null>;
+  /** The booking a platform knows by its own number: the latest one, and one still standing before a cancelled one. */
+  findByExternal(source: BookingSource, externalReference: string): Promise<Booking | null>;
   /** Bookings of one tour or package whose days touch the range, oldest booking first. */
   forItem(itemRef: string, from: string, to: string): Promise<Booking[]>;
   settle(id: string, change: BookingChange): Promise<Booking | null>;
@@ -144,6 +174,9 @@ export interface BookingsRepository {
 /** Whether a booking keeps its place on the day: confirmed, or waiting with a hold that has not run out. */
 export const holdsPlace = (booking: Booking, now: Date): boolean => {
   if (booking.status === 'cancelled') return false;
+  if (booking.status === 'pending' && booking.channel?.holdExpiresAt) {
+    return Date.parse(booking.channel.holdExpiresAt) > now.getTime();
+  }
   if (booking.status !== 'pending' || !booking.online) return true;
   return booking.online.paymentStatus === 'paid' || Date.parse(booking.online.holdExpiresAt) > now.getTime();
 };

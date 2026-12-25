@@ -11,6 +11,7 @@ import { TourReviews } from '@/components/reviews';
 import { PlacePhotos, placeImageUrls } from '@/components/place-photos';
 import { JsonLd } from '@/components/seo';
 import { StickyCta } from '@/components/sticky-cta';
+import { PartyPrice } from '@/components/tour/party-price';
 import { TourSide } from '@/components/tour/tour-side';
 import { MakeItYours } from '@/components/trip/make-it-yours';
 import { Itinerary } from '@/components/tour/itinerary';
@@ -23,9 +24,9 @@ import {
   translationsOf,
 } from '@/lib/content/repository';
 import { BOOK_ID } from '@/lib/booking/anchor';
-import { bookableTour } from '@/lib/booking/bookable';
+import { bookableTour, type BookableTour } from '@/lib/booking/bookable';
 import { ratingOf, reviewsOf } from '@/lib/content/reviews';
-import { bookingCopy } from '@/lib/booking/copy';
+import { bookingCopy, localeOf } from '@/lib/booking/copy';
 import { dictionary } from '@/lib/i18n';
 import { guideLanguageNames } from '@/lib/language';
 import { photoOfPlaces, sceneOfPlaces } from '@/lib/scenes';
@@ -61,6 +62,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     translations,
   });
 }
+
+/** A price that is the same for one person and for six has nothing to draw. */
+const hasPrices = ({ priceTiers = [], levels = [] }: BookableTour): boolean =>
+  priceTiers.length > 1 || levels.length > 0;
+
+/** Only the words the price figure uses, so the whole booking dictionary is not written into the page. */
+const priceWords = (section: SectionCode) => {
+  const { priceTitle, priceHint, priceEach, priceAll, priceChild, priceNote, people } = bookingCopy(section);
+  const { levelsTitle, levelHint, levelPlus } = bookingCopy(section);
+  const price = { priceTitle, priceHint, priceEach, priceAll, priceChild, priceNote, people };
+  return { ...price, levelsTitle, levelHint, levelPlus };
+};
 
 interface GraphFacts {
   readonly tour: Awaited<ReturnType<typeof load>>['tour'];
@@ -152,6 +165,9 @@ export default async function TourPage({ params }: Props) {
         <TourSide section={section} tour={tour} path={path} price={price} online={Boolean(online)} />
 
         <div>
+          {online && hasPrices(online) && (
+            <PartyPrice tour={online} words={priceWords(section)} locale={localeOf(section)} />
+          )}
           <Faq section={section} items={tour.text.faq} />
           <TourReviews section={section} reviews={reviews} />
           <MakeItYours section={section} placeIds={tour.attractionIds} />

@@ -52,6 +52,21 @@ const schema = new Schema<ScheduleDoc>(
       ],
       default: [],
     },
+    levels: {
+      type: [
+        {
+          _id: false,
+          id: { type: String, required: true },
+          en: { type: String, required: true },
+          ar: { type: String, default: '' },
+          includesEn: { type: [String], default: [] },
+          includesAr: { type: [String], default: [] },
+          addPerPersonMinor: { type: Number, required: true, min: 0 },
+          suggested: { type: Boolean, default: false },
+        },
+      ],
+      default: [],
+    },
   },
   { timestamps: true },
 );
@@ -79,6 +94,15 @@ const toSchedule = (doc: ScheduleDoc): TourSchedule => ({
     ...(item.pricePercent == null ? {} : { pricePercent: item.pricePercent }),
   })),
   extras: (doc.extras ?? []).map(({ id, en, ar, priceMinor, per }) => ({ id, en, ar, priceMinor, per })),
+  levels: (doc.levels ?? []).map((item) => ({
+    id: item.id,
+    en: item.en,
+    ar: item.ar,
+    includesEn: [...item.includesEn],
+    includesAr: [...item.includesAr],
+    addPerPersonMinor: item.addPerPersonMinor,
+    suggested: item.suggested,
+  })),
   updatedAt: doc.updatedAt.toISOString(),
 });
 

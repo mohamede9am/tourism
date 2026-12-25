@@ -1,9 +1,17 @@
-import type { BookingStatus } from '../types';
+import type { BookingSource, BookingStatus } from '../types';
 
 /** The same shapes the API answers. Every amount is in US cents. */
 export interface NetTier {
   readonly upTo: number;
   readonly perPersonMinor: number;
+}
+
+/** What the partner charges on top for a level or an extra, by its id on the tour's prices. */
+export interface AddOn {
+  readonly kind: 'level' | 'extra';
+  readonly id: string;
+  readonly netMinor: number;
+  readonly per: 'person' | 'party';
 }
 
 export interface RateBody {
@@ -12,6 +20,7 @@ export interface RateBody {
   readonly startsOn: string;
   readonly tiers: readonly NetTier[];
   readonly childPercent: number;
+  readonly addOns: readonly AddOn[];
 }
 
 export interface PartnerRate extends RateBody {
@@ -38,8 +47,12 @@ export interface AccountTrip {
   readonly itemTitle: string;
   readonly partySize: number;
   readonly status: BookingStatus;
+  readonly source: BookingSource;
+  readonly level: { readonly id: string; readonly en: string; readonly ar: string } | null;
   readonly soldMinor: number | null;
   readonly netMinor: number | null;
+  /** What the platform keeps: zero for a direct sale, `null` when its share was never entered. */
+  readonly commissionMinor: number | null;
   readonly byHand: boolean;
   readonly note: string;
 }

@@ -36,6 +36,8 @@ export interface Listing {
   readonly url?: string;
   readonly externalId?: string;
   readonly commissionPercent?: number;
+  /** Sells straight from our calendar. */
+  readonly connected: boolean;
   readonly notes: string;
   readonly updatedAt: string;
 }
@@ -72,6 +74,14 @@ export interface Booking {
   readonly totalMinor?: number;
   readonly pickup?: string;
   readonly notes: string;
+  /** On a booking a platform made by itself. */
+  readonly channel?: {
+    readonly adults: number;
+    readonly children: number;
+    readonly guideLanguage?: string;
+    readonly level?: { readonly en: string; readonly ar: string };
+    readonly holdExpiresAt?: string;
+  };
   /** Only on a booking made on the site. */
   readonly online?: {
     readonly section: string;
@@ -81,6 +91,7 @@ export interface Booking {
     readonly paymentStatus: 'unpaid' | 'paid' | 'refunded';
     readonly holdExpiresAt: string;
     readonly extras?: readonly { readonly en: string; readonly ar: string }[];
+    readonly level?: { readonly en: string; readonly ar: string };
   };
 }
 
@@ -222,6 +233,17 @@ export interface ScheduleExtra {
   readonly per: 'person' | 'party';
 }
 
+/** A way to take the tour, over the price list. The first is the list itself. */
+export interface ScheduleLevel {
+  readonly id: string;
+  readonly en: string;
+  readonly ar: string;
+  readonly includesEn: readonly string[];
+  readonly includesAr: readonly string[];
+  readonly addPerPersonMinor: number;
+  readonly suggested: boolean;
+}
+
 /** When a tour runs and what it costs. The same shape the API saves. */
 export interface TourSchedule {
   readonly enabled: boolean;
@@ -236,6 +258,7 @@ export interface TourSchedule {
   readonly dayTags: readonly DayTag[];
   readonly exceptions: readonly ScheduleException[];
   readonly extras: readonly ScheduleExtra[];
+  readonly levels: readonly ScheduleLevel[];
 }
 
 export interface ScheduleDay {

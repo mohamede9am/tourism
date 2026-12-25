@@ -6,6 +6,7 @@ import { MongoBookingsRepository } from '../modules/bookings/bookings.mongo';
 import { MongoAttractionsRepository } from '../modules/catalog/attractions.mongo';
 import { MongoToursRepository } from '../modules/catalog/catalog.mongo';
 import { MongoPackagesRepository } from '../modules/catalog/packages.mongo';
+import { MongoChannelsStore } from '../modules/channels/channels.mongo';
 import { MongoArticlesRepository } from '../modules/content/article.mongo';
 import { MongoCouponsRepository } from '../modules/coupons/coupons.mongo';
 import { MongoListingsRepository } from '../modules/integrations/integrations.mongo';
@@ -31,6 +32,7 @@ export const mongoStores = (): Stores => ({
   messaging: new MongoMessagingRepository(),
   notes: new MongoNotesRepository(),
   listings: new MongoListingsRepository(),
+  channels: new MongoChannelsStore(),
   bookings: new MongoBookingsRepository(),
   tours: new MongoToursRepository(),
   attractions: new MongoAttractionsRepository(),

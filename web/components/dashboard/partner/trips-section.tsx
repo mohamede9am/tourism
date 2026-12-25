@@ -3,6 +3,7 @@
 import { Pencil, Route } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { formatUsd } from '@/lib/booking/dates';
+import { nameOf } from '@/lib/booking/words';
 import type { AccountTrip } from '@/lib/dashboard/partner/types';
 import { formatDay } from '../calendar/dates';
 import { useDash } from '../providers';
@@ -32,6 +33,7 @@ function TripRow({ trip, onEdit }: { trip: AccountTrip; onEdit: () => void }) {
       <div className="min-w-0 flex-1 basis-60">
         <p className="flex flex-wrap items-center gap-2 font-medium">
           {trip.itemTitle}
+          {trip.level && <Badge tone="primary">{nameOf(trip.level, locale)}</Badge>}
           {trip.status === 'cancelled' && <Badge tone="muted">{t.partner.cancelled}</Badge>}
           {trip.byHand && <Badge tone="gold">{t.partner.byHand}</Badge>}
         </p>
@@ -41,9 +43,10 @@ function TripRow({ trip, onEdit }: { trip: AccountTrip; onEdit: () => void }) {
         </p>
         {trip.note && <p className="mt-1 text-sm">{trip.note}</p>}
       </div>
-      <dl className="flex gap-5">
+      <dl className="flex flex-wrap gap-5">
         <Amount name={t.partner.sold} minor={trip.soldMinor} />
         <Amount name={t.partner.cost} minor={trip.netMinor} />
+        {trip.commissionMinor !== 0 && <Amount name={t.partner.profit.platform} minor={trip.commissionMinor} />}
       </dl>
       <IconButton icon={Pencil} label={`${t.partner.setCost}: ${trip.reference}`} onClick={onEdit} />
     </li>

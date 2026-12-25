@@ -1,9 +1,11 @@
 import { buildApp } from '../app';
 import { buildIndexes, connectMongo, disconnectMongo } from '../db/mongo';
+import { runChannels } from '../channels-app';
 import { readContentConfig } from '../infra/content-config';
 import { loadEnv } from '../infra/env';
 import { createLogger } from '../infra/logger';
 import { runMessaging } from '../messaging-app';
+import { connectionStatuses, readChannelsConfig } from '../modules/channels';
 import { DiskMediaStore } from '../modules/media';
 import { messagingStatus, readHenaConfig } from '../modules/messaging';
 import { providerStatuses, readPaymentsConfig } from '../modules/payments';
@@ -22,6 +24,7 @@ const stores = mongoStores();
 await stores.writingJobs.failUnfinished('interrupted');
 
 const henaConfig = readHenaConfig(process.env);
+const channelsConfig = readChannelsConfig(process.env);
 const app = buildApp({
   logger,
   adminToken: env.ADMIN_TOKEN,
@@ -34,6 +37,8 @@ const app = buildApp({
   }),
   providerStatuses: providerStatuses(process.env),
   henaConfig,
+  channelsConfig,
+  channelStatuses: connectionStatuses(process.env),
   messagingStatus: messagingStatus(process.env),
   mediaStore: new DiskMediaStore(contentConfig.mediaDir),
   contentConfig,
@@ -49,11 +54,13 @@ const app = buildApp({
 
 const server = app.listen(env.PORT, () => logger.info({ port: env.PORT }, 'API listening'));
 const stopMessaging = runMessaging({ ...stores, henaConfig, webOrigin: env.WEB_ORIGIN, logger });
+const stopChannels = runChannels({ ...stores, channelsConfig, logger });
 
 // Finish in-flight requests, then let go of the database, so a deploy never cuts a request in half.
 const shutdown = (signal: string): void => {
   logger.info({ signal }, 'Shutting down');
   stopMessaging();
+  stopChannels();
   server.close(() => {
     void disconnectMongo().finally(() => process.exit(0));
   });

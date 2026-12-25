@@ -107,17 +107,20 @@ interface ChosenDayProps {
   readonly locale: string;
   readonly day: DayView;
   readonly startTime: string | undefined;
+  /** The tour is sold at levels, so this is the price of the first and the choice comes next. */
+  readonly from: boolean;
 }
 
-function ChosenDay({ copy, locale, day, startTime }: ChosenDayProps) {
+function ChosenDay({ copy, locale, day, startTime, from }: ChosenDayProps) {
   const tag = tagText(day, locale);
   const start = startTime ? ` · ${copy.startsAt.replace('{time}', startTime)}` : '';
   return (
     <>
       <p className="flex items-baseline justify-between gap-4">
         <span className="font-medium">{formatDay(day.date, locale)}</span>
-        <span className="text-2xl font-semibold" dir="ltr">
-          {formatUsd(day.totalMinor ?? 0)}
+        <span className="whitespace-nowrap">
+          {from && <span className="text-sm text-muted">{copy.from} </span>}
+          <bdi className="text-2xl font-semibold">{formatUsd(day.totalMinor ?? 0)}</bdi>
         </span>
       </p>
       <p className="text-sm text-muted">
@@ -166,7 +169,13 @@ export function DateStep(props: DateStepProps) {
         </p>
         <div className="mt-2 rounded-2xl border border-line bg-paper p-4">
           {selected ? (
-            <ChosenDay copy={copy} locale={locale} day={selected} startTime={calendar.data?.startTime} />
+            <ChosenDay
+              copy={copy}
+              locale={locale}
+              day={selected}
+              startTime={calendar.data?.startTime}
+              from={Boolean(calendar.data?.levels?.length)}
+            />
           ) : (
             <p className="text-muted">{copy.pickDay}</p>
           )}

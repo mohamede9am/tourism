@@ -2,6 +2,7 @@
 export const API_AREAS: ReadonlySet<string> = new Set([
   'notes',
   'integrations',
+  'channels',
   'bookings',
   'assistant',
   'catalog',

@@ -5,8 +5,9 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { CHANNELS, LISTING_STATUSES, type Listing } from '@/lib/dashboard/types';
 import { useDash } from '../providers';
+import { useSellable } from '../use-sellable';
 import { Button } from '../ui/button';
-import { Field, Input, Select, Textarea } from '../ui/field';
+import { Checkbox, Field, Input, Select, Textarea } from '../ui/field';
 
 const schema = z.object({
   channel: z.enum(CHANNELS),
@@ -15,6 +16,7 @@ const schema = z.object({
   status: z.enum(LISTING_STATUSES),
   url: z.union([z.literal(''), z.string().url().max(500)]),
   commission: z.union([z.literal(''), z.coerce.number().min(0).max(60)]),
+  connected: z.boolean(),
   notes: z.string().max(2000),
 });
 type FormValues = z.infer<typeof schema>;
@@ -24,6 +26,7 @@ export interface ListingBody {
   readonly itemRef: string;
   readonly title: string;
   readonly status: FormValues['status'];
+  readonly connected: boolean;
   readonly notes: string;
   readonly url?: string;
   readonly commissionPercent?: number;
@@ -35,6 +38,7 @@ const toBody = (values: FormValues): ListingBody => ({
   itemRef: values.itemRef,
   title: values.title,
   status: values.status,
+  connected: values.connected,
   notes: values.notes,
   lastCheckedAt: new Date().toISOString(),
   ...(values.url ? { url: values.url } : {}),
@@ -48,6 +52,7 @@ const BLANK: FormValues = {
   status: 'draft',
   url: '',
   commission: '',
+  connected: false,
   notes: '',
 };
 const fromListing = (listing: Listing): FormValues => ({
@@ -57,6 +62,7 @@ const fromListing = (listing: Listing): FormValues => ({
   status: listing.status,
   url: listing.url ?? '',
   commission: listing.commissionPercent ?? '',
+  connected: listing.connected,
   notes: listing.notes,
 });
 
@@ -69,6 +75,7 @@ interface ListingFormProps {
 
 export function ListingForm({ listing, busy, onSubmit, onCancel }: ListingFormProps) {
   const { t } = useDash();
+  const items = useSellable();
   const { register, handleSubmit, formState } = useForm<FormValues>({
     resolver: zodResolver(schema),
     defaultValues: listing ? fromListing(listing) : BLANK,
@@ -103,7 +110,14 @@ export function ListingForm({ listing, busy, onSubmit, onCancel }: ListingFormPr
       </Field>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label={t.platforms.item} error={error('itemRef', t.platforms.item)}>
-          <Input dir="ltr" aria-invalid={invalid('itemRef')} {...register('itemRef')} />
+          <Input list="listed" dir="ltr" aria-invalid={invalid('itemRef')} {...register('itemRef')} />
+          <datalist id="listed">
+            {items.map(({ ref, title }) => (
+              <option key={ref} value={ref}>
+                {title}
+              </option>
+            ))}
+          </datalist>
         </Field>
         <Field label={t.platforms.commission} error={error('commission', '0 – 60')}>
           <Input dir="ltr" inputMode="decimal" aria-invalid={invalid('commission')} {...register('commission')} />
@@ -112,6 +126,10 @@ export function ListingForm({ listing, busy, onSubmit, onCancel }: ListingFormPr
       <Field label={t.platforms.url} error={invalid('url') ? 'https://…' : undefined}>
         <Input dir="ltr" type="url" aria-invalid={invalid('url')} {...register('url')} />
       </Field>
+      <div>
+        <Checkbox label={t.channelsLink.connected} {...register('connected')} />
+        <p className="text-xs text-muted">{t.channelsLink.connectedHint}</p>
+      </div>
       <Field label={t.platforms.notes}>
         <Textarea rows={3} className="min-h-20" {...register('notes')} />
       </Field>

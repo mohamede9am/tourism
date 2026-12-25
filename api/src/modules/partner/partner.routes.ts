@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import type { BookingsRepository } from '../bookings';
+import type { ListingsRepository } from '../integrations';
 import { handle, notFound, parse } from '../../infra/http';
 import { accountOf } from './partner.rules';
 import { costInput, isoMonth, payoutInput, rateInput, type PartnerRepository } from './partner.types';
@@ -7,23 +8,25 @@ import { costInput, isoMonth, payoutInput, rateInput, type PartnerRepository } f
 export interface PartnerDeps {
   readonly partner: PartnerRepository;
   readonly bookings: BookingsRepository;
+  readonly listings: ListingsRepository;
   readonly now: () => Date;
 }
 
 /** A month's trips and payments, and the cost of a trip when it is not the list's. */
-const accountRoutes = (router: Router, { partner, bookings }: PartnerDeps): void => {
+const accountRoutes = (router: Router, { partner, bookings, listings }: PartnerDeps): void => {
   router.get(
     '/months/:month',
     handle(async (req, res) => {
       const month = parse(isoMonth, req.params.month);
       // The 31st is past the end of a short month, which does no harm: the days are compared as text.
       const found = await bookings.between(`${month}-01`, `${month}-31`);
-      const [rates, costs, payouts] = await Promise.all([
+      const [rates, costs, payouts, listed] = await Promise.all([
         partner.rates(),
         partner.costs(found.map(({ id }) => id)),
         partner.payouts(month),
+        listings.all(),
       ]);
-      res.json(accountOf({ month, bookings: found, rates, costs, payouts }));
+      res.json(accountOf({ month, bookings: found, rates, costs, payouts, listings: listed }));
     }),
   );
 

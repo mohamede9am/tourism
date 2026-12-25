@@ -2,6 +2,8 @@ import { buildApp } from '../app';
 import { createLogger } from '../infra/logger';
 import { readContentConfig } from '../infra/content-config';
 import { runMessaging } from '../messaging-app';
+import { runChannels } from '../channels-app';
+import { connectionStatuses, readChannelsConfig } from '../modules/channels';
 import { MemoryMediaStore } from '../modules/media';
 import { messagingStatus, readHenaConfig } from '../modules/messaging';
 import { providerStatuses, readPaymentsConfig } from '../modules/payments';
@@ -23,12 +25,16 @@ const paymentEnv = preview ? { ...process.env, ...PREVIEW_ENV } : process.env;
 const stores = memoryStores();
 const henaConfig = readHenaConfig(process.env);
 runMessaging({ ...stores, henaConfig, webOrigin: process.env.WEB_ORIGIN ?? 'http://localhost:3000', logger });
+const channelsConfig = readChannelsConfig(process.env);
+runChannels({ ...stores, channelsConfig, logger });
 
 buildApp({
   logger,
   adminToken,
   ...stores,
   henaConfig,
+  channelsConfig,
+  channelStatuses: connectionStatuses(process.env),
   messagingStatus: messagingStatus(process.env),
   mediaStore: new MemoryMediaStore(),
   contentConfig: readContentConfig(process.env, process.env.WEB_ORIGIN ?? 'http://localhost:3000'),

@@ -6,6 +6,8 @@ export interface DayView {
   readonly state: DayState;
   /** The whole party's price on this day, in US cents. Only on a day that can be booked. */
   readonly totalMinor?: number;
+  /** The same for each level of the tour, by its id. Absent when the tour is sold one way. */
+  readonly byLevel?: Readonly<Record<string, number>>;
   readonly tag?: { readonly en: string; readonly ar: string };
 }
 
@@ -17,9 +19,21 @@ export interface Availability {
   readonly startTime?: string;
   readonly childPercent?: number;
   readonly extras?: readonly ExtraOffer[];
+  readonly levels?: readonly LevelOffer[];
   readonly lastDay?: string;
   readonly days?: readonly DayView[];
   readonly suggestions?: { readonly earliest?: string; readonly cheapest?: string };
+}
+
+/** A way to take the tour. Each one costs every person this much more than the price list. */
+export interface LevelOffer {
+  readonly id: string;
+  readonly en: string;
+  readonly ar: string;
+  readonly includesEn: readonly string[];
+  readonly includesAr: readonly string[];
+  readonly addPerPersonMinor: number;
+  readonly suggested: boolean;
 }
 
 /** Something a visitor can add while booking, as the team priced it. */
@@ -80,6 +94,7 @@ export interface CheckoutOrder extends Party {
   readonly pickup?: string;
   readonly notes?: string;
   readonly extras?: readonly string[];
+  readonly level?: string;
   readonly code?: string;
   readonly expectedTotalMinor: number;
 }
@@ -94,6 +109,7 @@ export interface BookingView extends Party {
   readonly startTime: string | null;
   readonly totalMinor: number | null;
   readonly extras: readonly ChargedExtra[];
+  readonly level: { readonly en: string; readonly ar: string } | null;
   readonly discountMinor: number;
   readonly name: string;
   readonly section: string;
@@ -132,7 +148,7 @@ export const getAvailability = (
   );
 
 export const getQuote = (
-  order: Pick<CheckoutOrder, 'tourRef' | 'date' | 'adults' | 'children' | 'extras' | 'code'>,
+  order: Pick<CheckoutOrder, 'tourRef' | 'date' | 'adults' | 'children' | 'extras' | 'level' | 'code'>,
 ): Promise<Quote> => call('checkout/quote', post(order));
 
 export const getToursOn = async (date: string, adults: number): Promise<readonly TourOnDay[]> =>

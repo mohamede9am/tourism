@@ -126,9 +126,40 @@ describe('what the partner is owed', () => {
   });
 
   it('charges a child the share the partner agreed to', () => {
-    const rate = { ...RATE, id: 'r', childPercent: 50 };
+    const rate = { ...RATE, id: 'r', childPercent: 50, addOns: [] };
     const online = { children: 1 } as Booking['online'];
     const trip = { itemRef: RATE.itemRef, date: '2027-01-10', partySize: 3 };
     expect(netFor([rate], online ? { ...trip, online } : trip)).toBe(27500);
+  });
+
+  it('adds what the partner charges for the level and the extras, and says when one was never entered', () => {
+    const addOns = [
+      { kind: 'level', id: 'comfort', netMinor: 1500, per: 'person' },
+      { kind: 'extra', id: 'photographer', netMinor: 6000, per: 'party' },
+    ] as const;
+    const rate = { ...RATE, id: 'r', childPercent: 100, addOns: [...addOns] };
+    const sold = (level: string, extras: string[]) =>
+      netFor([rate], {
+        ...{ itemRef: RATE.itemRef, date: '2027-01-10', partySize: 2 },
+        online: { children: 0, level: { id: level }, extras: extras.map((id) => ({ id })) } as unknown as NonNullable<
+          Booking['online']
+        >,
+      });
+    expect(sold('comfort', ['photographer'])).toBe(22000 + 3000 + 6000);
+    expect(sold('everything', [])).toBeNull();
+    expect(sold('comfort', ['airport'])).toBeNull();
+  });
+});
+
+describe('what a platform keeps', () => {
+  it('comes off what is left, and is asked for when nobody entered it', async () => {
+    await admin('put', '/partner/rates', RATE).expect(200);
+    await book({ source: 'viator' });
+    expect((await month()).totals).toMatchObject({ leftMinor: 0, incomplete: 1 });
+    const listing = { channel: 'viator', itemRef: RATE.itemRef, title: RATE.itemTitle, commissionPercent: 20 };
+    await admin('post', '/integrations/listings', listing).expect(201);
+    const account = await month();
+    expect(account.trips[0]).toMatchObject({ source: 'viator', commissionMinor: 6000 });
+    expect(account.totals).toMatchObject({ leftMinor: 30000 - 22000 - 6000, incomplete: 0 });
   });
 });

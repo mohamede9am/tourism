@@ -1,14 +1,16 @@
 import {
+  bookedLevel,
   contextFor,
   extrasFor,
   isOpen,
+  levelOf,
   partySize,
   stateOf,
   totalFor,
   type DayState,
   type TourSchedule,
 } from '../availability';
-import type { BookedExtra } from '../bookings';
+import type { BookedExtra, BookedLevel } from '../bookings';
 import type { Tour } from '../catalog';
 import { accepts, discountOn } from '../coupons';
 import { cairoClock } from '../../infra/days';
@@ -19,6 +21,7 @@ import type { CheckoutDeps, QuoteRequest } from './checkout.types';
 export interface Price {
   readonly tourMinor: number;
   readonly extras: readonly BookedExtra[];
+  readonly level?: BookedLevel;
   readonly discountMinor: number;
   readonly code?: string;
   readonly totalMinor: number;
@@ -56,13 +59,16 @@ const discount = async (
 };
 
 const priceOf = async (deps: CheckoutDeps, schedule: TourSchedule, request: QuoteRequest): Promise<Price> => {
+  const level = levelOf(schedule, request.level);
+  if (level === undefined) throw new HttpError(409, 'level_gone', 'That level is no longer offered');
   const tourMinor = totalFor(schedule, request, request.date);
   if (tourMinor === null) throw notBookable();
   const extras = extrasFor(schedule, request.extras, request);
   if (!extras) throw new HttpError(409, 'extra_gone', 'One of the extras is no longer offered');
   const off = await discount(deps, request, tourMinor);
   const added = extras.reduce((sum, item) => sum + item.totalMinor, 0);
-  return { tourMinor, extras, ...off, totalMinor: tourMinor - off.discountMinor + added };
+  const chosen = level ? { level: bookedLevel(level) } : {};
+  return { tourMinor, extras, ...chosen, ...off, totalMinor: tourMinor - off.discountMinor + added };
 };
 
 /** Checks a request against the tour, its schedule and the day, and answers what it would cost. */

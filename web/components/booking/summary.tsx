@@ -45,16 +45,18 @@ interface SummaryProps {
   readonly party: Party;
   readonly quote: Quote;
   readonly startTime: string | undefined;
+  readonly level?: string | undefined;
   readonly children?: ReactNode;
 }
 
 /** What is being booked, kept in view through the last two steps. */
-export function Summary({ copy, locale, title, day, party, quote, startTime, children }: SummaryProps) {
+export function Summary({ copy, locale, title, day, party, quote, startTime, level, children }: SummaryProps) {
   const count = party.adults + party.children;
   return (
     <div className="self-start rounded-2xl border border-line bg-paper p-4">
       <p className="text-sm text-muted">{copy.summary}</p>
       <p className="mt-1 font-semibold">{title}</p>
+      {level && <p className="text-sm">{level}</p>}
       <p className="mt-1">{formatDay(day.date, locale)}</p>
       {startTime && <p className="text-sm text-muted">{copy.startsAt.replace('{time}', startTime)}</p>}
       <PriceLines copy={copy} locale={locale} quote={quote} />

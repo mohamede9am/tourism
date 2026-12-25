@@ -4,6 +4,7 @@ import { MemoryAuditStore } from '../modules/audit';
 import { MemorySchedulesRepository } from '../modules/availability';
 import { MemoryBookingsRepository } from '../modules/bookings';
 import { MemoryAttractionsRepository, MemoryPackagesRepository, MemoryToursRepository } from '../modules/catalog';
+import { MemoryChannelsStore } from '../modules/channels';
 import { MemoryArticlesRepository } from '../modules/content';
 import { MemoryCouponsRepository } from '../modules/coupons';
 import { MemoryListingsRepository } from '../modules/integrations';
@@ -29,6 +30,7 @@ export const memoryStores = (): Stores => ({
   messaging: new MemoryMessagingRepository(),
   notes: new MemoryNotesRepository(),
   listings: new MemoryListingsRepository(),
+  channels: new MemoryChannelsStore(),
   bookings: new MemoryBookingsRepository(),
   tours: new MemoryToursRepository(),
   attractions: new MemoryAttractionsRepository(),

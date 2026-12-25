@@ -30,6 +30,18 @@ const CAIRO = new Intl.DateTimeFormat('en-CA', {
   hourCycle: 'h23',
 });
 
+const CAIRO_OFFSET = new Intl.DateTimeFormat('en-US', { timeZone: 'Africa/Cairo', timeZoneName: 'longOffset' });
+
+/** How far Cairo is ahead of UTC at a moment, as `+02:00` or, in summer, `+03:00`. */
+const offsetAt = (moment: Date): string =>
+  CAIRO_OFFSET.formatToParts(moment)
+    .find(({ type }) => type === 'timeZoneName')
+    ?.value.replace('GMT', '') || '+00:00';
+
+/** A date and a time in Cairo as a full ISO moment with its offset, e.g. `2027-02-10T08:00:00+02:00`. */
+export const cairoMoment = (day: string, time: string): string =>
+  `${day}T${time}:00${offsetAt(new Date(`${day}T${time}:00+02:00`))}`;
+
 export interface CairoClock {
   /** Today's date in Cairo. */
   readonly day: string;

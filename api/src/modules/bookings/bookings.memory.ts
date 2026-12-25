@@ -7,7 +7,9 @@ import {
   type BookingChange,
   type BookingFilter,
   type BookingInput,
+  type BookingOrigin,
   type BookingPatch,
+  type BookingSource,
   type BookingsRepository,
   type OnlineDetails,
 } from './bookings.types';
@@ -57,11 +59,11 @@ export class MemoryBookingsRepository implements BookingsRepository {
     return [...this.bookings.values()].filter(({ updatedAt }) => updatedAt >= since.toISOString());
   }
 
-  async create(input: BookingInput, reference: string, online?: OnlineDetails): Promise<Booking> {
+  async create(input: BookingInput, reference: string, origin: BookingOrigin = {}): Promise<Booking> {
     const now = new Date().toISOString();
     const booking: Booking = {
       ...input,
-      ...(online ? { online } : {}),
+      ...origin,
       id: randomUUID(),
       reference,
       createdAt: now,
@@ -102,6 +104,13 @@ export class MemoryBookingsRepository implements BookingsRepository {
     return [...this.bookings.values()].find((item) => item.reference === reference) ?? null;
   }
 
+  async findByExternal(source: BookingSource, externalReference: string): Promise<Booking | null> {
+    const found = [...this.bookings.values()]
+      .filter((item) => item.source === source && item.externalReference === externalReference)
+      .reverse();
+    return found.find((item) => item.status !== 'cancelled') ?? found[0] ?? null;
+  }
+
   async forItem(itemRef: string, from: string, to: string): Promise<Booking[]> {
     return (await this.between(from, to))
       .filter((item) => item.itemRef === itemRef)
@@ -112,10 +121,12 @@ export class MemoryBookingsRepository implements BookingsRepository {
     const current = this.bookings.get(id);
     if (!current) return null;
     const online = current.online && change.online ? { ...current.online, ...change.online } : current.online;
+    const channel = current.channel && change.channel ? { ...current.channel, ...change.channel } : current.channel;
     const next: Booking = {
       ...current,
       ...(change.status ? { status: change.status } : {}),
       ...(online ? { online } : {}),
+      ...(channel ? { channel } : {}),
       updatedAt: new Date().toISOString(),
     };
     this.bookings.set(id, next);

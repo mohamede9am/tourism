@@ -19,6 +19,7 @@ import { Dialog } from '../ui/dialog';
 import { Badge, Chips, EmptyState, PageHeader, Skeleton } from '../ui/misc';
 import { QueryState } from '../ui/query-state';
 import { useResourceMutations } from '../use-resource';
+import { Connections, HandTasks } from './connections';
 import { ListingForm, type ListingBody } from './listing-form';
 
 const STATUS_TONE: Readonly<Record<ListingStatus, 'primary' | 'gold' | 'muted' | 'danger' | 'neutral'>> = {
@@ -68,9 +69,10 @@ function ListingRow({ listing, onEdit, onDelete }: { listing: Listing; onEdit: (
         <p className="truncate font-medium">{listing.title}</p>
         <p className="text-xs text-muted">
           <bdi>{t.platforms.channels[listing.channel]}</bdi>
-          {listing.commissionPercent !== undefined && <span dir="ltr"> · {listing.commissionPercent}%</span>}
+          {listing.commissionPercent !== undefined && <bdi className="ms-2">{listing.commissionPercent}%</bdi>}
         </p>
       </div>
+      {listing.connected && <Badge tone="gold">{t.channelsLink.connected}</Badge>}
       <Badge tone={STATUS_TONE[listing.status]}>{t.platforms.statuses[listing.status]}</Badge>
       <div className="flex">
         {listing.url && (
@@ -185,6 +187,7 @@ export function PlatformsScreen() {
     <>
       <PageHeader title={t.platforms.title} action={newButton} />
       <SummaryTiles summary={summary.data?.summary} />
+      <HandTasks />
       <div className="my-5">
         <Chips options={options} value={channel} onChange={setChannel} label={t.platforms.channel} />
       </div>
@@ -196,6 +199,7 @@ export function PlatformsScreen() {
         empty={<EmptyState icon={Share2} title={t.platforms.empty} hint={t.platforms.emptyHint} action={newButton} />}
       />
       <ListingList items={items} onEdit={(listing) => setEditing({ listing })} onDelete={(id) => remove.mutate(id)} />
+      <Connections />
       <ListingEditor
         editing={editing}
         busy={save.isPending}
