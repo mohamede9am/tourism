@@ -126,6 +126,12 @@
   background: linear-gradient(#131c2e, #232f62 60%, #5d4078);
   color: #fff;
 }
+.menu:focus {
+  outline: none;
+}
+.menu :focus-visible {
+  outline-color: #ffd08a;
+}
 .menu[open] {
   display: flex;
   flex-direction: column;

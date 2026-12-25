@@ -25,7 +25,7 @@ export function MenuSheet(props: MenuSheetProps) {
   const { sheet, brand, home, groups, build, search, languages, copy, isHere } = props;
   const close = (): void => sheet.current?.close();
   return (
-    <dialog ref={sheet} className="menu" aria-label={copy.menu}>
+    <dialog ref={sheet} tabIndex={-1} className="menu" aria-label={copy.menu}>
       <div className="menu-top">
         <Link prefetch={false} href={home.href} onClick={close} aria-label={home.label}>
           <Logo name={brand} />

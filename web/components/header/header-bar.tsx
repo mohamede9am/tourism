@@ -58,6 +58,11 @@ export function HeaderBar(props: HeaderBarProps) {
   const isHere = useIsHere();
   const sheet = useRef<HTMLDialogElement>(null);
   useEffect(() => sheet.current?.close(), [pathname]);
+  // The sheet itself takes the focus: left alone, the browser gives it to the logo and draws a ring around it.
+  const openSheet = (): void => {
+    sheet.current?.showModal();
+    sheet.current?.focus();
+  };
   return (
     <header className="header" data-solid={solid ? '' : undefined}>
       <div className="header-row">
@@ -73,12 +78,7 @@ export function HeaderBar(props: HeaderBarProps) {
           <Link prefetch={false} href={build.href} className="header-build">
             {build.label}
           </Link>
-          <button
-            type="button"
-            aria-label={copy.open}
-            onClick={() => sheet.current?.showModal()}
-            className="header-icon header-burger"
-          >
+          <button type="button" aria-label={copy.open} onClick={openSheet} className="header-icon header-burger">
             <MenuIcon />
           </button>
         </div>
