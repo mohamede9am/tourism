@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { absoluteUrl, pathFor, touristAttraction } from '@siyaha/seo-core';
 import { ArticleSticky, TourCtaCard, TourCtaInline } from '@/components/article/tour-cta';
+import { AudioLink } from '@/components/audio/audio-link';
 import { Faq, TourCard } from '@/components/blocks';
 import { PlaceMap } from '@/components/map/place-map';
 import { ThemeLinks } from '@/components/map/theme-links';
@@ -13,6 +14,7 @@ import { NearbySites } from '@/components/place/nearby-sites';
 import { PlaceActions } from '@/components/place/place-opening';
 import { PlaceText } from '@/components/place/place-text';
 import { JsonLd } from '@/components/seo';
+import { audioForPlaces } from '@/lib/audio/repository';
 import { photoUrl, photosOf } from '@/lib/content/images';
 import { decodeSlug, findAttraction, listAttractions, toursVisiting, translationsOf } from '@/lib/content/repository';
 import { sourceLabel } from '@/lib/content/sources';
@@ -78,6 +80,7 @@ export default async function AttractionPage({ params }: Props) {
       }}
     >
       <article>
+        <AudioLink section={section} stop={audioForPlaces(section, [attraction.id])} />
         <ThemeLinks section={section} themeIds={attraction.themeIds} />
         <PlaceFamily section={section} place={attraction} />
         <Gallery

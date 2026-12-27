@@ -1,4 +1,5 @@
 import { pathFor, type Route, type SectionCode, type Translation } from '@siyaha/seo-core';
+import { listAudioStops } from './audio/repository';
 import {
   listArticles,
   listAttractions,
@@ -16,6 +17,7 @@ const LISTED: Partial<Record<Route['type'], (section: SectionCode) => readonly u
   itinerariesIndex: listItineraries,
   attractionsIndex: listAttractions,
   mapIndex: listMapThemes,
+  audioIndex: listAudioStops,
   guideIndex: (section) => listArticles(section, 'guide'),
   historyIndex: (section) => listArticles(section, 'history'),
 };

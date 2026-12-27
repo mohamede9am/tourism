@@ -4,7 +4,7 @@ import { z } from 'zod';
  * What a visitor does on the way to a booking. Only counts are kept: how many times each thing happened on each page
  * on each day. No visitor, address, device or session is stored, so there is nobody to recognise in the numbers.
  */
-export const EVENTS = ['view', 'book_open', 'trip_ask', 'whatsapp', 'request_sent'] as const;
+export const EVENTS = ['view', 'book_open', 'trip_ask', 'whatsapp', 'request_sent', 'audio_play'] as const;
 export type EventName = (typeof EVENTS)[number];
 
 const sitePath = z
@@ -33,7 +33,7 @@ export interface MeasureStore {
   byPage(query: MeasureQuery): Promise<PageCounts[]>;
 }
 
-export const NO_COUNTS: Counts = { view: 0, book_open: 0, trip_ask: 0, whatsapp: 0, request_sent: 0 };
+export const NO_COUNTS: Counts = { view: 0, book_open: 0, trip_ask: 0, whatsapp: 0, request_sent: 0, audio_play: 0 };
 
 /** Joins the counts of single events into one line per page. */
 export const toPages = (rows: readonly { path: string; event: EventName; count: number }[]): PageCounts[] => {

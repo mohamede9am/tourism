@@ -1,5 +1,5 @@
 /** The things worth counting on the way to a booking. The same list is checked by the API (`modules/measure`). */
-export type MeasuredEvent = 'view' | 'book_open' | 'trip_ask' | 'whatsapp' | 'request_sent';
+export type MeasuredEvent = 'view' | 'book_open' | 'trip_ask' | 'whatsapp' | 'request_sent' | 'audio_play';
 
 /** A browser that asks not to be tracked is not counted, though a count here names nobody. */
 const optedOut = (): boolean => {

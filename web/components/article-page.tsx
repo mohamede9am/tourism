@@ -16,10 +16,12 @@ import { requireSection } from '@/lib/params';
 import { backdropOfArticle } from '@/lib/scenes';
 import { pageMetadata } from '@/lib/seo';
 import { enabledSections, organizationId, siteUrl } from '@/lib/site';
+import { audioForArticle } from '@/lib/audio/repository';
 import { ArticleBody } from './article/body';
 import { articlePhotos } from './article/photos';
 import { SeriesNav } from './article/series-nav';
 import { ArticleSticky, TourCtaCard, TourCtaInline } from './article/tour-cta';
+import { AudioLink } from './audio/audio-link';
 import { Faq } from './blocks';
 import { Gallery } from './gallery';
 import { brandName } from './header/site-header';
@@ -111,6 +113,7 @@ export async function ArticlePage({ kind, params }: { kind: Kind; params: Articl
       <article>
         <div className="read-progress" aria-hidden="true" />
         <p className="article-answer">{item.text.answer}</p>
+        <AudioLink section={section} stop={audioForArticle(section, item.id)} />
         <When kind={kind} section={section} articleId={item.id} />
         <Story section={section} articleId={item.id} />
         <Gallery

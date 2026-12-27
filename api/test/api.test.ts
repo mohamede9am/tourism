@@ -502,7 +502,10 @@ describe('counting what visitors do', () => {
       .set('Authorization', `Bearer ${TOKEN}`)
       .expect(200);
     expect(body.items).toEqual([
-      { path: '/en/tours', counts: { view: 2, book_open: 0, trip_ask: 0, whatsapp: 0, request_sent: 1 } },
+      {
+        path: '/en/tours',
+        counts: { view: 2, book_open: 0, trip_ask: 0, whatsapp: 0, request_sent: 1, audio_play: 0 },
+      },
     ]);
   });
 });

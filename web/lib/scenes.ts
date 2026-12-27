@@ -19,6 +19,7 @@ export const PAGE_BACKDROPS: Readonly<Record<string, Backdrop>> = {
   packages: at('today', 'dusk'),
   itinerariesIndex: at('giza', 'dusk'),
   historyIndex: at('giza', 'night'),
+  audioIndex: at('giza', 'gold'),
   guideIndex: at('babylon', 'day'),
   planYourTrip: at('river', 'dawn'),
   search: at('river', 'day'),

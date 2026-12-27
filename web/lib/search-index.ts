@@ -1,5 +1,6 @@
 import { pathFor, type SectionCode } from '@siyaha/seo-core';
 import { listArticles, listAttractions, listItineraries, listPackages, listTours } from './content/repository';
+import { audioRoute, listAudioStops } from './audio/repository';
 import type { SearchEntry } from './search';
 
 /** Everything a visitor can look for, in one section's language. Built on the server and sent with the search page. */
@@ -27,6 +28,12 @@ export const searchIndex = (section: SectionCode): SearchEntry[] => [
     title: item.text.name,
     note: item.text.summary,
     path: pathFor(section, { type: 'attraction', slug: item.text.slug }),
+  })),
+  ...listAudioStops(section).map((item): SearchEntry => ({
+    kind: 'article',
+    title: item.text.title,
+    note: item.text.description,
+    path: pathFor(section, audioRoute(item.text.slug)),
   })),
   ...(['guide', 'history'] as const).flatMap((kind) =>
     listArticles(section, kind).map((item): SearchEntry => ({

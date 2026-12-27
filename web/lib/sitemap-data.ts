@@ -1,4 +1,6 @@
 import { pathFor, type Route, type SitemapPage } from '@siyaha/seo-core';
+import { audioTranslations } from './audio/repository';
+import { audioStops } from './content/seed/audio';
 import { allContent, destinationSlug, listTopics, translationsOf } from './content/repository';
 import { allReviews } from './content/reviews';
 import { pageTranslations } from './section-pages';
@@ -20,6 +22,7 @@ const FIXED: readonly Route[] = [
   { type: 'historyIndex' },
   { type: 'mapIndex' },
   { type: 'itinerariesIndex' },
+  { type: 'audioIndex' },
   { type: 'planYourTrip' },
   { type: 'static', page: 'about' },
   { type: 'static', page: 'contact' },
@@ -46,6 +49,7 @@ const generalPages = (content: ReturnType<typeof allContent>): SitemapPage[] => 
       translations: translationsOf(item.t, (text) => ({ type: 'itinerary', slug: text.slug })),
       lastModified: item.updatedAt,
     })),
+    ...audioStops.map(({ id, updatedAt }) => ({ translations: audioTranslations(id), lastModified: updatedAt })),
     ...content.categories.map((item) => ({
       translations: translationsOf(item.t, (text, section) => {
         const parent = destinationSlug(item.destinationId, section);

@@ -60,6 +60,9 @@ The owner is a marketer and former developer. Reply in Egyptian Arabic. Code, co
     listing is switched to sell from our calendar (`docs/engineering/15-channels.md`). Its log never holds a customer.
 29. The change between pages belongs to `components/motion/page-transitions.tsx` alone; no page or link adds its own.
     A figure takes its colours from the theme variables, so it works on both grounds in `infographics/figures.css`.
+30. The audio guide (`components/audio`, `lib/content/seed/audio`): a stop has one chapter for each scene of the story it
+    moves, only facts and numbers its articles give, and a page whose first screen is the player. Its voice is recorded
+    by `scripts/audio/narrate.py`; changing a sentence means recording it again (`docs/engineering/16-audio-guide.md`).
 10. `pnpm verify` and `pnpm build` pass before any commit.
 
 ## Open decisions for the owner

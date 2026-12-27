@@ -9,7 +9,7 @@ import { useDash } from '../providers';
 import { Chips, EmptyState, PageHeader, Skeleton } from '../ui/misc';
 import { QueryState } from '../ui/query-state';
 
-const EVENTS = ['view', 'book_open', 'trip_ask', 'whatsapp', 'request_sent'] as const;
+const EVENTS = ['view', 'book_open', 'trip_ask', 'whatsapp', 'request_sent', 'audio_play'] as const;
 type EventName = (typeof EVENTS)[number];
 interface PageCounts {
   readonly path: string;

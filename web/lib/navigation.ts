@@ -1,4 +1,5 @@
 import { pathFor, type Route, type SectionCode } from '@siyaha/seo-core';
+import { audioCopy } from './audio/copy';
 import { photoCard, type CardPhoto } from './card-photo';
 import { PEOPLE } from './content/images-people';
 import { listMapThemes } from './content/repository';
@@ -49,6 +50,7 @@ export const navigation = (section: SectionCode): readonly NavGroup[] => {
       photo: photoCard(PEOPLE.morning, section),
       links: [
         ...link(t.history, { type: 'historyIndex' }),
+        ...link(audioCopy(section).name, { type: 'audioIndex' }),
         ...link(t.guide, { type: 'guideIndex' }),
         ...link(t.questions, { type: 'static', page: 'faq' }),
       ],

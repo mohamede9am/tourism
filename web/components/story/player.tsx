@@ -1,15 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-
-/** The movement of each story, fetched with it. */
-const TIMELINES = {
-  pyramids: () => import('./pyramid-timeline'),
-  tutankhamun: () => import('./tomb-timeline'),
-  cairo: () => import('./cairo-timeline'),
-} as const;
-
-export type StoryId = keyof typeof TIMELINES;
+import { TIMELINES, type StoryId } from './timelines';
 
 const QUIET = '(prefers-reduced-motion: reduce)';
 

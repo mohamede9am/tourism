@@ -291,5 +291,35 @@ export const article = (input: ArticleInput): JsonLd => ({
     : {}),
 });
 
+export interface AudioInput {
+  readonly name: string;
+  readonly description: string;
+  /** The page the recording is played on. */
+  readonly url: string;
+  readonly contentUrl: string;
+  readonly seconds: number;
+  readonly language: string;
+  readonly uploadedAt: string;
+  readonly transcript: string;
+  readonly organizationId: string;
+}
+
+/** A recording with everything it says. Free to hear, so it says so. */
+export const audioObject = (input: AudioInput): JsonLd => ({
+  '@context': CONTEXT,
+  '@type': 'AudioObject',
+  name: input.name,
+  description: input.description,
+  url: input.url,
+  contentUrl: input.contentUrl,
+  encodingFormat: 'audio/mpeg',
+  duration: `PT${Math.floor(input.seconds / 60)}M${Math.round(input.seconds % 60)}S`,
+  inLanguage: input.language,
+  uploadDate: input.uploadedAt,
+  transcript: input.transcript,
+  isAccessibleForFree: true,
+  publisher: { '@id': input.organizationId },
+});
+
 /** Safe to place inside a script tag: `<` can never close the tag early. */
 export const serializeJsonLd = (data: JsonLd): string => JSON.stringify(data).replace(/</g, '\\u003c');

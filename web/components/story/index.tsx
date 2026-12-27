@@ -7,7 +7,8 @@ import { tombStory } from '@/lib/stories/tutankhamun';
 import type { StoryStep, StoryText, StoryTexts } from '@/lib/stories/types';
 import { CairoScene } from './cairo-scene';
 import { PyramidScene } from './pyramid-scene';
-import { StoryPlayer, type StoryId } from './player';
+import { StoryPlayer } from './player';
+import type { StoryId } from './timelines';
 import { TombScene } from './tomb-scene';
 import './story.css';
 
@@ -40,6 +41,34 @@ const STORIES: Readonly<Record<string, Story>> = {
     skies: ['morning', 'noon', 'dusk', 'night'],
   },
 };
+
+function Skies({ story }: { story: Story }) {
+  return story.skies.map((time) => (
+    <div key={time} data-s={`sky-${time}`} className={`story-sky story-sky-${time}`} aria-hidden="true" />
+  ));
+}
+
+/** What moves a story's picture from outside this folder: its timeline, and the words written inside the drawing. */
+export const storyOf = (section: SectionCode, articleId: string) => {
+  const story = STORIES[articleId];
+  const text = story?.texts[section];
+  return story && text ? { id: story.id, metre: text.metre, labels: text.labels.join('|') } : null;
+};
+
+/** A story's picture without its words, finished, for something other than the scroll to move. */
+export function StoryPicture({ section, articleId }: { section: SectionCode; articleId: string }) {
+  const story = STORIES[articleId];
+  const text = story?.texts[section];
+  if (!story || !text) return null;
+  return (
+    <>
+      <Skies story={story} />
+      <div className="story-picture">
+        <story.Scene text={text} />
+      </div>
+    </>
+  );
+}
 
 function Caption({ step }: { step: StoryStep }) {
   return (
@@ -83,9 +112,7 @@ export function Story({ section, articleId }: { section: SectionCode; articleId:
       style={{ '--steps': text.steps.length } as CSSProperties}
     >
       <div className="story-stage">
-        {story.skies.map((time) => (
-          <div key={time} data-s={`sky-${time}`} className={`story-sky story-sky-${time}`} aria-hidden="true" />
-        ))}
+        <Skies story={story} />
         <div className="story-bars" aria-hidden="true">
           {text.steps.map((step) => (
             <i key={step.title}>

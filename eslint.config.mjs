@@ -36,6 +36,14 @@ export default tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
+    // Runs in the browser beside the pages, as it is written.
+    files: ['web/public/*.js'],
+    languageOptions: {
+      globals: Object.fromEntries(['self', 'caches', 'fetch', 'Response', 'URL', 'setTimeout'].map((n) => [n, false])),
+    },
+    rules: LIMITS,
+  },
+  {
     files: ['**/*.ts'],
     rules: { ...LIMITS, 'max-lines-per-function': ['error', { max: 50, skipBlankLines: true, skipComments: true }] },
   },

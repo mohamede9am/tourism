@@ -16,6 +16,11 @@ const config: NextConfig = {
       source: '/images/library/:file*',
       headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
     },
+    // A recording's address carries a mark of its content (`scripts/audio/narrate.py`).
+    {
+      source: '/audio/:file*',
+      headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+    },
     {
       source: '/fonts/:file*',
       headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],

@@ -38,6 +38,7 @@ change(
 // Files named by hand in the code do not get the base path from Next. They are changed here, before the build: the
 // built pages carry data whose length is counted, so changing text in them afterwards breaks them.
 change('lib/content/images.ts', '/images/places/', `${BASE}/images/places/`);
+change('lib/audio/recordings.json', '"/audio/', `"${BASE}/audio/`);
 change('app/[section]/layout.tsx', '`/fonts/', `\`${BASE}/fonts/`);
 
 run('pnpm install --frozen-lockfile --prefer-offline', copy);

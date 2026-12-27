@@ -1,4 +1,6 @@
 import { absoluteUrl, pathFor, type LlmsGroup, type Route, type SectionCode } from '@siyaha/seo-core';
+import { audioCopy } from './audio/copy';
+import { audioRoute, listAudioStops } from './audio/repository';
 import {
   listArticles,
   listAttractions,
@@ -105,6 +107,11 @@ export const llmsGroups = (section: SectionCode): LlmsGroup[] => {
     ),
     group(section, t.guide, [...topicEntries(section, 'guide'), ...articleEntries(section, 'guide')]),
     group(section, t.history, [...topicEntries(section, 'history'), ...articleEntries(section, 'history')]),
+    group(
+      section,
+      audioCopy(section).name,
+      listAudioStops(section).map((item) => ({ title: item.text.title, route: audioRoute(item.text.slug) })),
+    ),
     ...planningGroups(section),
   ].filter((item) => item.links.length > 0);
 };
