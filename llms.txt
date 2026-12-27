@@ -98,6 +98,12 @@
 - [Battle of Badr: what happened, the numbers, why it matters](https://mohamede9am.github.io/tourism/en/history/battle-of-badr)
 - [Battle of Uhud: what happened and why the day turned](https://mohamede9am.github.io/tourism/en/history/battle-of-uhud)
 
+## Audio guide
+
+- [Great Pyramid of Giza audio guide](https://mohamede9am.github.io/tourism/en/audio-guide/great-pyramid-of-giza)
+- [Tutankhamun audio guide: the tomb and the gold](https://mohamede9am.github.io/tourism/en/audio-guide/tutankhamun-treasure)
+- [Historic Cairo audio guide: a thousand years](https://mohamede9am.github.io/tourism/en/audio-guide/historic-cairo)
+
 ## Map
 
 - [Map of Cairo attractions](https://mohamede9am.github.io/tourism/en/map)
