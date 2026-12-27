@@ -1,6 +1,6 @@
 import { SECTIONS, pathFor, type SectionCode } from '@siyaha/seo-core';
-import { bookableTour } from './booking/bookable';
 import { formatUsd } from './booking/dates';
+import { priceListOf } from './booking/price-list';
 import { cardPhoto, type CardPhoto } from './card-photo';
 import { leadPhoto } from './content/images';
 import { ratingOf, reviewsOf } from './content/reviews';
@@ -57,9 +57,9 @@ const ratingText = (tour: TourView, section: SectionCode): TourCardData['rating'
 
 export const tourCardData = (section: SectionCode, tour: TourView): TourCardData => {
   const t = dictionary(section);
-  const online = bookableTour(tour.id);
-  // A tour booked online shows the price its schedule charges; any other shows the price the catalogue gives it.
-  const priceMinor = online?.fromMinor ?? tour.fromPriceMinor;
+  const prices = priceListOf(section, tour.id);
+  // The price list first; a tour without one shows the price the catalogue gives it.
+  const priceMinor = prices?.fromMinor ?? tour.fromPriceMinor;
   const photo = photoOf(tour, section);
   const rating = ratingText(tour, section);
   return {
@@ -73,7 +73,7 @@ export const tourCardData = (section: SectionCode, tour: TourView): TourCardData
     durationText: `${tour.durationHours} ${t.hours}`,
     priceMinor,
     priceText: priceMinor === undefined ? t.askPrice : `${t.priceFrom} ${formatUsd(priceMinor)} ${t.perPerson}`,
-    ...(online ? { onlineText: t.cardOnline } : {}),
+    ...(prices?.online ? { onlineText: t.cardOnline } : {}),
     ...(rating ? { rating } : {}),
     ...(photo ? { photo } : {}),
     stops: tour.text.itinerary

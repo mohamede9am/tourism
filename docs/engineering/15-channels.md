@@ -60,6 +60,13 @@ deleted after 60 days.
 Checked: `api/test/channels.test.ts` plays both protocols against the real app, including two platforms asking for the
 last place at once.
 
+The account on each platform has to be the operating partner's (checked 27 December 2026): GetYourGuide accepts only
+direct operators and refuses resellers, travel agencies and destination management companies, and Viator requires public
+liability insurance and the local licences. GetYourGuide's terms also ask for a price at least as good as our own site's,
+so a tour has one price everywhere.
+Sources: https://supply.getyourguide.support/hc/en-us/articles/13980993520925-Who-can-apply-to-be-a-Supply-Partner ,
+https://www.getyourguide.com/c/supplier-terms-and-conditions/
+
 Not checked: nothing has talked to a real platform. Before going live:
 
 - GetYourGuide: accepted as a supplier, keys agreed in their Integrator Portal, their self-test, then their certification.

@@ -60,6 +60,10 @@ export const bookingDe: BookingCopy = {
   priceAll: '{price} für die ganze Gruppe',
   priceChild: 'Kinder zahlen {percent} % davon.',
   priceNote: 'An manchen Tagen ist der Preis höher oder niedriger. Der Kalender zeigt den genauen Preis Ihres Tages.',
+  priceNoteAsk:
+    'Das ist unsere Preisliste. Den Gesamtpreis Ihres Tages bestätigen wir auf WhatsApp, bevor Sie etwas bezahlen.',
+  levelAsk: 'Stufe',
+  levelLater: 'Entscheide ich später',
   people: 'Personen',
   extras: 'Ihren Tag ergänzen (optional)',
   perPerson: '{price} pro Person',

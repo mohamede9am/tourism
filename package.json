@@ -17,6 +17,7 @@
     "sync:catalog": "node scripts/sync-catalog.mjs",
     "import:seed-tours": "pnpm --filter @siyaha/api exec tsx ../scripts/import-seed-tours.mts",
     "audit:site": "node scripts/audit-site.mjs",
+    "import:seed-prices": "pnpm --filter @siyaha/api exec tsx ../scripts/import-seed-prices.mts",
     "import:seed-places": "pnpm --filter @siyaha/api exec tsx ../scripts/import-seed-places.mts",
     "fetch:images": "node scripts/fetch-images.mjs"
   },

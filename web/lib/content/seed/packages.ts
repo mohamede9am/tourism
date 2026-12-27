@@ -9,7 +9,13 @@ export const packages: readonly Package[] = [
     nights: 3,
     tourIds: ['pyramids-gem', 'old-city'],
     dayTourIds: [null, 'pyramids-gem', 'old-city', null],
-    tiers: [{ tier: 'comfort' }, { tier: 'pyramidsView' }, { tier: 'deluxe' }, { tier: 'luxury' }],
+    // From the package prices of competing companies; the other hotels are priced when asked for.
+    tiers: [
+      { tier: 'comfort', fromPriceMinor: 54900 },
+      { tier: 'pyramidsView' },
+      { tier: 'deluxe' },
+      { tier: 'luxury' },
+    ],
     updatedAt: DRAFT,
     t: {
       en: {

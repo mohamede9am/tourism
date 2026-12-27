@@ -66,4 +66,5 @@ The owner is a marketer and former developer. Reply in Egyptian Arabic. Code, co
 
 - Final brand name and domain.
 - Whether the operating partner and licence number appear in the footer.
-- Net rates from the partner, which set every price.
+- Net rates from the partner. The selling prices are set (owner, 2026-12-27) in `web/lib/content/seed/prices.ts` and are
+  checked against them before online booking opens; until then a tour shows its price and is agreed in the chat.

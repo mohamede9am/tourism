@@ -3,7 +3,8 @@ import { pathFor, type SectionCode } from '@siyaha/seo-core';
 import { PriceLine } from '@/components/blocks';
 import { BookOnline } from '@/components/booking/book-online';
 import { BOOK_ID } from '@/lib/booking/anchor';
-import { bookingCopy } from '@/lib/booking/copy';
+import { bookingCopy, localeOf, type BookingCopy } from '@/lib/booking/copy';
+import type { PriceList } from '@/lib/booking/price-list';
 import type { Tour, TourText } from '@/lib/content/types';
 import { dictionary } from '@/lib/i18n';
 import { guideLanguageNames } from '@/lib/language';
@@ -17,15 +18,22 @@ interface TourSideProps {
   readonly tour: Tour & { readonly text: TourText };
   readonly path: string;
   readonly price: number | undefined;
-  readonly online: boolean;
+  readonly prices: PriceList | undefined;
 }
+
+/** Only what the request form says about the price, so the whole booking dictionary is not written into the page. */
+const estimateWords = ({ from, priceAll, levelAsk, levelLater, priceNoteAsk }: BookingCopy) => ({
+  ...{ from, priceAll, levelAsk, levelLater, priceNoteAsk },
+});
 
 /**
  * The price, the date and the button. Beside the text on a wide window; on a phone it comes right after what the tour
  * includes, before anything that leads to another page.
  */
-export function TourSide({ section, tour, path, price, online }: TourSideProps) {
+export function TourSide({ section, tour, path, price, prices }: TourSideProps) {
   const t = dictionary(section);
+  const online = prices?.online ?? false;
+  const words = bookingCopy(section);
   // The planner opens knowing which tour the question is about.
   const quoteHref = `${pathFor(section, { type: 'planYourTrip' })}?about=${encodeURIComponent(tour.text.title)}#request`;
   return (
@@ -37,7 +45,7 @@ export function TourSide({ section, tour, path, price, online }: TourSideProps) 
       <PriceLine section={section} priceMinor={price} />
       {online && (
         <BookOnline
-          label={bookingCopy(section).bookOnline}
+          label={words.bookOnline}
           section={section}
           tourRef={tour.id}
           title={tour.text.title}
@@ -51,6 +59,7 @@ export function TourSide({ section, tour, path, price, online }: TourSideProps) 
         section={section}
         whatsappNumber={whatsappNumber()}
         reference={pageReference(path)}
+        {...(prices ? { estimate: { prices, locale: localeOf(section), words: estimateWords(words) } } : {})}
         copy={{
           date: t.bookDate,
           people: t.bookPeople,

@@ -1,6 +1,6 @@
 import { SECTIONS, pathFor, type SectionCode } from '@siyaha/seo-core';
-import { bookableTour } from '../booking/bookable';
 import { formatUsd } from '../booking/dates';
+import { priceListOf, type PriceList } from '../booking/price-list';
 import { plainInline } from '../content/inline';
 import {
   listArticles,
@@ -11,7 +11,7 @@ import {
   staticPage,
 } from '../content/repository';
 import type { FaqEntry } from '../content/types';
-import { dictionary } from '../i18n';
+import { dictionary, type Dictionary } from '../i18n';
 
 /**
  * A piece of the site small enough to answer one question: a tour's overview, a place's facts, one section of an
@@ -36,6 +36,13 @@ type Page = Pick<Passage, 'title' | 'path'>;
 const answers = (page: Page, faq: readonly FaqEntry[]): Passage[] =>
   faq.map((entry) => ({ ...page, heading: entry.question, text: entry.answer, isAnswer: true }));
 
+/** A tour sold on its page says so; one with a price list gives its price and that the team confirms it. */
+const priceWords = (t: Dictionary, prices: PriceList | undefined): string => {
+  if (!prices) return t.assistantAskPrice;
+  const from = `${formatUsd(prices.fromMinor)} ${t.perPerson}.`;
+  return prices.online ? `${t.assistantBookable} ${from}` : `${t.priceFrom} ${from} ${t.assistantAskPrice}`;
+};
+
 const tourPassages = (section: SectionCode): Passage[] => {
   const t = dictionary(section);
   const { language, dir } = SECTIONS[section];
@@ -44,11 +51,11 @@ const tourPassages = (section: SectionCode): Passage[] => {
   const semi = dir === 'rtl' ? '؛ ' : '; ';
   return listTours(section).flatMap((tour) => {
     const page = { title: tour.text.title, path: pathFor(section, { type: 'tour', slug: tour.text.slug }) };
-    const online = bookableTour(tour.id);
+    const prices = priceListOf(section, tour.id);
     // The price comes second: it is what most people ask, and an answer shows the opening of a passage.
     const facts = [
       tour.text.summary,
-      online ? `${t.assistantBookable} ${formatUsd(online.fromMinor)} ${t.perPerson}.` : t.assistantAskPrice,
+      priceWords(t, prices),
       `${t.duration}: ${tour.durationHours} ${t.hours}.`,
       `${t.guideLanguages}: ${listed.format(tour.guideLanguages.map((code) => names.of(code) ?? code))}.`,
       tour.text.highlights.length ? `${t.highlights}: ${tour.text.highlights.join(semi)}.` : '',

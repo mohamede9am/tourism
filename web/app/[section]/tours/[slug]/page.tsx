@@ -24,7 +24,7 @@ import {
   translationsOf,
 } from '@/lib/content/repository';
 import { BOOK_ID } from '@/lib/booking/anchor';
-import { bookableTour, type BookableTour } from '@/lib/booking/bookable';
+import { priceListOf, type PriceList } from '@/lib/booking/price-list';
 import { ratingOf, reviewsOf } from '@/lib/content/reviews';
 import { bookingCopy, localeOf } from '@/lib/booking/copy';
 import { dictionary } from '@/lib/i18n';
@@ -64,16 +64,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 /** A price that is the same for one person and for six has nothing to draw. */
-const hasPrices = ({ priceTiers = [], levels = [] }: BookableTour): boolean =>
-  priceTiers.length > 1 || levels.length > 0;
+const hasPrices = ({ priceTiers = [], levels = [] }: PriceList): boolean => priceTiers.length > 1 || levels.length > 0;
 
 /** Only the words the price figure uses, so the whole booking dictionary is not written into the page. */
-const priceWords = (section: SectionCode) => {
-  const { priceTitle, priceHint, priceEach, priceAll, priceChild, priceNote, people } = bookingCopy(section);
+const priceWords = (section: SectionCode, online: boolean) => {
+  const { priceTitle, priceHint, priceEach, priceAll, priceChild, people } = bookingCopy(section);
+  const priceNote = online ? bookingCopy(section).priceNote : bookingCopy(section).priceNoteAsk;
   const { levelsTitle, levelHint, levelPlus } = bookingCopy(section);
   const price = { priceTitle, priceHint, priceEach, priceAll, priceChild, priceNote, people };
   return { ...price, levelsTitle, levelHint, levelPlus };
 };
+
+function PriceFigure({ section, prices }: { section: SectionCode; prices: PriceList | undefined }) {
+  if (!prices || !hasPrices(prices)) return null;
+  return <PartyPrice tour={prices} words={priceWords(section, prices.online)} locale={localeOf(section)} />;
+}
 
 interface GraphFacts {
   readonly tour: Awaited<ReturnType<typeof load>>['tour'];
@@ -105,11 +110,12 @@ export default async function TourPage({ params }: Props) {
   const related = listTours(section, { destinationId: tour.destinationId })
     .filter((item) => item.id !== tour.id)
     .slice(0, 3);
-  const online = bookableTour(tour.id);
+  const prices = priceListOf(section, tour.id);
+  const online = prices?.online ?? false;
   const reviews = reviewsOf(tour.id);
   const rating = ratingOf(reviews);
-  // A tour booked online shows the price of its own price list; the catalogue's figure is the fallback.
-  const price = online?.fromMinor ?? tour.fromPriceMinor;
+  // The price list first; the catalogue's figure is the fallback.
+  const price = prices?.fromMinor ?? tour.fromPriceMinor;
 
   return (
     <PageShell
@@ -162,12 +168,10 @@ export default async function TourPage({ params }: Props) {
           </section>
         </article>
 
-        <TourSide section={section} tour={tour} path={path} price={price} online={Boolean(online)} />
+        <TourSide section={section} tour={tour} path={path} price={price} prices={prices} />
 
         <div>
-          {online && hasPrices(online) && (
-            <PartyPrice tour={online} words={priceWords(section)} locale={localeOf(section)} />
-          )}
+          <PriceFigure section={section} prices={prices} />
           <Faq section={section} items={tour.text.faq} />
           <TourReviews section={section} reviews={reviews} />
           <MakeItYours section={section} placeIds={tour.attractionIds} />
