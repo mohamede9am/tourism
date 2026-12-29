@@ -5,8 +5,8 @@ everything the voice says written under it.
 
 ## What a stop is
 
-- Words: `web/lib/content/seed/audio/<stop>.ts`, in chapters of short sentences. `say` holds the spoken form where the
-  written one would be read wrongly (numbers and dates are always given to the voice in words).
+- Words: `web/lib/content/seed/audio/<stop>.ts`, in chapters of short sentences. `say` holds what the voice
+  says where that differs from the page (numbers and dates are always given to the voice in words).
 - Picture: an existing scroll story (`web/components/story`). A stop has one chapter for each scene, and the recording
   moves the story's timeline in place of the scroll. The page opens on the finished picture; the sentence marked `rewind`
   runs it back to the first scene.
@@ -17,18 +17,27 @@ A stop exists in a language only when it is both written and recorded there; the
 
 ## Recording
 
-`scripts/audio/narrate.py` says how to run it. The models are downloaded, not committed. It writes the mp3 files, the
-times, and a mark of the content into each address, so files can be cached for a year.
+A stop is mixed from its sentences, one file for each. `scripts/audio/arabic.py` says the Arabic ones and
+`scripts/audio/narrate.py` says the English ones, mixes both languages, and writes the mp3 files, the times and a mark of
+the content into each address, so files can be cached for a year. Each script says how to run it. The models are
+downloaded, not committed.
 
-| Language | Voice                   | Licence                                                                     |
-| -------- | ----------------------- | --------------------------------------------------------------------------- |
-| English  | Kokoro 82M, `af_heart`  | Apache 2.0                                                                  |
-| Arabic   | Supertonic 3, voice `M5` | OpenRAIL-M: what it says may be used and sold; say that a computer made it |
+| Language | Voice                                             | Licence    |
+| -------- | ------------------------------------------------- | ---------- |
+| English  | Kokoro 82M, `af_heart`                            | Apache 2.0 |
+| Arabic   | VoxCPM2, a guide's voice kept in `scripts/audio/voice` | Apache 2.0 |
+
+- Arabic is written in the standard language and told in Egyptian (`say`). The owner refused the first voice, a small
+  model reading the standard text (2026-12-27); this one is for now, until there is an ElevenLabs account (2026-12-29).
+- The guide's voice was designed with the model from a description. It is nobody's own voice, and it must stay so:
+  a real person's voice is used only when that person recorded it for us.
+- Transcribing a clip and comparing it with its text finds a wrong word, not an ugly one. A person listens before a stop
+  is called finished. Names are the weak point: `خوفُوو` is written so in `say` because `خوفو` came out clipped.
 
 The page says that the voice is made by a computer. That line stays while it is true.
 
-A person's recording replaces a file as it is: save it under the same name, put its own sentence starts in
-`recordings.json`, and change the mark after `?v=`.
+To change the voice, put its files in the clips folder under the same names and run `narrate.py` again. Nothing else
+changes, whether they come from ElevenLabs or from a person.
 
 ## Without internet
 

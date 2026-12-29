@@ -3,7 +3,10 @@ import type { SectionCode } from '@siyaha/seo-core';
 /** A sentence is heard and read together: it is the unit of the recording, the subtitle and the transcript. */
 export interface AudioLine {
   readonly text: string;
-  /** How the voice should say it, where the written form would be read wrongly: numbers and dates in words. */
+  /**
+   * What the voice says instead: numbers and dates in words. Arabic is written in the standard language and told in
+   * Egyptian, as a guide would, so there every sentence has one. Both must state the same facts.
+   */
   readonly say?: string;
   /** While this is said, the finished picture runs back to its first scene. */
   readonly rewind?: true;
